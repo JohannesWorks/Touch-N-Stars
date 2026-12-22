@@ -191,6 +191,7 @@
       "flipMissing": "시퀀스에 없음",
       "coolingTarget": "목표 {temp} °C",
       "noPicture": "첫 번째 이미지가 여기에 표시됩니다.",
+      "noStars": "마지막 이미지에 별이 없습니다",
       "tonight": "오늘 밤",
       "pictures": "{count}장 | {count}장",
       "finished": "시퀀스가 완료되었습니다",

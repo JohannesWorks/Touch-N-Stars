@@ -13,6 +13,7 @@
         :src="url"
         :alt="$t('components.simpleMode.live.lastPicture')"
         class="max-h-56 w-full object-cover md:max-h-[60vh]"
+        :class="{ 'leave-room': showsPrevious }"
       />
       <Spinner v-else-if="loading" class="text-accent" />
       <span v-else class="flex items-center gap-2 p-4 text-sm text-content-muted">
@@ -26,6 +27,12 @@
         {{ caption }}
       </span>
     </button>
+    <OverviewThumbnails
+      v-if="showsPrevious"
+      class="mt-2"
+      :indices="previous"
+      @open="viewerIndex = $event"
+    />
     <HistoryImageViewer
       v-model="viewerIndex"
       :order="order"
@@ -37,10 +44,12 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useMediaQuery } from '@vueuse/core';
 import { CameraIcon } from '@heroicons/vue/24/outline';
 import { apiStore } from '@/store/store';
 import { useImagetStore } from '@/store/imageStore';
 import HistoryImageViewer from '@/components/imageHistory/HistoryImageViewer.vue';
+import OverviewThumbnails from '@/components/overview/OverviewThumbnails.vue';
 import Spinner from '@/components/helpers/Spinner.vue';
 import { fmt } from '@/composables/useImagingQuality';
 import { historyEntryKey, isHistoryEntryDeleted } from '@/utils/imageHistoryUtils';
@@ -65,6 +74,17 @@ const order = computed(() =>
     entry && !isDeleted(entry, index) ? [index] : []
   )
 );
+
+// The three pictures before the newest, newest first. Not on a phone, not even held sideways:
+// there they would push the tiles out of view.
+const hasRoom = useMediaQuery('(min-width: 768px) and (min-height: 481px)');
+const previous = computed(() =>
+  order.value
+    .filter((index) => index !== picture.value?.index)
+    .slice(-3)
+    .reverse()
+);
+const showsPrevious = computed(() => hasRoom.value && previous.value.length > 0);
 
 // One at a time, the newest request wins; the old picture stays until the new one is there.
 const url = ref(null);
@@ -111,3 +131,18 @@ const caption = computed(() => {
     .join(' · ');
 });
 </script>
+
+<style scoped>
+/* Low windows: the picture gives way, so the row below it ends above the action bar. Taken off
+   the height: status bar, action bar, the row, the gaps, and the navigation where it is on top. */
+.leave-room {
+  --taken: calc(
+    var(--statusbar-height) + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) +
+      17rem
+  );
+  max-height: min(60vh, calc(100dvh - var(--taken)));
+}
+:root[data-orientation='portrait'] .leave-room {
+  max-height: min(60vh, calc(100dvh - var(--taken) - 5rem));
+}
+</style>

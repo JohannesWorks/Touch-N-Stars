@@ -191,6 +191,7 @@
       "flipMissing": "no és a la seqüència",
       "coolingTarget": "Objectiu {temp} °C",
       "noPicture": "Aquí apareixerà la teva primera imatge.",
+      "noStars": "cap estrella a l'última imatge",
       "tonight": "Aquesta nit",
       "pictures": "{count} imatge | {count} imatges",
       "finished": "La seqüència ha acabat",

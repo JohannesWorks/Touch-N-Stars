@@ -191,6 +191,7 @@
       "flipMissing": "não está na sequência",
       "coolingTarget": "Alvo {temp} °C",
       "noPicture": "A sua primeira imagem aparece aqui.",
+      "noStars": "sem estrelas na última imagem",
       "tonight": "Esta noite",
       "pictures": "{count} imagem | {count} imagens",
       "finished": "A sequência terminou",

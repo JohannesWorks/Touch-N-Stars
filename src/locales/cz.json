@@ -191,6 +191,7 @@
       "flipMissing": "není v sekvenci",
       "coolingTarget": "Cíl {temp} °C",
       "noPicture": "Zde se objeví první snímek.",
+      "noStars": "na posledním snímku nejsou hvězdy",
       "tonight": "Dnes v noci",
       "pictures": "Snímky: {count} | Snímky: {count}",
       "finished": "Sekvence je hotová",

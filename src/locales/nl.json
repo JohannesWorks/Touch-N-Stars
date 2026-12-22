@@ -191,6 +191,7 @@
       "flipMissing": "niet in de sequentie",
       "coolingTarget": "Doel {temp} °C",
       "noPicture": "Hier verschijnt je eerste opname.",
+      "noStars": "geen sterren in de laatste opname",
       "tonight": "Vannacht",
       "pictures": "{count} opname | {count} opnamen",
       "finished": "De sequentie is klaar",

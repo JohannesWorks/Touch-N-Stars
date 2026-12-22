@@ -191,6 +191,7 @@
       "flipMissing": "シーケンスにありません",
       "coolingTarget": "目標 {temp} °C",
       "noPicture": "最初の画像がここに表示されます。",
+      "noStars": "最新の画像に星がありません",
       "tonight": "今夜",
       "pictures": "{count}枚 | {count}枚",
       "finished": "シーケンスが完了しました",

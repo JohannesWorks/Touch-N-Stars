@@ -191,6 +191,7 @@
       "flipMissing": "absent de la séquence",
       "coolingTarget": "Cible {temp} °C",
       "noPicture": "Votre première image apparaîtra ici.",
+      "noStars": "aucune étoile sur la dernière image",
       "tonight": "Cette nuit",
       "pictures": "{count} image | {count} images",
       "finished": "La séquence est terminée",

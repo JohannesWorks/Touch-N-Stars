@@ -30,7 +30,10 @@
         <OverviewPicture v-if="!isWide" :nowMs="nowMs" />
         <OverviewTiles v-if="running" :triggers="flipTriggers" />
 
-        <div v-if="tonight.count > 0" class="tns-stat-tile">
+        <div
+          v-if="tonight.count > 0"
+          class="tns-stat-tile min-h-0! flex-row! items-center justify-between gap-3"
+        >
           <span class="tns-stat-label">{{ $t('components.overview.tonight') }}</span>
           <span class="text-sm font-semibold text-content">
             {{ $t('components.overview.pictures', { count: tonight.count }) }} ·

@@ -191,6 +191,7 @@
       "flipMissing": "brak w sekwencji",
       "coolingTarget": "Cel {temp} °C",
       "noPicture": "Tutaj pojawi się pierwsze zdjęcie.",
+      "noStars": "brak gwiazd na ostatnim zdjęciu",
       "tonight": "Tej nocy",
       "pictures": "Zdjęcia: {count} | Zdjęcia: {count}",
       "finished": "Sekwencja zakończona",

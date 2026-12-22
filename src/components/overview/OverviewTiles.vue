@@ -19,8 +19,11 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { apiStore } from '@/store/store';
+import { useImagetStore } from '@/store/imageStore';
 import SimpleHfrTrend from '@/components/simpleMode/SimpleHfrTrend.vue';
 import { fmt, useImagingQuality } from '@/composables/useImagingQuality';
+import { historyEntryKey, isHistoryEntryDeleted } from '@/utils/imageHistoryUtils';
+import { latestPicture } from '@/utils/simpleMode';
 import { formatDuration } from '@/utils/sequenceSimple';
 import { clockIn } from '@/utils/sequenceProgress';
 
@@ -31,6 +34,7 @@ const props = defineProps({
 
 const { t } = useI18n();
 const store = apiStore();
+const imageStore = useImagetStore();
 const {
   coolingQuality,
   coolingTarget,
@@ -41,6 +45,17 @@ const {
   hfr,
   sensorTemp,
 } = useImagingQuality();
+
+// Clouds: the newest light frame has no HFR. The value of an earlier one must not pass for it.
+const starless = computed(() => {
+  const entry = latestPicture({
+    preview: null,
+    history: store.imageHistoryInfo,
+    isDeleted: (item, index) =>
+      isHistoryEntryDeleted(item, historyEntryKey(index, item), imageStore.deletedHistoryKeys),
+  })?.entry;
+  return entry?.ImageType === 'LIGHT' && !(entry.HFR > 0);
+});
 
 // Later than this the flip belongs to the next night
 const FLIP_AHEAD_HOURS = 12;
@@ -66,9 +81,9 @@ const tiles = computed(() => {
     key: 'hfr',
     to: '/seq-mon',
     label: t('components.simpleMode.cockpit.hfr'),
-    value: hfr.value ? fmt(hfr.value.hfr) : '–',
-    note: focusQuality.value.word,
-    warn: focusQuality.value.level === 'poor',
+    value: hfr.value && !starless.value ? fmt(hfr.value.hfr) : '–',
+    note: starless.value ? t('components.overview.noStars') : focusQuality.value.word,
+    warn: !starless.value && focusQuality.value.level === 'poor',
   });
   const hours = Number(store.mountInfo.TimeToMeridianFlip);
   if (store.mountInfo.Connected && hours > 0 && hours < FLIP_AHEAD_HOURS) {

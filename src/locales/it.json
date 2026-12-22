@@ -191,6 +191,7 @@
       "flipMissing": "non nella sequenza",
       "coolingTarget": "Obiettivo {temp} °C",
       "noPicture": "Qui apparirà la tua prima immagine.",
+      "noStars": "nessuna stella nell'ultima immagine",
       "tonight": "Stanotte",
       "pictures": "{count} immagine | {count} immagini",
       "finished": "La sequenza è terminata",

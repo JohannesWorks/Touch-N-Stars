@@ -191,6 +191,7 @@
       "flipMissing": "nicht in der Sequenz",
       "coolingTarget": "Ziel {temp} °C",
       "noPicture": "Hier erscheint dein erstes Bild.",
+      "noStars": "keine Sterne im letzten Bild",
       "tonight": "Heute Nacht",
       "pictures": "{count} Bild | {count} Bilder",
       "finished": "Die Sequenz ist fertig",
