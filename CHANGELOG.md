@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Overview: A new start page shows what is missing before the sequence, whether it runs well and, when it can be told, when it ends. Settings let you start with the equipment page instead.
+- Images: The full-size view now has the loupe with its measured values. A tap on the picture on the overview opens it.
 - Mount: While the mount slews, every page shows a stop button above the status bar. During a sequence it stops the sequence too.
 
 ### Changed

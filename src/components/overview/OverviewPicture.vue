@@ -1,28 +1,37 @@
 <template>
-  <!-- The newest saved picture; a tap opens the monitor with all of them -->
-  <router-link
-    to="/seq-mon"
-    class="relative flex min-h-32 items-center justify-center overflow-hidden rounded-card border border-line bg-surface-1"
-    data-testid="overview-picture"
-  >
-    <img
-      v-if="url"
-      :src="url"
-      :alt="$t('components.simpleMode.live.lastPicture')"
-      class="max-h-56 w-full object-cover md:max-h-[60vh]"
-    />
-    <Spinner v-else-if="loading" class="text-accent" />
-    <span v-else class="flex items-center gap-2 p-4 text-sm text-content-muted">
-      <CameraIcon class="h-5 w-5 shrink-0" />
-      {{ $t('components.overview.noPicture') }}
-    </span>
-    <span
-      v-if="url"
-      class="absolute bottom-2 left-2 right-2 w-fit max-w-full truncate rounded-chip bg-surface-1/90 px-2.5 py-1 text-xs text-content"
+  <!-- The newest saved picture; a tap opens it full size with zoom, loupe and histogram -->
+  <div>
+    <button
+      type="button"
+      class="relative flex min-h-32 w-full items-center justify-center overflow-hidden rounded-card border border-line bg-surface-1"
+      :disabled="!url"
+      data-testid="overview-picture"
+      @click="viewerIndex = picture.index"
     >
-      {{ caption }}
-    </span>
-  </router-link>
+      <img
+        v-if="url"
+        :src="url"
+        :alt="$t('components.simpleMode.live.lastPicture')"
+        class="max-h-56 w-full object-cover md:max-h-[60vh]"
+      />
+      <Spinner v-else-if="loading" class="text-accent" />
+      <span v-else class="flex items-center gap-2 p-4 text-sm text-content-muted">
+        <CameraIcon class="h-5 w-5 shrink-0" />
+        {{ $t('components.overview.noPicture') }}
+      </span>
+      <span
+        v-if="url"
+        class="absolute bottom-2 left-2 right-2 w-fit max-w-full truncate rounded-chip bg-surface-1/90 px-2.5 py-1 text-xs text-content"
+      >
+        {{ caption }}
+      </span>
+    </button>
+    <HistoryImageViewer
+      v-model="viewerIndex"
+      :order="order"
+      :entries="store.imageHistoryInfo ?? []"
+    />
+  </div>
 </template>
 
 <script setup>
@@ -31,6 +40,7 @@ import { useI18n } from 'vue-i18n';
 import { CameraIcon } from '@heroicons/vue/24/outline';
 import { apiStore } from '@/store/store';
 import { useImagetStore } from '@/store/imageStore';
+import HistoryImageViewer from '@/components/imageHistory/HistoryImageViewer.vue';
 import Spinner from '@/components/helpers/Spinner.vue';
 import { fmt } from '@/composables/useImagingQuality';
 import { historyEntryKey, isHistoryEntryDeleted } from '@/utils/imageHistoryUtils';
@@ -42,13 +52,18 @@ const { t } = useI18n();
 const store = apiStore();
 const imageStore = useImagetStore();
 
+const isDeleted = (entry, index) =>
+  isHistoryEntryDeleted(entry, historyEntryKey(index, entry), imageStore.deletedHistoryKeys);
 const picture = computed(() =>
-  latestPicture({
-    preview: null,
-    history: store.imageHistoryInfo,
-    isDeleted: (entry, index) =>
-      isHistoryEntryDeleted(entry, historyEntryKey(index, entry), imageStore.deletedHistoryKeys),
-  })
+  latestPicture({ preview: null, history: store.imageHistoryInfo, isDeleted })
+);
+
+// Full size: absolute history index, null = closed. Browsing goes from old to new.
+const viewerIndex = ref(null);
+const order = computed(() =>
+  (store.imageHistoryInfo ?? []).flatMap((entry, index) =>
+    entry && !isDeleted(entry, index) ? [index] : []
+  )
 );
 
 // One at a time, the newest request wins; the old picture stays until the new one is there.
