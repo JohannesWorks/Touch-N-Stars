@@ -24,22 +24,24 @@
       v-model:activeItem="currentTab"
     />
 
-    <div v-if="store.imageHistoryInfo && store.imageHistoryInfo.length > 0" class="mt-14 mx-2 mb-2">
-      <ImageFilterControls />
+    <!-- Landscape: the settings button sits beside the filters. Floating, it covered the delete
+         button of the image, which fills the little height there is. -->
+    <div class="flex items-center justify-end gap-2 mx-2" :class="hasImages ? 'mt-14 mb-2' : ''">
+      <ImageFilterControls v-if="hasImages" class="flex-1" />
+      <button
+        v-if="currentTab == 'showStats'"
+        type="button"
+        class="fixed landscape:static right-4 z-10 shrink-0 flex items-center justify-center min-h-touch min-w-touch rounded-full bg-surface-3 border border-line-strong text-content focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+        style="bottom: var(--above-statusbar)"
+        @click="showSettingsModal = true"
+        :aria-label="$t('components.sequence.monitor.settings.title')"
+      >
+        <Cog6ToothIcon class="w-6 h-6" />
+      </button>
     </div>
 
     <div class="flex items-center justify-center mb-6 mx-2">
       <div v-if="currentTab == 'showStats'">
-        <button
-          type="button"
-          class="fixed right-4 z-10 flex items-center justify-center min-h-touch min-w-touch rounded-full bg-surface-3 border border-line-strong text-content focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
-          style="bottom: var(--above-statusbar)"
-          @click="showSettingsModal = true"
-          :aria-label="$t('components.sequence.monitor.settings.title')"
-        >
-          <Cog6ToothIcon class="w-6 h-6" />
-        </button>
-
         <div
           v-if="hasImages || showsTimeline"
           class="flex flex-col min-w-[80vw] w-full max-w-4xl justify-center items-center space-y-4"

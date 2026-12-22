@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Mount: The app now says so when parking, unparking, homing, setting the park position or stopping the mount fails.
+- Monitor: On a phone held sideways, the settings button no longer covers the delete button of the image.
 
 ## [App6.8.0-beta7] - 2026-12-20
 
