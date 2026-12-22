@@ -20,8 +20,9 @@
            goes stale when another client (NINA UI, Alpaca proxy web UI) flips the port.
            Mirrors NINA's PowerValueConverter (Value > 0). -->
       <toggleButton
-        @click="setBool(index, WritableSwitche.Value)"
-        :status-value="WritableSwitche.Value > 0"
+        @click="toggleSwitch(index)"
+        :status-value="toggles.shown(index, WritableSwitche.Value > 0)"
+        :pending="toggles.isPending(index)"
       />
     </div>
   </template>
@@ -51,20 +52,19 @@
 import { apiStore } from '@/store/store';
 import apiService from '@/services/apiService';
 import { reportBackendRefusal } from '@/utils/backendErrors';
+import { useDeviceToggles } from '@/composables/useDeviceToggles';
 import toggleButton from '@/components/helpers/toggleButton.vue';
 import SetValue from '@/components/switch/SetValue.vue';
 
 const store = apiStore();
+const toggles = useDeviceToggles('switch', 'components.backendErrors.switchSet');
 
-async function setBool(id, value) {
-  try {
-    console.log('id: ', id, 'value: ', value);
-    const response = await apiService.setSwitch(id, value === 1.0 ? 0 : 1);
-    console.log('Switch ID: ', id, 'set to', value === 1.0 ? 0 : 1);
-    reportBackendRefusal(response, 'components.backendErrors.switchSet');
-  } catch (error) {
-    console.log('Error while setting the switch');
-  }
+function toggleSwitch(index) {
+  return toggles.toggle(
+    index,
+    () => store.switchInfo.WritableSwitches?.[index]?.Value > 0,
+    (on) => apiService.setSwitch(index, on ? 1 : 0)
+  );
 }
 
 async function setValue(id, value, valueMin, valueMax) {

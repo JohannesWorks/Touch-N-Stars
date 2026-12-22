@@ -6,7 +6,8 @@
     <div>
       <toggleButton
         @click="reverseRotator"
-        :status-value="store.rotatorInfo.Reverse"
+        :status-value="toggles.shown('reverse', store.rotatorInfo.Reverse)"
+        :pending="toggles.isPending('reverse')"
         class="pr-5 pl-5 justify-center"
       />
     </div>
@@ -15,21 +16,17 @@
 <script setup>
 import { apiStore } from '@/store/store';
 import apiService from '@/services/apiService';
+import { useDeviceToggles } from '@/composables/useDeviceToggles';
 import toggleButton from '../helpers/toggleButton.vue';
 
 const store = apiStore();
+const toggles = useDeviceToggles('rotator', 'components.backendErrors.switchSet');
 
-async function reverseRotator() {
-  try {
-    if (store.rotatorInfo.Reverse) {
-      await apiService.rotatorAction('reverse?reverseDirection=false');
-      console.log('[Rotator Reverse] Rotator revere off');
-    } else {
-      await apiService.rotatorAction('reverse?reverseDirection=true');
-      console.log('[Rotator Reverse] Rotator revere on');
-    }
-  } catch (error) {
-    console.log('Error reversing rotator');
-  }
+function reverseRotator() {
+  return toggles.toggle(
+    'reverse',
+    () => store.rotatorInfo.Reverse,
+    (on) => apiService.rotatorAction(`reverse?reverseDirection=${on}`)
+  );
 }
 </script>

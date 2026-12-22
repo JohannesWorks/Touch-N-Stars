@@ -7,7 +7,8 @@
     </label>
     <toggleButton
       @click="toggleFollowDome"
-      :status-value="store.domeInfo.IsFollowing"
+      :status-value="toggles.shown('follow', store.domeInfo.IsFollowing)"
+      :pending="toggles.isPending('follow')"
       class="ml-auto pr-2 justify-center"
     />
   </div>
@@ -15,24 +16,18 @@
 
 <script setup>
 import apiService from '@/services/apiService';
-import { useI18n } from 'vue-i18n';
+import { useDeviceToggles } from '@/composables/useDeviceToggles';
 import toggleButton from '@/components/helpers/toggleButton.vue';
 import { apiStore } from '@/store/store';
 
-const { t } = useI18n();
 const store = apiStore();
+const toggles = useDeviceToggles('dome', 'components.dome.control.errors.follow');
 
-async function toggleFollowDome() {
-  const enable = !store.domeInfo.IsFollowing;
-  console.log('enable:', enable);
-  try {
-    const response = await apiService.domeAction(`set-follow?enabled=${enable}`);
-    console.log(response);
-
-    isFollowing = enable;
-    console.log(enable ? 'followEnabled' : 'followDisabled');
-  } catch (error) {
-    console.log(t('components.dome.control.errors.follow'));
-  }
+function toggleFollowDome() {
+  return toggles.toggle(
+    'follow',
+    () => store.domeInfo.IsFollowing,
+    (on) => apiService.domeAction(`set-follow?enabled=${on}`)
+  );
 }
 </script>

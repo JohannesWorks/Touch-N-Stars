@@ -324,6 +324,21 @@ export const apiStore = defineStore('store', {
       return Object.fromEntries(pending.map(([, key], index) => [key, responses[index]]));
     },
 
+    /**
+     * Asks one connected device for its info ahead of the 2 s poll, e.g. to confirm a command.
+     * @param {string} device prefix of its key in DEVICE_INFO_REQUESTS, e.g. 'flatdevice'
+     */
+    async refreshDeviceInfo(device) {
+      const startEpoch = this.connectionEpoch;
+      const [flag, key, request] = DEVICE_INFO_REQUESTS.find(
+        ([, responseKey]) => responseKey === `${device}Response`
+      );
+      if (!this[flag]) return;
+      const response = await request();
+      if (this.connectionEpoch !== startEpoch || !this[flag]) return;
+      this.handleApiResponses({ [key]: response });
+    },
+
     // Called on every failed attempt; the same issue again must not re-trigger watchers.
     setConnectionIssue(type, details = {}) {
       if (this.connectionIssue?.type === type) return;

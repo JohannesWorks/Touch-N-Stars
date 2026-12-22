@@ -183,7 +183,8 @@
           </label>
           <toggleButton
             @click="toggleDewHeater"
-            :status-value="store.cameraInfo.DewHeaterOn"
+            :status-value="toggles.shown('dewHeater', store.cameraInfo.DewHeaterOn)"
+            :pending="toggles.isPending('dewHeater')"
             :class="{ 'h-7 md:h-8': !compact }"
           />
         </div>
@@ -199,6 +200,7 @@ import { useI18n } from 'vue-i18n';
 import { apiStore } from '@/store/store';
 import { useCameraStore } from '@/store/cameraStore';
 import apiService from '@/services/apiService';
+import { useDeviceToggles } from '@/composables/useDeviceToggles';
 import { useProfileSetting } from '@/composables/useProfileSetting';
 import toggleButton from '@/components/helpers/toggleButton.vue';
 import NumberInputPicker from '@/components/helpers/NumberInputPicker.vue';
@@ -213,6 +215,7 @@ const { compact } = defineProps({
 const store = apiStore();
 const cameraStore = useCameraStore();
 const { t } = useI18n();
+const toggles = useDeviceToggles('camera', 'components.backendErrors.switchSet');
 
 // Edited locally and written on change. Bound to profileInfo directly before, which changed
 // the store under the poller and was overwritten by the next profile fetch.
@@ -293,12 +296,10 @@ async function onWarmUp() {
 }
 
 function toggleDewHeater() {
-  const enable = !store.cameraInfo.DewHeaterOn;
-  try {
-    const data = apiService.startStoppDewheater(enable);
-    console.log('[Camera] toggleDewHeater', data);
-  } catch (error) {
-    console.log('[Camera] toggleDewHeater error:', error);
-  }
+  return toggles.toggle(
+    'dewHeater',
+    () => store.cameraInfo.DewHeaterOn,
+    (on) => apiService.startStoppDewheater(on)
+  );
 }
 </script>

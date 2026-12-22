@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mount, sequence and equipment: Home, Set as park, Skip to end and Disconnect All now ask before they start.
 - Mount: The buttons that stop a slew and stop tracking are now labelled.
 - Monitor: Less empty space above the filters, so more of the image is visible.
+- Flat panel, power box, dew heater, dome and rotator: On/off switches now react at once and pulse until the device confirms.
 
 ### Fixed
 

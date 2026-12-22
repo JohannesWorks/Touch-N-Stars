@@ -8,7 +8,11 @@
           {{ $t('components.flat.toggle_light') }}
         </label>
         <div>
-          <toggleButton @click="flatdeviceSetLight" :status-value="store.flatdeviceInfo.LightOn" />
+          <toggleButton
+            @click="toggleLight"
+            :status-value="toggles.shown('light', store.flatdeviceInfo.LightOn)"
+            :pending="toggles.isPending('light')"
+          />
         </div>
       </div>
     </div>
@@ -48,24 +52,22 @@ import apiService from '@/services/apiService';
 import { apiStore } from '@/store/store';
 import { useFlatStore } from '@/store/flatdeviceStore';
 import toggleButton from '@/components/helpers/toggleButton.vue';
+import { useDeviceToggles } from '@/composables/useDeviceToggles';
 import NumberInputPicker from '@/components/helpers/NumberInputPicker.vue';
 
 const store = apiStore();
 const flatStore = useFlatStore();
+const toggles = useDeviceToggles('flatdevice', 'components.backendErrors.flatLight');
 
-async function flatdeviceSetLight() {
-  try {
-    if (store.flatdeviceInfo.LightOn) {
-      await apiService.flatdeviceSetLight(false);
-      console.log('Flat light off');
-    } else {
-      flatStore.brightness = 100;
-      await apiService.flatdeviceSetLight(true);
-      console.log('Flat light on');
+function toggleLight() {
+  return toggles.toggle(
+    'light',
+    () => store.flatdeviceInfo.LightOn,
+    (on) => {
+      if (on) flatStore.brightness = 100;
+      return apiService.flatdeviceSetLight(on);
     }
-  } catch (error) {
-    console.log('Error controlling flat light');
-  }
+  );
 }
 
 async function closeCover() {
