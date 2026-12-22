@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Mount, sequence and equipment: Home, Set as park, Skip to end and Disconnect All now ask before they start.
+- Mount: The buttons that stop a slew and stop tracking are now labelled.
+- Monitor: Less empty space above the filters, so more of the image is visible.
+
+### Fixed
+
+- Mount: The app now says so when parking, unparking, homing, setting the park position or stopping the mount fails.
+- Monitor: On a phone held sideways, the settings button no longer covers the delete button of the image.
+
 ## [App6.8.0-beta9] - 2026-12-22
 
 ### Added
@@ -54,16 +67,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PlateSolvePlus: "Target + Solve" starts centering only after the slew has succeeded. If the slew fails or is stopped, a message says so and the progress is reset. Before, it centered anyway.
 - Mount: Choosing another object in the target search no longer keeps the rotation and mosaic of the object before.
 - Mount: Coordinates typed in as RA/Dec or Alt/Az no longer keep the name, rotation and mosaic of the object chosen before. Once both values are complete they can be opened in the SkyAtlas, also without choosing an object first. Until then slewing and "Set to sequence target" stay off.
-
-### Changed
-
-- Mount, sequence and equipment: Home, Set as park, Skip to end and Disconnect All now ask before they start.
-- Mount: The buttons that stop a slew and stop tracking are now labelled.
-
-### Fixed
-
-- Mount: The app now says so when parking, unparking, homing, setting the park position or stopping the mount fails.
-- Monitor: On a phone held sideways, the settings button no longer covers the delete button of the image.
 
 ## [App6.8.0-beta7] - 2026-12-20
 

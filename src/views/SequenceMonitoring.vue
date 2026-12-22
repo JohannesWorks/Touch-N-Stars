@@ -26,7 +26,7 @@
 
     <!-- Landscape: the settings button sits beside the filters. Floating, it covered the delete
          button of the image, which fills the little height there is. -->
-    <div class="flex items-center justify-end gap-2 mx-2" :class="hasImages ? 'mt-14 mb-2' : ''">
+    <div class="flex items-center justify-end gap-2 mx-2" :class="{ 'mb-2': hasImages }">
       <ImageFilterControls v-if="hasImages" class="flex-1" />
       <button
         v-if="currentTab == 'showStats'"
