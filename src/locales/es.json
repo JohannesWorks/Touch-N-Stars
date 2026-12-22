@@ -1226,6 +1226,7 @@
       "disconnectAll": "Desconectar todo",
       "connectAllError": "Error conectando todos los dispositivos",
       "disconnectAllError": "Error desconectando todos los dispositivos",
+      "disconnectAllConfirmation": "¿Desconectar todos los dispositivos? Esto interrumpe la secuencia en curso, el guiado y las exposiciones. Una cámara refrigerada no se calienta antes.",
       "filter": {
         "name": "Rueda de filtro"
       },
@@ -1347,6 +1348,7 @@
       "pauseSequence": "Pausa",
       "resetSequence": "Reiniciar sequencia",
       "skipToEnd": "Saltar a FIN",
+      "skipToEndConfirmation": "¿Omitir todos los pasos restantes e ir directamente al final? Las imágenes restantes no se tomarán.",
       "skipCurrentItem": "Saltar el elemento actual",
       "manageSequences": "Cargar / guardar secuencias",
       "saveSequenceAs": "Guardar secuencia actual como",
@@ -2021,6 +2023,10 @@
         "parkedShort": "Montura aparcada",
         "parkedHint": "Desaparca la montura para moverla manualmente",
         "confirmParkMessage": "¿Aparcar la montura? Esto detiene el seguimiento y mueve la montura a su posición de aparcamiento.",
+        "confirmHomeTitle": "Ir a la posición home",
+        "confirmHomeMessage": "¿Mover la montura a su posición home? Abandonará el objetivo actual.",
+        "confirmSetParkTitle": "Definir posición de aparcamiento",
+        "confirmSetParkMessage": "¿Usar la posición actual como posición de aparcamiento? Se sobrescribirá la anterior.",
         "confirmParkTitle": "Aparcar montura"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "Error al aparcar",
       "mountUnpark": "Error al desaparcar",
       "mountHome": "Error al ir a la posición home",
+      "mountSetPark": "No se pudo definir la posición de aparcamiento",
+      "slewStop": "No se pudo detener la montura",
+      "sequenceSkip": "Error al saltar al final",
       "mountTracking": "No se pudo cambiar el seguimiento",
       "mountFlip": "Error en el Meridian Flip",
       "mountSlew": "Error al apuntar",

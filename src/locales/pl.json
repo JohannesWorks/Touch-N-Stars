@@ -1226,6 +1226,7 @@
       "disconnectAll": "Rozłącz wszystko",
       "connectAllError": "Błąd podczas łączenia wszystkich urządzeń",
       "disconnectAllError": "Błąd podczas rozłączania wszystkich urządzeń",
+      "disconnectAllConfirmation": "Rozłączyć wszystkie urządzenia? Przerwie to trwającą sekwencję, guiding i ekspozycje. Chłodzona kamera nie zostanie wcześniej ogrzana.",
       "filter": {
         "name": "Koło filtrów"
       },
@@ -1347,6 +1348,7 @@
       "pauseSequence": "Pauza",
       "resetSequence": "Zresetuj sekwencję",
       "skipToEnd": "Przejdź do końca",
+      "skipToEndConfirmation": "Pominąć wszystkie pozostałe kroki i przejść od razu do końca? Pozostałe zdjęcia nie zostaną wykonane.",
       "skipCurrentItem": "Pomiń bieżący element",
       "manageSequences": "Załaduj / zapisz sekwencje",
       "saveSequenceAs": "Zapisz bieżącą sekwencję jako",
@@ -2021,6 +2023,10 @@
         "parkedShort": "Montaż jest zaparkowany",
         "parkedHint": "Odparkuj montaż, aby poruszać nim ręcznie",
         "confirmParkMessage": "Zaparkować montaż? Spowoduje to zatrzymanie śledzenia i przesunięcie montażu do pozycji parkowania.",
+        "confirmHomeTitle": "Przejdź do pozycji home",
+        "confirmHomeMessage": "Przesunąć montaż do pozycji home? Opuści on bieżący cel.",
+        "confirmSetParkTitle": "Ustaw pozycję parkowania",
+        "confirmSetParkMessage": "Użyć bieżącej pozycji jako pozycji parkowania? Poprzednia zostanie nadpisana.",
         "confirmParkTitle": "Zaparkuj montaż"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "Parkowanie nie powiodło się",
       "mountUnpark": "Odparkowanie nie powiodło się",
       "mountHome": "Powrót do pozycji home nie powiódł się",
+      "mountSetPark": "Nie udało się ustawić pozycji parkowania",
+      "slewStop": "Nie udało się zatrzymać montażu",
+      "sequenceSkip": "Przejście do końca nie powiodło się",
       "mountTracking": "Nie udało się zmienić śledzenia",
       "mountFlip": "Meridian Flip nie powiódł się",
       "mountSlew": "Najazd nie powiódł się",

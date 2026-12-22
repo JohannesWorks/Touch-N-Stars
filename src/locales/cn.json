@@ -1226,6 +1226,7 @@
       "disconnectAll": "全部断开",
       "connectAllError": "连接所有设备时出错",
       "disconnectAllError": "断开所有设备时出错",
+      "disconnectAllConfirmation": "断开所有设备？这将中断正在运行的序列、导星和曝光。制冷相机不会预先回温。",
       "filter": {
         "name": "滤镜轮"
       },
@@ -1347,6 +1348,7 @@
       "pauseSequence": "暂停",
       "resetSequence": "重置序列",
       "skipToEnd": "跳到结尾",
+      "skipToEndConfirmation": "跳过所有剩余步骤并直接转到结尾？剩余的图像将不会拍摄。",
       "skipCurrentItem": "跳过当前项目",
       "manageSequences": "加载/保存序列",
       "saveSequenceAs": "将当前序列另存为",
@@ -2021,6 +2023,10 @@
         "parkedShort": "赤道仪已停靠",
         "parkedHint": "解除停靠后才能手动移动赤道仪",
         "confirmParkMessage": "停靠赤道仪？这将停止跟踪并将赤道仪移动到停靠位置。",
+        "confirmHomeTitle": "移动到原点位置",
+        "confirmHomeMessage": "将赤道仪移动到原点位置？它将离开当前目标。",
+        "confirmSetParkTitle": "设置停靠位置",
+        "confirmSetParkMessage": "将当前位置用作停靠位置？之前的位置将被覆盖。",
         "confirmParkTitle": "停靠赤道仪"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "停放失败",
       "mountUnpark": "取消停放失败",
       "mountHome": "回到原点失败",
+      "mountSetPark": "无法设置停靠位置",
+      "slewStop": "无法停止赤道仪",
+      "sequenceSkip": "跳到结尾失败",
       "mountTracking": "无法更改跟踪",
       "mountFlip": "中天翻转失败",
       "mountSlew": "转动失败",

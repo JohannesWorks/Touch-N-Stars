@@ -1226,6 +1226,7 @@
       "disconnectAll": "Disconnetti tutto",
       "connectAllError": "Errore collegamento di tutte le attrezzature",
       "disconnectAllError": "Errore disconnessione di tutte le attrezzature",
+      "disconnectAllConfirmation": "Disconnettere tutti i dispositivi? Questo interrompe la sequenza in corso, la guida e le esposizioni. Una camera raffreddata non viene prima riscaldata.",
       "filter": {
         "name": "Ruota filtri"
       },
@@ -1347,6 +1348,7 @@
       "pauseSequence": "Pausa",
       "resetSequence": "Reimposta sequenza",
       "skipToEnd": "Passa alla fine",
+      "skipToEndConfirmation": "Saltare tutti i passaggi rimanenti e andare direttamente alla fine? Le immagini rimanenti non verranno acquisite.",
       "skipCurrentItem": "Salta voce corrente",
       "manageSequences": "Carica / salva sequenze",
       "saveSequenceAs": "Salva sequenza corrente come",
@@ -2021,6 +2023,10 @@
         "parkedShort": "Montatura parcheggiata",
         "parkedHint": "Rimuovi il parcheggio per muovere la montatura manualmente",
         "confirmParkMessage": "Parcheggiare la montatura? Questo interrompe l'inseguimento e sposta la montatura nella sua posizione di parcheggio.",
+        "confirmHomeTitle": "Vai alla posizione home",
+        "confirmHomeMessage": "Spostare la montatura nella posizione home? Lascerà il target attuale.",
+        "confirmSetParkTitle": "Imposta posizione di parcheggio",
+        "confirmSetParkMessage": "Usare la posizione attuale come posizione di parcheggio? Quella precedente verrà sovrascritta.",
         "confirmParkTitle": "Parcheggia montatura"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "Parcheggio non riuscito",
       "mountUnpark": "Sblocco del parcheggio non riuscito",
       "mountHome": "Ritorno alla posizione home non riuscito",
+      "mountSetPark": "Impossibile impostare la posizione di parcheggio",
+      "slewStop": "Impossibile fermare la montatura",
+      "sequenceSkip": "Passaggio alla fine non riuscito",
       "mountTracking": "Non è stato possibile cambiare l'inseguimento",
       "mountFlip": "Meridian Flip non riuscito",
       "mountSlew": "Puntamento non riuscito",

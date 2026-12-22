@@ -1267,6 +1267,7 @@
       "disconnectAll": "모두 연결 해제",
       "connectAllError": "모든 장치 연결 오류",
       "disconnectAllError": "모든 장치 연결 해제 오류",
+      "disconnectAllConfirmation": "모든 장치의 연결을 해제할까요? 실행 중인 시퀀스, 가이딩, 노출이 중단됩니다. 냉각된 카메라는 미리 온도를 올리지 않습니다.",
       "filter": {
         "name": "필터휠"
       },
@@ -1388,6 +1389,7 @@
       "pauseSequence": "일시정지",
       "resetSequence": "시퀀스 초기화",
       "skipToEnd": "끝으로 건너뛰기",
+      "skipToEndConfirmation": "남은 단계를 모두 건너뛰고 바로 끝으로 이동할까요? 남은 이미지는 촬영되지 않습니다.",
       "skipCurrentItem": "현재 항목 건너뛰기",
       "lockControls": "잠금",
       "unlockControls": "잠금 해제",
@@ -2062,6 +2064,10 @@
         "parkedShort": "마운트 파킹됨",
         "parkedHint": "수동으로 움직이려면 파킹을 해제하세요",
         "confirmParkMessage": "마운트를 파킹하시겠습니까? 추적이 중지되고 마운트가 파킹 위치로 이동합니다.",
+        "confirmHomeTitle": "홈 위치로 이동",
+        "confirmHomeMessage": "마운트를 홈 위치로 이동할까요? 현재 대상에서 벗어납니다.",
+        "confirmSetParkTitle": "파킹 위치 설정",
+        "confirmSetParkMessage": "현재 위치를 파킹 위치로 사용할까요? 이전 위치는 덮어씁니다.",
         "confirmParkTitle": "마운트 파킹"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "파킹 실패",
       "mountUnpark": "언파킹 실패",
       "mountHome": "홈 위치 이동 실패",
+      "mountSetPark": "파킹 위치를 설정할 수 없습니다",
+      "slewStop": "마운트를 정지할 수 없습니다",
+      "sequenceSkip": "끝으로 건너뛰기 실패",
       "mountTracking": "추적을 변경할 수 없습니다",
       "mountFlip": "자오선 반전 실패",
       "mountSlew": "슬루 실패",

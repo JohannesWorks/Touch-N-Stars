@@ -1267,6 +1267,7 @@
       "disconnectAll": "Desconnecta-ho tot",
       "connectAllError": "Error en connectar tots els dispositius",
       "disconnectAllError": "Error en desconnectar tots els dispositius",
+      "disconnectAllConfirmation": "Vols desconnectar tots els dispositius? Això interromp la seqüència en curs, el guiatge i les exposicions. Una càmera refrigerada no s'escalfa abans.",
       "filter": {
         "name": "Roda de filtres"
       },
@@ -1388,6 +1389,7 @@
       "pauseSequence": "Pausa",
       "resetSequence": "Reinicia la seqüència",
       "skipToEnd": "Salta al final",
+      "skipToEndConfirmation": "Vols ometre tots els passos restants i anar directament al final? Les imatges restants no es faran.",
       "skipCurrentItem": "Salta l'element actual",
       "lockControls": "Bloqueja",
       "unlockControls": "Desbloqueja",
@@ -2062,7 +2064,11 @@
         "slewRateINDI": "Velocitat de desplaçament",
         "reverse_axis": "Direcció dels eixos",
         "confirmParkTitle": "Aparca la muntura",
-        "confirmParkMessage": "Aparques la muntura? Això atura el seguiment i mou la muntura a la posició d'aparcament."
+        "confirmParkMessage": "Aparques la muntura? Això atura el seguiment i mou la muntura a la posició d'aparcament.",
+        "confirmHomeTitle": "Ves a la posició inicial",
+        "confirmHomeMessage": "Vols moure la muntura a la posició inicial? Deixarà l'objectiu actual.",
+        "confirmSetParkTitle": "Estableix la posició d'aparcament",
+        "confirmSetParkMessage": "Vols fer servir la posició actual com a posició d'aparcament? Se sobreescriurà l'anterior."
       },
       "info": {
         "notConnected": "Connecta la muntura",
@@ -6159,6 +6165,9 @@
       "mountPark": "Error en aparcar",
       "mountUnpark": "Error en desaparcar",
       "mountHome": "Error en anar a la posició home",
+      "mountSetPark": "No s'ha pogut establir la posició d'aparcament",
+      "slewStop": "No s'ha pogut aturar la muntura",
+      "sequenceSkip": "Error en saltar al final",
       "mountTracking": "No s'ha pogut canviar el seguiment",
       "mountFlip": "Error en el Meridian Flip",
       "mountSlew": "Error en apuntar",

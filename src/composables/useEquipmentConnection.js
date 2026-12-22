@@ -21,6 +21,7 @@ import {
 import { connectDevice, connectProfileDevice } from '@/utils/deviceConnection';
 import { slotForApiName } from '@/utils/deviceSlots';
 import { useDeviceProblemStore } from '@/store/deviceProblemStore';
+import { useToastStore } from '@/store/toastStore';
 import { equipmentInUse, isNativeGuiderInUse, usesGuideCameraSlot } from '@/utils/nativeGuider';
 
 // Module level, so a connect started on one page still shows as running on the other.
@@ -269,6 +270,14 @@ export function useEquipmentConnection({ selectedGuiderDevice = '' } = {}) {
   }
 
   async function disconnectAll() {
+    const confirmed = await useToastStore().showConfirmation(
+      t('components.connectEquipment.disconnectAll'),
+      t('components.connectEquipment.disconnectAllConfirmation'),
+      t('components.connectEquipment.disconnectAll'),
+      t('common.cancel')
+    );
+    if (!confirmed) return;
+
     isDisconnecting.value = true;
     try {
       // The guider stops before its camera goes away, so the guide camera is disconnected after the loop.

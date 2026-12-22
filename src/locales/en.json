@@ -1267,6 +1267,7 @@
       "disconnectAll": "Disconnect All",
       "connectAllError": "Error connecting all devices",
       "disconnectAllError": "Error disconnecting all devices",
+      "disconnectAllConfirmation": "Disconnect all devices? This interrupts a running sequence, guiding and exposures. A cooled camera is not warmed up first.",
       "filter": {
         "name": "Filterwheel"
       },
@@ -1388,6 +1389,7 @@
       "pauseSequence": "Pause",
       "resetSequence": "Reset sequence",
       "skipToEnd": "Skip to end",
+      "skipToEndConfirmation": "Skip all remaining steps and go straight to the end? The remaining pictures are not taken.",
       "skipCurrentItem": "Skip current item",
       "lockControls": "Lock",
       "unlockControls": "Unlock",
@@ -2062,7 +2064,11 @@
         "slewRateINDI": "Slewspeed",
         "reverse_axis": "Axis direction",
         "confirmParkTitle": "Park mount",
-        "confirmParkMessage": "Park the mount? This stops tracking and moves the mount to its park position."
+        "confirmParkMessage": "Park the mount? This stops tracking and moves the mount to its park position.",
+        "confirmHomeTitle": "Move to home",
+        "confirmHomeMessage": "Move the mount to its home position? It leaves the current target.",
+        "confirmSetParkTitle": "Set park position",
+        "confirmSetParkMessage": "Use the current position as the park position? This overwrites the previous one."
       },
       "info": {
         "notConnected": "Please connect mount",
@@ -6159,6 +6165,9 @@
       "mountPark": "Parking failed",
       "mountUnpark": "Unparking failed",
       "mountHome": "Homing failed",
+      "mountSetPark": "The park position could not be set",
+      "slewStop": "The mount could not be stopped",
+      "sequenceSkip": "Skipping to the end failed",
       "mountTracking": "Tracking could not be changed",
       "mountFlip": "Meridian flip failed",
       "mountSlew": "Slew failed",

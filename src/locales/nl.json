@@ -1226,6 +1226,7 @@
       "disconnectAll": "Verbreek alle connecties",
       "connectAllError": "Fout tijdens alle apparaten connecteren",
       "disconnectAllError": "Fout bij verbreken alle connecties",
+      "disconnectAllConfirmation": "Alle apparaten loskoppelen? Dit onderbreekt een lopende sequentie, guiding en opnamen. Een gekoelde camera wordt niet eerst opgewarmd.",
       "filter": {
         "name": "Filterwiel"
       },
@@ -1347,6 +1348,7 @@
       "pauseSequence": "Pauze",
       "resetSequence": "Reset sequentie",
       "skipToEnd": "Doorgaan naar einde",
+      "skipToEndConfirmation": "Alle resterende stappen overslaan en direct naar het einde gaan? De resterende opnamen worden niet gemaakt.",
       "skipCurrentItem": "Huidig item overslaan",
       "manageSequences": "Sequenties laden / opslaan",
       "saveSequenceAs": "Huidige sequentie opslaan als",
@@ -2021,6 +2023,10 @@
         "parkedShort": "Montering is geparkeerd",
         "parkedHint": "Parkeer de montering uit om handmatig te bewegen",
         "confirmParkMessage": "Montering parkeren? Dit stopt het volgen en beweegt de montering naar de parkeerpositie.",
+        "confirmHomeTitle": "Naar home-positie",
+        "confirmHomeMessage": "Montering naar de home-positie bewegen? Ze verlaat dan het huidige doel.",
+        "confirmSetParkTitle": "Parkeerpositie instellen",
+        "confirmSetParkMessage": "Huidige positie als parkeerpositie gebruiken? De vorige wordt overschreven.",
         "confirmParkTitle": "Montering parkeren"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "Parkeren mislukt",
       "mountUnpark": "Ontparkeren mislukt",
       "mountHome": "Naar home-positie gaan mislukt",
+      "mountSetPark": "Parkeerpositie kon niet worden ingesteld",
+      "slewStop": "Montering kon niet worden gestopt",
+      "sequenceSkip": "Naar het einde gaan mislukt",
       "mountTracking": "Volgen kon niet worden gewijzigd",
       "mountFlip": "Meridian Flip mislukt",
       "mountSlew": "Zwenken mislukt",

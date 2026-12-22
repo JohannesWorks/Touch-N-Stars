@@ -1235,6 +1235,7 @@
       "disconnectAll": "一括切断",
       "connectAllError": "一括接続中にエラーが発生しました",
       "disconnectAllError": "一括切断中にエラーが発生しました",
+      "disconnectAllConfirmation": "すべての機器を切断しますか？実行中のシーケンス、ガイド、露光が中断されます。冷却中のカメラは事前に昇温されません。",
       "filter": {
         "name": "フィルターホイール"
       },
@@ -1356,6 +1357,7 @@
       "pauseSequence": "一時停止",
       "resetSequence": "シーケンス・リセット",
       "skipToEnd": "末尾にスキップ",
+      "skipToEndConfirmation": "残りのステップをすべてスキップして末尾に進みますか？残りの画像は撮影されません。",
       "skipCurrentItem": "現在のアイテムをスキップ",
       "manageSequences": "シーケンスの読み込み / 保存",
       "saveSequenceAs": "現在のシーケンスを名前を付けて保存",
@@ -2030,6 +2032,10 @@
         "parkedShort": "赤道儀はパーク中です",
         "parkedHint": "手動で動かすにはアンパークしてください",
         "confirmParkMessage": "赤道儀をパークしますか？ 追尾を停止し、赤道儀をパーク位置へ移動します。",
+        "confirmHomeTitle": "ホーム位置へ移動",
+        "confirmHomeMessage": "赤道儀をホーム位置へ移動しますか？現在のターゲットから離れます。",
+        "confirmSetParkTitle": "パーク位置を設定",
+        "confirmSetParkMessage": "現在の位置をパーク位置として使用しますか？以前の位置は上書きされます。",
         "confirmParkTitle": "赤道儀をパーク"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "パークに失敗しました",
       "mountUnpark": "アンパークに失敗しました",
       "mountHome": "ホーム位置への移動に失敗しました",
+      "mountSetPark": "パーク位置を設定できませんでした",
+      "slewStop": "赤道儀を停止できませんでした",
+      "sequenceSkip": "末尾へのスキップに失敗しました",
       "mountTracking": "追尾を変更できませんでした",
       "mountFlip": "子午線反転に失敗しました",
       "mountSlew": "導入に失敗しました",

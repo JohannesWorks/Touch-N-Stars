@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import apiService from '@/services/apiService';
 import { apiStore } from '@/store/store';
 import { wait } from '@/utils/utils';
+import { isBackendRefusal, toastBackendError } from '@/utils/backendErrors';
 
 // Advanced API ids for /equipment/mount/tracking. Custom cannot be set there, so a mount
 // tracking at a custom rate falls back to sidereal.
@@ -167,6 +168,10 @@ export const useFramingStore = defineStore('FramingStore', {
       try {
         const response = await apiService.slewStop();
         console.log('slewStop', response);
+        // The user believes the mount has stopped: say so until dismissed when it has not.
+        if (isBackendRefusal(response)) {
+          toastBackendError(response, 'components.backendErrors.slewStop', { autoClose: false });
+        }
       } catch (error) {
         console.error('SlewAndCenter Error', error);
       } finally {

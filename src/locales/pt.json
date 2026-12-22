@@ -1226,6 +1226,7 @@
       "disconnectAll": "Desconectar tudo",
       "connectAllError": "Erro ao conectar todos os equipamentos",
       "disconnectAllError": "Erro ao desconectar todos os equipamentos",
+      "disconnectAllConfirmation": "Desconectar todos os equipamentos? Isso interrompe a sequência em andamento, a guiagem e as exposições. Uma câmera refrigerada não é aquecida antes.",
       "filter": {
         "name": "Roda de filtros"
       },
@@ -1347,6 +1348,7 @@
       "pauseSequence": "Pausa",
       "resetSequence": "Reiniciar sequência",
       "skipToEnd": "Ir para o fim",
+      "skipToEndConfirmation": "Pular todas as etapas restantes e ir direto para o fim? As imagens restantes não serão capturadas.",
       "skipCurrentItem": "Ignorar item atual",
       "manageSequences": "Carregar / guardar sequências",
       "saveSequenceAs": "Guardar sequência atual como",
@@ -2021,6 +2023,10 @@
         "parkedShort": "Montagem estacionada",
         "parkedHint": "Desestacione a montagem para movê-la manualmente",
         "confirmParkMessage": "Estacionar a montagem? Isso interrompe o rastreamento e move a montagem para a posição de estacionamento.",
+        "confirmHomeTitle": "Ir para a posição home",
+        "confirmHomeMessage": "Mover a montagem para a posição home? Ela deixará o alvo atual.",
+        "confirmSetParkTitle": "Definir posição de estacionamento",
+        "confirmSetParkMessage": "Usar a posição atual como posição de estacionamento? A anterior será substituída.",
         "confirmParkTitle": "Estacionar montagem"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "Falha ao estacionar",
       "mountUnpark": "Falha ao desestacionar",
       "mountHome": "Falha ao ir para a posição home",
+      "mountSetPark": "Não foi possível definir a posição de estacionamento",
+      "slewStop": "Não foi possível parar a montagem",
+      "sequenceSkip": "Falha ao ir para o fim",
       "mountTracking": "Não foi possível alterar o rastreamento",
       "mountFlip": "Falha no Meridian Flip",
       "mountSlew": "Falha ao apontar",

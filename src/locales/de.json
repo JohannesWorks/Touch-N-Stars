@@ -1267,6 +1267,7 @@
       "disconnectAll": "Alle trennen",
       "connectAllError": "Fehler beim Verbinden aller Geräte",
       "disconnectAllError": "Fehler beim Trennen aller Geräte",
+      "disconnectAllConfirmation": "Alle Geräte trennen? Das unterbricht eine laufende Sequenz, Guiding und Aufnahmen. Eine gekühlte Kamera wird vorher nicht aufgewärmt.",
       "filter": {
         "name": "Filterrad"
       },
@@ -1388,6 +1389,7 @@
       "pauseSequence": "Pause",
       "resetSequence": "Sequenz zurücksetzen",
       "skipToEnd": "Zum Ende springen",
+      "skipToEndConfirmation": "Alle restlichen Schritte überspringen und direkt zum Ende gehen? Die restlichen Bilder werden nicht aufgenommen.",
       "skipCurrentItem": "Aktuelles Element überspringen",
       "lockControls": "Sperren",
       "unlockControls": "Entsperren",
@@ -2062,6 +2064,10 @@
         "parkedShort": "Montierung ist geparkt",
         "parkedHint": "Zum manuellen Bewegen die Montierung ausparken",
         "confirmParkMessage": "Montierung parken? Dies stoppt die Nachführung und bewegt die Montierung in die Parkposition.",
+        "confirmHomeTitle": "Home-Position anfahren",
+        "confirmHomeMessage": "Montierung in die Home-Position fahren? Sie verlässt damit das aktuelle Ziel.",
+        "confirmSetParkTitle": "Parkposition setzen",
+        "confirmSetParkMessage": "Aktuelle Position als Parkposition verwenden? Die bisherige wird überschrieben.",
         "confirmParkTitle": "Montierung parken"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "Parken fehlgeschlagen",
       "mountUnpark": "Entparken fehlgeschlagen",
       "mountHome": "Home-Position fehlgeschlagen",
+      "mountSetPark": "Parkposition konnte nicht gesetzt werden",
+      "slewStop": "Montierung konnte nicht gestoppt werden",
+      "sequenceSkip": "Springen zum Ende fehlgeschlagen",
       "mountTracking": "Die Nachführung konnte nicht geändert werden",
       "mountFlip": "Meridian Flip fehlgeschlagen",
       "mountSlew": "Schwenken fehlgeschlagen",

@@ -1226,6 +1226,7 @@
       "disconnectAll": "Odpojit Vše",
       "connectAllError": "Chyba při připojování všech zařízení",
       "disconnectAllError": "Chyba při odpojování všech zařízení",
+      "disconnectAllConfirmation": "Odpojit všechna zařízení? Přeruší se tím běžící sekvence, guiding i expozice. Chlazená kamera se předtím neohřeje.",
       "filter": {
         "name": "FiltračníKolo"
       },
@@ -1347,6 +1348,7 @@
       "pauseSequence": "Pauza",
       "resetSequence": "Resetovat sekvenci",
       "skipToEnd": "Skok na konec",
+      "skipToEndConfirmation": "Přeskočit všechny zbývající kroky a přejít rovnou na konec? Zbývající snímky se nepořídí.",
       "skipCurrentItem": "Přeskočit aktuální položku",
       "manageSequences": "Načíst / uložit sekvence",
       "saveSequenceAs": "Uložit aktuální sekvenci jako",
@@ -2021,6 +2023,10 @@
         "parkedShort": "Montáž je zaparkovaná",
         "parkedHint": "Pro ruční pohyb montáž odparkujte",
         "confirmParkMessage": "Zaparkovat montáž? Tím se zastaví sledování a montáž se přesune do parkovací polohy.",
+        "confirmHomeTitle": "Přejít do výchozí polohy",
+        "confirmHomeMessage": "Přesunout montáž do výchozí polohy? Opustí tím aktuální cíl.",
+        "confirmSetParkTitle": "Nastavit parkovací polohu",
+        "confirmSetParkMessage": "Použít aktuální polohu jako parkovací? Předchozí bude přepsána.",
         "confirmParkTitle": "Zaparkovat montáž"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "Parkování selhalo",
       "mountUnpark": "Odparkování selhalo",
       "mountHome": "Návrat do výchozí polohy selhal",
+      "mountSetPark": "Parkovací polohu nelze nastavit",
+      "slewStop": "Montáž nelze zastavit",
+      "sequenceSkip": "Skok na konec selhal",
       "mountTracking": "Sledování se nepodařilo změnit",
       "mountFlip": "Meridian Flip selhal",
       "mountSlew": "Najetí selhalo",

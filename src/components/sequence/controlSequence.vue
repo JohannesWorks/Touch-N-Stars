@@ -449,11 +449,17 @@ async function onFolderSelected(path) {
 }
 
 async function skipToEnd() {
-  try {
-    await apiService.sequenceSkipToEnd();
-  } catch (e) {
-    console.error('Error skipping to end:', e);
-  }
+  // Drops every remaining step and sits right next to "skip current item".
+  const confirmed = await toastStore.showConfirmation(
+    t('components.sequence.skipToEnd'),
+    t('components.sequence.skipToEndConfirmation'),
+    t('components.sequence.skipToEnd'),
+    t('general.cancel')
+  );
+  if (!confirmed) return;
+
+  const response = await apiService.sequenceSkipToEnd();
+  reportBackendRefusal(response, 'components.backendErrors.sequenceSkip');
 }
 
 async function skipCurrentItem() {

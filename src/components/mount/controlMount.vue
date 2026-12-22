@@ -1,11 +1,10 @@
 <template>
-  <div class="flex flex-col xs:flex-row gap-1 xs:gap-2">
+  <div class="grid gap-1 xs:gap-2 xs:grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))]">
     <ButtonPark />
     <ButtonUnpark :lead="Boolean(store.mountIsParked)" />
     <ButtonHome />
     <ButtonSetAsPark />
-    <!-- Full width while stacked, compact in the row so the labelled buttons keep their space -->
-    <ButtonSlewStop class="xs:w-16" />
+    <ButtonSlewStop />
   </div>
   <div class="flex mt-4 justify-center items-center">
     <div class="w-3 mr-2 h-[1px] bg-line-strong"></div>
@@ -16,12 +15,13 @@
        own overlay, so one notice per page is enough. -->
   <MountParkedNotice class="mt-2" />
   <!-- Auto-fit grid: fits as many >=4rem buttons per row as the card allows and
-       wraps the rest to the next row, so the five tracking buttons never spill
-       over the card edge on narrow screens. Each cell keeps a >=48px tap size. -->
+       wraps the rest to the next row, so the tracking modes never spill
+       over the card edge on narrow screens. Each cell keeps a >=48px tap size.
+       Stop sits below the grid, its label does not fit a cell. -->
   <div class="grid grid-cols-[repeat(auto-fit,minmax(4rem,1fr))] gap-2 mt-2">
     <ButtonTrackingMode />
-    <ButtonTrackingStop />
   </div>
+  <ButtonTrackingStop class="mt-2" />
 
   <div class="flex mt-4 justify-center items-center">
     <div class="w-3 mr-2 h-[1px] bg-line-strong"></div>

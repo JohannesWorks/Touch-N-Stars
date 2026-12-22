@@ -1226,6 +1226,7 @@
       "disconnectAll": "Déconnecter tout",
       "connectAllError": "Erreur de connexion de tous les équipements",
       "disconnectAllError": "Erreur de déconnexion de tous les équipements",
+      "disconnectAllConfirmation": "Déconnecter tous les équipements ? Cela interrompt la séquence en cours, le guidage et les poses. Une caméra refroidie n’est pas réchauffée au préalable.",
       "filter": {
         "name": "Roue à filtres"
       },
@@ -1347,6 +1348,7 @@
       "pauseSequence": "Pause",
       "resetSequence": "Remettre à zéro la séquence",
       "skipToEnd": "Passer à la fin",
+      "skipToEndConfirmation": "Ignorer toutes les étapes restantes et passer directement à la fin ? Les images restantes ne seront pas prises.",
       "skipCurrentItem": "Passer l'élément actuel",
       "manageSequences": "Charger / enregistrer des séquences",
       "saveSequenceAs": "Enregistrer la séquence actuelle sous",
@@ -2021,6 +2023,10 @@
         "parkedShort": "Monture parquée",
         "parkedHint": "Déparquez la monture pour la déplacer manuellement",
         "confirmParkMessage": "Parquer la monture ? Cela arrête le suivi et déplace la monture vers sa position de repos.",
+        "confirmHomeTitle": "Aller à la position home",
+        "confirmHomeMessage": "Déplacer la monture vers sa position home ? Elle quitte la cible actuelle.",
+        "confirmSetParkTitle": "Définir la position de parking",
+        "confirmSetParkMessage": "Utiliser la position actuelle comme position de parking ? La précédente sera remplacée.",
         "confirmParkTitle": "Parquer la monture"
       },
       "info": {
@@ -6159,6 +6165,9 @@
       "mountPark": "Échec du parking",
       "mountUnpark": "Échec du déparking",
       "mountHome": "Échec du retour en position home",
+      "mountSetPark": "Impossible de définir la position de parking",
+      "slewStop": "Impossible d’arrêter la monture",
+      "sequenceSkip": "Échec du passage à la fin",
       "mountTracking": "Le suivi n'a pas pu être modifié",
       "mountFlip": "Échec du Meridian Flip",
       "mountSlew": "Échec du pointage",
