@@ -655,7 +655,6 @@ const showReconnectOverlay = ref(false);
 let connectionElapsedIntervalId = null;
 let reconnectSplashGraceTimer = null;
 const tutorialSteps = computed(() => settingsStore.tutorial.steps);
-const orientation = ref(window.innerWidth > window.innerHeight ? 'landscape' : 'portrait');
 const routerViewKey = ref(Date.now());
 const showUpdateModal = ref(false);
 const updateInfo = ref(null);
@@ -670,6 +669,7 @@ let pinsUpgradeRecoveryTimer = null;
 
 // Orientation tracking
 const { isLandscape } = useOrientation();
+let renderedLandscape = isLandscape.value;
 
 useHead({
   title: 'TouchNStars',
@@ -681,12 +681,10 @@ function updateOrientation() {
 
   // Check if width and height changed significantly
   if (Math.abs(width - initialWidth) > 100 && Math.abs(height - initialHeight) > 100) {
-    const newOrientation = window.innerWidth > window.innerHeight ? 'landscape' : 'portrait';
-
-    if (newOrientation !== orientation.value) {
-      orientation.value = newOrientation;
+    if (isLandscape.value !== renderedLandscape) {
+      renderedLandscape = isLandscape.value;
       routerViewKey.value = Date.now();
-      console.log('Orientation changed, re-rendering router-view:', newOrientation);
+      console.log('Orientation changed, re-rendering router-view');
     }
 
     initialWidth = width;

@@ -7,5 +7,6 @@
   "rawOverlayZIndex": 63,
   "webkitSelectionBlocks": 19,
   "draggableWithoutFallbackOnBody": 2,
-  "forceFallback": 4
+  "forceFallback": 4,
+  "orientationMediaQueries": 7
 }

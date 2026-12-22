@@ -29,7 +29,7 @@ npm run test:run
 that has a shared building block grows beyond `scripts/ui-ratchet-baseline.json`: legacy color
 classes, raw `type="number"` inputs, `setInterval`, `animate-spin` outside `Spinner`,
 `fixed inset-0` outside `Modal`, raw overlay z-index values, per-component `-webkit-user-select`,
-`<draggable>` without `fallbackOnBody`, `forceFallback` (definitions in
+`<draggable>` without `fallbackOnBody`, `forceFallback`, `@media (orientation: …)` (definitions in
 `scripts/lib/uiRatchet.mjs`). After a migration lower the limits with `npm run ratchet:update`,
 never raise them to get a PR through. ESLint works the same way for
 `tns/no-dead-axios-catch`: `eslint-suppressions.json` freezes the existing hits, a fixed hit
@@ -181,6 +181,10 @@ usual way to hit this. Fix at the call site with **`w-auto!`**; the `!` is requi
 Tailwind sorts `w-full` after `w-auto`, so the base would otherwise win. `shrink-0` does not
 help — it makes it worse. Same trap for the base `px-4`/`text-sm` when a button has to fit a
 cramped row: override with `px-2! text-xs!` (see `ButtonTrackingMode.vue`).
+
+Landscape or portrait comes from `useOrientation()`; in CSS use `landscape:`/`portrait:` or
+`:root[data-orientation='landscape']`, never `@media (orientation: …)` or width against height:
+with the on-screen keyboard open an upright phone is wider than high.
 
 Haptics: a global click listener (`src/services/globalHaptics.js`) taps every control that
 actually does something - `<button>`, `[role=button]`, checkboxes/radios and navbar entries.

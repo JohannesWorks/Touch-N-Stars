@@ -281,12 +281,10 @@ watch(
   z-index: 9999;
 }
 
-@media (orientation: landscape) {
-  .framing-page {
-    top: 0;
-    left: var(--nav-width);
-    right: 1rem;
-    bottom: 4rem;
-  }
+:root[data-orientation='landscape'] .framing-page {
+  top: 0;
+  left: var(--nav-width);
+  right: 1rem;
+  bottom: 4rem;
 }
 </style>

@@ -68,14 +68,12 @@ const quickButtonsClasses = computed(() => ({
 
 <style scoped>
 /* Standard Positioning für alle Geräte */
-@media screen and (orientation: landscape) {
-  .quickButtonsClasses {
-    left: var(--nav-offset) !important;
-  }
+:root[data-orientation='landscape'] .quickButtonsClasses {
+  left: var(--nav-offset) !important;
 }
 
-@media (max-height: 600px) and (orientation: landscape) {
-  .quickButtonsClasses {
+@media (max-height: 600px) {
+  :root[data-orientation='landscape'] .quickButtonsClasses {
     top: 0.25rem !important;
   }
 }

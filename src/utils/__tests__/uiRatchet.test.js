@@ -12,6 +12,7 @@ const {
   webkitSelectionBlocks,
   draggableWithoutFallbackOnBody,
   forceFallback,
+  orientationMediaQueries,
 } = METRICS;
 
 test('legacy colors are found with variants, opacity and important modifiers', () => {
@@ -112,6 +113,12 @@ test('draggables need fallbackOnBody, forceFallback is counted', () => {
   assert.equal(countMetric(forceFallback, 'a.vue', ':force-fallback="true"'), 1);
   assert.equal(countMetric(forceFallback, 'a.js', '{ forceFallback: true }'), 1);
   assert.equal(countMetric(forceFallback, 'a.vue', ':force-fallback="false"'), 0);
+});
+
+test('orientation media queries are counted, the root attribute is not', () => {
+  const count = (source) => countMetric(orientationMediaQueries, 'a.vue', source);
+  assert.equal(count('@media (max-height: 500px) and (orientation: landscape) {'), 1);
+  assert.equal(count(":root[data-orientation='landscape'] .subnav {"), 0);
 });
 
 test('a metric missing from the baseline is held at zero', () => {

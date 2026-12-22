@@ -23,6 +23,8 @@ const WEBKIT_SELECTION_RE = /-webkit-(?:user-select|touch-callout)\s*:/g;
 // Opening <draggable> tags, attribute values may contain `>` (arrow functions).
 const DRAGGABLE_TAG_RE = /<draggable\b(?:[^>"']|"[^"]*"|'[^']*')*>/g;
 const FORCE_FALLBACK_RE = /\bforce-?[fF]allback\b\s*[:=]\s*["']?true\b/g;
+// A media query, not a key such as `orientation: 'landscape'`
+const ORIENTATION_MEDIA_RE = /\(\s*orientation\s*:\s*(?:landscape|portrait)\s*\)/g;
 
 function countDraggablesWithoutFallbackOnBody(source) {
   const tags = source.match(DRAGGABLE_TAG_RE) ?? [];
@@ -87,6 +89,12 @@ export const METRICS = {
     hint: 'use :fallbackOnBody="true" instead, see CLAUDE.md',
     extensions: ['.vue', '.js'],
     pattern: FORCE_FALLBACK_RE,
+  },
+  orientationMediaQueries: {
+    label: '@media (orientation: ...)',
+    hint: "the on-screen keyboard flips it; use landscape:/portrait: or :root[data-orientation='landscape'], see CLAUDE.md",
+    extensions: ['.vue', '.js'],
+    pattern: ORIENTATION_MEDIA_RE,
   },
 };
 
