@@ -26,6 +26,14 @@
         <div v-if="$slots.summary" class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
           <slot name="summary" />
         </div>
+        <!-- Narrow rows: the status below the name, which otherwise shrinks to a few letters -->
+        <span
+          v-if="statusLabel"
+          class="hidden w-fit mt-1 rounded-full px-2 py-0.5 text-xs font-medium @max-[22rem]:block"
+          :class="statusColor(status)"
+        >
+          {{ statusLabel }}
+        </span>
       </div>
 
       <!-- Right: badges + edit, centered relative to full height -->
@@ -61,11 +69,11 @@
 
         <!-- Status badge -->
         <span
-          v-if="status && status !== 'CREATED'"
-          class="rounded-full px-2 py-0.5 text-xs font-medium"
+          v-if="statusLabel"
+          class="rounded-full px-2 py-0.5 text-xs font-medium @max-[22rem]:hidden"
           :class="statusColor(status)"
         >
-          {{ status }}
+          {{ statusLabel }}
         </span>
 
         <!-- Edit toggle -->
@@ -152,7 +160,8 @@ import {
   CommandLineIcon,
 } from '@heroicons/vue/24/outline';
 import { useSequenceV2Store } from '@/store/sequenceV2Store';
-import { displayIssues, displayStatus } from '@/utils/sequenceStatus';
+import { STATUS_LABEL_KEYS, displayIssues, displayStatus } from '@/utils/sequenceStatus';
+import { useI18n } from 'vue-i18n';
 import Spinner from '@/components/helpers/Spinner.vue';
 
 const props = defineProps({
@@ -160,6 +169,7 @@ const props = defineProps({
   label: { type: String, default: '' },
 });
 
+const { t } = useI18n();
 const slots = useSlots();
 const store = useSequenceV2Store();
 const editing = ref(false);
@@ -209,6 +219,11 @@ watch(isRunning, (running) => {
 // A composite item hides its children, so their failure and their issues show on it.
 const status = computed(() => displayStatus(props.item));
 const issues = computed(() => displayIssues(props.item));
+const statusLabel = computed(() => {
+  if (!status.value || status.value === 'CREATED') return '';
+  const key = STATUS_LABEL_KEYS[status.value];
+  return key ? t(key) : status.value;
+});
 
 // The icon color tells the item categories apart at a glance, so it stays outside the
 // design tokens. Neutral entries use the muted text token.

@@ -3,6 +3,14 @@
     <!-- Teleported, so the page being hidden under the sky atlas does not reach it -->
     <Teleport to="body">
       <ControlSequence v-show="!backendStore.showSkyAtlas" />
+      <JumpToRunningButton
+        v-if="
+          sequenceStore.sequenceRunning &&
+          sequenceStore.currentTab === 'showSequence' &&
+          !backendStore.showSkyAtlas
+        "
+        :viewMode="viewMode"
+      />
     </Teleport>
 
     <!-- Loading -->
@@ -185,6 +193,7 @@ import { GLOBAL_FOLD_ID } from '@/utils/sequenceFolds';
 import SequenceItem from './SequenceItem.vue';
 import AddTypeButton from './AddTypeButton.vue';
 import ControlSequence from './controlSequence.vue';
+import JumpToRunningButton from './JumpToRunningButton.vue';
 import SequenceSimpleView from './simple/SequenceSimpleView.vue';
 import SequenceFlowView from './flow/SequenceFlowView.vue';
 import Spinner from '@/components/helpers/Spinner.vue';

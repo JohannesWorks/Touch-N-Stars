@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mount, sequence and equipment: Home, Set as park, Skip to end and Disconnect All now ask before they start.
 - Mount: The buttons that stop a slew and stop tracking are now labelled.
 - Monitor: Less empty space above the filters, so more of the image is visible.
+- Sequence: The control bar now fits in one row and covers less of the plan. Less common actions are behind "More".
+- Sequence: While a sequence runs, a button takes you to the running step whenever it is out of view.
+- Sequence: In the simple view, the general settings fold away while the sequence runs, so the targets come first.
+- Sequence: The status of a step is now translated, and on narrow screens it no longer cuts off the name.
 - Flat panel, power box, dew heater, dome and rotator: On/off switches now react at once and pulse until the device confirms.
 
 ### Fixed

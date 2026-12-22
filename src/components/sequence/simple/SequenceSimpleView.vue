@@ -26,20 +26,40 @@
       {{ $t('components.sequence.simple.estimateHint') }}
     </p>
 
-    <!-- Switches for the global triggers and the start area -->
-    <SimpleGlobalSection
-      :shownElsewhere="showRefocus ? [AF_AFTER_TIME_TYPE] : []"
-      @show-full="$emit('show-full')"
-    />
-    <SimpleStartSection @show-full="$emit('show-full')" />
-    <SimpleRefocusSection v-if="showRefocus" :refocus="refocus" />
-    <SimpleNightLimits
-      v-if="simpleMode"
-      :planSummary="summary"
-      :planTimes="planTimes"
-      :site="site"
-      :nowMs="nowMs"
-    />
+    <!-- While the sequence runs these rarely change, so they fold away and the targets come up.
+         The head stays usable under the control lock: opening it edits nothing. -->
+    <button
+      v-if="sequenceStore.sequenceRunning"
+      type="button"
+      class="tns-card w-full min-h-touch py-2! flex items-center gap-2 text-left pointer-events-auto"
+      :aria-expanded="settingsOpen"
+      @click="settingsOpen = !settingsOpen"
+    >
+      <ChevronRightIcon
+        class="w-4 h-4 shrink-0 text-content-muted transition-transform duration-200"
+        :class="{ 'rotate-90': settingsOpen }"
+        aria-hidden="true"
+      />
+      <span class="text-sm font-semibold text-content">
+        {{ $t('components.sequence.simple.runSettings') }}
+      </span>
+    </button>
+    <div v-show="!sequenceStore.sequenceRunning || settingsOpen" class="space-y-3">
+      <!-- Switches for the global triggers and the start area -->
+      <SimpleGlobalSection
+        :shownElsewhere="showRefocus ? [AF_AFTER_TIME_TYPE] : []"
+        @show-full="$emit('show-full')"
+      />
+      <SimpleStartSection @show-full="$emit('show-full')" />
+      <SimpleRefocusSection v-if="showRefocus" :refocus="refocus" />
+      <SimpleNightLimits
+        v-if="simpleMode"
+        :planSummary="summary"
+        :planTimes="planTimes"
+        :site="site"
+        :nowMs="nowMs"
+      />
+    </div>
 
     <!-- Targets -->
     <SimpleTargetCard
@@ -75,9 +95,9 @@
 import { usePlanSummary } from '@/composables/usePlanSummary';
 import { usePlanTerms } from '@/composables/usePlanTerms';
 import { useSimplePlanTargets } from '@/composables/useSimplePlanTargets';
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { PlusIcon } from '@heroicons/vue/24/outline';
+import { ChevronRightIcon, PlusIcon } from '@heroicons/vue/24/outline';
 import SimpleEndSection from './SimpleEndSection.vue';
 import SimpleGlobalSection from './SimpleGlobalSection.vue';
 import SimpleNightLimits from './SimpleNightLimits.vue';
@@ -85,6 +105,7 @@ import SimpleRefocusSection from './SimpleRefocusSection.vue';
 import SimpleStartSection from './SimpleStartSection.vue';
 import SimpleTargetCard from './SimpleTargetCard.vue';
 import { useSequenceV2Store } from '@/store/sequenceV2Store';
+import { useSequenceStore } from '@/store/sequenceStore';
 import { useFramingStore } from '@/store/framingStore';
 import { useToastStore } from '@/store/toastStore';
 import { findTargetAreaContainer } from '@/utils/sequenceTargets';
@@ -101,6 +122,13 @@ const showRefocus = computed(() => simpleMode.value && focuserInProfile.value);
 const framingStore = useFramingStore();
 const toastStore = useToastStore();
 const adding = ref(false);
+
+const sequenceStore = useSequenceStore();
+const settingsOpen = ref(false);
+watch(
+  () => sequenceStore.sequenceRunning,
+  () => (settingsOpen.value = false)
+);
 
 // The clock times count from "now". A local timer, not a backend poll: it only moves the
 // start of the estimate forward while the view is open.

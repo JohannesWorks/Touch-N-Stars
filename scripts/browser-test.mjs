@@ -1450,8 +1450,24 @@ async function checkSequence(page, viewportName, backend) {
     'sequence-add-menu'
   );
 
-  const manageButton = `[...document.querySelectorAll('button')].find((button) => button.innerText.trim() === 'Load / save sequences')`;
-  await page.evaluate(`${manageButton}.click()`);
+  await page.evaluate(`document.querySelector('[data-testid="sequence-more"]').click()`);
+  await page.waitFor(
+    `!!${DIALOG} && ${DIALOG}.innerText.includes('Reset sequence') && ${DIALOG}.innerText.includes('Clear all')`,
+    'the more menu'
+  );
+  await page.evaluate(WAIT_FOR_QUIET_DOM);
+  await shot('sequence-more');
+  // A sheet at the bottom edge, so it is measured at its own centre, not the screen's.
+  const more = await page.evaluate(readPopover(DIALOG));
+  expect(more.onTop, 'more menu paints on top');
+  expect(more.fits, 'more menu fits');
+  await page.pressEscape();
+  await page.evaluate(SETTLE);
+  expect(await page.evaluate(`!${DIALOG}`), 'more menu closes on Escape');
+
+  await page.evaluate(
+    `document.querySelector('[data-sequence-controls] [title="Load / save sequences"]').click()`
+  );
   await page.waitFor(`!!${DIALOG} && ${DIALOG}.innerText.includes('Flats.json')`, 'the file list');
   await page.evaluate(WAIT_FOR_QUIET_DOM);
   await shot('sequence-files');
