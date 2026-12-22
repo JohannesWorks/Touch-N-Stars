@@ -168,6 +168,34 @@
     "mountNotConnected": "Montaż nie jest podłączony"
   },
   "components": {
+    "overview": {
+      "ready": "Gotowe do startu",
+      "rigReady": "Sprzęt jest gotowy",
+      "notReady": "Sprawdź przed startem",
+      "allConnected": "Wszystkie urządzenia są połączone.",
+      "devicesMissing": "Niepołączone: {names}",
+      "darkFrom": "ciemno od {time}",
+      "dark": "jest ciemno",
+      "noSteps": "Sekwencja jest jeszcze pusta.",
+      "takesAbout": "Potrwa około {time}",
+      "takesAtMost": "Potrwa najwyżej {time}",
+      "openEnd": "Sekwencja sama decyduje, kiedy się zakończy.",
+      "openSequence": "Otwórz sekwencję",
+      "doneAbout": "koniec ok. {time}",
+      "doneBy": "koniec do {time}",
+      "pass": "przebieg {pass} z {passes}",
+      "until": "do {time}",
+      "notGuiding": "Sekwencja działa bez guidingu.",
+      "flip": "Meridian flip za",
+      "flipAt": "około {time}",
+      "flipMissing": "brak w sekwencji",
+      "coolingTarget": "Cel {temp} °C",
+      "noPicture": "Tutaj pojawi się pierwsze zdjęcie.",
+      "tonight": "Tej nocy",
+      "pictures": "Zdjęcia: {count} | Zdjęcia: {count}",
+      "finished": "Sekwencja zakończona",
+      "finishedHint": "To najlepszy moment na flaty: zostaw kamerę i ostrość bez zmian."
+    },
     "navMore": {
       "prepare": "Przygotowanie",
       "plan": "Wybór celu",
@@ -1060,6 +1088,10 @@
         "active": "Aktywny",
         "setActive": "Użyj tego zestawu",
         "delete": "Usuń zestaw"
+      },
+      "startPage": {
+        "title": "Strona startowa",
+        "equipment": "Sprzęt"
       }
     },
     "alpacaDirect": {
@@ -10729,7 +10761,8 @@
     "home": "Start",
     "plan": "Plan",
     "target": "Cel",
-    "more": "Więcej"
+    "more": "Więcej",
+    "overview": "Przegląd"
   },
   "nightsummary": {
     "tnsPluginToOld": "Wtyczka Touch N Stars jest zbyt stara dla tej funkcji. Zaktualizuj do wersji 1.2.8.0 lub nowszej.",

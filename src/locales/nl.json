@@ -168,6 +168,34 @@
     "mountNotConnected": "Mount niet aangesloten"
   },
   "components": {
+    "overview": {
+      "ready": "Klaar om te starten",
+      "rigReady": "De apparatuur is klaar",
+      "notReady": "Controleren voor de start",
+      "allConnected": "Alle apparaten zijn verbonden.",
+      "devicesMissing": "Niet verbonden: {names}",
+      "darkFrom": "donker vanaf {time}",
+      "dark": "het is donker",
+      "noSteps": "De sequentie is nog leeg.",
+      "takesAbout": "Duurt ongeveer {time}",
+      "takesAtMost": "Duurt hoogstens {time}",
+      "openEnd": "De sequentie bepaalt zelf wanneer ze eindigt.",
+      "openSequence": "Sequentie openen",
+      "doneAbout": "klaar rond {time}",
+      "doneBy": "klaar uiterlijk {time}",
+      "pass": "ronde {pass} van {passes}",
+      "until": "tot {time}",
+      "notGuiding": "De sequentie loopt zonder guiding.",
+      "flip": "Meridian flip over",
+      "flipAt": "rond {time}",
+      "flipMissing": "niet in de sequentie",
+      "coolingTarget": "Doel {temp} °C",
+      "noPicture": "Hier verschijnt je eerste opname.",
+      "tonight": "Vannacht",
+      "pictures": "{count} opname | {count} opnamen",
+      "finished": "De sequentie is klaar",
+      "finishedHint": "Dit is het beste moment voor flats: laat de camera en de focus zoals ze zijn."
+    },
     "navMore": {
       "prepare": "Voorbereiden",
       "plan": "Doel kiezen",
@@ -1060,6 +1088,10 @@
         "active": "Actief",
         "setActive": "Deze rig gebruiken",
         "delete": "Rig verwijderen"
+      },
+      "startPage": {
+        "title": "Startpagina",
+        "equipment": "Apparatuur"
       }
     },
     "alpacaDirect": {
@@ -10729,7 +10761,8 @@
     "home": "Start",
     "plan": "Plan",
     "target": "Doel",
-    "more": "Meer"
+    "more": "Meer",
+    "overview": "Overzicht"
   },
   "nightsummary": {
     "tnsPluginToOld": "De Touch N Stars plugin is te oud voor deze functie. Werk bij naar versie 1.2.8.0 of nieuwer.",

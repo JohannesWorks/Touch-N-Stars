@@ -168,6 +168,34 @@
     "mountNotConnected": "Montierung nicht verbunden"
   },
   "components": {
+    "overview": {
+      "ready": "Startbereit",
+      "rigReady": "Die Ausrüstung ist bereit",
+      "notReady": "Vor dem Start prüfen",
+      "allConnected": "Alle Geräte sind verbunden.",
+      "devicesMissing": "Nicht verbunden: {names}",
+      "darkFrom": "dunkel ab {time}",
+      "dark": "es ist dunkel",
+      "noSteps": "Die Sequenz ist noch leer.",
+      "takesAbout": "Dauert etwa {time}",
+      "takesAtMost": "Dauert höchstens {time}",
+      "openEnd": "Die Sequenz entscheidet selbst, wann sie endet.",
+      "openSequence": "Sequenz öffnen",
+      "doneAbout": "fertig ca. {time}",
+      "doneBy": "fertig bis {time}",
+      "pass": "Durchgang {pass} von {passes}",
+      "until": "bis {time}",
+      "notGuiding": "Die Sequenz läuft ohne Guiding.",
+      "flip": "Meridian-Flip in",
+      "flipAt": "gegen {time}",
+      "flipMissing": "nicht in der Sequenz",
+      "coolingTarget": "Ziel {temp} °C",
+      "noPicture": "Hier erscheint dein erstes Bild.",
+      "tonight": "Heute Nacht",
+      "pictures": "{count} Bild | {count} Bilder",
+      "finished": "Die Sequenz ist fertig",
+      "finishedHint": "Jetzt passen Flats am besten: Lass Kamera und Fokus, wie sie sind."
+    },
     "navMore": {
       "prepare": "Vorbereiten",
       "plan": "Ziel wählen",
@@ -1101,6 +1129,10 @@
         "active": "Aktiv",
         "setActive": "Dieses Rig verwenden",
         "delete": "Rig entfernen"
+      },
+      "startPage": {
+        "title": "Startseite",
+        "equipment": "Geräte"
       }
     },
     "alpacaDirect": {
@@ -10734,7 +10766,8 @@
     "home": "Start",
     "plan": "Plan",
     "target": "Ziel",
-    "more": "Mehr"
+    "more": "Mehr",
+    "overview": "Übersicht"
   },
   "nightsummary": {
     "tnsPluginToOld": "Das Touch N Stars Plugin ist zu alt für diese Funktion. Bitte aktualisieren Sie auf Version 1.2.8.0 oder neuer.",

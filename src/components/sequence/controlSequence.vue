@@ -320,9 +320,8 @@ import { useSequenceV2Store } from '@/store/sequenceV2Store';
 import { useOrientation } from '@/composables/useOrientation';
 import { apiStore } from '@/store/store';
 import { useToastStore } from '@/store/toastStore';
-import { reportBackendRefusal, toastBackendError } from '@/utils/backendErrors';
-import { useSimpleMode } from '@/composables/useSimpleMode';
-import { useSequencePreflight } from '@/composables/useSequencePreflight';
+import { reportBackendRefusal } from '@/utils/backendErrors';
+import { useSequenceStart } from '@/composables/useSequenceStart';
 import { useI18n } from 'vue-i18n';
 import { useProfileSetting } from '@/composables/useProfileSetting';
 import { joinSequenceFilePath, isRelativeFolder } from '@/utils/sequenceFilePath';
@@ -345,7 +344,6 @@ import FileBrowser from '@/components/helpers/fileBrowser.vue';
 import SequencePreflightDialog from '@/components/sequence/SequencePreflightDialog.vue';
 
 const { seqT } = usePlanTerms();
-const { active: simpleModeActive } = useSimpleMode();
 const sequenceStore = useSequenceStore();
 const sequenceV2Store = useSequenceV2Store();
 const store = apiStore();
@@ -368,7 +366,7 @@ const { t } = useI18n();
 const showResetConfirmation = ref(false);
 const isLoading = computed(() => sequenceStore.sequenceRunning);
 const { isLandscape } = useOrientation();
-const { preflightWarnings, answerPreflight, confirmPreflight } = useSequencePreflight();
+const { preflightWarnings, answerPreflight, startSequence } = useSequenceStart();
 
 const showMore = ref(false);
 const moreActions = computed(() => {
@@ -619,39 +617,6 @@ async function saveCurrentFile() {
     });
   } finally {
     saveLoading.value = false;
-  }
-}
-
-async function startSequence() {
-  // sequence/json (sequenceInfo) carries no FullTypeName, so the preflight could not see a
-  // Cool Camera / Unpark / Start Guiding item there. The plugin's V2 tree carries the types.
-  if (!sequenceV2Store.isFetching()) await sequenceV2Store.fetchStatusUpdate().catch(() => {});
-  const preflightTree = sequenceV2Store.loaded ? sequenceV2Store.data : sequenceStore.sequenceInfo;
-  if (!(await confirmPreflight(preflightTree))) return;
-  // The simple mode's plan has to slew, guide and park again on a second start
-  if (simpleModeActive.value && !(await sequenceV2Store.rearmPlan())) {
-    toastBackendError(null, 'components.backendErrors.sequenceStart');
-    return;
-  }
-  console.log('Starting sequence');
-  sequenceStore.setSequenceRunning(true);
-  try {
-    const data = await apiService.sequenceAction('start');
-    console.log('Response:', data);
-    // The status poll corrects the optimistic flag either way; reset it at once on a refusal.
-    if (reportBackendRefusal(data, 'components.backendErrors.sequenceStart')) {
-      sequenceStore.setSequenceRunning(false);
-      return;
-    }
-    await sequenceStore.getSequenceInfo();
-  } catch (error) {
-    console.log('Error:', error);
-    sequenceStore.setSequenceRunning(false);
-    toastStore.showToast({
-      type: 'error',
-      title: t('components.rigChecks.startFailed'),
-      message: String(error?.message || error),
-    });
   }
 }
 

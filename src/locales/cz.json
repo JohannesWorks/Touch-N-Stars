@@ -168,6 +168,34 @@
     "mountNotConnected": "Montáž není připojena"
   },
   "components": {
+    "overview": {
+      "ready": "Připraveno ke startu",
+      "rigReady": "Vybavení je připraveno",
+      "notReady": "Zkontrolovat před startem",
+      "allConnected": "Všechna zařízení jsou připojena.",
+      "devicesMissing": "Nepřipojeno: {names}",
+      "darkFrom": "tma od {time}",
+      "dark": "je tma",
+      "noSteps": "Sekvence je zatím prázdná.",
+      "takesAbout": "Potrvá asi {time}",
+      "takesAtMost": "Potrvá nejvýše {time}",
+      "openEnd": "Sekvence sama rozhodne, kdy skončí.",
+      "openSequence": "Otevřít sekvenci",
+      "doneAbout": "hotovo asi v {time}",
+      "doneBy": "hotovo nejpozději v {time}",
+      "pass": "průchod {pass} z {passes}",
+      "until": "do {time}",
+      "notGuiding": "Sekvence běží bez guidingu.",
+      "flip": "Meridian flip za",
+      "flipAt": "kolem {time}",
+      "flipMissing": "není v sekvenci",
+      "coolingTarget": "Cíl {temp} °C",
+      "noPicture": "Zde se objeví první snímek.",
+      "tonight": "Dnes v noci",
+      "pictures": "Snímky: {count} | Snímky: {count}",
+      "finished": "Sekvence je hotová",
+      "finishedHint": "Teď je nejlepší chvíle na flaty: kameru a zaostření nech, jak jsou."
+    },
     "navMore": {
       "prepare": "Příprava",
       "plan": "Výběr cíle",
@@ -1060,6 +1088,10 @@
         "active": "Aktivní",
         "setActive": "Použít tuto sestavu",
         "delete": "Odebrat sestavu"
+      },
+      "startPage": {
+        "title": "Úvodní stránka",
+        "equipment": "Vybavení"
       }
     },
     "alpacaDirect": {
@@ -10729,7 +10761,8 @@
     "home": "Start",
     "plan": "Plán",
     "target": "Cíl",
-    "more": "Více"
+    "more": "Více",
+    "overview": "Přehled"
   },
   "nightsummary": {
     "tnsPluginToOld": "Plugin Touch N Stars je příliš starý pro tuto funkci. Aktualizujte na verzi 1.2.8.0 nebo novější.",

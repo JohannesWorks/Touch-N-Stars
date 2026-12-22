@@ -168,6 +168,34 @@
     "instanceConfiguration": "@:{'general.backendName'} 연결 정보"
   },
   "components": {
+    "overview": {
+      "ready": "시작 준비 완료",
+      "rigReady": "장비가 준비되었습니다",
+      "notReady": "시작 전 확인",
+      "allConnected": "모든 장치가 연결되었습니다.",
+      "devicesMissing": "연결되지 않음: {names}",
+      "darkFrom": "{time}부터 어두움",
+      "dark": "지금 어둡습니다",
+      "noSteps": "시퀀스가 아직 비어 있습니다.",
+      "takesAbout": "약 {time} 소요",
+      "takesAtMost": "최대 {time} 소요",
+      "openEnd": "종료 시점은 시퀀스 조건에 따라 정해집니다.",
+      "openSequence": "시퀀스 열기",
+      "doneAbout": "{time}경 완료",
+      "doneBy": "늦어도 {time} 완료",
+      "pass": "{passes}회 중 {pass}회차",
+      "until": "{time}까지",
+      "notGuiding": "가이드 없이 시퀀스가 실행 중입니다.",
+      "flip": "자오선 반전까지",
+      "flipAt": "{time}경",
+      "flipMissing": "시퀀스에 없음",
+      "coolingTarget": "목표 {temp} °C",
+      "noPicture": "첫 번째 이미지가 여기에 표시됩니다.",
+      "tonight": "오늘 밤",
+      "pictures": "{count}장 | {count}장",
+      "finished": "시퀀스가 완료되었습니다",
+      "finishedHint": "지금이 플랫을 찍기 가장 좋은 때입니다. 카메라와 초점을 그대로 두세요."
+    },
     "navMore": {
       "prepare": "준비",
       "plan": "대상 선택",
@@ -1101,6 +1129,10 @@
         "active": "사용 중",
         "setActive": "이 리그 사용",
         "delete": "리그 제거"
+      },
+      "startPage": {
+        "title": "시작 페이지",
+        "equipment": "장비"
       }
     },
     "alpacaDirect": {
@@ -10831,7 +10863,8 @@
     "home": "시작",
     "plan": "플랜",
     "target": "대상",
-    "more": "더보기"
+    "more": "더보기",
+    "overview": "개요"
   },
   "perihelion": {
     "title": "Perihelion",

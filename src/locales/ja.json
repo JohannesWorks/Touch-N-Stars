@@ -168,6 +168,34 @@
     "instanceConfiguration": "@:{'general.backendName'} 接続詳細"
   },
   "components": {
+    "overview": {
+      "ready": "開始できます",
+      "rigReady": "機材の準備ができました",
+      "notReady": "開始前に確認",
+      "allConnected": "すべての機器が接続されています。",
+      "devicesMissing": "未接続: {names}",
+      "darkFrom": "{time}から暗夜",
+      "dark": "暗くなっています",
+      "noSteps": "シーケンスはまだ空です。",
+      "takesAbout": "所要時間 約{time}",
+      "takesAtMost": "所要時間 最大{time}",
+      "openEnd": "終了時刻はシーケンスの条件で決まります。",
+      "openSequence": "シーケンスを開く",
+      "doneAbout": "{time}頃に終了",
+      "doneBy": "遅くとも{time}に終了",
+      "pass": "{passes}回中{pass}回目",
+      "until": "{time}まで",
+      "notGuiding": "ガイドなしでシーケンスを実行中です。",
+      "flip": "子午線反転まで",
+      "flipAt": "{time}頃",
+      "flipMissing": "シーケンスにありません",
+      "coolingTarget": "目標 {temp} °C",
+      "noPicture": "最初の画像がここに表示されます。",
+      "tonight": "今夜",
+      "pictures": "{count}枚 | {count}枚",
+      "finished": "シーケンスが完了しました",
+      "finishedHint": "フラット撮影に最適なタイミングです。カメラとピントはそのままにしてください。"
+    },
     "navMore": {
       "prepare": "準備",
       "plan": "ターゲットを選ぶ",
@@ -1069,6 +1097,10 @@
         "active": "使用中",
         "setActive": "このリグを使う",
         "delete": "リグを削除"
+      },
+      "startPage": {
+        "title": "開始ページ",
+        "equipment": "機材"
       }
     },
     "alpacaDirect": {
@@ -10729,7 +10761,8 @@
     "home": "スタート",
     "plan": "プラン",
     "target": "ターゲット",
-    "more": "その他"
+    "more": "その他",
+    "overview": "概要"
   },
   "nightsummary": {
     "tnsPluginToOld": "Touch N Stars プラグインが古すぎてこの機能を使用できません。バージョン 1.2.8.0 以降に更新してください。",

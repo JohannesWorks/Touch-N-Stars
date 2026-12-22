@@ -168,6 +168,34 @@
     "instanceConfiguration": "@:{'general.backendName'} connection details"
   },
   "components": {
+    "overview": {
+      "ready": "Ready to start",
+      "rigReady": "The rig is ready",
+      "notReady": "Check before the start",
+      "allConnected": "All devices are connected.",
+      "devicesMissing": "Not connected: {names}",
+      "darkFrom": "dark from {time}",
+      "dark": "it is dark",
+      "noSteps": "The sequence is still empty.",
+      "takesAbout": "Takes about {time}",
+      "takesAtMost": "Takes {time} at most",
+      "openEnd": "The sequence decides on its own when it ends.",
+      "openSequence": "Open sequence",
+      "doneAbout": "done about {time}",
+      "doneBy": "done by {time}",
+      "pass": "pass {pass} of {passes}",
+      "until": "until {time}",
+      "notGuiding": "The sequence is running without guiding.",
+      "flip": "Meridian flip in",
+      "flipAt": "around {time}",
+      "flipMissing": "not in the sequence",
+      "coolingTarget": "Target {temp} °C",
+      "noPicture": "Your first picture appears here.",
+      "tonight": "Tonight",
+      "pictures": "{count} picture | {count} pictures",
+      "finished": "The sequence is done",
+      "finishedHint": "Flats fit best now: leave the camera and the focus as they are."
+    },
     "navMore": {
       "prepare": "Set up",
       "plan": "Choose a target",
@@ -1101,6 +1129,10 @@
         "active": "Active",
         "setActive": "Use this rig",
         "delete": "Remove rig"
+      },
+      "startPage": {
+        "title": "Start page",
+        "equipment": "Equipment"
       }
     },
     "alpacaDirect": {
@@ -11066,7 +11098,8 @@
     "home": "Start",
     "plan": "Plan",
     "target": "Target",
-    "more": "More"
+    "more": "More",
+    "overview": "Overview"
   },
   "luckycapture": {
     "noCamera": "No connected camera",

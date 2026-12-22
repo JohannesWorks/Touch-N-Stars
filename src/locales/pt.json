@@ -168,6 +168,34 @@
     "mountNotConnected": "Montagem não conectada"
   },
   "components": {
+    "overview": {
+      "ready": "Pronto para começar",
+      "rigReady": "O equipamento está pronto",
+      "notReady": "Verificar antes de começar",
+      "allConnected": "Todos os dispositivos estão conectados.",
+      "devicesMissing": "Não conectados: {names}",
+      "darkFrom": "escuro a partir das {time}",
+      "dark": "já está escuro",
+      "noSteps": "A sequência ainda está vazia.",
+      "takesAbout": "Dura cerca de {time}",
+      "takesAtMost": "Dura no máximo {time}",
+      "openEnd": "A sequência decide por si quando termina.",
+      "openSequence": "Abrir sequência",
+      "doneAbout": "termina por volta das {time}",
+      "doneBy": "termina até às {time}",
+      "pass": "passagem {pass} de {passes}",
+      "until": "até às {time}",
+      "notGuiding": "A sequência está em execução sem guiagem.",
+      "flip": "Meridian flip em",
+      "flipAt": "por volta das {time}",
+      "flipMissing": "não está na sequência",
+      "coolingTarget": "Alvo {temp} °C",
+      "noPicture": "A sua primeira imagem aparece aqui.",
+      "tonight": "Esta noite",
+      "pictures": "{count} imagem | {count} imagens",
+      "finished": "A sequência terminou",
+      "finishedHint": "É o melhor momento para os flats: deixe a câmera e o foco como estão."
+    },
     "navMore": {
       "prepare": "Preparar",
       "plan": "Escolher alvo",
@@ -1060,6 +1088,10 @@
         "active": "Ativo",
         "setActive": "Usar este equipamento",
         "delete": "Remover equipamento"
+      },
+      "startPage": {
+        "title": "Página inicial",
+        "equipment": "Equipamento"
       }
     },
     "alpacaDirect": {
@@ -10729,7 +10761,8 @@
     "home": "Início",
     "plan": "Plano",
     "target": "Alvo",
-    "more": "Mais"
+    "more": "Mais",
+    "overview": "Resumo"
   },
   "nightsummary": {
     "tnsPluginToOld": "O plugin Touch N Stars é muito antigo para este recurso. Atualize para a versão 1.2.8.0 ou mais recente.",

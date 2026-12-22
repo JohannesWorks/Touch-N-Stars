@@ -168,6 +168,34 @@
     "mountNotConnected": "Support non connecté"
   },
   "components": {
+    "overview": {
+      "ready": "Prêt à démarrer",
+      "rigReady": "L'équipement est prêt",
+      "notReady": "À vérifier avant le départ",
+      "allConnected": "Tous les appareils sont connectés.",
+      "devicesMissing": "Non connectés : {names}",
+      "darkFrom": "nuit noire dès {time}",
+      "dark": "il fait nuit",
+      "noSteps": "La séquence est encore vide.",
+      "takesAbout": "Dure environ {time}",
+      "takesAtMost": "Dure {time} au maximum",
+      "openEnd": "La séquence décide elle-même quand elle se termine.",
+      "openSequence": "Ouvrir la séquence",
+      "doneAbout": "fin vers {time}",
+      "doneBy": "fin au plus tard à {time}",
+      "pass": "passage {pass} sur {passes}",
+      "until": "jusqu'à {time}",
+      "notGuiding": "La séquence s'exécute sans guidage.",
+      "flip": "Retournement dans",
+      "flipAt": "vers {time}",
+      "flipMissing": "absent de la séquence",
+      "coolingTarget": "Cible {temp} °C",
+      "noPicture": "Votre première image apparaîtra ici.",
+      "tonight": "Cette nuit",
+      "pictures": "{count} image | {count} images",
+      "finished": "La séquence est terminée",
+      "finishedHint": "C'est le bon moment pour les flats : ne touchez ni à la caméra ni à la mise au point."
+    },
     "navMore": {
       "prepare": "Préparer",
       "plan": "Choisir une cible",
@@ -1060,6 +1088,10 @@
         "active": "Actif",
         "setActive": "Utiliser ce rig",
         "delete": "Supprimer le rig"
+      },
+      "startPage": {
+        "title": "Page de démarrage",
+        "equipment": "Équipement"
       }
     },
     "alpacaDirect": {
@@ -10729,7 +10761,8 @@
     "home": "Accueil",
     "plan": "Plan",
     "target": "Cible",
-    "more": "Plus"
+    "more": "Plus",
+    "overview": "Aperçu"
   },
   "nightsummary": {
     "tnsPluginToOld": "Le plugin Touch N Stars est trop ancien pour cette fonctionnalité. Veuillez mettre à jour vers la version 1.2.8.0 ou ultérieure.",

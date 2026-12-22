@@ -168,6 +168,34 @@
     "mountNotConnected": "Montatura non connessa"
   },
   "components": {
+    "overview": {
+      "ready": "Pronto a partire",
+      "rigReady": "L'attrezzatura è pronta",
+      "notReady": "Da controllare prima di partire",
+      "allConnected": "Tutti i dispositivi sono connessi.",
+      "devicesMissing": "Non connessi: {names}",
+      "darkFrom": "buio dalle {time}",
+      "dark": "è buio",
+      "noSteps": "La sequenza è ancora vuota.",
+      "takesAbout": "Dura circa {time}",
+      "takesAtMost": "Dura al massimo {time}",
+      "openEnd": "La sequenza decide da sola quando finire.",
+      "openSequence": "Apri sequenza",
+      "doneAbout": "fine verso le {time}",
+      "doneBy": "fine entro le {time}",
+      "pass": "passaggio {pass} di {passes}",
+      "until": "fino alle {time}",
+      "notGuiding": "La sequenza è in corso senza guida.",
+      "flip": "Meridian flip tra",
+      "flipAt": "verso le {time}",
+      "flipMissing": "non nella sequenza",
+      "coolingTarget": "Obiettivo {temp} °C",
+      "noPicture": "Qui apparirà la tua prima immagine.",
+      "tonight": "Stanotte",
+      "pictures": "{count} immagine | {count} immagini",
+      "finished": "La sequenza è terminata",
+      "finishedHint": "È il momento migliore per i flat: lascia camera e fuoco come sono."
+    },
     "navMore": {
       "prepare": "Preparare",
       "plan": "Scegliere il target",
@@ -1060,6 +1088,10 @@
         "active": "Attivo",
         "setActive": "Usa questo rig",
         "delete": "Rimuovi rig"
+      },
+      "startPage": {
+        "title": "Pagina iniziale",
+        "equipment": "Attrezzatura"
       }
     },
     "alpacaDirect": {
@@ -10734,7 +10766,8 @@
     "home": "Home",
     "plan": "Piano",
     "target": "Target",
-    "more": "Altro"
+    "more": "Altro",
+    "overview": "Riepilogo"
   },
   "nightsummary": {
     "tnsPluginToOld": "Il plug-in Touch N Stars è troppo vecchio per questa funzione. Aggiornare alla versione 1.2.8.0 o successiva.",

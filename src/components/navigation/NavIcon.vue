@@ -203,6 +203,7 @@ const sequenceStore = useSequenceStore();
 // Entries whose icon never changes; the others are drawn in the template.
 const PLAIN_ICONS = {
   home: HomeIcon,
+  overview: HomeIcon,
   equipment: LinkIcon,
   autofocus: EyeIcon,
   switch: AdjustmentsVerticalIcon,

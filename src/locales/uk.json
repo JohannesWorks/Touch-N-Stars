@@ -168,6 +168,34 @@
     "coordUnit": "м"
   },
   "components": {
+    "overview": {
+      "ready": "Готово до запуску",
+      "rigReady": "Обладнання готове",
+      "notReady": "Перевірте перед запуском",
+      "allConnected": "Усі пристрої підключено.",
+      "devicesMissing": "Не підключено: {names}",
+      "darkFrom": "темно з {time}",
+      "dark": "вже темно",
+      "noSteps": "Послідовність ще порожня.",
+      "takesAbout": "Триватиме близько {time}",
+      "takesAtMost": "Триватиме щонайбільше {time}",
+      "openEnd": "Послідовність сама визначає, коли завершитися.",
+      "openSequence": "Відкрити послідовність",
+      "doneAbout": "кінець близько {time}",
+      "doneBy": "кінець до {time}",
+      "pass": "прохід {pass} з {passes}",
+      "until": "до {time}",
+      "notGuiding": "Послідовність виконується без гідування.",
+      "flip": "Meridian flip через",
+      "flipAt": "близько {time}",
+      "flipMissing": "немає в послідовності",
+      "coolingTarget": "Ціль {temp} °C",
+      "noPicture": "Тут з'явиться перший знімок.",
+      "tonight": "Цієї ночі",
+      "pictures": "Знімки: {count} | Знімки: {count}",
+      "finished": "Послідовність завершено",
+      "finishedHint": "Зараз найкращий час для флетів: залиште камеру та фокус як є."
+    },
     "navMore": {
       "prepare": "Підготовка",
       "plan": "Вибір цілі",
@@ -1040,6 +1068,10 @@
         "active": "Активний",
         "setActive": "Використовувати цей комплект",
         "delete": "Видалити комплект"
+      },
+      "startPage": {
+        "title": "Стартова сторінка",
+        "equipment": "Обладнання"
       }
     },
     "alpacaDirect": {
@@ -10639,7 +10671,8 @@
     "home": "Старт",
     "plan": "План",
     "target": "Ціль",
-    "more": "Більше"
+    "more": "Більше",
+    "overview": "Огляд"
   },
   "indi": {
     "config": {

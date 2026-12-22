@@ -168,6 +168,34 @@
     "mountNotConnected": "Montura no conectada"
   },
   "components": {
+    "overview": {
+      "ready": "Listo para empezar",
+      "rigReady": "El equipo está listo",
+      "notReady": "Revisar antes de empezar",
+      "allConnected": "Todos los dispositivos están conectados.",
+      "devicesMissing": "Sin conectar: {names}",
+      "darkFrom": "oscuro desde las {time}",
+      "dark": "ya está oscuro",
+      "noSteps": "La secuencia aún está vacía.",
+      "takesAbout": "Dura unos {time}",
+      "takesAtMost": "Dura {time} como máximo",
+      "openEnd": "La secuencia decide por sí misma cuándo termina.",
+      "openSequence": "Abrir secuencia",
+      "doneAbout": "termina hacia las {time}",
+      "doneBy": "fin antes de las {time}",
+      "pass": "pasada {pass} de {passes}",
+      "until": "hasta las {time}",
+      "notGuiding": "La secuencia se ejecuta sin guiado.",
+      "flip": "Cambio de meridiano en",
+      "flipAt": "hacia las {time}",
+      "flipMissing": "no está en la secuencia",
+      "coolingTarget": "Objetivo {temp} °C",
+      "noPicture": "Aquí aparecerá tu primera imagen.",
+      "tonight": "Esta noche",
+      "pictures": "{count} imagen | {count} imágenes",
+      "finished": "La secuencia ha terminado",
+      "finishedHint": "Es el mejor momento para los flats: deja la cámara y el enfoque como están."
+    },
     "navMore": {
       "prepare": "Preparar",
       "plan": "Elegir objetivo",
@@ -1060,6 +1088,10 @@
         "active": "Activo",
         "setActive": "Usar este equipo",
         "delete": "Quitar equipo"
+      },
+      "startPage": {
+        "title": "Página de inicio",
+        "equipment": "Equipo"
       }
     },
     "alpacaDirect": {
@@ -10729,7 +10761,8 @@
     "home": "Inicio",
     "plan": "Plan",
     "target": "Objetivo",
-    "more": "Más"
+    "more": "Más",
+    "overview": "Resumen"
   },
   "nightsummary": {
     "tnsPluginToOld": "El complemento Touch N Stars es demasiado antiguo para esta función. Actualice a la versión 1.2.8.0 o superior.",

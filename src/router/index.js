@@ -17,13 +17,13 @@ const FocusPage = () => import('@/views/FocusPage.vue');
 const SequencePage = () => import('@/views/SequencePage.vue');
 const FramingPage = () => import('@/views/FramingPage.vue');
 const PinsPage = () => import('@/views/PinsPage.vue');
+const OverviewPage = () => import('@/views/OverviewPage.vue');
 const SimpleHomePage = () => import('@/views/SimpleHomePage.vue');
 
 const routes = [
-  {
-    path: '/',
-    component: EquipmentPage,
-  },
+  // The guard below sends it on to the start page the user picked
+  { path: '/', component: EquipmentPage },
+  { path: '/overview', component: OverviewPage },
   { path: '/equipment', component: EquipmentPage },
   { path: '/camera', component: CameraPage },
   { path: '/mount', component: MountPage },
@@ -57,6 +57,7 @@ const router = createRouter({
 });
 
 const NAV_ITEM_ROUTES = {
+  overview: '/overview',
   equipment: '/equipment',
   camera: '/camera',
   autofocus: '/autofocus',
@@ -91,10 +92,12 @@ function getFirstVisibleRoute(settingsStore) {
 router.beforeEach((to, from, next) => {
   const settingsStore = useSettingsStore();
 
-  if (
-    (to.path === '/' || to.path === '/equipment') &&
-    settingsStore.navbar?.hiddenItems?.includes('equipment')
-  ) {
+  const hidden = settingsStore.navbar?.hiddenItems ?? [];
+
+  if (to.path === '/') {
+    const start = settingsStore.startPage === 'equipment' ? 'equipment' : 'overview';
+    next(hidden.includes(start) ? getFirstVisibleRoute(settingsStore) : NAV_ITEM_ROUTES[start]);
+  } else if (to.path === '/equipment' && hidden.includes('equipment')) {
     next(getFirstVisibleRoute(settingsStore));
   } else {
     next();

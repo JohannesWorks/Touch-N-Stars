@@ -211,6 +211,8 @@ export const useSettingsStore = defineStore('settings', {
     _sharedRigSettingsSnapshot: '',
     // Modal Positionen
     modalPositions: {},
+    // The page the app opens with: 'overview' or 'equipment'. The simple mode has its own.
+    startPage: 'overview',
     // Navbar customization
     navbar: {
       itemOrder: [

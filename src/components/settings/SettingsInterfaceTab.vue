@@ -105,6 +105,19 @@
       </div>
     </div>
 
+    <!-- Start page; the simple mode opens its own -->
+    <div v-if="!simpleModeActive" class="tns-card flex flex-col gap-2 sm:gap-3">
+      <h3 class="tns-section-title">{{ $t('components.settings.startPage.title') }}</h3>
+      <select
+        v-model="settingsStore.startPage"
+        class="tns-select"
+        :aria-label="$t('components.settings.startPage.title')"
+      >
+        <option value="overview">{{ $t('nav.overview') }}</option>
+        <option value="equipment">{{ $t('components.settings.startPage.equipment') }}</option>
+      </select>
+    </div>
+
     <NavbarCustomizationSettings />
 
     <StatusBarCustomizationSettings />
@@ -116,6 +129,7 @@ import { ref, onMounted, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { getAvailableLanguages, getBackendLanguageCode, setLocaleLanguage } from '@/i18n';
 import apiService from '@/services/apiService';
+import { useSimpleMode } from '@/composables/useSimpleMode';
 import { useSettingsStore } from '@/store/settingsStore';
 import { apiStore } from '@/store/store';
 import { Capacitor } from '@capacitor/core';
@@ -129,6 +143,7 @@ const { locale } = useI18n();
 const settingsStore = useSettingsStore();
 const store = apiStore();
 const router = useRouter();
+const { active: simpleModeActive } = useSimpleMode();
 
 // Switching the simple mode on lands on its home page, so the change is visible at once.
 function onToggleSimpleMode(enabled) {

@@ -12,6 +12,7 @@ export function pluginNavGroup(plugin) {
 }
 
 export const CORE_NAV_ITEMS = [
+  { id: 'overview', labelKey: 'nav.overview', to: '/overview', group: 'capture' },
   { id: 'equipment', labelKey: 'nav.equipment', to: '/equipment', group: 'prepare' },
   { id: 'camera', labelKey: 'nav.camera', to: '/camera', group: 'capture' },
   { id: 'autofocus', labelKey: 'nav.autofocus', to: '/autofocus', group: 'prepare' },
@@ -54,9 +55,10 @@ export const FORMER_DEFAULT_ORDER = [
   'about',
 ];
 
-// The bar first, in the order of a night: choose the target, check a picture, run the sequence,
+// The bar first, in the order of a night: where it stands, choose the target, check a picture, run the sequence,
 // watch it. The rest by how often it is needed, which is also the order within the groups.
 export const DEFAULT_ORDER = [
+  'overview',
   'skyview',
   'camera',
   'sequence',
@@ -83,7 +85,9 @@ export function effectiveNavOrder(stored) {
   const untouched =
     stored.length === FORMER_DEFAULT_ORDER.length &&
     stored.every((id, index) => id === FORMER_DEFAULT_ORDER[index]);
-  return untouched ? DEFAULT_ORDER : stored;
+  if (untouched) return DEFAULT_ORDER;
+  // Sorted before there was an overview: it comes first, the rest stays as it is
+  return stored.includes('overview') ? stored : ['overview', ...stored];
 }
 
 /** Sorts entries by an order of ids; entries it does not know keep their place at the end. */

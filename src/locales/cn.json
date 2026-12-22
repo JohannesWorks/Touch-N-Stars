@@ -168,6 +168,34 @@
     "mountNotConnected": "赤道仪未连接"
   },
   "components": {
+    "overview": {
+      "ready": "可以开始",
+      "rigReady": "设备已就绪",
+      "notReady": "开始前请检查",
+      "allConnected": "所有设备均已连接。",
+      "devicesMissing": "未连接：{names}",
+      "darkFrom": "{time} 起天黑",
+      "dark": "天已黑",
+      "noSteps": "序列仍为空。",
+      "takesAbout": "大约需要 {time}",
+      "takesAtMost": "最多需要 {time}",
+      "openEnd": "序列会根据条件自行结束。",
+      "openSequence": "打开序列",
+      "doneAbout": "约 {time} 完成",
+      "doneBy": "最迟 {time} 完成",
+      "pass": "第 {pass} 次，共 {passes} 次",
+      "until": "直到 {time}",
+      "notGuiding": "序列正在无导星运行。",
+      "flip": "距中天翻转",
+      "flipAt": "约 {time}",
+      "flipMissing": "序列中没有",
+      "coolingTarget": "目标 {temp} °C",
+      "noPicture": "您的第一张图像将显示在这里。",
+      "tonight": "今晚",
+      "pictures": "{count} 张图像 | {count} 张图像",
+      "finished": "序列已完成",
+      "finishedHint": "现在最适合拍摄平场：请保持相机和对焦不变。"
+    },
     "navMore": {
       "prepare": "准备",
       "plan": "选择目标",
@@ -1060,6 +1088,10 @@
         "active": "使用中",
         "setActive": "使用此设备",
         "delete": "移除设备"
+      },
+      "startPage": {
+        "title": "起始页",
+        "equipment": "设备"
       }
     },
     "alpacaDirect": {
@@ -10729,7 +10761,8 @@
     "home": "开始",
     "plan": "计划",
     "target": "目标",
-    "more": "更多"
+    "more": "更多",
+    "overview": "概览"
   },
   "nightsummary": {
     "tnsPluginToOld": "Touch N Stars 插件版本过旧，不支持此功能。请更新至 1.2.8.0 或更新版本。",

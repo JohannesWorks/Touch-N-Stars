@@ -6,7 +6,7 @@ import { watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useSimpleMode } from '@/composables/useSimpleMode';
 
-const LANDING_PATHS = ['/', '/equipment'];
+const LANDING_PATHS = ['/', '/overview', '/equipment'];
 
 export function useSimpleModeLanding() {
   const route = useRoute();

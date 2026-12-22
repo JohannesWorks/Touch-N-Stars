@@ -40,8 +40,13 @@ test('every navGroup in a plugin.json exists', async () => {
 test('only an order nobody touched gives way to the new default', () => {
   assert.equal(effectiveNavOrder([...FORMER_DEFAULT_ORDER]), DEFAULT_ORDER);
   assert.equal(effectiveNavOrder(undefined), DEFAULT_ORDER);
-  const own = ['guider', ...FORMER_DEFAULT_ORDER.filter((id) => id !== 'guider')];
+  const own = ['guider', 'overview', 'camera'];
   assert.equal(effectiveNavOrder(own), own);
+});
+
+test('an own order from before the overview gets it in front', () => {
+  const own = ['guider', ...FORMER_DEFAULT_ORDER.filter((id) => id !== 'guider')];
+  assert.deepEqual(effectiveNavOrder(own), ['overview', ...own]);
 });
 
 test('entries the order does not know go to the end', () => {

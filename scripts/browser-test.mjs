@@ -23,6 +23,7 @@ const DIST_DIR = path.resolve('dist');
 const SCREENSHOT_DIR = path.resolve('.cache/browser-tests');
 
 const ROUTES = [
+  '/overview',
   '/equipment',
   '/camera',
   '/mount',

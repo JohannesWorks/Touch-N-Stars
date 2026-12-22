@@ -168,6 +168,34 @@
     "instanceConfiguration": "Detalls de connexió @:{'general.backendName'}"
   },
   "components": {
+    "overview": {
+      "ready": "A punt per començar",
+      "rigReady": "L'equip està a punt",
+      "notReady": "Cal revisar abans de començar",
+      "allConnected": "Tots els dispositius estan connectats.",
+      "devicesMissing": "Sense connectar: {names}",
+      "darkFrom": "fosc a partir de les {time}",
+      "dark": "ja és fosc",
+      "noSteps": "La seqüència encara és buida.",
+      "takesAbout": "Dura uns {time}",
+      "takesAtMost": "Dura {time} com a màxim",
+      "openEnd": "La seqüència decideix per si mateixa quan acaba.",
+      "openSequence": "Obre la seqüència",
+      "doneAbout": "acaba cap a les {time}",
+      "doneBy": "acaba abans de les {time}",
+      "pass": "passada {pass} de {passes}",
+      "until": "fins a les {time}",
+      "notGuiding": "La seqüència s'executa sense guiatge.",
+      "flip": "Gir de meridià en",
+      "flipAt": "cap a les {time}",
+      "flipMissing": "no és a la seqüència",
+      "coolingTarget": "Objectiu {temp} °C",
+      "noPicture": "Aquí apareixerà la teva primera imatge.",
+      "tonight": "Aquesta nit",
+      "pictures": "{count} imatge | {count} imatges",
+      "finished": "La seqüència ha acabat",
+      "finishedHint": "Ara és el millor moment per als flats: deixa la càmera i l'enfocament com estan."
+    },
     "navMore": {
       "prepare": "Preparació",
       "plan": "Tria un objectiu",
@@ -1101,6 +1129,10 @@
         "active": "Actiu",
         "setActive": "Fes servir aquest equip",
         "delete": "Elimina l’equip"
+      },
+      "startPage": {
+        "title": "Pàgina d'inici",
+        "equipment": "Equip"
       }
     },
     "alpacaDirect": {
@@ -10513,7 +10545,8 @@
     "home": "Inici",
     "plan": "Pla",
     "target": "Objectiu",
-    "more": "Més"
+    "more": "Més",
+    "overview": "Resum"
   },
   "indi": {
     "config": {
