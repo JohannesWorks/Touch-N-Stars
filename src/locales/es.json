@@ -168,6 +168,17 @@
     "mountNotConnected": "Montura no conectada"
   },
   "components": {
+    "navMore": {
+      "prepare": "Preparar",
+      "plan": "Elegir objetivo",
+      "capture": "Fotografiar",
+      "after": "Flats y revisión",
+      "system": "Sistema y herramientas",
+      "edit": "Personalizar",
+      "editDone": "Listo",
+      "editTitle": "Personalizar barra",
+      "inBar": "En la barra"
+    },
     "instanceDetection": {
       "autoDetectionTitle": "Detección automática",
       "scanButton": "Escanear",
@@ -959,7 +970,8 @@
       },
       "navbarCustomization": {
         "hint": "Arrastre para reordenar. Al menos una página además de Configuración debe permanecer visible.",
-        "title": "Personalización de la barra de navegación"
+        "title": "Personalización de la barra de navegación",
+        "barHint": "Las primeras entradas están en la barra: cuatro en el teléfono, más en una pantalla más grande. El resto está en «Más»."
       },
       "itemCustomization": {
         "alwaysVisible": "Siempre visible",
@@ -5718,6 +5730,7 @@
       }
     },
     "switch": {
+      "please_connect_switch": "Por favor conecta el interruptor",
       "gauges": "Medidores",
       "switch": "Conmutador",
       "indi": {
@@ -10715,7 +10728,8 @@
     "about": "Info",
     "home": "Inicio",
     "plan": "Plan",
-    "target": "Objetivo"
+    "target": "Objetivo",
+    "more": "Más"
   },
   "nightsummary": {
     "tnsPluginToOld": "El complemento Touch N Stars es demasiado antiguo para esta función. Actualice a la versión 1.2.8.0 o superior.",

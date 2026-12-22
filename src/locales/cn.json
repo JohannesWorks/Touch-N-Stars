@@ -168,6 +168,17 @@
     "mountNotConnected": "赤道仪未连接"
   },
   "components": {
+    "navMore": {
+      "prepare": "准备",
+      "plan": "选择目标",
+      "capture": "拍摄",
+      "after": "平场与回顾",
+      "system": "系统与工具",
+      "edit": "自定义",
+      "editDone": "完成",
+      "editTitle": "自定义导航栏",
+      "inBar": "在栏中"
+    },
     "instanceDetection": {
       "autoDetectionTitle": "自动检测",
       "scanButton": "扫描",
@@ -959,7 +970,8 @@
       },
       "navbarCustomization": {
         "hint": "拖动以重新排序。除了“设置”之外，至少还有一页必须保持可见。",
-        "title": "导航栏定制"
+        "title": "导航栏定制",
+        "barHint": "排在前面的条目显示在导航栏中：手机上四个，屏幕更大时更多。其余的在“更多”中。"
       },
       "itemCustomization": {
         "alwaysVisible": "始终可见",
@@ -5718,6 +5730,7 @@
       }
     },
     "switch": {
+      "please_connect_switch": "请连接开关",
       "gauges": "仪表",
       "switch": "开关",
       "indi": {
@@ -10715,7 +10728,8 @@
     "about": "关于",
     "home": "开始",
     "plan": "计划",
-    "target": "目标"
+    "target": "目标",
+    "more": "更多"
   },
   "nightsummary": {
     "tnsPluginToOld": "Touch N Stars 插件版本过旧，不支持此功能。请更新至 1.2.8.0 或更新版本。",

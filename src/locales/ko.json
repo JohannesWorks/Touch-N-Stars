@@ -168,6 +168,17 @@
     "instanceConfiguration": "@:{'general.backendName'} 연결 정보"
   },
   "components": {
+    "navMore": {
+      "prepare": "준비",
+      "plan": "대상 선택",
+      "capture": "촬영",
+      "after": "플랫 및 검토",
+      "system": "시스템 및 도구",
+      "edit": "사용자 지정",
+      "editDone": "완료",
+      "editTitle": "바 사용자 지정",
+      "inBar": "바에 표시"
+    },
     "fitsPlatesolve": {
       "buttonTitle": "FITS 플레이트 솔브",
       "browserTitle": "플레이트 솔브할 FITS 파일 선택",
@@ -1012,7 +1023,8 @@
       },
       "navbarCustomization": {
         "title": "내비게이션 바 사용자 지정",
-        "hint": "드래그하여 순서를 바꾸세요. 설정 외에 최소 한 개의 페이지는 표시되어야 합니다."
+        "hint": "드래그하여 순서를 바꾸세요. 설정 외에 최소 한 개의 페이지는 표시되어야 합니다.",
+        "barHint": "앞쪽 항목이 바에 표시됩니다. 휴대폰에서는 4개, 더 큰 화면에서는 더 많이 표시됩니다. 나머지는 ‘더보기’에 있습니다."
       },
       "itemCustomization": {
         "alwaysVisible": "항상 표시",
@@ -5764,6 +5776,7 @@
       }
     },
     "switch": {
+      "please_connect_switch": "스위치를 연결하세요",
       "gauges": "게이지",
       "switch": "스위치",
       "indi": {
@@ -10817,7 +10830,8 @@
     "about": "정보",
     "home": "시작",
     "plan": "플랜",
-    "target": "대상"
+    "target": "대상",
+    "more": "더보기"
   },
   "perihelion": {
     "title": "Perihelion",

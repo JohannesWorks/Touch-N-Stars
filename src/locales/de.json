@@ -168,6 +168,17 @@
     "mountNotConnected": "Montierung nicht verbunden"
   },
   "components": {
+    "navMore": {
+      "prepare": "Vorbereiten",
+      "plan": "Ziel wählen",
+      "capture": "Aufnehmen",
+      "after": "Flats und Auswertung",
+      "system": "System und Werkzeuge",
+      "edit": "Anpassen",
+      "editDone": "Fertig",
+      "editTitle": "Leiste anpassen",
+      "inBar": "In der Leiste"
+    },
     "fitsPlatesolve": {
       "buttonTitle": "FITS Plate-Solving",
       "browserTitle": "FITS-Datei für Plate Solve auswählen",
@@ -999,7 +1010,8 @@
       },
       "navbarCustomization": {
         "title": "Navigationsleiste anpassen",
-        "hint": "Ziehen zum Sortieren. Mindestens eine Seite außer Einstellungen muss sichtbar bleiben."
+        "hint": "Ziehen zum Sortieren. Mindestens eine Seite außer Einstellungen muss sichtbar bleiben.",
+        "barHint": "Die ersten Einträge stehen in der Leiste: vier auf dem Handy, mehr auf größeren Bildschirmen. Der Rest ist unter „Mehr“."
       },
       "itemCustomization": {
         "alwaysVisible": "Immer sichtbar",
@@ -5759,6 +5771,7 @@
       }
     },
     "switch": {
+      "please_connect_switch": "Bitte Powerbox verbinden",
       "gauges": "Messwerte",
       "switch": "Schalter",
       "indi": {
@@ -10720,7 +10733,8 @@
     "about": "Info",
     "home": "Start",
     "plan": "Plan",
-    "target": "Ziel"
+    "target": "Ziel",
+    "more": "Mehr"
   },
   "nightsummary": {
     "tnsPluginToOld": "Das Touch N Stars Plugin ist zu alt für diese Funktion. Bitte aktualisieren Sie auf Version 1.2.8.0 oder neuer.",

@@ -168,6 +168,17 @@
     "mountNotConnected": "Montaż nie jest podłączony"
   },
   "components": {
+    "navMore": {
+      "prepare": "Przygotowanie",
+      "plan": "Wybór celu",
+      "capture": "Fotografowanie",
+      "after": "Flaty i przegląd",
+      "system": "System i narzędzia",
+      "edit": "Dostosuj",
+      "editDone": "Gotowe",
+      "editTitle": "Dostosuj pasek",
+      "inBar": "Na pasku"
+    },
     "instanceDetection": {
       "autoDetectionTitle": "Automatyczne wykrywanie",
       "scanButton": "Skanuj",
@@ -959,7 +970,8 @@
       },
       "navbarCustomization": {
         "hint": "Przeciągnij, aby zmienić kolejność. Przynajmniej jedna strona poza Ustawieniami musi pozostać widoczna.",
-        "title": "Dostosowywanie paska nawigacyjnego"
+        "title": "Dostosowywanie paska nawigacyjnego",
+        "barHint": "Pierwsze pozycje są na pasku: cztery na telefonie, więcej na większym ekranie. Reszta jest w „Więcej”."
       },
       "itemCustomization": {
         "alwaysVisible": "Zawsze widoczny",
@@ -5718,6 +5730,7 @@
       }
     },
     "switch": {
+      "please_connect_switch": "Proszę podłączyć przełącznik",
       "gauges": "Wskaźniki",
       "switch": "Przełącznik",
       "indi": {
@@ -10715,7 +10728,8 @@
     "about": "Info",
     "home": "Start",
     "plan": "Plan",
-    "target": "Cel"
+    "target": "Cel",
+    "more": "Więcej"
   },
   "nightsummary": {
     "tnsPluginToOld": "Wtyczka Touch N Stars jest zbyt stara dla tej funkcji. Zaktualizuj do wersji 1.2.8.0 lub nowszej.",

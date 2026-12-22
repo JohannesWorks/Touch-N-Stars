@@ -168,6 +168,17 @@
     "mountNotConnected": "Montáž není připojena"
   },
   "components": {
+    "navMore": {
+      "prepare": "Příprava",
+      "plan": "Výběr cíle",
+      "capture": "Focení",
+      "after": "Flaty a kontrola",
+      "system": "Systém a nástroje",
+      "edit": "Přizpůsobit",
+      "editDone": "Hotovo",
+      "editTitle": "Přizpůsobit lištu",
+      "inBar": "V liště"
+    },
     "instanceDetection": {
       "autoDetectionTitle": "Automatické vyhledání",
       "scanButton": "Prohledat",
@@ -959,7 +970,8 @@
       },
       "navbarCustomization": {
         "hint": "Přetažením změníte pořadí. Alespoň jedna stránka kromě Nastavení musí zůstat viditelná.",
-        "title": "Přizpůsobení navigační lišty"
+        "title": "Přizpůsobení navigační lišty",
+        "barHint": "První položky jsou v liště: čtyři na telefonu, na větší obrazovce více. Zbytek je pod „Více“."
       },
       "itemCustomization": {
         "alwaysVisible": "Vždy viditelné",
@@ -5718,6 +5730,7 @@
       }
     },
     "switch": {
+      "please_connect_switch": "Připojte přepínač",
       "gauges": "Měřící přístroje",
       "switch": "Přepínač",
       "indi": {
@@ -10715,7 +10728,8 @@
     "about": "Info",
     "home": "Start",
     "plan": "Plán",
-    "target": "Cíl"
+    "target": "Cíl",
+    "more": "Více"
   },
   "nightsummary": {
     "tnsPluginToOld": "Plugin Touch N Stars je příliš starý pro tuto funkci. Aktualizujte na verzi 1.2.8.0 nebo novější.",

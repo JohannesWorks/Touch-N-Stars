@@ -168,6 +168,17 @@
     "mountNotConnected": "Mount niet aangesloten"
   },
   "components": {
+    "navMore": {
+      "prepare": "Voorbereiden",
+      "plan": "Doel kiezen",
+      "capture": "Fotograferen",
+      "after": "Flats en terugblik",
+      "system": "Systeem en tools",
+      "edit": "Aanpassen",
+      "editDone": "Klaar",
+      "editTitle": "Balk aanpassen",
+      "inBar": "In de balk"
+    },
     "instanceDetection": {
       "autoDetectionTitle": "Auto-Detectie",
       "scanButton": "Zoek",
@@ -959,7 +970,8 @@
       },
       "navbarCustomization": {
         "hint": "Sleep om de volgorde te wijzigen. Er moet minimaal één pagina naast Instellingen zichtbaar blijven.",
-        "title": "Aanpassing van de navigatiebalk"
+        "title": "Aanpassing van de navigatiebalk",
+        "barHint": "De eerste items staan in de balk: vier op een telefoon, meer op een groter scherm. De rest staat onder ‘Meer’."
       },
       "itemCustomization": {
         "alwaysVisible": "Altijd zichtbaar",
@@ -5718,6 +5730,7 @@
       }
     },
     "switch": {
+      "please_connect_switch": "Verbind met schakelaar",
       "gauges": "Meters",
       "switch": "Schakelaar",
       "indi": {
@@ -10715,7 +10728,8 @@
     "about": "Info",
     "home": "Start",
     "plan": "Plan",
-    "target": "Doel"
+    "target": "Doel",
+    "more": "Meer"
   },
   "nightsummary": {
     "tnsPluginToOld": "De Touch N Stars plugin is te oud voor deze functie. Werk bij naar versie 1.2.8.0 of nieuwer.",

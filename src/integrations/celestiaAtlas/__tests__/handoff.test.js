@@ -133,9 +133,9 @@ test('only the navigation leads to the framing assistant', async () => {
   const linking = [];
   for (const file of files) {
     const source = await readFile(new URL(file.replaceAll('\\', '/'), root), 'utf8');
-    if (/(push|replace)\(\s*['"`]\/framing|to="\/framing|path:\s*'\/framing'/.test(source)) {
+    if (/(push|replace)\(\s*['"`]\/framing|to="\/framing|(?:path|to):\s*'\/framing'/.test(source)) {
       linking.push(file.replaceAll('\\', '/'));
     }
   }
-  assert.deepEqual(linking.sort(), ['components/NavigationComp.vue', 'router/index.js']);
+  assert.deepEqual(linking.sort(), ['router/index.js', 'utils/navItems.js']);
 });

@@ -168,6 +168,17 @@
     "instanceConfiguration": "@:{'general.backendName'} connection details"
   },
   "components": {
+    "navMore": {
+      "prepare": "Set up",
+      "plan": "Choose a target",
+      "capture": "Take pictures",
+      "after": "Flats and review",
+      "system": "System and tools",
+      "edit": "Customize",
+      "editDone": "Done",
+      "editTitle": "Customize bar",
+      "inBar": "In the bar"
+    },
     "fitsPlatesolve": {
       "buttonTitle": "FITS Plate Solve",
       "browserTitle": "Select FITS File for Plate Solve",
@@ -1012,7 +1023,8 @@
       },
       "navbarCustomization": {
         "title": "Navbar Customization",
-        "hint": "Drag to reorder. At least one page besides Settings must remain visible."
+        "hint": "Drag to reorder. At least one page besides Settings must remain visible.",
+        "barHint": "The first entries are in the bar: four on a phone, more on a larger screen. The rest is under “More”."
       },
       "itemCustomization": {
         "alwaysVisible": "Always visible",
@@ -5764,6 +5776,7 @@
       }
     },
     "switch": {
+      "please_connect_switch": "Please connect the switch",
       "gauges": "Gauges",
       "switch": "Switch",
       "indi": {
@@ -11052,7 +11065,8 @@
     "about": "About",
     "home": "Start",
     "plan": "Plan",
-    "target": "Target"
+    "target": "Target",
+    "more": "More"
   },
   "luckycapture": {
     "noCamera": "No connected camera",

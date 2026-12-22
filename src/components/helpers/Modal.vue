@@ -6,8 +6,9 @@
       ref="overlayElement"
       :class="[
         // bottom-(--keyboard-inset): end above the on-screen keyboard (services/keyboardInset.js)
-        'fixed inset-0 bottom-(--keyboard-inset) flex justify-center text-content bg-black/30',
-        props.sheet ? 'items-end' : 'items-center p-2',
+        'fixed inset-0 bottom-(--keyboard-inset) flex text-content bg-black/30',
+        props.placement ||
+          (props.sheet ? 'justify-center items-end' : 'justify-center items-center p-2'),
         zIndexClass,
       ]"
       @click="handleBackdropClick"
@@ -122,6 +123,11 @@ const props = defineProps({
   maxWidth: {
     type: String,
     default: 'max-w-2xl',
+  },
+  // Classes that place the dialog somewhere else than in the middle, e.g. next to its button
+  placement: {
+    type: String,
+    default: '',
   },
   bodyMaxHeight: {
     type: String,

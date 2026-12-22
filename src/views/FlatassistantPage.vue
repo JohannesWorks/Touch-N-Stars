@@ -15,6 +15,12 @@
     />
 
     <div class="flex flex-col items-center justify-center max-w-md p-2 mx-auto">
+      <DeviceNotConnected
+        v-if="!store.cameraInfo.Connected"
+        class="mb-4 w-full"
+        messageKey="components.camera.connect"
+        offerEquipment
+      />
       <SlewToZenith />
 
       <setTargetName
@@ -75,6 +81,7 @@ import getStatus from '@/components/flatassistant/getStatus.vue';
 import LastImage from '@/components/flatassistant/LastImage.vue';
 import SlewToZenith from '@/components/flatassistant/SlewToZenith.vue';
 import setTargetName from '@/components/flatassistant/setTargetName.vue';
+import DeviceNotConnected from '@/components/helpers/DeviceNotConnected.vue';
 import SubNav from '@/components/SubNav.vue';
 import { useFlatassistantStore } from '@/store/flatassistantStore';
 import { useSettingsStore } from '@/store/settingsStore';

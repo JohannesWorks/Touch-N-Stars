@@ -1,6 +1,7 @@
 <template>
-  <div class="bg-surface-1 rounded-card border border-line">
+  <div :class="{ 'bg-surface-1 rounded-card border border-line': !alwaysExpanded }">
     <button
+      v-if="!alwaysExpanded"
       @click="expanded = !expanded"
       class="w-full flex items-center justify-between p-4 text-left gap-3"
     >
@@ -57,7 +58,11 @@
       </svg>
     </button>
 
-    <div v-if="expanded" class="px-4 pb-4 flex flex-col gap-3">
+    <div
+      v-if="expanded || alwaysExpanded"
+      class="flex flex-col gap-3"
+      :class="{ 'px-4 pb-4': !alwaysExpanded }"
+    >
       <p class="text-xs text-content-muted">{{ hint }}</p>
 
       <draggable
@@ -96,6 +101,13 @@
               {{ element.labelKey ? $t(element.labelKey) : element.label }}
             </span>
 
+            <span
+              v-if="element.badgeKey"
+              class="shrink-0 rounded-chip bg-accent/15 px-2 py-0.5 text-xs text-accent"
+            >
+              {{ $t(element.badgeKey) }}
+            </span>
+
             <!-- Always visible badge -->
             <span v-if="element.alwaysVisible" class="text-xs text-content-faint italic">
               {{ $t('components.settings.itemCustomization.alwaysVisible') }}
@@ -130,9 +142,11 @@ import toggleButton from '@/components/helpers/toggleButton.vue';
 const props = defineProps({
   title: { type: String, required: true },
   hint: { type: String, required: true },
-  // Already in display order: [{ id, labelKey?, label?, alwaysVisible? }]
+  // Already in display order: [{ id, labelKey?, label?, alwaysVisible?, badgeKey? }]
   items: { type: Array, required: true },
   hiddenIds: { type: Array, default: () => [] },
+  // Only the list, without the card and its header to fold it
+  alwaysExpanded: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['reorder', 'toggle']);

@@ -168,6 +168,17 @@
     "instanceConfiguration": "Detalls de connexió @:{'general.backendName'}"
   },
   "components": {
+    "navMore": {
+      "prepare": "Preparació",
+      "plan": "Tria un objectiu",
+      "capture": "Fes fotos",
+      "after": "Flats i revisió",
+      "system": "Sistema i eines",
+      "edit": "Personalitza",
+      "editDone": "Fet",
+      "editTitle": "Personalitza la barra",
+      "inBar": "A la barra"
+    },
     "fitsPlatesolve": {
       "buttonTitle": "Resolució de placa FITS",
       "browserTitle": "Selecciona un fitxer FITS per a la resolució de placa",
@@ -1012,7 +1023,8 @@
       },
       "navbarCustomization": {
         "title": "Personalització de la barra de navegació",
-        "hint": "Arrossega per reordenar. Cal que almenys una pàgina a més de Configuració sigui visible."
+        "hint": "Arrossega per reordenar. Cal que almenys una pàgina a més de Configuració sigui visible.",
+        "barHint": "Les primeres entrades són a la barra: quatre al telèfon, més en una pantalla més gran. La resta és a «Més»."
       },
       "itemCustomization": {
         "alwaysVisible": "Sempre visible",
@@ -5764,6 +5776,7 @@
       }
     },
     "switch": {
+      "please_connect_switch": "Connecta l'interruptor",
       "gauges": "Indicadors",
       "switch": "Commutador",
       "indi": {
@@ -10499,7 +10512,8 @@
     "about": "Quant a",
     "home": "Inici",
     "plan": "Pla",
-    "target": "Objectiu"
+    "target": "Objectiu",
+    "more": "Més"
   },
   "indi": {
     "config": {

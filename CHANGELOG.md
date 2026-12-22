@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Navigation: The bar no longer scrolls. It shows the entries you use most, the rest is under "More", and an entry stays in place when its device disconnects.
 - Mount, sequence and equipment: Home, Set as park, Skip to end and Disconnect All now ask before they start.
 - Mount: The buttons that stop a slew and stop tracking are now labelled.
 - Monitor: Less empty space above the filters, so more of the image is visible.

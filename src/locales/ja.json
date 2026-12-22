@@ -168,6 +168,17 @@
     "instanceConfiguration": "@:{'general.backendName'} 接続詳細"
   },
   "components": {
+    "navMore": {
+      "prepare": "準備",
+      "plan": "ターゲットを選ぶ",
+      "capture": "撮影",
+      "after": "フラットと確認",
+      "system": "システムとツール",
+      "edit": "カスタマイズ",
+      "editDone": "完了",
+      "editTitle": "バーのカスタマイズ",
+      "inBar": "バーに表示"
+    },
     "instanceSwitcher": {
       "title": "インスタンスの切り替え",
       "active": "アクティブ",
@@ -980,7 +991,8 @@
       },
       "navbarCustomization": {
         "title": "ナビゲーションバーのカスタマイズ",
-        "hint": "ドラッグして並び替え。設定以外のページが少なくとも1つ表示されている必要があります。"
+        "hint": "ドラッグして並び替え。設定以外のページが少なくとも1つ表示されている必要があります。",
+        "barHint": "先頭の項目がバーに表示されます。スマートフォンでは4つ、大きな画面ではさらに多く表示されます。残りは「その他」にあります。"
       },
       "itemCustomization": {
         "alwaysVisible": "常に表示",
@@ -5727,6 +5739,7 @@
       }
     },
     "switch": {
+      "please_connect_switch": "スイッチを接続してください",
       "gauges": "ゲージ",
       "switch": "スイッチ",
       "indi": {
@@ -10715,7 +10728,8 @@
     "about": "情報",
     "home": "スタート",
     "plan": "プラン",
-    "target": "ターゲット"
+    "target": "ターゲット",
+    "more": "その他"
   },
   "nightsummary": {
     "tnsPluginToOld": "Touch N Stars プラグインが古すぎてこの機能を使用できません。バージョン 1.2.8.0 以降に更新してください。",
