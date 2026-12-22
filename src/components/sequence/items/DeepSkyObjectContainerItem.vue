@@ -19,6 +19,8 @@
       <!-- Object search -->
       <TargetSearch @target-selected="handleTargetSelected" />
 
+      <DsoTargetPreview :item="item" />
+
       <!-- Load from favorites -->
       <div class="seq-field-row">
         <label class="tns-label shrink-0">{{
@@ -32,15 +34,16 @@
         </button>
       </div>
 
-      <!-- Load this target into the framing assistant -->
+      <!-- Edit position and rotation in the sky atlas -->
       <div class="seq-field-row">
-        <label class="tns-label shrink-0">{{
-          $t('components.sequence.items.dso.loadIntoFraming')
-        }}</label>
+        <label class="tns-label shrink-0">{{ $t('components.celestiaAtlas.editor.edit') }}</label>
         <button
-          class="ml-auto flex items-center gap-1 px-2 py-1 bg-surface-2 border border-line-strong rounded text-xs text-content hover:bg-surface-3 disabled:opacity-40 disabled:cursor-not-allowed"
-          :disabled="!canLoadIntoFraming"
-          @click="loadIntoFraming"
+          type="button"
+          class="ml-auto min-h-touch min-w-touch flex items-center justify-center gap-1 px-2 py-1 bg-surface-2 border border-line-strong rounded text-xs text-content hover:bg-surface-3 disabled:opacity-40 disabled:cursor-not-allowed"
+          :disabled="!canEditFraming"
+          :title="$t('components.celestiaAtlas.editor.edit')"
+          :aria-label="$t('components.celestiaAtlas.editor.edit')"
+          @click="editFraming"
         >
           <CameraFramingIcon class="w-4 h-4 text-accent" />
         </button>
@@ -80,6 +83,7 @@ import { ref } from 'vue';
 import ItemShell from './ItemShell.vue';
 import DsoFavoritePickerModal from './DsoFavoritePickerModal.vue';
 import DsoCoordinateFields from './DsoCoordinateFields.vue';
+import DsoTargetPreview from './DsoTargetPreview.vue';
 import TextInput from '@/components/helpers/TextInput.vue';
 import TargetSearch from '@/plugins/sequence-creator/components/TargetSearch.vue';
 import { useSequenceV2Store } from '@/store/sequenceV2Store';
@@ -104,8 +108,8 @@ const {
   callSetTarget,
   setFromSearch,
   setFromFavorite,
-  canLoadIntoFraming,
-  loadIntoFraming,
+  canEditFraming,
+  editFraming,
 } = useDsoContainerTarget(() => props.item);
 
 function openFavPicker() {

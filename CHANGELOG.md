@@ -5,12 +5,55 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [App6.8.0-beta9] - 2026-12-22
+
+### Added
+
+- Sequence: A target now shows a small sky image with your camera frame, in the target editor and in the simple view. Tap it to open the target in the SkyAtlas. The image needs internet on the N.I.N.A. computer or the sky map cache of N.I.N.A.
+
+### Changed
+
+- Sequence: When you add an instruction, trigger or condition, the categories are visible right away again. The recommended entries are now a group you can open, and the list shows the last three entries you used. You can fold those away too, and the app remembers it.
+- Guiding: The switches for RA, Dec, the correction pulses and dithers now sit in their own row above the guider graph and are large enough to tap on a phone.
+- Guiding (PINS): "Clear graph" has moved into the graph settings behind the gear icon. With the phone held sideways, the graph makes room while its settings are open.
+- Guiding: An arrow next to the guider graph hides it. The arrow stands out until you have used it once. If you hide the graph on the guiding page, it stays hidden there the next time you open the page.
+- Status bar: Small arrows show which entries open a panel, for example camera, mount and guiding, and whether it is open.
+
+### Fixed
+
+- Dialogs: Scrolling in a dialog or in the list for adding instructions no longer moves the page behind it.
+- Guiding (PINS): On narrow phones the button to clear the guider graph no longer gets in the way of the switches for the RA and Dec curves.
+- On-screen keyboard: The field you are typing in now stays visible on normal pages too, not only in dialogs. While the keyboard is open, the status bar and an open panel such as the guider graph make room, with the phone held sideways the tabs as well, and the page scrolls the field into the middle.
+- Guiding (PHD2): With the phone held upright, the guider graph no longer covers the guide camera image. The image now ends above the graph, so the guide star and the curves are visible together.
+- Android: With the phone held sideways, the strip beside the camera cutout is dark now. Before, it was white while the phone was in light mode. This needs a new app from the store or an APK; the update inside the app does not include it.
+
+## [App6.8.0-beta8] - 2026-12-21
 
 ### Added
 
 - Equipment (PINS): New device connections pause when the Pi reports undervoltage or a USB hub reports overcurrent. Check the power supply and retry without disconnecting existing devices. USB detection and fresh readings require an updated PINS daemon.
-- Sky Atlas: Press and hold anywhere on the map to frame that point. Fine-tune the centre and rotation, then apply the framing or cancel to restore the previous view.
+- SkyAtlas: Press and hold anywhere on the map to frame that point. Fine-tune the centre and rotation, then apply the framing or cancel to restore the previous view.
+- SkyAtlas, Sequence: Edit the framing of a target that is already in your sequence. "Edit framing" at the target opens it in the SkyAtlas, where you move and rotate the camera frame. "Apply changes" writes position and rotation back to exactly this target and returns to the sequence; "Cancel" changes nothing. Exposures, filters, triggers and conditions stay as they are, and nothing slews or rotates.
+
+### Changed
+
+- SkyAtlas: The atlas is now the central place for planning your images. Targets from the target search on the mount page, the Observation Planner and the Supernovae plugin open there instead of in the framing assistant, with their name and position. The view zooms so that the whole camera frame or mosaic fits.
+- SkyAtlas: "Set to sequence target" now stays in view at the bottom of the target sheet, next to Slew.
+- SkyAtlas: The atlas has the same name everywhere in the app now. Before, it was called Celestia Atlas in the navigation and Sky Atlas on buttons.
+
+### Deprecated
+
+- Framing assistant: It will be removed in one of the next versions. Until then it keeps working as before and stays in the navigation. A note on the page opens the SkyAtlas with the current target, rotation and mosaic.
+
+### Fixed
+
+- SkyAtlas: A target loaded from the favorites or a solved FITS file keeps its name. Before, the actions could still refer to the object selected earlier.
+- Android: Up to Android 15 the back button always asked whether to close the app. It now closes the full-screen image, does nothing while the screen is locked, and leaves the framing in the SkyAtlas without applying it. A dialog on top is closed first.
+- Favorites: Mosaics with a single column are now loaded as a mosaic instead of as a single frame.
+- PlateSolvePlus: "Target + Solve" slews to the target you chose last in the SkyAtlas, the target search or the favorites, at the position you framed. Without a target the button stays off. Before, it could slew to an earlier target or, without one, to the celestial pole.
+- PlateSolvePlus: "Target + Solve" starts centering only after the slew has succeeded. If the slew fails or is stopped, a message says so and the progress is reset. Before, it centered anyway.
+- Mount: Choosing another object in the target search no longer keeps the rotation and mosaic of the object before.
+- Mount: Coordinates typed in as RA/Dec or Alt/Az no longer keep the name, rotation and mosaic of the object chosen before. Once both values are complete they can be opened in the SkyAtlas, also without choosing an object first. Until then slewing and "Set to sequence target" stay off.
 
 ### Changed
 

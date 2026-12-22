@@ -56,11 +56,11 @@
       <button
         type="button"
         class="tns-btn-secondary w-auto! px-3! text-xs!"
-        :disabled="!canLoadIntoFraming"
-        @click="loadIntoFraming"
+        :disabled="!canEditFraming"
+        @click="editFraming"
       >
         <CameraFramingIcon class="w-4 h-4 text-accent" />
-        {{ $t('components.sequence.simple.framing') }}
+        {{ $t('components.celestiaAtlas.editor.edit') }}
       </button>
       <button
         type="button"
@@ -77,9 +77,11 @@
     <TargetSearch v-if="showSearch" @target-selected="onSearchSelected" />
     <DsoCoordinateFields v-if="showCoordinates && !isRunning" :item="container" />
 
+    <DsoTargetPreview :item="container" />
+
     <!-- Altitude over the night -->
     <SkyChart
-      v-if="canLoadIntoFraming && siteCoordinates"
+      v-if="hasCoordinates && siteCoordinates"
       :target="{ RA: currentRaDeg, Dec: currentDecDeg }"
       :coordinates="siteCoordinates"
     />
@@ -199,6 +201,7 @@ import SkyChart from '@/components/framing/SkyChart.vue';
 import TargetSearch from '@/plugins/sequence-creator/components/TargetSearch.vue';
 import DsoFavoritePickerModal from '@/components/sequence/items/DsoFavoritePickerModal.vue';
 import DsoCoordinateFields from '@/components/sequence/items/DsoCoordinateFields.vue';
+import DsoTargetPreview from '@/components/sequence/items/DsoTargetPreview.vue';
 import SimpleExposureRow from './SimpleExposureRow.vue';
 import SimpleTargetOptions from './SimpleTargetOptions.vue';
 import SimpleTimeBudget from './SimpleTimeBudget.vue';
@@ -233,8 +236,9 @@ const {
   currentDecDeg,
   setFromSearch,
   setFromFavorite,
-  canLoadIntoFraming,
-  loadIntoFraming,
+  hasCoordinates,
+  canEditFraming,
+  editFraming,
 } = useDsoContainerTarget(() => container.value);
 
 const showSearch = ref(false);
