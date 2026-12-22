@@ -2042,6 +2042,7 @@
         "parkedNotice": "赤道儀はパーク中です — 追尾モードを変更するにはアンパークしてください",
         "parkedShort": "赤道儀はパーク中です",
         "parkedHint": "手動で動かすにはアンパークしてください",
+        "stopSlewAndSequence": "導入とシーケンスを停止",
         "confirmParkMessage": "赤道儀をパークしますか？ 追尾を停止し、赤道儀をパーク位置へ移動します。",
         "confirmHomeTitle": "ホーム位置へ移動",
         "confirmHomeMessage": "赤道儀をホーム位置へ移動しますか？現在のターゲットから離れます。",

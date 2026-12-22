@@ -8,7 +8,7 @@
       <FavTargets
         :showSeqTarget="false"
         class="fixed right-5 z-20"
-        style="bottom: var(--above-statusbar)"
+        style="bottom: calc(var(--above-statusbar) + var(--status-panel-height))"
       />
       <FitsPlateSolve
         v-if="
@@ -18,7 +18,7 @@
         :showFraming="true"
         :showSeqTarget="false"
         class="fixed right-16 z-20"
-        style="bottom: var(--above-statusbar)"
+        style="bottom: calc(var(--above-statusbar) + var(--status-panel-height))"
       />
       <!-- Search Input -->
       <div class="text-black mx-auto">

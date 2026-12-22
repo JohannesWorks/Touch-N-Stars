@@ -2033,6 +2033,7 @@
         "parkedNotice": "Montáž je zaparkovaná — pro změnu režimu sledování ji odparkujte",
         "parkedShort": "Montáž je zaparkovaná",
         "parkedHint": "Pro ruční pohyb montáž odparkujte",
+        "stopSlewAndSequence": "Zastavit přejezd i sekvenci",
         "confirmParkMessage": "Zaparkovat montáž? Tím se zastaví sledování a montáž se přesune do parkovací polohy.",
         "confirmHomeTitle": "Přejít do výchozí polohy",
         "confirmHomeMessage": "Přesunout montáž do výchozí polohy? Opustí tím aktuální cíl.",

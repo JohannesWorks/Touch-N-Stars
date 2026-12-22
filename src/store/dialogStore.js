@@ -327,34 +327,34 @@ export const useDialogStore = defineStore('dialogStore', {
     },
 
     /**
+     * Closes the plate solving window only; stopping the slew is up to the caller.
+     * Resolves to false when there is none.
+     */
+    async dismissPlateSolvingDialog() {
+      const contentType = 'NINA.WPF.Base.ViewModel.PlateSolvingStatusVM';
+      const dialog = this.dialogs.find((d) => d.ContentType === contentType);
+      if (!dialog) return false;
+
+      this.slewAndCenterData = null;
+      await this.clickButton(apiStore().isPINS ? 'Cancel' : 'PART_CloseButton', dialog.Title);
+      // In case the server doesn't send the ClearDialog event
+      this.dialogs = this.dialogs.filter((d) => d.ContentType !== contentType);
+      return true;
+    },
+
+    /**
      * Close Plate Solving Dialog with cleanup
      */
     async closePlateSolvingDialog() {
       try {
-        const contentType = 'NINA.WPF.Base.ViewModel.PlateSolvingStatusVM';
-        const dialog = this.dialogs.find((d) => d.ContentType === contentType);
-
-        if (!dialog) {
+        const store = apiStore();
+        if (!(await this.dismissPlateSolvingDialog())) {
           console.warn('[dialogStore] No Plate Solving dialog found to close');
           return;
         }
-
-        console.log('[dialogStore] Closing Plate Solving dialog...');
-
-        // 2. Cleanup state
-        this.slewAndCenterData = null;
-        console.log('[dialogStore] Slew and center cancelled');
-
-        // 3. Close dialog via button click
-        const store = apiStore();
-        const buttonToClick = store.isPINS ? 'Cancel' : 'PART_CloseButton';
-        await this.clickButton(buttonToClick, dialog.Title);
-
-        // 4. Remove dialog from array (in case server doesn't send ClearDialog event)
-        this.dialogs = this.dialogs.filter((d) => d.ContentType !== contentType);
         console.log('[dialogStore] Plate Solving dialog closed and removed');
 
-        // 1. A slew-and-center from the app keeps running when NINA's window closes; only
+        // A slew-and-center from the app keeps running when NINA's window closes; only
         // slew/stop cancels it, and the framing store brings tracking back afterwards.
         const framingStore = useFramingStore();
         if (framingStore.isSlewingAndCentering || framingStore.isSlewing) {

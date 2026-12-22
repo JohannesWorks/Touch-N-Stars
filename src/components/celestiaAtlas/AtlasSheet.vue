@@ -72,7 +72,7 @@ const { isLandscape } = useOrientation();
 .atlas-sheet-landscape {
   top: calc(0.75rem + env(safe-area-inset-top, 0px));
   right: calc(0.75rem + env(safe-area-inset-right, 0px));
-  bottom: var(--above-statusbar);
+  bottom: calc(var(--above-statusbar) + var(--status-panel-height));
   width: var(--atlas-sheet-width, min(22rem, 50%));
 }
 .atlas-sheet-peek {

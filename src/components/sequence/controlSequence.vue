@@ -12,7 +12,12 @@
   >
     <!-- One row of four: what the night needs. Everything else sits behind "More". -->
     <template v-if="sequenceStore.sequenceRunning">
-      <button type="button" class="tns-btn-secondary" :class="STRIP_BUTTON" @click="stopSequence">
+      <button
+        type="button"
+        class="tns-btn-secondary"
+        :class="STRIP_BUTTON"
+        @click="sequenceStore.stopSequence()"
+      >
         <PauseIcon class="h-6 w-6 shrink-0" />
         <span :class="STRIP_LABEL">{{ $t('components.sequence.pauseSequence') }}</span>
       </button>
@@ -647,31 +652,6 @@ async function startSequence() {
       title: t('components.rigChecks.startFailed'),
       message: String(error?.message || error),
     });
-  }
-}
-
-async function stopSequence() {
-  try {
-    const data = await apiService.sequenceAction('stop');
-    console.log('Response:', data);
-
-    // Only stop if the API confirms success
-    if (data.Success) {
-      await sequenceStore.getSequenceInfo();
-      sequenceStore.setSequenceRunning(false);
-    } else {
-      // The user believes the rig has stopped: say so loudly when it has not.
-      console.error('Failed to stop sequence:', data.Error);
-      toastStore.showToast({
-        type: 'error',
-        title: t('components.rigChecks.stopFailed'),
-        message: data.Error || '',
-        autoClose: false,
-      });
-    }
-  } catch (error) {
-    console.log('Error:', error);
-    sequenceStore.setSequenceRunning(false);
   }
 }
 

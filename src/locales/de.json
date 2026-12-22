@@ -2074,6 +2074,7 @@
         "parkedNotice": "Montierung ist geparkt — zum Ändern der Nachführung ausparken",
         "parkedShort": "Montierung ist geparkt",
         "parkedHint": "Zum manuellen Bewegen die Montierung ausparken",
+        "stopSlewAndSequence": "Schwenken und Sequenz stoppen",
         "confirmParkMessage": "Montierung parken? Dies stoppt die Nachführung und bewegt die Montierung in die Parkposition.",
         "confirmHomeTitle": "Home-Position anfahren",
         "confirmHomeMessage": "Montierung in die Home-Position fahren? Sie verlässt damit das aktuelle Ziel.",

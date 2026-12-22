@@ -251,7 +251,11 @@
 
     <!-- Keep stateful controls and the guider chart mounted. Render the
          live mount readout only when its panel is visible. -->
-    <div ref="panelRef" :class="statusPanelClasses" v-show="statusBarStore.activePanel">
+    <div
+      ref="panelRef"
+      :class="statusPanelClasses"
+      v-show="statusBarStore.activePanel || slewStopVisible"
+    >
       <div v-show="statusBarStore.isPanelOpen('guider')">
         <SimpleQualityInfo v-if="simpleModeActive" :quality="guidingQuality" class="px-5 pt-4" />
         <GuiderGraph
@@ -316,6 +320,13 @@
       <div v-if="store.isPINS" v-show="statusBarStore.isPanelOpen('progress')">
         <infoProgress />
       </div>
+      <!-- Part of the panel, so everything docked above the status bar makes room for it -->
+      <SlewStopBar
+        v-if="slewStopVisible"
+        :stopsSequence="slewStopEndsSequence"
+        :stopping="slewStopping"
+        @stop="stopSlew"
+      />
     </div>
   </div>
 </template>
@@ -336,9 +347,11 @@ import { useManualFocusStore } from '@/store/manualFocusStore';
 import { useCameraStore } from '@/store/cameraStore';
 import { useStatusBarStore } from '@/store/statusBarStore';
 import { useOrientation } from '@/composables/useOrientation';
+import { useSlewStop } from '@/composables/useSlewStop';
 import infoCamera from '../camera/infoCamera.vue';
 import settingsCameraCooler from '../camera/settingsCameraCooler.vue';
 import infoMount from '../mount/infoMount.vue';
+import SlewStopBar from '../mount/SlewStopBar.vue';
 import InfoFilterwheel from '../filterwheel/InfoFilterwheel.vue';
 import changeFilter from '../filterwheel/changeFilter.vue';
 import infoProgress from './infoProgress.vue';
@@ -371,6 +384,13 @@ const isScreenLockPluginEnabled = computed(
 function handleScreenLockClick() {
   settingsStore.lockScreen();
 }
+
+const {
+  visible: slewStopVisible,
+  stopsSequence: slewStopEndsSequence,
+  stopping: slewStopping,
+  stop: stopSlew,
+} = useSlewStop();
 
 const showStatusBarPulse = ref(false);
 const selectedInstanceId = computed(() => settingsStore.selectedInstanceId);
@@ -617,7 +637,7 @@ const statusPanelClasses = computed(() => ({
 
 // Track the height of the open status-bar panel, so other fixed-positioned
 // overlays (e.g. controlSequence) can offset themselves above it. The wrapper
-// is hidden (height 0) while no panel is open.
+// is hidden (height 0) while no panel is open and the mount is not slewing.
 const panelRef = ref(null);
 const { height: activeStatusPanelHeight } = useElementSize(panelRef);
 

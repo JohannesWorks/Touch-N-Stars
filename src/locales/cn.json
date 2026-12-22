@@ -2033,6 +2033,7 @@
         "parkedNotice": "赤道仪已停靠 — 解除停靠后才能更改跟踪模式",
         "parkedShort": "赤道仪已停靠",
         "parkedHint": "解除停靠后才能手动移动赤道仪",
+        "stopSlewAndSequence": "停止转向和序列",
         "confirmParkMessage": "停靠赤道仪？这将停止跟踪并将赤道仪移动到停靠位置。",
         "confirmHomeTitle": "移动到原点位置",
         "confirmHomeMessage": "将赤道仪移动到原点位置？它将离开当前目标。",

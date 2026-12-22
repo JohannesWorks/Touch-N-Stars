@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import apiService from '@/services/apiService';
 import { apiStore } from './store';
 import { createPoller } from '@/utils/poller';
+import { toastBackendError } from '@/utils/backendErrors';
 import { DSO_CONTAINER_TYPE } from '@/utils/sequenceTargets';
 import { useSequenceV2Store } from './sequenceV2Store';
 
@@ -255,6 +256,17 @@ export const useSequenceStore = defineStore('sequenceStore', {
         }
       }
       return false;
+    },
+
+    async stopSequence() {
+      const response = await apiService.sequenceAction('stop');
+      if (!response?.Success) {
+        // The user believes the rig has stopped: say so until dismissed when it has not.
+        toastBackendError(response, 'components.rigChecks.stopFailed', { autoClose: false });
+        return;
+      }
+      await this.getSequenceInfo();
+      this.setSequenceRunning(false);
     },
 
     async getSequenceInfo() {

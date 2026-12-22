@@ -25,6 +25,16 @@
     </template>
     <template #body>
       <div v-show="!isMinimized" class="space-y-4">
+        <!-- This window covers the stop button above the status bar. On top, so it is in view
+             without scrolling. -->
+        <SlewStopBar
+          v-if="slewStopVisible"
+          class="sticky top-0 z-10 bg-surface-1"
+          :stopsSequence="slewStopEndsSequence"
+          :stopping="slewStopping"
+          @stop="stopSlewAndDismiss"
+        />
+
         <!-- TPPA (Polar Alignment) Dialog -->
         <TppaPage v-if="isTPPADialog" @close="handleClose" />
 
@@ -90,7 +100,9 @@ import MeridianFlipDialog from '@/components/dialogs/MeridianFlipDialog.vue';
 import MeridianFlipSignalRDialog from '@/components/dialogs/MeridianFlipSignalRDialog.vue';
 import DefaultDialog from '@/components/dialogs/DefaultDialog.vue';
 import { MinusIcon, Square2StackIcon } from '@heroicons/vue/24/outline';
+import SlewStopBar from '@/components/mount/SlewStopBar.vue';
 import { useSimpleMode } from '@/composables/useSimpleMode';
+import { useSlewStop } from '@/composables/useSlewStop';
 
 const dialogStore = useDialogStore();
 const store = apiStore();
@@ -101,6 +113,19 @@ const AUTOFOCUS_DIALOG_TYPES = [
 ];
 
 const { active: simpleModeActive } = useSimpleMode();
+const {
+  visible: slewStopVisible,
+  stopsSequence: slewStopEndsSequence,
+  stopping: slewStopping,
+  stop: stopSlew,
+} = useSlewStop();
+
+// NINA takes several seconds to close its plate solving window after the stop.
+async function stopSlewAndDismiss() {
+  if ((await stopSlew()) && isPlateSolvingDialog.value) {
+    await dialogStore.dismissPlateSolvingDialog();
+  }
+}
 
 // Which of NINA's open windows the app mirrors. Docked tool windows and notifications are not
 // dialogs. In the simple mode NINA's autofocus window stays hidden: the start page and the

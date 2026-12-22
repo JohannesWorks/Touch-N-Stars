@@ -1802,7 +1802,9 @@ onBeforeUnmount(() => {
   z-index: 1;
   /* Shared geometry for header, sheet and toolbar; see AtlasSheet.vue / AtlasToolbar.vue. */
   --atlas-toolbar-height: 4rem;
-  --atlas-toolbar-clearance: calc(var(--above-statusbar) + var(--atlas-toolbar-height) + 0.5rem);
+  --atlas-toolbar-clearance: calc(
+    var(--above-statusbar) + var(--status-panel-height) + var(--atlas-toolbar-height) + 0.5rem
+  );
   --atlas-header-clearance: calc(
     0.75rem + env(safe-area-inset-top, 0px) + var(--spacing-touch) + 0.5rem
   );

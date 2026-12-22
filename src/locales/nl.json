@@ -2033,6 +2033,7 @@
         "parkedNotice": "Montering is geparkeerd — uitparkeren om de volgmodus te wijzigen",
         "parkedShort": "Montering is geparkeerd",
         "parkedHint": "Parkeer de montering uit om handmatig te bewegen",
+        "stopSlewAndSequence": "Slew en sequentie stoppen",
         "confirmParkMessage": "Montering parkeren? Dit stopt het volgen en beweegt de montering naar de parkeerpositie.",
         "confirmHomeTitle": "Naar home-positie",
         "confirmHomeMessage": "Montering naar de home-positie bewegen? Ze verlaat dan het huidige doel.",

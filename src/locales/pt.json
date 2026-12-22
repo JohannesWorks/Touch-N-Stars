@@ -2033,6 +2033,7 @@
         "parkedNotice": "A montagem está estacionada — desestacione para alterar o modo de rastreamento",
         "parkedShort": "Montagem estacionada",
         "parkedHint": "Desestacione a montagem para movê-la manualmente",
+        "stopSlewAndSequence": "Parar movimento e sequência",
         "confirmParkMessage": "Estacionar a montagem? Isso interrompe o rastreamento e move a montagem para a posição de estacionamento.",
         "confirmHomeTitle": "Ir para a posição home",
         "confirmHomeMessage": "Mover a montagem para a posição home? Ela deixará o alvo atual.",

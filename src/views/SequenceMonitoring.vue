@@ -32,7 +32,7 @@
         v-if="currentTab == 'showStats'"
         type="button"
         class="fixed landscape:static right-4 z-10 shrink-0 flex items-center justify-center min-h-touch min-w-touch rounded-full bg-surface-3 border border-line-strong text-content focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
-        style="bottom: var(--above-statusbar)"
+        style="bottom: calc(var(--above-statusbar) + var(--status-panel-height))"
         @click="showSettingsModal = true"
         :aria-label="$t('components.sequence.monitor.settings.title')"
       >

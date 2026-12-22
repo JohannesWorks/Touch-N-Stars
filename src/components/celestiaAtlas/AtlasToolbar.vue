@@ -114,7 +114,7 @@ defineEmits(['focus-mount', 'toggle-follow', 'toggle-sheet']);
   left: calc(0.5rem + env(safe-area-inset-left, 0px));
   /* --atlas-side-inset keeps the bar clear of the landscape sheet column. */
   right: calc(0.5rem + env(safe-area-inset-right, 0px) + var(--atlas-side-inset, 0px));
-  bottom: var(--above-statusbar);
+  bottom: calc(var(--above-statusbar) + var(--status-panel-height));
   display: flex;
   align-items: center;
   justify-content: space-between;

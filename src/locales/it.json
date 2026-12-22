@@ -2033,6 +2033,7 @@
         "parkedNotice": "La montatura è parcheggiata — rimuovi il parcheggio per cambiare l'inseguimento",
         "parkedShort": "Montatura parcheggiata",
         "parkedHint": "Rimuovi il parcheggio per muovere la montatura manualmente",
+        "stopSlewAndSequence": "Ferma spostamento e sequenza",
         "confirmParkMessage": "Parcheggiare la montatura? Questo interrompe l'inseguimento e sposta la montatura nella sua posizione di parcheggio.",
         "confirmHomeTitle": "Vai alla posizione home",
         "confirmHomeMessage": "Spostare la montatura nella posizione home? Lascerà il target attuale.",

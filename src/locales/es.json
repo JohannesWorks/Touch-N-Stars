@@ -2033,6 +2033,7 @@
         "parkedNotice": "La montura está aparcada — desaparca para cambiar el modo de seguimiento",
         "parkedShort": "Montura aparcada",
         "parkedHint": "Desaparca la montura para moverla manualmente",
+        "stopSlewAndSequence": "Detener desplazamiento y secuencia",
         "confirmParkMessage": "¿Aparcar la montura? Esto detiene el seguimiento y mueve la montura a su posición de aparcamiento.",
         "confirmHomeTitle": "Ir a la posición home",
         "confirmHomeMessage": "¿Mover la montura a su posición home? Abandonará el objetivo actual.",

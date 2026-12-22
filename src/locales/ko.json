@@ -2074,6 +2074,7 @@
         "parkedNotice": "마운트가 파킹되어 있습니다 — 추적 모드를 변경하려면 파킹을 해제하세요",
         "parkedShort": "마운트 파킹됨",
         "parkedHint": "수동으로 움직이려면 파킹을 해제하세요",
+        "stopSlewAndSequence": "슬루 및 시퀀스 정지",
         "confirmParkMessage": "마운트를 파킹하시겠습니까? 추적이 중지되고 마운트가 파킹 위치로 이동합니다.",
         "confirmHomeTitle": "홈 위치로 이동",
         "confirmHomeMessage": "마운트를 홈 위치로 이동할까요? 현재 대상에서 벗어납니다.",

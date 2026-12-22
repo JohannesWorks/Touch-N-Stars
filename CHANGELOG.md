@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Mount: While the mount slews, every page shows a stop button above the status bar. During a sequence it stops the sequence too.
+
 ### Changed
 
 - Mount, sequence and equipment: Home, Set as park, Skip to end and Disconnect All now ask before they start.

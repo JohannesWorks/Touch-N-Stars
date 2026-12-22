@@ -2033,6 +2033,7 @@
         "parkedNotice": "Montaż jest zaparkowany — odparkuj, aby zmienić tryb śledzenia",
         "parkedShort": "Montaż jest zaparkowany",
         "parkedHint": "Odparkuj montaż, aby poruszać nim ręcznie",
+        "stopSlewAndSequence": "Zatrzymaj obrót i sekwencję",
         "confirmParkMessage": "Zaparkować montaż? Spowoduje to zatrzymanie śledzenia i przesunięcie montażu do pozycji parkowania.",
         "confirmHomeTitle": "Przejdź do pozycji home",
         "confirmHomeMessage": "Przesunąć montaż do pozycji home? Opuści on bieżący cel.",

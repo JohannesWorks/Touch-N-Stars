@@ -269,7 +269,7 @@ watch(
   top: 82px;
   left: 0;
   right: 0;
-  bottom: var(--above-statusbar);
+  bottom: calc(var(--above-statusbar) + var(--status-panel-height));
   z-index: 10;
 }
 
