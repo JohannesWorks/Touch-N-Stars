@@ -10,12 +10,17 @@
           :progress="progress"
           :timeLeft="timeLeft"
           :triggers="flipTriggers"
+          :span="span"
+          :nowMs="nowMs"
+          :firstMs="tonight.firstMs"
+          @verdict="verdict = $event"
         />
         <OverviewReady
           v-else-if="!ranThrough"
           :hasSequence="hasSequence"
           :targets="targetNames"
           :timeLeft="timeLeft"
+          :span="span"
           :nowMs="nowMs"
           :connectLeads="connectLeads"
         />
@@ -27,7 +32,13 @@
           <p class="text-sm text-content-muted">{{ $t('components.overview.finishedHint') }}</p>
         </section>
 
-        <OverviewPicture v-if="!isWide" :nowMs="nowMs" />
+        <!-- On a phone the picture leads, unless somebody has to act or the evening's steps are due -->
+        <OverviewPicture
+          v-if="!isWide"
+          :nowMs="nowMs"
+          :class="{ 'order-first': pictureLeads }"
+          :large="pictureLeads"
+        />
         <OverviewTiles v-if="running" :triggers="flipTriggers" />
         <OverviewHfr v-if="running || hfrPoints.length >= 2" :points="hfrPoints" />
 
@@ -59,7 +70,7 @@
       <button
         v-if="running"
         type="button"
-        class="tns-btn-danger"
+        class="tns-btn-secondary"
         data-testid="main-action"
         @click="sequenceStore.stopSequence()"
       >
@@ -114,6 +125,8 @@ import { useConnectAction } from '@/composables/useConnectAction';
 import { useEquipmentConnection } from '@/composables/useEquipmentConnection';
 import { usePolling } from '@/composables/usePolling';
 import { useSequenceStart } from '@/composables/useSequenceStart';
+import { nightSpan } from '@/utils/nightLine';
+import { siteFromProfile } from '@/utils/planLimits';
 import { historyEntryKey, isHistoryEntryDeleted } from '@/utils/imageHistoryUtils';
 import { hfrOfNight, isInNight, nightKey } from '@/utils/simpleMode';
 import { formatDuration } from '@/utils/sequenceSimple';
@@ -139,6 +152,14 @@ const isWide = useMediaQuery('(min-width: 768px)');
 // A local clock, not a backend poll: "2 minutes ago" and the night move on
 const nowMs = ref(Date.now());
 usePolling(() => (nowMs.value = Date.now()), 30000, { immediate: false });
+
+// Quantized to the clock above: the sun is looked up every half minute, not with every poll
+const span = computed(() => nightSpan(nowMs.value, siteFromProfile(store.profileInfo)));
+
+const verdict = ref('waiting');
+const pictureLeads = computed(
+  () => running.value && !['warn', 'danger'].includes(verdict.value) && tonight.value.count > 0
+);
 
 // --- The sequence. Without the plugin's editor (older plugins) there is no tree: then the page
 // tells what the devices know and leaves the rest out.
@@ -185,6 +206,9 @@ const tonight = computed(() => {
   );
   return {
     count: lights.length,
+    firstMs: lights.length
+      ? Math.min(...lights.map(({ Date: at }) => new Date(at).getTime()))
+      : null,
     seconds: lights.reduce((sum, entry) => sum + (Number(entry.ExposureTime) || 0), 0),
   };
 });

@@ -11,7 +11,7 @@
     >
       <span class="tns-stat-label">{{ tile.label }}</span>
       <span class="text-lg font-bold text-content tabular-nums">{{ tile.value }}</span>
-      <span class="text-xs leading-tight text-content-muted">{{ tile.note }}</span>
+      <span v-if="tile.note" class="text-xs leading-tight text-content-muted">{{ tile.note }}</span>
     </button>
   </div>
 </template>
@@ -68,6 +68,22 @@ const tiles = computed(() => {
         ? t('components.overview.flipMissing')
         : t('components.overview.flipAt', { time: clockIn(hours * 3600) }),
       warn: missing,
+    });
+  } else if (store.mountInfo.Connected) {
+    const { AtPark, TrackingEnabled } = store.mountInfo;
+    const state = store.mountIsSlewing
+      ? 'slewing'
+      : AtPark
+        ? 'parked'
+        : TrackingEnabled
+          ? 'tracking'
+          : 'trackingOff';
+    list.push({
+      key: 'mount',
+      device: 'mount',
+      label: t('nav.mount'),
+      value: t(`components.statusBar.mount.${state}`),
+      warn: state === 'trackingOff',
     });
   }
   if (coolingTarget.value !== null) {

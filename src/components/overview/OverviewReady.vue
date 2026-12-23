@@ -1,40 +1,57 @@
 <template>
+  <!-- The evening: every step with its state, the next move one tap away. The same checks as before
+       the start, so nothing new comes up when "Start" is tapped. -->
   <section class="tns-card flex flex-col gap-2">
-    <!-- While the profile loads nobody knows whether the rig is ready -->
-    <div v-if="store.profileStatus !== 'loading'" class="flex items-center gap-2.5">
-      <span
-        class="tns-dot w-3! h-3! shrink-0"
-        :class="rows.length ? 'bg-status-warn' : 'bg-status-ok'"
-      ></span>
-      <h1 class="min-w-0 flex-1 text-lg font-bold leading-tight text-content">
-        {{ $t(`components.overview.${titleKey}`) }}
-      </h1>
-      <span v-if="darkText" class="shrink-0 text-sm text-content-muted">{{ darkText }}</span>
-    </div>
-
-    <p v-else class="flex items-center gap-2 text-sm text-content-muted" role="status">
+    <p
+      v-if="store.profileStatus === 'loading'"
+      class="flex items-center gap-2 text-sm text-content-muted"
+      role="status"
+    >
+      <!-- While the profile loads nobody knows whether the rig is ready -->
       <Spinner size="sm" />{{ $t('components.deviceProfile.loading') }}
     </p>
-    <ul v-if="store.profileStatus !== 'loading'" class="flex flex-col gap-1">
-      <li
-        v-for="row in rows"
-        :key="row.key"
-        class="flex min-h-touch items-center gap-x-2.5 gap-y-2 text-sm text-content"
-        :class="row.key === 'devices' ? 'flex-wrap' : ''"
-      >
-        <span class="tns-dot shrink-0 bg-status-warn"></span>
-        <span class="min-w-0 flex-1 break-words">{{ row.text }}</span>
-        <SimpleActionButton
-          v-if="row.action"
-          :action="row.action"
-          :class="row.key === 'devices' ? 'w-full' : 'shrink-0'"
-        />
-      </li>
-      <li v-if="!rows.length" class="text-sm text-content-muted">
-        {{ $t('components.overview.allConnected') }}
-      </li>
-    </ul>
+    <template v-else>
+      <div class="flex items-center gap-2.5">
+        <span
+          class="tns-dot w-3! h-3! shrink-0"
+          :class="ready ? 'bg-status-ok' : 'bg-status-warn'"
+        ></span>
+        <h1 class="min-w-0 flex-1 text-lg font-bold leading-tight text-content">
+          {{ $t(`components.overview.${titleKey}`) }}
+        </h1>
+        <span v-if="darkText" class="shrink-0 text-sm text-content-muted">{{ darkText }}</span>
+      </div>
+
+      <ul class="flex flex-col divide-y divide-line">
+        <li v-for="step in steps" :key="step.id" class="flex flex-col gap-1 py-1">
+          <component
+            :is="step.open ? 'button' : 'div'"
+            :type="step.open ? 'button' : undefined"
+            class="flex min-h-touch w-full items-center gap-3 text-left"
+            :data-testid="`overview-step-${step.id}`"
+            :data-state="step.state"
+            @click="step.open?.()"
+          >
+            <Spinner v-if="step.state === 'busy'" size="sm" class="text-accent" />
+            <component
+              :is="STATE_ICON[step.state].icon"
+              v-else
+              class="h-6 w-6 shrink-0"
+              :class="STATE_ICON[step.state].color"
+            />
+            <span class="min-w-0 flex-1 leading-tight">
+              <span class="block font-semibold text-content">{{ step.title }}</span>
+              <span class="block text-sm text-content-muted break-words">{{ step.text }}</span>
+            </span>
+            <ChevronRightIcon v-if="step.open" class="h-5 w-5 shrink-0 text-content-faint" />
+          </component>
+          <SimpleActionButton v-if="step.action" class="pb-1" :action="step.action" />
+        </li>
+      </ul>
+    </template>
   </section>
+
+  <SimpleRigCard v-if="problemDevices.length" problemsOnly />
 
   <section class="tns-card flex flex-col gap-1">
     <h2 class="tns-section-title">{{ $t('components.sequence.title') }}</h2>
@@ -63,19 +80,29 @@
 <script setup>
 import { computed, reactive } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
+import {
+  CheckCircleIcon,
+  ChevronRightIcon,
+  ExclamationTriangleIcon,
+  MinusCircleIcon,
+} from '@heroicons/vue/24/outline';
 import { apiStore } from '@/store/store';
 import { useCameraStore } from '@/store/cameraStore';
+import { useDeviceSheetStore } from '@/store/deviceSheetStore';
 import { useSequenceV2Store } from '@/store/sequenceV2Store';
 import Spinner from '@/components/helpers/Spinner.vue';
 import SimpleActionButton from '@/components/simpleMode/SimpleActionButton.vue';
+import SimpleRigCard from '@/components/simpleMode/SimpleRigCard.vue';
 import { useConnectAction } from '@/composables/useConnectAction';
 import { useEquipmentConnection } from '@/composables/useEquipmentConnection';
+import { useLastAutofocus } from '@/composables/useLastAutofocus';
 import { isBackendRefusal, toastBackendError } from '@/utils/backendErrors';
 import { slotForApiName, slotNameKey } from '@/utils/deviceSlots';
+import { localDecimal } from '@/utils/localeNumber';
 import { sequencePreflight } from '@/utils/rigChecks';
 import { formatClock, formatDuration } from '@/utils/sequenceSimple';
-import { darkFrom, siteFromProfile } from '@/utils/planLimits';
-import { NIGHT_SUN_ALT_DEG } from '@/utils/tonightPicks';
+import { isInNight, nightKey } from '@/utils/simpleMode';
 
 const props = defineProps({
   hasSequence: { type: Boolean, required: true },
@@ -83,27 +110,83 @@ const props = defineProps({
   targets: { type: Array, required: true },
   /** sequenceTimeLeft() */
   timeLeft: { type: Object, default: null },
+  /** nightSpan() */
+  span: { type: Object, default: null },
   nowMs: { type: Number, required: true },
   /** "Connect" is the main action of the page and shown there */
   connectLeads: { type: Boolean, default: false },
 });
 
+const STATE_ICON = {
+  done: { icon: CheckCircleIcon, color: 'text-status-ok' },
+  warn: { icon: ExclamationTriangleIcon, color: 'text-status-warn' },
+  // Nothing to do, or nobody can tell whether it was done
+  open: { icon: MinusCircleIcon, color: 'text-content-faint' },
+};
+
 const { t } = useI18n();
+const router = useRouter();
 const store = apiStore();
 const cameraStore = useCameraStore();
+const deviceSheet = useDeviceSheetStore();
 const sequenceV2Store = useSequenceV2Store();
-const { equipmentToConnect, isDeviceConnected } = useEquipmentConnection();
+const { equipmentToConnect, isDeviceConnected, problemDevices } = useEquipmentConnection();
 const connectAction = useConnectAction();
+const { timestamp: lastAf, failed: lastAfFailed } = useLastAutofocus();
 
-const missing = computed(() =>
-  equipmentToConnect.value.filter(({ apiName }) => !isDeviceConnected(apiName))
-);
+const warnings = computed(() => {
+  const { mountInfo, cameraInfo, guiderInfo, safetyInfo } = store;
+  const tree = store.sequenceEditorAvailable ? sequenceV2Store.data : [];
+  return sequencePreflight({ mountInfo, cameraInfo, guiderInfo, safetyInfo }, tree, null);
+});
+const warningText = (...keys) => {
+  const warning = warnings.value.find(({ key }) => keys.includes(key));
+  return warning ? t(`components.rigChecks.${warning.key}`, warning.params) : '';
+};
+
+const devicesStep = computed(() => {
+  const step = { id: 'devices', title: t('components.overview.steps.devices') };
+  const action = props.connectLeads ? null : connectAction.value;
+  // No device is known then, which does not mean that none is set up
+  if (store.profileStatus === 'error') {
+    return { ...step, state: 'warn', text: t('components.deviceProfile.failed'), action };
+  }
+  const open = () => router.push('/equipment');
+  const total = equipmentToConnect.value.length;
+  if (!total) {
+    return { ...step, state: 'warn', text: t('components.simpleMode.rig.empty'), action };
+  }
+  const missing = equipmentToConnect.value.filter(({ apiName }) => !isDeviceConnected(apiName));
+  if (missing.length) {
+    const names = missing
+      .map(({ apiName }) => t(slotNameKey(slotForApiName(apiName).apiAction)))
+      .join(', ');
+    const text = t('components.overview.devicesMissing', { names });
+    return { ...step, state: 'warn', text, action, open };
+  }
+  return { ...step, state: 'done', text: t('components.overview.allConnected'), open };
+});
+
+const mountStep = computed(() => {
+  if (!store.mountInfo.Connected) return null;
+  const warning = warningText('mountParked', 'mountNotTracking');
+  const parked = store.mountInfo.AtPark;
+  return {
+    id: 'mount',
+    title: t('components.overview.steps.mount'),
+    state: warning ? 'warn' : parked ? 'open' : 'done',
+    text:
+      warning ||
+      t(parked ? 'components.overview.steps.unparksItself' : 'components.statusBar.mount.tracking'),
+    open: () => deviceSheet.open('mount'),
+  };
+});
 
 const busy = reactive({ cool: false });
 // The profile's temperature and ramp, as on the camera page
 const coolAction = computed(() => {
   const temp = Number(cameraStore.targetTemp ?? NaN);
-  if (!Number.isFinite(temp)) return { label: t('nav.camera'), to: '/camera' };
+  if (!Number.isFinite(temp)) return null;
   return {
     label: t('components.simpleMode.steps.cool.start', { temp }),
     busy: busy.cool,
@@ -123,74 +206,112 @@ const coolAction = computed(() => {
     },
   };
 });
-
-const MOUNT_LINK = computed(() => ({ label: t('nav.mount'), to: '/mount' }));
-const ROW_ACTIONS = computed(() => ({
-  mountParked: MOUNT_LINK.value,
-  mountNotTracking: MOUNT_LINK.value,
-  coolerOff: coolAction.value,
-}));
-// Told by the row of the missing devices
-const DEVICE_WARNINGS = {
-  mountNotConnected: 'mount',
-  cameraNotConnected: 'camera',
-  guiderNotConnected: 'guider',
-};
-
-// The same checks as before the start, so nothing new comes up when "Start" is tapped
-const rows = computed(() => {
-  if (store.profileStatus === 'loading') return [];
-  const list = [];
-  // No device is known then, which does not mean that none is set up
-  if (store.profileStatus === 'error') {
-    list.push({
-      key: 'devices',
-      text: t('components.deviceProfile.failed'),
-      action: props.connectLeads ? null : connectAction.value,
-    });
-  } else if (missing.value.length || equipmentToConnect.value.length === 0) {
-    list.push({
-      key: 'devices',
-      text: equipmentToConnect.value.length
-        ? t('components.overview.devicesMissing', {
-            names: missing.value
-              .map(({ apiName }) => t(slotNameKey(slotForApiName(apiName).apiAction)))
-              .join(', '),
-          })
-        : t('components.simpleMode.rig.empty'),
-      action: props.connectLeads ? null : connectAction.value,
-    });
+const cameraStep = computed(() => {
+  const { Connected, CanSetTemperature, CoolerOn, Temperature } = store.cameraInfo;
+  if (!Connected || !CanSetTemperature) return null;
+  const step = {
+    id: 'camera',
+    title: t('components.overview.steps.camera'),
+    open: () => deviceSheet.open('camera'),
+  };
+  if (cameraStore.coolingState === 'cooling') {
+    return {
+      ...step,
+      state: 'busy',
+      text: `${localDecimal(Temperature, 1)} °C · ${t('components.overview.coolingTarget', { temp: cameraStore.targetTemp })}`,
+    };
   }
-  const missingNames = missing.value.map(({ apiName }) => apiName);
-  const { mountInfo, cameraInfo, guiderInfo, safetyInfo } = store;
-  const tree = store.sequenceEditorAvailable ? sequenceV2Store.data : [];
-  for (const { key, params } of sequencePreflight(
-    { mountInfo, cameraInfo, guiderInfo, safetyInfo },
-    tree,
-    null
-  )) {
-    if (missingNames.includes(DEVICE_WARNINGS[key])) continue;
-    list.push({
-      key,
-      text: t(`components.rigChecks.${key}`, params),
-      action: ROW_ACTIONS.value[key] ?? null,
-    });
-  }
-  return list;
+  const warning = warningText('coolerOff', 'cameraNotAtSetpoint');
+  if (warning)
+    return { ...step, state: 'warn', text: warning, action: !CoolerOn && coolAction.value };
+  if (!CoolerOn)
+    return { ...step, state: 'open', text: t('components.overview.steps.coolsItself') };
+  return { ...step, state: 'done', text: `${localDecimal(Temperature, 1)} °C` };
 });
+
+const focusStep = computed(() => {
+  if (!store.focuserInfo.Connected) return null;
+  const step = {
+    id: 'focus',
+    title: t('components.simpleMode.steps.focus.title'),
+    open: () => deviceSheet.open('autofocus'),
+  };
+  if (store.focuserAfInfo?.autofocus_running) {
+    return { ...step, state: 'busy', text: t('components.simpleMode.cockpit.activity.autofocus') };
+  }
+  const night = nightKey(new Date(props.nowMs));
+  if (!lastAf.value || !isInNight(lastAf.value, night)) {
+    return { ...step, state: 'open', text: t('components.overview.steps.focusLater') };
+  }
+  const time = formatClock(new Date(lastAf.value).getTime());
+  return {
+    ...step,
+    state: lastAfFailed.value ? 'warn' : 'done',
+    text: t(`components.simpleMode.steps.focus.${lastAfFailed.value ? 'lastFailed' : 'lastRun'}`, {
+      time,
+    }),
+  };
+});
+
+// The rig does not remember an alignment, so this one is only offered
+const polarStep = computed(() =>
+  store.mountInfo.Connected && store.cameraInfo.Connected
+    ? {
+        id: 'polar',
+        title: t('components.simpleMode.steps.polar.title'),
+        state: 'open',
+        text: t('components.overview.steps.polar'),
+        open: () => {
+          store.mount.currentTab = 'showTppa';
+          router.push('/mount');
+        },
+      }
+    : null
+);
+
+// Warnings without a step of their own. Missing devices are told by the first step.
+const OTHERS = ['unsafe', 'guiderNotConnected'];
+const otherSteps = computed(() =>
+  warnings.value
+    .filter(({ key }) => OTHERS.includes(key))
+    .filter(
+      ({ key }) =>
+        key !== 'guiderNotConnected' ||
+        !equipmentToConnect.value.some(({ apiName }) => apiName === 'guider')
+    )
+    .map(({ key, params }) => ({
+      id: key,
+      title: t(`components.overview.steps.${key === 'unsafe' ? 'safety' : 'guider'}`),
+      state: 'warn',
+      text: t(`components.rigChecks.${key}`, params),
+    }))
+);
+
+const steps = computed(() =>
+  [
+    devicesStep.value,
+    ...otherSteps.value,
+    mountStep.value,
+    cameraStep.value,
+    focusStep.value,
+    polarStep.value,
+  ].filter(Boolean)
+);
+const ready = computed(() => steps.value.every(({ state }) => state !== 'warn'));
 
 // An empty sequence cannot start, however ready the rig is
 const titleKey = computed(() => {
-  if (rows.value.length) return 'notReady';
+  if (!ready.value) return 'notReady';
   return props.hasSequence ? 'ready' : 'rigReady';
 });
 
+const SOON_MS = 3 * 3600000;
 const darkText = computed(() => {
-  const site = siteFromProfile(store.profileInfo);
-  const dark = site && darkFrom(props.nowMs, NIGHT_SUN_ALT_DEG, site);
-  if (!dark) return '';
-  return dark > props.nowMs
-    ? t('components.overview.darkFrom', { time: formatClock(dark) })
-    : t('components.overview.dark');
+  if (!props.span) return '';
+  if (props.span.isDark) return t('components.overview.dark');
+  const leftMs = props.span.duskMs - props.nowMs;
+  return leftMs < SOON_MS
+    ? t('components.overview.darkIn', { time: formatDuration(leftMs / 1000) })
+    : t('components.overview.darkFrom', { time: formatClock(props.span.duskMs) });
 });
 </script>

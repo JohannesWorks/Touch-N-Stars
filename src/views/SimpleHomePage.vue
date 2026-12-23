@@ -533,6 +533,7 @@ import { useSimpleMode } from '@/composables/useSimpleMode';
 import { useLogCollector } from '@/composables/useLogCollector';
 import { useConnectAction } from '@/composables/useConnectAction';
 import { useEquipmentConnection } from '@/composables/useEquipmentConnection';
+import { useLastAutofocus } from '@/composables/useLastAutofocus';
 import { usePolling } from '@/composables/usePolling';
 import { waitForState } from '@/utils/waitForState';
 import Spinner from '@/components/helpers/Spinner.vue';
@@ -658,24 +659,7 @@ const coolTemp = computed(() => {
 });
 
 // --- Last autofocus --------------------------------------------------------------------
-// Read from the backend, so an autofocus run from the focus page or by the sequence counts too.
-const lastAfTimestamp = ref(null);
-async function refreshLastAutofocus() {
-  if (!store.focuserInfo.Connected) return;
-  try {
-    const response = await apiService.focuserLastAf();
-    lastAfTimestamp.value = response?.Success ? (response.Response?.Timestamp ?? null) : null;
-  } catch {
-    lastAfTimestamp.value = null;
-  }
-}
-watch(
-  () => store.focuserAfInfo?.autofocus_running,
-  (running, wasRunning) => {
-    if (wasRunning && !running) refreshLastAutofocus();
-  }
-);
-watch(() => store.focuserInfo.Connected, refreshLastAutofocus);
+const { timestamp: lastAfTimestamp, failed: lastAfFailed } = useLastAutofocus();
 
 // --- Autofocus setup ---------------------------------------------------------------------
 // Offered until the assistant was finished for this profile on this device. Only with Hocus
@@ -693,10 +677,6 @@ const afSetupNeeded = computed(
     !settingsStore.simpleMode?.afSetupProfiles?.includes(store.profileInfo?.Id)
 );
 
-// The last-af report carries no outcome: a failed run is written too (seen with Hocus Focus).
-// The plugin's autofocus info knows how the last run ended. A run the user cancelled counts as
-// an error there, but it writes no report: the last report and its focus still hold.
-const lastAfFailed = computed(() => store.focuserAfInfo?.afError === true && !store.afCancelled);
 const lastAfSucceededTonight = computed(
   () => isInNight(lastAfTimestamp.value, night.value) && !lastAfFailed.value
 );
@@ -1705,7 +1685,6 @@ watch(
 onMounted(() => {
   sequenceV2Store.startPolling();
   refreshGuiderOptions();
-  refreshLastAutofocus();
 });
 
 onUnmounted(() => sequenceV2Store.stopPolling());

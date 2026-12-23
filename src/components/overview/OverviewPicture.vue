@@ -12,8 +12,8 @@
         v-if="shown"
         :src="shown.url"
         :alt="$t('components.simpleMode.live.lastPicture')"
-        class="max-h-56 w-full object-cover md:max-h-[60vh]"
-        :class="{ 'leave-room': showsPrevious }"
+        class="w-full object-cover md:max-h-[60vh]"
+        :class="[large ? 'max-h-[32vh]' : 'max-h-56', { 'leave-room': showsPrevious }]"
       />
       <Spinner v-else-if="loading" class="text-accent" />
       <span v-else-if="!failed" class="flex items-center gap-2 p-4 text-sm text-content-muted">
@@ -69,7 +69,11 @@ import { useShownPicture } from '@/composables/useShownPicture';
 import { historyEntryKey, isHistoryEntryDeleted } from '@/utils/imageHistoryUtils';
 import { latestPicture } from '@/utils/simpleMode';
 
-const props = defineProps({ nowMs: { type: Number, required: true } });
+const props = defineProps({
+  nowMs: { type: Number, required: true },
+  /** Leads the page on a phone */
+  large: { type: Boolean, default: false },
+});
 
 const { t } = useI18n();
 const store = apiStore();

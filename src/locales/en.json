@@ -202,7 +202,21 @@
       "tonight": "Tonight",
       "pictures": "{count} picture | {count} pictures",
       "finished": "The sequence is done",
-      "finishedHint": "Flats fit best now: leave the camera and the focus as they are."
+      "finishedHint": "Flats fit best now: leave the camera and the focus as they are.",
+      "darkIn": "dark in {time}",
+      "dusk": "dusk {time}",
+      "dawn": "dawn {time}",
+      "steps": {
+        "devices": "Devices",
+        "mount": "Mount",
+        "camera": "Camera cooling",
+        "safety": "Safety monitor",
+        "guider": "Guiding",
+        "unparksItself": "Parked. The sequence unparks it.",
+        "coolsItself": "The sequence cools the camera.",
+        "focusLater": "As soon as stars are visible",
+        "polar": "Once after every setup"
+      }
     },
     "navMore": {
       "prepare": "Set up",

@@ -176,11 +176,12 @@ test('keeps mobile Atlas controls touch-sized and above the shared status bar', 
   );
   // One toolbar anchors every floating control; sheet and message slot clear it via one
   // variable instead of per-element bottom offsets and viewport-width special cases.
+  assert.match(toolbar, /\.celestia-atlas-toolbar\s*{[\s\S]*bottom: var\(--atlas-bar-bottom\)/);
   assert.match(
-    toolbar,
-    /\.celestia-atlas-toolbar\s*{[\s\S]*bottom: calc\(var\(--above-statusbar\) \+ var\(--status-panel-height\)\)/
+    view,
+    /--atlas-bar-bottom: calc\(var\(--above-statusbar\) \+ var\(--status-panel-height\)\)/
   );
-  assert.match(view, /--atlas-toolbar-clearance: calc\(\s*var\(--above-statusbar\)/);
+  assert.match(view, /--atlas-toolbar-clearance: calc\(\s*var\(--atlas-bar-bottom\)/);
   assert.match(sheet, /bottom: var\(--atlas-toolbar-clearance\)/);
   assert.match(view, /\.celestia-atlas-toast\s*{[\s\S]*bottom: var\(--atlas-toolbar-clearance\)/);
   assert.doesNotMatch(view, /@media \(max-width: 390px\)/);
