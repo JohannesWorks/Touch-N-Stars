@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Autofocus: The window shows how far the run is, the last and the best HFR, and says at the end whether the focus was found. Closing it while it measures only minimizes it; to stop there is now a button of its own.
 - Status bar (PINS): The current action, such as an exposure with its progress, now stands at the left of the bar. A tap shows everything that is running.
 - Sequence: A sequence without a single exposure is no longer shown as ready, and the app asks before it starts.
 - Mount and SkyAtlas: The slew button is now called "Go to target" and says whether it also centers and rotates. The arrow beside it explains the three ways, and while it runs the button shows the step.

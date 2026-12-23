@@ -6,6 +6,8 @@
     @restore="toggleMinimize"
     :closeOnBackdropClick="false"
     :isMinimized="isMinimized"
+    :bodyMaxHeight="isAutoFocusDialog ? 'max-h-[70vh] short:max-h-full' : undefined"
+    :disableClose="isMinimized && autofocusRunning"
     :title="currentDialog?.Title || 'Dialog'"
   >
     <template #header>
@@ -24,7 +26,7 @@
       </div>
     </template>
     <template #body>
-      <div v-show="!isMinimized" class="space-y-4">
+      <div v-show="!isMinimized" class="space-y-4" :class="{ 'w-full': isAutoFocusDialog }">
         <!-- This window covers the stop button above the status bar. On top, so it is in view
              without scrolling. -->
         <SlewStopBar
@@ -53,7 +55,11 @@
         <ManualRotatorDialog v-else-if="isManualRotatorDialog" :dialog="currentDialog" />
 
         <!-- AutoFocus Dialog -->
-        <AutoFocusDialog v-else-if="isAutoFocusDialog" />
+        <AutoFocusDialog
+          v-else-if="isAutoFocusDialog"
+          @close="handleClose"
+          @phase="autofocusPhase = $event"
+        />
 
         <!-- Meridian Flip Dialog -->
         <MeridianFlipSignalRDialog
@@ -86,7 +92,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useDialogStore } from '@/store/dialogStore';
 import { apiStore } from '@/store/store';
 import Modal from '@/components/helpers/Modal.vue';
@@ -193,6 +199,11 @@ const isAutoFocusDialog = computed(() => {
   return AUTOFOCUS_DIALOG_TYPES.includes(currentDialog.value?.ContentType);
 });
 
+const autofocusPhase = ref('running');
+const autofocusRunning = computed(
+  () => isAutoFocusDialog.value && autofocusPhase.value === 'running'
+);
+
 // Meridian Flip Dialog Detection
 const isMeridianFlipDialog = computed(() => {
   return currentDialog.value?.ContentType === 'NINA.WPF.Base.ViewModel.MeridianFlipVM';
@@ -261,7 +272,9 @@ async function handleClose() {
 
   // Handle AutoFocus Dialog - centralized cleanup
   if (isAutoFocusDialog.value) {
-    await dialogStore.closeAutoFocusDialog();
+    // Closing the window must not end a measurement by accident, the window has a button for that
+    if (autofocusRunning.value) toggleMinimize();
+    else await dialogStore.closeAutoFocusDialog({ stop: false });
     return;
   }
 

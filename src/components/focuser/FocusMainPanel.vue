@@ -63,11 +63,8 @@
     <div v-show="store.showAfGraph" class="mt-3 sm:mt-6">
       <!--AfStatus-->
       <div v-if="store.focuserAfInfo.autofocus_running || !delayShowGraph">
-        <div>
-          <AfShowGraph />
-        </div>
-        <div class="tns-card flex flex-col items-center mt-2 min-h-28">
-          <AfStatus />
+        <div class="tns-card p-3!">
+          <AutofocusRun />
         </div>
       </div>
       <div v-else-if="!store.focuserAfInfo.afError">
@@ -100,8 +97,7 @@ import { useImagetStore } from '@/store/imageStore';
 import AfFnishGraph from '@/components/focuser/AfFnishGraph.vue';
 import { apiStore } from '@/store/store';
 import { autofocusStartRefusal, toastBackendError } from '@/utils/backendErrors';
-import AfStatus from '@/components/focuser/AfStatus.vue';
-import AfShowGraph from '@/components/focuser/AfShowGraph.vue';
+import AutofocusRun from '@/components/focuser/AutofocusRun.vue';
 import ButtonsFastChangePositon from '@/components/focuser/ButtonsFastChangePositon.vue';
 import MoveFocuser from '@/components/focuser/MoveFocuser.vue';
 import ImageModal from '@/components/helpers/imageModal.vue';

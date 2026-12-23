@@ -5,6 +5,7 @@ export const useAutofocusStore = defineStore('autofocus', {
     isRunning: false,
     points: [],
     lastStartTime: null,
+    lastFinishTime: null,
     isFinished: false,
   }),
 
@@ -14,6 +15,7 @@ export const useAutofocusStore = defineStore('autofocus', {
       this.isRunning = false;
       this.points = [];
       this.lastStartTime = null;
+      this.lastFinishTime = null;
       this.isFinished = false;
 
       if (!events || events.length === 0) {
@@ -45,6 +47,7 @@ export const useAutofocusStore = defineStore('autofocus', {
       for (let i = latestStartingIndex - 1; i >= 0; i--) {
         if (events[i].Event === 'AUTOFOCUS-FINISHED') {
           this.isFinished = true;
+          this.lastFinishTime = events[i].Time;
           this.isRunning = false;
           //console.log('[Autofocus] Found AUTOFOCUS-FINISHED at', events[i].Time);
           break;
@@ -70,6 +73,7 @@ export const useAutofocusStore = defineStore('autofocus', {
       this.isRunning = false;
       this.points = [];
       this.lastStartTime = null;
+      this.lastFinishTime = null;
       this.isFinished = false;
     },
   },

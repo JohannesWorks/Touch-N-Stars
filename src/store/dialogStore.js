@@ -379,7 +379,7 @@ export const useDialogStore = defineStore('dialogStore', {
     /**
      * Close AutoFocus Dialog with cleanup
      */
-    async closeAutoFocusDialog() {
+    async closeAutoFocusDialog({ stop = true } = {}) {
       try {
         const contentTypes = [
           'NINA.Joko.Plugins.HocusFocus.AutoFocus.HocusFocusVM',
@@ -394,13 +394,8 @@ export const useDialogStore = defineStore('dialogStore', {
 
         console.log('[dialogStore] Closing AutoFocus dialog...');
 
-        // 1. Send stop command
-        try {
-          await apiService.focuserAfAction('stopp');
-          console.log('[dialogStore] AutoFocus stopped successfully');
-        } catch (error) {
-          console.error('[dialogStore] Error stopping AutoFocus:', error);
-        }
+        // 1. Send stop command, unless the run is over
+        if (stop) await apiService.focuserAfAction('stopp');
 
         // 2. Close dialog via button click
         const store = apiStore();

@@ -8,6 +8,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Chart from 'chart.js/auto';
+import { positionMarker } from '@/utils/chartPositionMarker';
 
 // The HocusFocus AutoFocus chart, drawn the way its own AF panel draws it: points with HFR error bars,
 // outliers the fit rejected as red crosses, points outside the symmetric focus window as hollow rings,
@@ -15,6 +16,8 @@ import Chart from 'chart.js/auto';
 const props = defineProps({
   // Response of GET /hocusfocus/autofocus/last-run
   run: { type: Object, required: true },
+  // Where the focuser stands during the run, drawn as a line
+  position: { type: Number, default: null },
 });
 
 const { t } = useI18n();
@@ -175,12 +178,13 @@ function xRange() {
   const run = props.run;
   const values = (run.Points || []).map((p) => p.Position);
   if (isFiniteNumber(run.FinalFocusPoint?.Position)) values.push(run.FinalFocusPoint.Position);
+  if (props.position !== null) values.push(props.position);
   const finite = values.filter(isFiniteNumber);
   if (!finite.length) return {};
   const min = Math.min(...finite);
   const max = Math.max(...finite);
   const pad = (max - min || Math.abs(max) || 1) * 0.1;
-  return { min: min - pad, max: max + pad };
+  return { min: Math.floor(min - pad), max: Math.ceil(max + pad) };
 }
 
 // Vertical HFR ± σ whiskers on the measured points, horizontal ±σ(focus) on the final point.
@@ -259,6 +263,7 @@ function yTitle() {
 function render() {
   if (!canvas.value) return;
   if (chart) {
+    chart.$position = props.position;
     chart.data.datasets = datasets();
     const x = xRange();
     const y = yRange();
@@ -273,7 +278,7 @@ function render() {
   chart = new Chart(canvas.value, {
     type: 'scatter',
     data: { datasets: datasets() },
-    plugins: [errorBars],
+    plugins: [errorBars, positionMarker],
     options: {
       responsive: true,
       maintainAspectRatio: false,
@@ -301,7 +306,7 @@ function render() {
 }
 
 onMounted(render);
-watch(() => props.run, render, { deep: true });
+watch(() => [props.run, props.position], render, { deep: true });
 onBeforeUnmount(() => {
   chart?.destroy();
   chart = null;
