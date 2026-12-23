@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col w-full gap-1">
     <div class="flex items-baseline justify-between">
-      <p class="text-xs sm:text-sm min-w-24 sm:min-w-32 font-medium text-content-faint">
+      <p class="text-xs sm:text-sm min-w-0 font-medium text-content-faint">
         {{ $t('components.mount.control.slewRate') }}
       </p>
       <p v-if="currentLabel" class="text-xs sm:text-sm text-accent font-medium">

@@ -1,5 +1,5 @@
 <template>
-  <div class="relative" :class="{ compact: compact }">
+  <div class="relative" :class="{ compact: compact || stacked, stacked }">
     <!-- Own positioning context for the parked overlay, so it covers the direction pad
          only and leaves the slew rate control below it usable. -->
     <div class="relative">
@@ -187,6 +187,8 @@ import { apiStore } from '@/store/store';
 
 const props = defineProps({
   compact: Boolean,
+  // The small pad with the slew rate below instead of beside it, for a narrow column
+  stacked: Boolean,
   // Directions to point out to the user, e.g. ['east', 'south'] for a guided move.
   highlight: { type: Array, default: () => [] },
   // The page has its own Unpark button in view
@@ -434,6 +436,9 @@ onBeforeUnmount(() => {
   grid-template-columns: 156px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
+}
+.compact.stacked {
+  grid-template-columns: minmax(0, 1fr);
 }
 .compact .move-axis-grid {
   width: 156px;

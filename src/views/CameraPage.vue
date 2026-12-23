@@ -22,12 +22,14 @@
         :class="isLandscape ? 'flex-row' : 'flex-col'"
         :style="stageWindowStyle"
       >
+        <!-- Sideways there is no height for the direction pad below the picture -->
+        <CaptureDevicePanel v-if="isLandscape && openDevice === 'mount'" device="mount" aside />
+
         <div class="flex min-h-0 min-w-0 flex-1 flex-col">
           <!-- Image pane: takes whatever space the panels below leave free -->
-          <div class="relative flex-1 min-w-0 min-h-0">
+          <div ref="imagePane" class="relative flex-1 min-w-0 min-h-0">
             <ZoomableImage
               :imageData="stretchedImageUrl"
-              :showControls="true"
               :showDownload="false"
               :showCrosshairButton="false"
               :showFullscreen="false"
@@ -35,7 +37,10 @@
               :showSolve="true"
               :loading="imageStore.isImageFetching || stretchRendering"
               height="100%"
-              controlsClass="top-2 right-2 portrait:left-20 landscape:left-40 *:min-w-touch *:min-h-touch"
+              :controlsClass="[
+                'top-2 right-2 left-21 *:min-w-touch *:min-h-touch',
+                noRoomForTools ? 'hidden!' : '',
+              ]"
               altText="Captured Astrophoto"
               placeholderText="No image captured yet"
               @download="handleDownload"
@@ -69,6 +74,12 @@
               </template>
             </ZoomableImage>
 
+            <DeviceButtons
+              v-model:active="active"
+              :devices="shownDevices"
+              class="absolute left-1.5 top-2 z-30"
+            />
+
             <!-- PINS: Capture Stats Overlay -->
             <div
               v-if="
@@ -95,10 +106,7 @@
                 </svg>
                 <span class="text-accent text-xs">updating…</span>
               </div>
-              <div
-                :class="isLandscape ? 'grid grid-cols-2 pt-14' : 'grid grid-cols-2 pt-14 pl-18'"
-                class="gap-x-2 gap-y-0.5"
-              >
+              <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 pt-14 pl-19">
                 <div v-if="store.lastImageStats.Stars !== undefined" class="flex gap-1 min-w-0">
                   <span class="font-bold whitespace-nowrap"
                     >{{ $t('components.helpers.histogram.stars') }}:</span
@@ -189,7 +197,7 @@
           <!-- Histogram: docked below the image so it never covers the picture
              being stretched. -->
           <div
-            v-if="showHistogram && imageStore.imageData && !(activeSetting && isShort)"
+            v-if="showHistogram && imageStore.imageData && !(panelBelow && isShort)"
             class="relative shrink-0 overflow-y-auto scrollbar-thin border-line"
             :class="histogramClasses"
           >
@@ -227,10 +235,15 @@
             />
           </div>
 
-          <CaptureSettingPanel v-if="activeSetting" :capture="capture" :setting="activeSetting" />
+          <CaptureDevicePanel v-if="panelBelow && openDevice" :device="openDevice" />
+          <CaptureSettingPanel
+            v-else-if="active && !openDevice"
+            :capture="capture"
+            :setting="active"
+          />
         </div>
 
-        <CaptureControls v-model:active="activeSetting" :capture="capture" />
+        <CaptureControls v-model:active="active" :capture="capture" />
       </div>
 
       <!-- Slew Modal -->
@@ -269,147 +282,13 @@
         </div>
       </div>
     </div>
-
-    <!-- Quick Access Buttons; on the smallest phones they would lie on the histogram -->
-    <QuickAccessButtons
-      v-show="!(showHistogram && !isLandscape && windowHeight < 640)"
-      :showMount="showMount"
-      :showFocuser="showFocuser"
-      :showFilter="showFilter"
-      :showRotator="showRotator"
-      @open-modal="openModal"
-    />
-
-    <ModalTransparent :show="showMount" @close="showMount = false" modal-id="camera-mount">
-      <template #header>
-        <div class="flex items-center justify-between w-full">
-          <h2 class="text-1xl font-semibold">{{ $t('components.mount.title') }}</h2>
-          <div class="flex items-center gap-2 text-content-muted">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              class="w-4 h-4"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
-              />
-            </svg>
-            <span class="text-xs">{{ $t('common.drag') }}</span>
-          </div>
-        </div>
-      </template>
-      <template #body>
-        <moveAxis />
-      </template>
-    </ModalTransparent>
-
-    <ModalTransparent :show="showFocuser" @close="showFocuser = false" modal-id="camera-focuser">
-      <template #header>
-        <div class="flex items-center justify-between w-full">
-          <h2 class="text-1xl font-semibold">{{ $t('components.focuser.title') }}</h2>
-          <div class="flex items-center gap-2 text-content-muted">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              class="w-4 h-4"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
-              />
-            </svg>
-            <span class="text-xs">{{ $t('common.drag') }}</span>
-          </div>
-        </div>
-      </template>
-      <template #body>
-        <div>
-          <div
-            class="bg-surface-2 border border-line rounded-control px-4 py-2 text-center text-sm text-content-muted mb-2"
-          >
-            {{ $t('components.focuser.title') }}:
-            <span class="font-semibold text-content">{{ store.focuserInfo.Position }}</span>
-          </div>
-          <ButtonsFastChangePositon class="pt-2" />
-        </div>
-      </template>
-    </ModalTransparent>
-
-    <ModalTransparent :show="showFilter" @close="showFilter = false" modal-id="camera-filter">
-      <template #header>
-        <div class="flex items-center justify-between w-full">
-          <h2 class="text-1xl font-semibold">{{ $t('components.filterwheel.filter') }}</h2>
-          <div class="flex items-center gap-2 text-content-muted">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              class="w-4 h-4"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
-              />
-            </svg>
-            <span class="text-xs">{{ $t('common.drag') }}</span>
-          </div>
-        </div>
-      </template>
-      <template #body>
-        <div>
-          <changeFilter />
-        </div>
-      </template>
-    </ModalTransparent>
-
-    <ModalTransparent :show="showRotator" @close="showRotator = false" modal-id="camera-rotator">
-      <template #header>
-        <div class="flex items-center justify-between w-full">
-          <h2 class="text-1xl font-semibold">{{ $t('components.rotator.title') }}</h2>
-          <div class="flex items-center gap-2 text-content-muted">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              class="w-4 h-4"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
-              />
-            </svg>
-            <span class="text-xs">{{ $t('common.drag') }}</span>
-          </div>
-        </div>
-      </template>
-      <template #body>
-        <div>
-          <controlRotator />
-        </div>
-      </template>
-    </ModalTransparent>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue';
 import { useModalEscape } from '@/composables/useModalEscape';
-import { useWindowSize } from '@vueuse/core';
+import { useElementSize, useWindowSize } from '@vueuse/core';
 import { useOrientation } from '@/composables/useOrientation';
 import { useStageWindow } from '@/composables/useStageWindow';
 import { apiStore } from '@/store/store';
@@ -422,13 +301,11 @@ import CenterHere from '@/components/camera/CenterHere.vue';
 import ImageToolsMenu from '@/components/camera/ImageToolsMenu.vue';
 import CaptureControls from '@/components/camera/CaptureControls.vue';
 import CaptureSettingPanel from '@/components/camera/CaptureSettingPanel.vue';
+import CaptureDevicePanel from '@/components/camera/CaptureDevicePanel.vue';
+import DeviceButtons from '@/components/camera/DeviceButtons.vue';
+import FocusIcon from '@/components/icons/FocusIcon.vue';
+import MountIcon from '@/components/icons/MountIcon.vue';
 import { useCaptureSettings } from '@/composables/useCaptureSettings';
-import QuickAccessButtons from '@/components/camera/QuickAccessButtons.vue';
-import ModalTransparent from '@/components/helpers/ModalTransparent.vue';
-import moveAxis from '@/components/mount/moveAxis.vue';
-import ButtonsFastChangePositon from '@/components/focuser/ButtonsFastChangePositon.vue';
-import changeFilter from '@/components/filterwheel/changeFilter.vue';
-import controlRotator from '@/components/rotator/controlRotator.vue';
 import { downloadImage as downloadImageHelper } from '@/utils/imageDownloader';
 import apiService from '@/services/apiService';
 
@@ -447,10 +324,6 @@ const imageStore = useImagetStore();
 const isSaveEnabled = computed(() => store.profileInfo?.SnapShotControlSettings?.Save !== false);
 
 // State
-const showMount = ref(false);
-const showFocuser = ref(false);
-const showFilter = ref(false);
-const showRotator = ref(false);
 const showHistogram = ref(false);
 // imageStore releases the entry whenever it replaces imageData.
 const { displayUrl: stretchedImageUrl, rendering: stretchRendering } = useRawStretch(
@@ -503,58 +376,41 @@ const histogramClasses = computed(() =>
   isLandscape.value ? 'max-h-[45%] border-t' : 'max-h-[60%] border-t'
 );
 
-// What the next picture is taken with, and which of the values is open below the image
+// What the next picture is taken with
 const capture = useCaptureSettings();
-const activeSetting = ref('');
-// Where ruler and histogram do not both fit, the ruler takes its place while it is open
-const { height: windowHeight } = useWindowSize();
+// What can be moved by hand while watching the picture
+const devices = computed(() => [
+  ...(store.mountInfo.Connected
+    ? [{ id: 'mount', icon: MountIcon, labelKey: 'components.mount.title' }]
+    : []),
+  ...(store.focuserInfo.Connected
+    ? [{ id: 'focuser', icon: FocusIcon, labelKey: 'components.focuser.focus' }]
+    : []),
+]);
+// The one open panel: a value of the capture bar or a device, '' for none
+const active = ref('');
+const openDevice = computed(() => devices.value.find(({ id }) => id === active.value)?.id ?? '');
+watch(devices, () => {
+  if (['mount', 'focuser'].includes(active.value) && !openDevice.value) active.value = '';
+});
+const panelBelow = computed(
+  () => active.value && !(isLandscape.value && openDevice.value === 'mount')
+);
+// Where panel and histogram do not both fit, the panel takes its place while it is open
+const { width: windowWidth, height: windowHeight } = useWindowSize();
 const isShort = computed(() => windowHeight.value < 760);
-
-// Modal Management - togglet das Modal oder schließt andere
-const openModal = (modalType) => {
-  switch (modalType) {
-    case 'mount':
-      if (showMount.value) {
-        showMount.value = false;
-      } else {
-        showFocuser.value = false;
-        showFilter.value = false;
-        showRotator.value = false;
-        showMount.value = true;
-      }
-      break;
-    case 'focuser':
-      if (showFocuser.value) {
-        showFocuser.value = false;
-      } else {
-        showMount.value = false;
-        showFilter.value = false;
-        showRotator.value = false;
-        showFocuser.value = true;
-      }
-      break;
-    case 'filter':
-      if (showFilter.value) {
-        showFilter.value = false;
-      } else {
-        showMount.value = false;
-        showFocuser.value = false;
-        showRotator.value = false;
-        showFilter.value = true;
-      }
-      break;
-    case 'rotator':
-      if (showRotator.value) {
-        showRotator.value = false;
-      } else {
-        showMount.value = false;
-        showFocuser.value = false;
-        showFilter.value = false;
-        showRotator.value = true;
-      }
-      break;
-  }
-};
+// Two buttons need 136px; on a lower picture only that of the open panel stays, to close it
+const imagePane = ref(null);
+const { height: imagePaneHeight } = useElementSize(imagePane);
+const shownDevices = computed(() =>
+  imagePaneHeight.value < 136
+    ? devices.value.filter(({ id }) => id === openDevice.value)
+    : devices.value
+);
+// On the smallest phones held sideways the direction pad leaves the picture too narrow for them
+const noRoomForTools = computed(
+  () => isLandscape.value && openDevice.value === 'mount' && windowWidth.value < 700
+);
 
 // Image overlay actions
 const toggleCaptureStats = () => {
@@ -621,15 +477,3 @@ onMounted(async () => {
   await cameraStore.readSettings();
 });
 </script>
-
-<style scoped>
-/* Drag Modal Headers */
-:deep(.modal-header) {
-  cursor: move;
-  cursor: grab;
-}
-
-:deep(.modal-header:active) {
-  cursor: grabbing;
-}
-</style>

@@ -34,7 +34,7 @@
           />
           <span class="min-w-0 flex-1">
             <span class="block text-sm font-medium" :class="tool.disabled && 'text-content-muted'">
-              {{ $t(`components.camera.tools.${tool.id}`) }}
+              {{ $t(tool.labelKey ?? `components.camera.tools.${tool.id}`) }}
             </span>
             <span v-if="tool.hint" class="block text-xs text-content-muted">{{ tool.hint }}</span>
           </span>
@@ -53,6 +53,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import {
   ArrowDownTrayIcon,
+  ArrowPathIcon,
   ArrowPathRoundedSquareIcon,
   ArrowsPointingInIcon,
   ChartBarIcon,
@@ -62,6 +63,7 @@ import {
 } from '@heroicons/vue/24/outline';
 import Modal from '@/components/helpers/Modal.vue';
 import { apiStore } from '@/store/store';
+import { useDeviceSheetStore } from '@/store/deviceSheetStore';
 import { useSettingsStore } from '@/store/settingsStore';
 
 const props = defineProps({
@@ -98,6 +100,9 @@ const tools = computed(() => {
     { id: 'rotate', icon: ArrowPathRoundedSquareIcon, value: `${rotation.value}°`, stay: true },
     { id: 'download', icon: ArrowDownTrayIcon }
   );
+  if (store.rotatorInfo.Connected) {
+    list.push({ id: 'rotator', icon: ArrowPathIcon, labelKey: 'components.rotator.title' });
+  }
   return list;
 });
 
@@ -107,6 +112,7 @@ const actions = {
   stats: () => emit('toggle-stats'),
   rotate: () => settingsStore.setImageRotation((rotation.value + 90) % 360),
   download: () => emit('download'),
+  rotator: () => useDeviceSheetStore().open('rotator'),
 };
 
 function run(tool) {

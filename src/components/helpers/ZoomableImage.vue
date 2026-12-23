@@ -206,7 +206,7 @@ const props = defineProps({
   },
   // Positioning of the control cluster, relative to this component's box.
   controlsClass: {
-    type: String,
+    type: [String, Array],
     default: 'top-2 right-2',
   },
   altText: {

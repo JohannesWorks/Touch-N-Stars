@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Camera: The camera sheet shows the cooling first, states it once and in full, and the buttons for cooling and warming are larger.
 - Camera: Gain, offset, binning and readout mode can now be changed in the camera sheet.
 - Camera: The camera page now works like a camera app. A tap on exposure time, gain, binning or filter opens a ruler or the choices below the picture, and nothing covers the picture any more. The shutter becomes a stop button during a series.
+- Camera: Mount and focus have named buttons and open beside or below the picture instead of in a window over it. The focus buttons say how far they move, and the rotator is in the tools menu.
 - Camera: Only histogram, loupe and plate solve stay on the picture. The other tools are in a menu with names.
 - SkyAtlas: The altitude of the target stays in view while its card scrolls.
 - Status bar: A parked mount is only shown as an alarm while targets are being imaged.
@@ -46,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Focuser: After a small step the arrow buttons no longer stay locked for five seconds.
 - Camera: Changing exposure time, gain or plate solve during a series now takes effect with the next picture. Before, the series kept the values it was started with.
 - Camera: Changing the binning no longer changes only one axis with INDI cameras.
 - Rig: The list now also shows guide camera, safety monitor and weather station, which were only counted before.
