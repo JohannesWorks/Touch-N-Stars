@@ -25,9 +25,17 @@
         :data-testid="`capture-${id}`"
         @click="active = active === id ? '' : id"
       >
-        <span class="max-w-full truncate text-[0.6875rem] leading-tight text-content-muted">{{
-          label
-        }}</span>
+        <Spinner
+          v-if="id === 'filter' && capture.filterMoving"
+          size="sm"
+          class="text-accent"
+          data-testid="capture-filter-moving"
+        />
+        <span
+          v-else
+          class="max-w-full truncate text-[0.6875rem] leading-tight text-content-muted"
+          >{{ label }}</span
+        >
         <span class="max-w-full truncate text-sm font-semibold leading-tight tabular-nums">
           {{ value }}
         </span>
@@ -39,20 +47,45 @@
       :class="
         isLandscape
           ? 'flex h-full max-h-96 flex-1 flex-col justify-evenly gap-1'
-          : 'grid grid-cols-3 items-center justify-items-center pt-1'
+          : 'grid grid-cols-[1fr_auto_1fr] items-center justify-items-center pt-1'
       "
     >
-      <button
-        type="button"
-        class="h-12 w-12 shrink-0 rounded-control border border-line-strong bg-surface-2 flex items-center justify-center text-content"
-        :class="isLandscape ? 'order-3' : ''"
-        :aria-label="$t('components.camera.settings')"
-        :title="$t('components.camera.settings')"
-        data-testid="capture-settings"
-        @click="openSettings = true"
+      <div
+        :class="
+          isLandscape ? 'contents' : 'flex items-center gap-1 justify-self-stretch justify-evenly'
+        "
       >
-        <Cog6ToothIcon class="h-5 w-5" />
-      </button>
+        <button
+          type="button"
+          class="h-12 w-14 shrink-0 rounded-control border border-line-strong bg-surface-2 flex items-center justify-center text-content"
+          :class="isLandscape ? 'order-3' : ''"
+          :aria-label="$t('components.camera.settings')"
+          :title="$t('components.camera.settings')"
+          data-testid="capture-settings"
+          @click="openSettings = true"
+        >
+          <Cog6ToothIcon class="h-5 w-5" />
+        </button>
+
+        <!-- Kept as files, or only shown -->
+        <button
+          type="button"
+          class="flex h-12 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-control border"
+          :class="[toggleClass(capture.saveImages), isLandscape ? 'order-3' : '']"
+          :aria-label="$t('components.camera.set_save_snapshot')"
+          :title="$t('components.camera.set_save_snapshot')"
+          :aria-pressed="capture.saveImages"
+          data-testid="capture-save"
+          @click="capture.setSaveImages(!capture.saveImages)"
+        >
+          <FolderArrowDownIcon class="h-5 w-5 shrink-0" />
+          <span
+            class="max-w-full truncate text-[0.6875rem] font-medium leading-tight tracking-tight"
+          >
+            {{ $t('components.settings.save') }}
+          </span>
+        </button>
+      </div>
 
       <!-- Shutter: takes the picture, stops what runs -->
       <button
@@ -97,22 +130,25 @@
           <circle cx="36" cy="36" r="26" fill="none" stroke="#D1D5DB" stroke-width="3" />
           <circle cx="36" cy="36" r="21" fill="#DC2626" stroke="none" />
         </svg>
+        <!-- The next tap starts a series -->
+        <ArrowPathIcon
+          v-if="showsSeries && !canStop && !cameraStore.isLoadingImage"
+          class="absolute h-6 w-6 text-white"
+          data-testid="capture-shutter-series"
+        />
       </button>
 
       <!-- One picture after the other until stopped -->
       <button
         type="button"
-        class="flex h-12 min-w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-control border bg-surface-2 px-0.5"
-        :class="[
-          showsSeries ? 'border-status-ok text-status-ok' : 'border-line-strong text-content',
-          isLandscape ? 'order-1' : '',
-        ]"
+        class="flex h-12 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-control border"
+        :class="[toggleClass(showsSeries), isLandscape ? 'order-1' : '']"
         :aria-pressed="showsSeries"
         data-testid="capture-series"
         @click="setSeries(!showsSeries)"
       >
         <ArrowPathIcon class="h-5 w-5 shrink-0" />
-        <span class="max-w-20 truncate text-[0.6875rem] font-medium leading-tight">
+        <span class="max-w-full truncate text-[0.6875rem] font-medium leading-tight tracking-tight">
           {{ $t('components.camera.capture.series') }}
         </span>
       </button>
@@ -141,7 +177,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { ArrowPathIcon, Cog6ToothIcon } from '@heroicons/vue/24/outline';
+import { ArrowPathIcon, Cog6ToothIcon, FolderArrowDownIcon } from '@heroicons/vue/24/outline';
 import apiService from '@/services/apiService';
 import { useCameraStore } from '@/store/cameraStore';
 import { useSettingsStore } from '@/store/settingsStore';
@@ -194,13 +230,19 @@ const values = computed(() => {
   return list;
 });
 
+const toggleClass = (on) =>
+  on ? 'border-accent bg-accent-action text-white' : 'border-line-strong bg-surface-2 text-content';
+
 // --- Shutter ---
 const showsSeries = computed(() => cameraStore.isLooping || cameraStore.seriesMode);
 const canStop = computed(() => store.cameraInfo.IsExposing || cameraStore.isLooping);
 const shutterDisabled = computed(
   () =>
     sequenceStore.sequenceRunning ||
-    (!canStop.value && (cameraStore.loading || !(settingsStore.camera.exposureTime > 0)))
+    (!canStop.value &&
+      (props.capture.filterMoving ||
+        cameraStore.loading ||
+        !(settingsStore.camera.exposureTime > 0)))
 );
 const shutterLabel = computed(() => {
   if (canStop.value) return t('components.camera.capture.stop');

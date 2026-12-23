@@ -828,6 +828,7 @@ export const useCameraStore = defineStore('cameraStore', () => {
   // to the previous instance's camera.
   function resetCaptureState() {
     isLooping.value = false;
+    seriesMode.value = false;
     // Releases capturePhoto()'s wait loops; every new capture resets it.
     isAbort.value = true;
     stopCountdown();

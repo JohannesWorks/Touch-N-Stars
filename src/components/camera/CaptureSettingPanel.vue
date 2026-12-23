@@ -34,6 +34,12 @@
             <CheckIcon class="h-6 w-6" />
           </button>
         </template>
+        <p
+          v-else-if="ruler.fixed"
+          class="px-4 text-xl font-semibold leading-none tabular-nums text-accent"
+        >
+          {{ ruler.text }}
+        </p>
         <button
           v-else
           type="button"
@@ -70,7 +76,7 @@
               : 'bg-surface-2 text-content disabled:text-content-faint'
           "
           :aria-pressed="choice.active"
-          :disabled="capture.locked"
+          :disabled="capture.locked || (setting === 'filter' && capture.filterMoving)"
           @click="choice.active || choice.pick()"
         >
           {{ choice.name }}
@@ -124,8 +130,9 @@ const ruler = computed(() => {
       text: String(capture.gain),
       set: capture.setGain,
       stops,
+      fixed: capture.gainIsList,
       // Only a list of fixed gains has a number at every stop
-      spacing: stops.every(({ level }) => level === 2) ? 56 : 10,
+      spacing: capture.gainIsList ? 56 : 10,
       labelKey: 'components.camera.gain',
       min: stops[0]?.value ?? 0,
       max: stops.at(-1)?.value ?? 0,

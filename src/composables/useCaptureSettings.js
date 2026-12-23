@@ -12,6 +12,8 @@ import { reportBackendRefusal } from '@/utils/backendErrors';
 import { exposureStops, gainStops } from '@/utils/captureStops';
 
 const SAVE_DELAY_MS = 500;
+// Long enough for a filter changed by hand
+const FILTER_TIMEOUT_MS = 60_000;
 
 // Runs `write` once the value has settled, and at the latest when the page is left.
 function useDelayedSave(write) {
@@ -94,18 +96,48 @@ export function useCaptureSettings() {
   const filterName = computed(
     () => filters.value.find(({ Id }) => Id === store.filterNr)?.Name ?? '–'
   );
-  async function setFilter(id) {
-    store.filterNr = id;
-    const response = await apiService.changeFilter(id);
-    if (reportBackendRefusal(response, 'components.backendErrors.filterChange')) {
-      store.filterNr = store.filterInfo.SelectedFilter?.Id ?? null;
-    }
+  // The backend answers before the wheel has arrived; only the reported filter tells.
+  const wantedFilter = ref(null);
+  const filterMoving = computed(
+    () => store.filterInfo.Connected && (wantedFilter.value !== null || store.filterInfo.IsMoving)
+  );
+  let filterTimer = null;
+  function endFilterChange() {
+    clearTimeout(filterTimer);
+    wantedFilter.value = null;
+    store.filterNr = store.filterInfo.SelectedFilter?.Id ?? null;
   }
+  onScopeDispose(() => clearTimeout(filterTimer));
+  async function setFilter(id) {
+    if (filterMoving.value) return;
+    store.filterNr = id;
+    wantedFilter.value = id;
+    // A wheel that never reports the filter must not block the camera for good
+    filterTimer = setTimeout(endFilterChange, FILTER_TIMEOUT_MS);
+    const response = await apiService.changeFilter(id);
+    if (reportBackendRefusal(response, 'components.backendErrors.filterChange')) endFilterChange();
+    else await store.refreshDeviceInfo('filter');
+  }
+  watch(
+    () => [store.filterInfo.SelectedFilter?.Id, store.filterInfo.IsMoving],
+    ([id, moving], [, wasMoving]) => {
+      if (wantedFilter.value === null || moving) return;
+      if (id === wantedFilter.value || wasMoving) endFilterChange();
+    }
+  );
   // A sequence or another page may move the wheel too
   watch(
     () => store.filterInfo.SelectedFilter?.Id,
-    (id) => (store.filterNr = id ?? null),
+    (id) => {
+      if (wantedFilter.value === null) store.filterNr = id ?? null;
+    },
     { immediate: true }
+  );
+
+  // --- Whether the pictures are kept as files or only shown ---
+  const { value: saveImages, save: setSaveImages } = useProfileSetting(
+    'SnapShotControlSettings-Save',
+    { fallback: false }
   );
 
   return reactive({
@@ -122,13 +154,18 @@ export function useCaptureSettings() {
         extra,
       })
     ),
+    // The ISO steps of a DSLR: nothing in between can be set
+    gainIsList: computed(() => store.cameraInfo.Gains?.length > 0),
     binnings,
     binning: camera.binningValue,
     setBinning: (name) => camera.saveBinning({ value: name }),
     filters,
     filterId: computed(() => store.filterNr),
     filterName,
+    filterMoving,
     setFilter,
+    saveImages,
+    setSaveImages,
     locked,
     // Read again before each picture of a series
     readForCapture: () => ({
