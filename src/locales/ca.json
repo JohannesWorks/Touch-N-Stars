@@ -209,7 +209,6 @@
       "steps": {
         "devices": "Dispositius",
         "mount": "Muntura",
-        "camera": "Refrigeració de la càmera",
         "safety": "Monitor de seguretat",
         "guider": "Guiatge",
         "unparksItself": "Aparcada. La seqüència la desaparca.",

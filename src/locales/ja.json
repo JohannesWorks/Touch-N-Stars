@@ -209,7 +209,6 @@
       "steps": {
         "devices": "機器",
         "mount": "マウント",
-        "camera": "カメラ冷却",
         "safety": "セーフティ・モニター",
         "guider": "ガイド",
         "unparksItself": "パーク中です。シーケンスが解除します。",

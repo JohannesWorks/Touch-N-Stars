@@ -209,7 +209,6 @@
       "steps": {
         "devices": "Apparaten",
         "mount": "Montering",
-        "camera": "Camerakoeling",
         "safety": "Veiligheidsmonitor",
         "guider": "Guiding",
         "unparksItself": "Geparkeerd. De sequentie haalt de montering uit de parkeerstand.",

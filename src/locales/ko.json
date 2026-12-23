@@ -209,7 +209,6 @@
       "steps": {
         "devices": "장치",
         "mount": "마운트",
-        "camera": "카메라 냉각",
         "safety": "안전 모니터",
         "guider": "가이딩",
         "unparksItself": "파킹됨. 시퀀스가 파킹을 해제합니다.",

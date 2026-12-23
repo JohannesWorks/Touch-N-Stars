@@ -209,7 +209,6 @@
       "steps": {
         "devices": "Zařízení",
         "mount": "Montáž",
-        "camera": "Chlazení kamery",
         "safety": "Bezpečnostní monitor",
         "guider": "Navádění",
         "unparksItself": "Zaparkovaná. Sekvence ji odparkuje.",

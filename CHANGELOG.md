@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mount: The "Slew" tab is gone. Targets are chosen in the SkyAtlas, which now also has the bright stars and Alt/Az coordinates.
 - SkyAtlas: More room for the sky on a phone held sideways, the chosen target is no longer covered by its card, and the target card says whether the target fits the picture.
 - Camera: The camera sheet shows the cooling first, states it once and in full, and the buttons for cooling and warming are larger.
+- Camera: Gain, offset, binning and readout mode can now be changed in the camera sheet.
 - SkyAtlas: The altitude of the target stays in view while its card scrolls.
 - Status bar: A parked mount is only shown as an alarm while targets are being imaged.
 - Screen: It now stays on by itself during polar alignment and focusing, and for a while after moving the mount by hand.
@@ -43,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Camera: Changing the binning no longer changes only one axis with INDI cameras.
 - Rig: The list now also shows guide camera, safety monitor and weather station, which were only counted before.
 - SkyAtlas: Many targets were shown with the wrong constellation.
 - Equipment: "To the equipment page" now leads there even when the page is hidden in the navigation, instead of going round in circles.

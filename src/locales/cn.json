@@ -209,7 +209,6 @@
       "steps": {
         "devices": "设备",
         "mount": "赤道仪",
-        "camera": "相机制冷",
         "safety": "安全监控器",
         "guider": "导星",
         "unparksItself": "已停靠。序列会解除停靠。",

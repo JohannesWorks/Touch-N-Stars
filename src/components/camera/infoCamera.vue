@@ -26,12 +26,15 @@
       :Value="isNaN(store.cameraInfo.CoolerPower) ? 0 : Math.round(store.cameraInfo.CoolerPower)"
     />
     <div v-if="$slots.default" class="col-span-full"><slot /></div>
+    <!-- Where they can be changed (slot), they are not shown a second time -->
     <StatusString
+      v-if="!$slots.default || !store.cameraInfo.CanSetGain"
       :isEnabled="store.cameraInfo.Gain !== ''"
       :Name="$t('components.camera.gain')"
       :Value="store.cameraInfo.Gain"
     />
     <StatusString
+      v-if="!$slots.default || !store.cameraInfo.CanSetOffset"
       :isEnabled="store.cameraInfo.CanSetOffset"
       :Name="$t('components.camera.offset')"
       :Value="store.cameraInfo.Offset"

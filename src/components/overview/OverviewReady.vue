@@ -234,13 +234,16 @@ const coolAction = computed(() => {
   };
 });
 const cameraStep = computed(() => {
-  const { Connected, CanSetTemperature, CoolerOn, Temperature } = store.cameraInfo;
-  if (!Connected || !CanSetTemperature) return null;
+  const { Connected, Name, CanSetTemperature, CoolerOn, Temperature } = store.cameraInfo;
+  if (!Connected) return null;
   const step = {
     id: 'camera',
-    title: t('components.overview.steps.camera'),
+    title: t('components.connectEquipment.camera.name'),
     open: () => deviceSheet.open('camera'),
   };
+  // Nothing to cool, but its sheet also has the gain and the readout mode
+  if (!CanSetTemperature)
+    return { ...step, state: 'done', text: Name || t('components.overview.allConnected') };
   if (cameraStore.coolingState === 'cooling') {
     return {
       ...step,

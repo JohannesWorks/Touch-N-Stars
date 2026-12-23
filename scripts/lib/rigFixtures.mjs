@@ -143,6 +143,7 @@ const infoOf = {
   camera: (rig) => ({
     ...(rig.cold ? CAMERA_COLD : CAMERA_WARM),
     IsExposing: rig.running,
+    ...rig.camera,
   }),
   guidecamera: () => ({ Connected: true, Name: 'ZWO ASI120MM Mini', BinningModes: [] }),
   mount: (rig) => (rig.parked ? MOUNT_PARKED : MOUNT_TRACKING),

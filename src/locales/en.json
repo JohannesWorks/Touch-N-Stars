@@ -209,7 +209,6 @@
       "steps": {
         "devices": "Devices",
         "mount": "Mount",
-        "camera": "Camera cooling",
         "safety": "Safety monitor",
         "guider": "Guiding",
         "unparksItself": "Parked. The sequence unparks it.",
@@ -5422,6 +5421,11 @@
       }
     },
     "camera": {
+      "defaults": {
+        "title": "Capture",
+        "hint": "Gain and offset also apply to exposures in the sequence, except those with values of their own. Binning is set in the sequence for each exposure.",
+        "locked": "Binning and readout mode can be changed once the exposure is done."
+      },
       "connect": "Please connect camera",
       "settings": "Settings",
       "capture_running": "Capture running",

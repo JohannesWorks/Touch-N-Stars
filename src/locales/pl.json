@@ -209,7 +209,6 @@
       "steps": {
         "devices": "Urządzenia",
         "mount": "Montaż",
-        "camera": "Chłodzenie kamery",
         "safety": "Monitor bezpieczeństwa",
         "guider": "Guiding",
         "unparksItself": "Zaparkowany. Sekwencja go odparkuje.",

@@ -209,7 +209,6 @@
       "steps": {
         "devices": "Dispositivi",
         "mount": "Montatura",
-        "camera": "Raffreddamento camera",
         "safety": "Monitor di sicurezza",
         "guider": "Guida",
         "unparksItself": "Parcheggiata. La sequenza rimuove il parcheggio.",

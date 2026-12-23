@@ -23,6 +23,8 @@ import { onMounted } from 'vue';
 import { apiStore } from '@/store/store';
 import { useCameraStore } from '@/store/cameraStore';
 import apiService from '@/services/apiService';
+import { reportBackendRefusal } from '@/utils/backendErrors';
+import { setCameraBinning } from '@/utils/cameraBinning';
 
 const store = apiStore();
 const cameraStore = useCameraStore();
@@ -46,8 +48,12 @@ const initializeBinningMode = () => {
 async function setBinnig() {
   console.log('Set binning to: ', cameraStore.binningMode);
   try {
-    const cameraResponse = await apiService.setBinningMode(cameraStore.binningMode);
+    const cameraResponse = await setCameraBinning(cameraStore.binningMode);
     console.log('[setBinning Camera] ', cameraResponse);
+    if (reportBackendRefusal(cameraResponse, 'components.backendErrors.binning')) {
+      initializeBinningMode();
+      return;
+    }
     const [binX, binY] = cameraStore.binningMode.split('x').map(Number);
     const profileX = await apiService.profileChangeValue('CameraSettings-BinningX', binX);
     console.log('[setBinning Profile BinningX] ', profileX);

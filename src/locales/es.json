@@ -209,7 +209,6 @@
       "steps": {
         "devices": "Dispositivos",
         "mount": "Montura",
-        "camera": "Refrigeración de la cámara",
         "safety": "Monitor de seguridad",
         "guider": "Guiado",
         "unparksItself": "Aparcada. La secuencia la desaparca.",

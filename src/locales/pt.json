@@ -209,7 +209,6 @@
       "steps": {
         "devices": "Dispositivos",
         "mount": "Montagem",
-        "camera": "Resfriamento da câmera",
         "safety": "Monitor de segurança",
         "guider": "Guiagem",
         "unparksItself": "Estacionada. A sequência desestaciona-a.",
