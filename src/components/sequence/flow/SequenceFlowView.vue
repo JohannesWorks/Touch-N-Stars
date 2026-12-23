@@ -124,11 +124,11 @@
       @close="clearSelection"
     />
 
-    <FlowTypePicker
+    <TypePicker
       :show="!!picker && onSequenceTab"
       :mode="picker?.mode ?? 'item'"
       :ownerName="picker?.ownerName ?? ''"
-      :sheet="!wide"
+      :place="picker ? insertPlace(store.data, picker.targetId, picker.insertAfter) : undefined"
       @close="picker = null"
       @pick="add"
     />
@@ -152,6 +152,7 @@ import {
   runningStep,
 } from '@/utils/sequenceFlow';
 import { DSO_CONTAINER_TYPE } from '@/utils/sequenceTargets';
+import { insertPlace } from '@/utils/sequenceTypes';
 import Modal from '@/components/helpers/Modal.vue';
 import FlowArrow from './FlowArrow.vue';
 import FlowBlock from './FlowBlock.vue';
@@ -160,7 +161,7 @@ import FlowInsertSlot from './FlowInsertSlot.vue';
 import FlowKindBadge from './FlowKindBadge.vue';
 import FlowSheetBar from './FlowSheetBar.vue';
 import FlowTriggerChip from './FlowTriggerChip.vue';
-import FlowTypePicker from './FlowTypePicker.vue';
+import TypePicker from '../TypePicker.vue';
 import { FLOW_CONTEXT } from './flowContext';
 
 const store = useSequenceV2Store();

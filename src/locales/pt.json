@@ -1523,14 +1523,7 @@
         "searchPlaceholder": "Pesquisar…",
         "noResults": "Sem resultados",
         "recent": "Usados recentemente",
-        "recommended": "Recomendados",
-        "addItem": "Adicionar item",
-        "addTrigger": "Adicionar gatilho",
-        "addCondition": "Adicionar condição",
-        "add": "Adicionar",
-        "item": "Item",
-        "trigger": "Gatilho",
-        "condition": "Condição"
+        "recommended": "Recomendados"
       },
       "details": {},
       "hfr": "HFR",

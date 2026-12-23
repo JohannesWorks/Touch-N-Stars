@@ -1567,14 +1567,7 @@
         "searchPlaceholder": "Cerca…",
         "noResults": "Sense resultats",
         "recent": "Usats recentment",
-        "recommended": "Recomanats",
-        "addItem": "Afegeix element",
-        "addTrigger": "Afegeix activador",
-        "addCondition": "Afegeix condició",
-        "add": "Afegeix",
-        "item": "Element",
-        "trigger": "Activador",
-        "condition": "Condició"
+        "recommended": "Recomanats"
       },
       "details": {},
       "hfr": "HFR",

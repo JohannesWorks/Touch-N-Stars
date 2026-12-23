@@ -1468,14 +1468,7 @@
         "searchPlaceholder": "Пошук…",
         "noResults": "Немає результатів",
         "recent": "Нещодавно використані",
-        "recommended": "Рекомендовані",
-        "addItem": "Додати елемент",
-        "addTrigger": "Додати тригер",
-        "addCondition": "Додати умову",
-        "add": "Додати",
-        "item": "Елемент",
-        "trigger": "Тригер",
-        "condition": "Умова"
+        "recommended": "Рекомендовані"
       },
       "details": {},
       "hfr": "HFR",

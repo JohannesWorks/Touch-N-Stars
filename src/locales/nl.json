@@ -1523,14 +1523,7 @@
         "searchPlaceholder": "Zoeken…",
         "noResults": "Geen resultaten",
         "recent": "Recent gebruikt",
-        "recommended": "Aanbevolen",
-        "addItem": "Item toevoegen",
-        "addTrigger": "Trigger toevoegen",
-        "addCondition": "Voorwaarde toevoegen",
-        "add": "Toevoegen",
-        "item": "Item",
-        "trigger": "Trigger",
-        "condition": "Voorwaarde"
+        "recommended": "Aanbevolen"
       },
       "details": {},
       "hfr": "HFR",

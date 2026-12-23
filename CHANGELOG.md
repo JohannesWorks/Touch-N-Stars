@@ -40,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mount, sequence and equipment: Home, Set as park, Skip to end and Disconnect All now ask before they start.
 - Mount: The buttons that stop a slew and stop tracking are now labelled.
 - Sequence: The control bar now fits in one row and covers less of the plan. Less common actions are behind "More".
+- Sequence: Adding a step, trigger or condition opens the same large list in the full editor and in the flow. The ones that fit the place are on top, everything else is grouped by task.
+- Sequence: The search for steps also finds other common words such as "mount", "TPPA" or "tracking", and forgives missing accents and small typos.
 - Sequence: While a sequence runs, a button takes you to the running step whenever it is out of view.
 - Sequence: In the simple view, the general settings fold away while the sequence runs, so the targets come first.
 - Sequence: The status of a step is now translated, and on narrow screens it no longer cuts off the name.

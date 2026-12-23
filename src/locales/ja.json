@@ -1532,14 +1532,7 @@
         "searchPlaceholder": "検索…",
         "noResults": "結果なし",
         "recent": "最近使用",
-        "recommended": "おすすめ",
-        "addItem": "アイテムを追加",
-        "addTrigger": "トリガーを追加",
-        "addCondition": "条件を追加",
-        "add": "追加",
-        "item": "アイテム",
-        "trigger": "トリガー",
-        "condition": "条件"
+        "recommended": "おすすめ"
       },
       "details": {},
       "hfr": "HFR",

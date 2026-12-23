@@ -1523,14 +1523,7 @@
         "searchPlaceholder": "搜索…",
         "noResults": "无结果",
         "recent": "最近使用",
-        "recommended": "推荐",
-        "addItem": "添加项目",
-        "addTrigger": "添加触发器",
-        "addCondition": "添加条件",
-        "add": "添加",
-        "item": "项目",
-        "trigger": "触发器",
-        "condition": "条件"
+        "recommended": "推荐"
       },
       "details": {},
       "hfr": "HFR",

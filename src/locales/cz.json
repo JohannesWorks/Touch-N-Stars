@@ -1523,14 +1523,7 @@
         "searchPlaceholder": "Hledat…",
         "noResults": "Žádné výsledky",
         "recent": "Naposledy použité",
-        "recommended": "Doporučené",
-        "addItem": "Přidat položku",
-        "addTrigger": "Přidat spouštěč",
-        "addCondition": "Přidat podmínku",
-        "add": "Přidat",
-        "item": "Položka",
-        "trigger": "Spouštěč",
-        "condition": "Podmínka"
+        "recommended": "Doporučené"
       },
       "details": {},
       "hfr": "HFR",

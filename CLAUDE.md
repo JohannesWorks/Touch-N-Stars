@@ -148,6 +148,10 @@ A hint that a device is missing always offers the way out: `DeviceNotConnected` 
 `deviceSlots.js`), or `ConnectDevice` under a text of its own (`compact` for tight rows). It connects in
 place, shows the problem card, and links to `/equipment`.
 
+Steps, triggers and conditions are added through `sequence/TypePicker.vue` in both editors. Names come from
+N.I.N.A. in its own language, so `src/utils/sequenceSearchWords.js` holds the other words a search has to find
+(by FullTypeName, per language, never shown); groups and the types offered per place are in `sequenceTypes.js`.
+
 Open the sky atlas on a target only through `useSkyAtlas()` (`src/composables/useSkyAtlas.js`), never by
 writing `framingStore` and pushing a route: it resets rotation and mosaic of the target before.
 Nothing but the navigation links to `/framing`, which is going away. A sequence target opened for

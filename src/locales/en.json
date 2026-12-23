@@ -1687,13 +1687,18 @@
         "noResults": "No results",
         "recent": "Recently used",
         "recommended": "Recommended",
-        "addItem": "Add item",
-        "addTrigger": "Add trigger",
-        "addCondition": "Add condition",
-        "add": "Add",
-        "item": "Item",
-        "trigger": "Trigger",
-        "condition": "Condition"
+        "groups": {
+          "camera": "Camera & imaging",
+          "mount": "Target & mount",
+          "focus": "Focus & filters",
+          "guiding": "Guiding",
+          "wait": "Wait",
+          "flats": "Flats",
+          "devices": "Devices",
+          "flow": "Structure & tools",
+          "plugins": "Plugins",
+          "all": "All"
+        }
       },
       "details": {},
       "hfr": "HFR",

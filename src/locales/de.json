@@ -1567,14 +1567,7 @@
         "searchPlaceholder": "Suchen…",
         "noResults": "Keine Ergebnisse",
         "recent": "Zuletzt verwendet",
-        "recommended": "Empfohlen",
-        "addItem": "Item hinzufügen",
-        "addTrigger": "Trigger hinzufügen",
-        "addCondition": "Bedingung hinzufügen",
-        "add": "Hinzufügen",
-        "item": "Item",
-        "trigger": "Trigger",
-        "condition": "Bedingung"
+        "recommended": "Empfohlen"
       },
       "details": {},
       "hfr": "HFR",
