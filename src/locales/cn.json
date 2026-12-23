@@ -6271,10 +6271,15 @@
         "switch": "开关",
         "weather": "天气",
         "safety": "安全",
-        "progress": "进度",
+        "progress": "当前操作",
         "log": "日志",
         "power": "电源",
         "instance": "实例"
+      },
+      "activity": {
+        "label": "当前",
+        "idle": "空闲",
+        "nothing": "当前没有正在进行的操作。"
       },
       "mount": {
         "parked": "已停靠",

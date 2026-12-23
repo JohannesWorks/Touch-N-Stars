@@ -6261,10 +6261,15 @@
         "switch": "Interruptor",
         "weather": "Meteorologia",
         "safety": "Seguretat",
-        "progress": "Progrés",
+        "progress": "Acció actual",
         "log": "Registre",
         "power": "Energia",
         "instance": "Instància"
+      },
+      "activity": {
+        "label": "Ara",
+        "idle": "Inactiu",
+        "nothing": "No hi ha res en curs."
       },
       "camera": {
         "idle": "Inactiva"

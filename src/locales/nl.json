@@ -6271,10 +6271,15 @@
         "switch": "Schakelaar",
         "weather": "Weer",
         "safety": "Veiligheid",
-        "progress": "Voortgang",
+        "progress": "Huidige actie",
         "log": "Logboek",
         "power": "Voeding",
         "instance": "Instantie"
+      },
+      "activity": {
+        "label": "Nu",
+        "idle": "Inactief",
+        "nothing": "Er is nu niets bezig."
       },
       "mount": {
         "parked": "Geparkeerd",

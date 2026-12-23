@@ -6271,10 +6271,15 @@
         "switch": "スイッチ",
         "weather": "天気",
         "safety": "安全",
-        "progress": "進行状況",
+        "progress": "現在の動作",
         "log": "ログ",
         "power": "電源",
         "instance": "インスタンス"
+      },
+      "activity": {
+        "label": "現在",
+        "idle": "待機中",
+        "nothing": "現在実行中の動作はありません。"
       },
       "mount": {
         "parked": "パーク済み",

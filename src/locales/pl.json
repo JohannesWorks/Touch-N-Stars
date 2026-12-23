@@ -6271,10 +6271,15 @@
         "switch": "Przełącznik",
         "weather": "Pogoda",
         "safety": "Bezpieczeństwo",
-        "progress": "Postęp",
+        "progress": "Bieżąca czynność",
         "log": "Dziennik",
         "power": "Zasilanie",
         "instance": "Instancja"
+      },
+      "activity": {
+        "label": "Teraz",
+        "idle": "Bezczynny",
+        "nothing": "Nic teraz nie działa."
       },
       "mount": {
         "parked": "Zaparkowany",

@@ -6267,10 +6267,15 @@
         "switch": "Schalter",
         "weather": "Wetter",
         "safety": "Sicherheit",
-        "progress": "Fortschritt",
+        "progress": "Aktuelle Aktion",
         "log": "Log",
         "power": "Ein/Aus",
         "instance": "Instanz"
+      },
+      "activity": {
+        "label": "Aktuell",
+        "idle": "Bereit",
+        "nothing": "Gerade läuft nichts."
       },
       "mount": {
         "parked": "Geparkt",

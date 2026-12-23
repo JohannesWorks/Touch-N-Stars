@@ -6271,10 +6271,15 @@
         "switch": "Interrupteur",
         "weather": "Météo",
         "safety": "Sécurité",
-        "progress": "Progression",
+        "progress": "Action en cours",
         "log": "Journal",
         "power": "Alimentation",
         "instance": "Instance"
+      },
+      "activity": {
+        "label": "En cours",
+        "idle": "Inactif",
+        "nothing": "Rien en cours pour le moment."
       },
       "mount": {
         "parked": "Parquée",

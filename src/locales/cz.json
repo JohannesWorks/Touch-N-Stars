@@ -6271,10 +6271,15 @@
         "switch": "Spínač",
         "weather": "Počasí",
         "safety": "Bezpečnost",
-        "progress": "Průběh",
+        "progress": "Aktuální akce",
         "log": "Log",
         "power": "Napájení",
         "instance": "Instance"
+      },
+      "activity": {
+        "label": "Nyní",
+        "idle": "Nečinný",
+        "nothing": "Právě nic neběží."
       },
       "mount": {
         "parked": "Zaparkováno",

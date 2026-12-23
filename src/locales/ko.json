@@ -6271,10 +6271,15 @@
         "switch": "스위치",
         "weather": "날씨",
         "safety": "안전",
-        "progress": "진행률",
+        "progress": "현재 작업",
         "log": "로그",
         "power": "전원",
         "instance": "인스턴스"
+      },
+      "activity": {
+        "label": "현재",
+        "idle": "대기 중",
+        "nothing": "현재 실행 중인 작업이 없습니다."
       },
       "mount": {
         "parked": "파킹됨",
