@@ -196,6 +196,7 @@
       "flipMissing": "no está en la secuencia",
       "coolingTarget": "Objetivo {temp} °C",
       "noPicture": "Aquí aparecerá tu primera imagen.",
+      "pictureFailed": "No se pudo cargar la imagen más reciente.",
       "noStars": "sin estrellas en la última imagen",
       "hfrOthers": "gris: otros filtros",
       "tonight": "Esta noche",

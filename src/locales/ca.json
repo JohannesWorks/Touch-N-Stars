@@ -196,6 +196,7 @@
       "flipMissing": "no és a la seqüència",
       "coolingTarget": "Objectiu {temp} °C",
       "noPicture": "Aquí apareixerà la teva primera imatge.",
+      "pictureFailed": "No s'ha pogut carregar la imatge més recent.",
       "noStars": "cap estrella a l'última imatge",
       "hfrOthers": "gris: altres filtres",
       "tonight": "Aquesta nit",

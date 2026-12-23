@@ -196,6 +196,7 @@
       "flipMissing": "niet in de sequentie",
       "coolingTarget": "Doel {temp} °C",
       "noPicture": "Hier verschijnt je eerste opname.",
+      "pictureFailed": "De nieuwste opname kon niet worden geladen.",
       "noStars": "geen sterren in de laatste opname",
       "hfrOthers": "grijs: andere filters",
       "tonight": "Vannacht",

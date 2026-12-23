@@ -1,5 +1,7 @@
 // "Start sequence" with the check of the rig before it, shared by the sequence page and the
-// overview. Render SequencePreflightDialog with preflightWarnings and answerPreflight.
+// overview. Render SequencePreflightDialog with preflightWarnings and answerPreflight, and
+// disable the button while `starting`.
+import { onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import apiService from '@/services/apiService';
 import { useSequenceStore } from '@/store/sequenceStore';
@@ -17,7 +19,23 @@ export function useSequenceStart() {
   const { active: simpleModeActive } = useSimpleMode();
   const { preflightWarnings, answerPreflight, confirmPreflight } = useSequencePreflight();
 
+  // From the tap until the backend has answered: the checks before the start take a while on a slow
+  // connection, and a second tap would send a second start.
+  const starting = ref(false);
+  let left = false;
+  onBeforeUnmount(() => (left = true));
+
   async function startSequence() {
+    if (starting.value) return;
+    starting.value = true;
+    try {
+      await checkAndStart();
+    } finally {
+      starting.value = false;
+    }
+  }
+
+  async function checkAndStart() {
     // sequence/json (sequenceInfo) carries no FullTypeName, so the preflight could not see a
     // Cool Camera / Unpark / Start Guiding item there. The plugin's V2 tree carries the types.
     if (!sequenceV2Store.isFetching()) await sequenceV2Store.fetchStatusUpdate().catch(() => {});
@@ -30,6 +48,8 @@ export function useSequenceStart() {
       toastBackendError(null, 'components.backendErrors.sequenceStart');
       return;
     }
+    // Nothing starts behind the user's back once the page is closed
+    if (left) return;
     console.log('Starting sequence');
     sequenceStore.setSequenceRunning(true);
     try {
@@ -52,5 +72,5 @@ export function useSequenceStart() {
     }
   }
 
-  return { preflightWarnings, answerPreflight, startSequence };
+  return { preflightWarnings, answerPreflight, starting, startSequence };
 }

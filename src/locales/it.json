@@ -196,6 +196,7 @@
       "flipMissing": "non nella sequenza",
       "coolingTarget": "Obiettivo {temp} °C",
       "noPicture": "Qui apparirà la tua prima immagine.",
+      "pictureFailed": "Impossibile caricare l'immagine più recente.",
       "noStars": "nessuna stella nell'ultima immagine",
       "hfrOthers": "grigio: altri filtri",
       "tonight": "Stanotte",

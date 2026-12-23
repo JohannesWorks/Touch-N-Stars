@@ -4,29 +4,42 @@
     <button
       type="button"
       class="relative flex min-h-32 w-full items-center justify-center overflow-hidden rounded-card border border-line bg-surface-1"
-      :disabled="!url"
+      :disabled="!shown"
       data-testid="overview-picture"
-      @click="viewerIndex = picture.index"
+      @click="viewerIndex = shown.index"
     >
       <img
-        v-if="url"
-        :src="url"
+        v-if="shown"
+        :src="shown.url"
         :alt="$t('components.simpleMode.live.lastPicture')"
         class="max-h-56 w-full object-cover md:max-h-[60vh]"
         :class="{ 'leave-room': showsPrevious }"
       />
       <Spinner v-else-if="loading" class="text-accent" />
-      <span v-else class="flex items-center gap-2 p-4 text-sm text-content-muted">
+      <span v-else-if="!failed" class="flex items-center gap-2 p-4 text-sm text-content-muted">
         <CameraIcon class="h-5 w-5 shrink-0" />
         {{ $t('components.overview.noPicture') }}
       </span>
+      <CameraIcon v-else class="h-6 w-6 text-content-faint" />
       <span
-        v-if="url"
+        v-if="shown"
         class="absolute bottom-2 left-2 right-2 w-fit max-w-full truncate rounded-chip bg-surface-1/90 px-2.5 py-1 text-xs text-content"
       >
         {{ caption }}
       </span>
     </button>
+    <div
+      v-if="failed"
+      class="mt-2 flex items-center gap-2.5 text-sm text-content"
+      role="alert"
+      data-testid="overview-picture-failed"
+    >
+      <span class="tns-dot shrink-0 bg-status-warn"></span>
+      <span class="min-w-0 flex-1 break-words">{{ $t('components.overview.pictureFailed') }}</span>
+      <button type="button" class="tns-btn-secondary w-auto! shrink-0" @click="reload">
+        {{ $t('components.mountDriverFinder.retry') }}
+      </button>
+    </div>
     <OverviewThumbnails
       v-if="showsPrevious"
       class="mt-2"
@@ -42,7 +55,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useMediaQuery } from '@vueuse/core';
 import { CameraIcon } from '@heroicons/vue/24/outline';
@@ -52,6 +65,7 @@ import HistoryImageViewer from '@/components/imageHistory/HistoryImageViewer.vue
 import OverviewThumbnails from '@/components/overview/OverviewThumbnails.vue';
 import Spinner from '@/components/helpers/Spinner.vue';
 import { fmt } from '@/composables/useImagingQuality';
+import { useShownPicture } from '@/composables/useShownPicture';
 import { historyEntryKey, isHistoryEntryDeleted } from '@/utils/imageHistoryUtils';
 import { latestPicture } from '@/utils/simpleMode';
 
@@ -66,6 +80,7 @@ const isDeleted = (entry, index) =>
 const picture = computed(() =>
   latestPicture({ preview: null, history: store.imageHistoryInfo, isDeleted })
 );
+const { shown, loading, failed, reload } = useShownPicture(picture);
 
 // Full size: absolute history index, null = closed. Browsing goes from old to new.
 const viewerIndex = ref(null);
@@ -86,35 +101,9 @@ const previous = computed(() =>
 );
 const showsPrevious = computed(() => hasRoom.value && previous.value.length > 0);
 
-// One at a time, the newest request wins; the old picture stays until the new one is there.
-const url = ref(null);
-const loading = ref(false);
-let generation = 0;
-watch(
-  () => picture.value?.index ?? null,
-  async (index) => {
-    const own = ++generation;
-    if (index === null) {
-      url.value = null;
-      loading.value = false;
-      return;
-    }
-    loading.value = true;
-    try {
-      const loaded = await imageStore.getImageByIndex(index);
-      if (own === generation && loaded) url.value = loaded;
-    } catch (error) {
-      console.error('[Overview] loading the last picture failed', error);
-    } finally {
-      if (own === generation) loading.value = false;
-    }
-  },
-  { immediate: true }
-);
-
 const L = 'components.simpleMode.live';
 const caption = computed(() => {
-  const { entry, atMs } = picture.value ?? {};
+  const { entry, atMs } = shown.value ?? {};
   if (!entry) return '';
   const minutes = Math.floor((props.nowMs - atMs) / 60000);
   return [

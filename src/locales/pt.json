@@ -196,6 +196,7 @@
       "flipMissing": "não está na sequência",
       "coolingTarget": "Alvo {temp} °C",
       "noPicture": "A sua primeira imagem aparece aqui.",
+      "pictureFailed": "Não foi possível carregar a imagem mais recente.",
       "noStars": "sem estrelas na última imagem",
       "hfrOthers": "cinzento: outros filtros",
       "tonight": "Esta noite",

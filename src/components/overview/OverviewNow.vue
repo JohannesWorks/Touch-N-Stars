@@ -84,9 +84,12 @@
         type="button"
         class="tns-btn-primary"
         data-testid="main-action"
+        :disabled="starting"
+        :aria-busy="starting"
         @click="startSequence"
       >
-        <PlayIcon class="h-5 w-5 shrink-0" />
+        <Spinner v-if="starting" size="sm" />
+        <PlayIcon v-else class="h-5 w-5 shrink-0" />
         {{ $t('components.sequence.startSequence') }}
       </button>
     </div>
@@ -108,6 +111,7 @@ import OverviewPicture from '@/components/overview/OverviewPicture.vue';
 import OverviewReady from '@/components/overview/OverviewReady.vue';
 import OverviewRunning from '@/components/overview/OverviewRunning.vue';
 import OverviewTiles from '@/components/overview/OverviewTiles.vue';
+import Spinner from '@/components/helpers/Spinner.vue';
 import SimpleActionButton from '@/components/simpleMode/SimpleActionButton.vue';
 import SequencePreflightDialog from '@/components/sequence/SequencePreflightDialog.vue';
 import { useConnectAction } from '@/composables/useConnectAction';
@@ -131,7 +135,7 @@ const store = apiStore();
 const imageStore = useImagetStore();
 const sequenceStore = useSequenceStore();
 const sequenceV2Store = useSequenceV2Store();
-const { preflightWarnings, answerPreflight, startSequence } = useSequenceStart();
+const { preflightWarnings, answerPreflight, starting, startSequence } = useSequenceStart();
 
 // The picture stands beside the cards from here on (Tailwind's md)
 const isWide = useMediaQuery('(min-width: 768px)');

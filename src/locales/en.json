@@ -196,6 +196,7 @@
       "flipMissing": "not in the sequence",
       "coolingTarget": "Target {temp} °C",
       "noPicture": "Your first picture appears here.",
+      "pictureFailed": "The newest picture could not be loaded.",
       "noStars": "no stars in the last picture",
       "hfrOthers": "grey: other filters",
       "tonight": "Tonight",

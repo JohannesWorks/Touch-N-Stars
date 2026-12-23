@@ -1,6 +1,7 @@
 <template>
   <section class="tns-card flex flex-col gap-2">
-    <div class="flex items-center gap-2.5">
+    <!-- While the profile loads nobody knows whether the rig is ready -->
+    <div v-if="store.profileStatus !== 'loading'" class="flex items-center gap-2.5">
       <span
         class="tns-dot w-3! h-3! shrink-0"
         :class="rows.length ? 'bg-status-warn' : 'bg-status-ok'"
@@ -11,14 +12,10 @@
       <span v-if="darkText" class="shrink-0 text-sm text-content-muted">{{ darkText }}</span>
     </div>
 
-    <p
-      v-if="store.profileStatus === 'loading'"
-      class="flex items-center gap-2 text-sm text-content-muted"
-      role="status"
-    >
+    <p v-else class="flex items-center gap-2 text-sm text-content-muted" role="status">
       <Spinner size="sm" />{{ $t('components.deviceProfile.loading') }}
     </p>
-    <ul v-else class="flex flex-col gap-1">
+    <ul v-if="store.profileStatus !== 'loading'" class="flex flex-col gap-1">
       <li
         v-for="row in rows"
         :key="row.key"
@@ -144,7 +141,14 @@ const DEVICE_WARNINGS = {
 const rows = computed(() => {
   if (store.profileStatus === 'loading') return [];
   const list = [];
-  if (missing.value.length || equipmentToConnect.value.length === 0) {
+  // No device is known then, which does not mean that none is set up
+  if (store.profileStatus === 'error') {
+    list.push({
+      key: 'devices',
+      text: t('components.deviceProfile.failed'),
+      action: props.connectLeads ? null : connectAction.value,
+    });
+  } else if (missing.value.length || equipmentToConnect.value.length === 0) {
     list.push({
       key: 'devices',
       text: equipmentToConnect.value.length

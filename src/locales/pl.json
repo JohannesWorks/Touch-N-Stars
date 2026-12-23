@@ -196,6 +196,7 @@
       "flipMissing": "brak w sekwencji",
       "coolingTarget": "Cel {temp} °C",
       "noPicture": "Tutaj pojawi się pierwsze zdjęcie.",
+      "pictureFailed": "Nie udało się wczytać najnowszego zdjęcia.",
       "noStars": "brak gwiazd na ostatnim zdjęciu",
       "hfrOthers": "szare: inne filtry",
       "tonight": "Tej nocy",

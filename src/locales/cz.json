@@ -196,6 +196,7 @@
       "flipMissing": "není v sekvenci",
       "coolingTarget": "Cíl {temp} °C",
       "noPicture": "Zde se objeví první snímek.",
+      "pictureFailed": "Nejnovější snímek se nepodařilo načíst.",
       "noStars": "na posledním snímku nejsou hvězdy",
       "hfrOthers": "šedě: ostatní filtry",
       "tonight": "Dnes v noci",

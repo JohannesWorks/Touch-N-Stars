@@ -196,6 +196,7 @@
       "flipMissing": "시퀀스에 없음",
       "coolingTarget": "목표 {temp} °C",
       "noPicture": "첫 번째 이미지가 여기에 표시됩니다.",
+      "pictureFailed": "최신 이미지를 불러오지 못했습니다.",
       "noStars": "마지막 이미지에 별이 없습니다",
       "hfrOthers": "회색: 다른 필터",
       "tonight": "오늘 밤",

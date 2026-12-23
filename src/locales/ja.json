@@ -196,6 +196,7 @@
       "flipMissing": "シーケンスにありません",
       "coolingTarget": "目標 {temp} °C",
       "noPicture": "最初の画像がここに表示されます。",
+      "pictureFailed": "最新の画像を読み込めませんでした。",
       "noStars": "最新の画像に星がありません",
       "hfrOthers": "灰色: 他のフィルター",
       "tonight": "今夜",

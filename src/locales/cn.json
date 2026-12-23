@@ -196,6 +196,7 @@
       "flipMissing": "序列中没有",
       "coolingTarget": "目标 {temp} °C",
       "noPicture": "您的第一张图像将显示在这里。",
+      "pictureFailed": "无法加载最新图像。",
       "noStars": "最近一张图像中没有星点",
       "hfrOthers": "灰色：其他滤镜",
       "tonight": "今晚",

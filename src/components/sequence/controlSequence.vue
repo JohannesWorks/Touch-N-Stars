@@ -33,8 +33,16 @@
       </button>
     </template>
     <template v-else>
-      <button type="button" class="tns-btn-primary" :class="STRIP_BUTTON" @click="startSequence">
-        <PlayIcon class="h-6 w-6 shrink-0" />
+      <button
+        type="button"
+        class="tns-btn-primary"
+        :class="STRIP_BUTTON"
+        :disabled="starting"
+        :aria-busy="starting"
+        @click="startSequence"
+      >
+        <Spinner v-if="starting" size="sm" class="m-1" />
+        <PlayIcon v-else class="h-6 w-6 shrink-0" />
         <span :class="STRIP_LABEL">{{ seqT('startSequence') }}</span>
       </button>
       <button
@@ -341,6 +349,7 @@ import {
 } from '@heroicons/vue/24/outline';
 import Modal from '@/components/helpers/Modal.vue';
 import FileBrowser from '@/components/helpers/fileBrowser.vue';
+import Spinner from '@/components/helpers/Spinner.vue';
 import SequencePreflightDialog from '@/components/sequence/SequencePreflightDialog.vue';
 
 const { seqT } = usePlanTerms();
@@ -366,7 +375,7 @@ const { t } = useI18n();
 const showResetConfirmation = ref(false);
 const isLoading = computed(() => sequenceStore.sequenceRunning);
 const { isLandscape } = useOrientation();
-const { preflightWarnings, answerPreflight, startSequence } = useSequenceStart();
+const { preflightWarnings, answerPreflight, starting, startSequence } = useSequenceStart();
 
 const showMore = ref(false);
 const moreActions = computed(() => {
