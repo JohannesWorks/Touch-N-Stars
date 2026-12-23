@@ -557,6 +557,18 @@ export const useCameraStore = defineStore('cameraStore', () => {
     }
   }
 
+  // A solution belongs to one picture: once another one is shown (a sequence frame, a picture
+  // without solving), "Center here" would aim from the wrong place. The fingerprint and not the
+  // image URL, which also changes when the same picture is loaded again. Synchronous, so that it
+  // runs before the solution of a new picture is stored.
+  watch(
+    () => useImagetStore().preparedImageFingerprint,
+    () => {
+      plateSolveResult.value = null;
+    },
+    { flush: 'sync' }
+  );
+
   // Start capture + image fetch
   /**
    * @param {(() => { exposureTime: number, gain: number, solve?: boolean }) | null} readSettings

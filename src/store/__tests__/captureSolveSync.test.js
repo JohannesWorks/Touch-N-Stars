@@ -81,6 +81,20 @@ test('a successful solve leaves the mount alone while sync to mount is off', asy
   assert.deepEqual(cameraStore.plateSolveResult, SOLVED);
 });
 
+test('a solution goes with its picture: another one drops it, loading the same one again does not', async (t) => {
+  const { cameraStore } = await captureWithSolve(t, SOLVED, { syncToMount: false });
+  const imageStore = useImagetStore();
+  imageStore.preparedImageFingerprint = 'first';
+  cameraStore.plateSolveResult = SOLVED;
+
+  imageStore.imageData = 'blob:first-again';
+  imageStore.preparedImageFingerprint = 'first';
+  assert.deepEqual(cameraStore.plateSolveResult, SOLVED);
+
+  imageStore.preparedImageFingerprint = 'sequence frame';
+  assert.equal(cameraStore.plateSolveResult, null);
+});
+
 test('a series takes changed settings from the next picture on, but no empty exposure time', async () => {
   freshPinia();
   apiStore().profileInfo = { SnapShotControlSettings: { Save: false } };
