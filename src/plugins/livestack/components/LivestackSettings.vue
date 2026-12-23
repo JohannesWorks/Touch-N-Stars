@@ -7,8 +7,7 @@
       <Cog6ToothIcon class="w-6 h-6" />
     </button>
 
-    <!-- Above the control bar (z-50) -->
-    <Modal :show="showConfiguration" z-index="z-[60]" @close="showConfiguration = false">
+    <Modal :show="showConfiguration" @close="showConfiguration = false">
       <template #header>
         <h2 class="text-xl font-bold">{{ t('plugins.livestack.configuration_title') }}</h2>
       </template>

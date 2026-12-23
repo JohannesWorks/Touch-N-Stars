@@ -1,5 +1,6 @@
 <template>
-  <div class="relative" :class="{ compact: compact || stacked, stacked }">
+  <!-- isolate: the overlays in here stay below dialogs and the "More" menu -->
+  <div class="relative isolate" :class="{ compact: compact || stacked, stacked }">
     <!-- Own positioning context for the parked overlay, so it covers the direction pad
          only and leaves the slew rate control below it usable. -->
     <div class="relative">

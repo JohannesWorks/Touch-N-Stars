@@ -63,6 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settings: "Keep Screen Awake" now works from the start of the app, even before the rig answers.
 - Simple mode: The status bar no longer says "no picture yet" when the newest picture has no stars.
 - Sequence: A second tap on "Start sequence" no longer sends a second start, and leaving the page during the check before it cancels the start.
+- Livestack, VNC: The controls of the page no longer cover the "More" menu.
 - The navigation no longer jumps to the side when the on-screen keyboard opens on a phone held upright.
 - Mount: The app now says so when parking, unparking, homing, setting the park position or stopping the mount fails.
 - Monitor: On a phone held sideways, the settings button no longer covers the delete button of the image.

@@ -1,6 +1,7 @@
 <template>
+  <!-- z-20: above the picture (z-10), below every dialog and the "More" menu -->
   <div
-    class="absolute top-3 left-(--nav-offset) bg-gradient-to-br from-gray-800/80 to-gray-900/90 backdrop-blur-lg px-3 py-2 text-white flex items-center gap-1.5 rounded-lg border border-gray-700/50 z-50 shadow-lg shadow-black/40 transition-all duration-300 portrait:hidden"
+    class="absolute top-3 left-(--nav-offset) bg-gradient-to-br from-gray-800/80 to-gray-900/90 backdrop-blur-lg px-3 py-2 text-white flex items-center gap-1.5 rounded-lg border border-gray-700/50 z-20 shadow-lg shadow-black/40 transition-all duration-300 portrait:hidden"
   >
     <StartStopButton @pressed="toogleState()" />
     <button
@@ -16,7 +17,7 @@
     <StackFrameCounter />
   </div>
   <div
-    class="absolute top-24 left-2 right-28 bg-gradient-to-br from-gray-800/80 to-gray-900/90 backdrop-blur-lg px-3 py-3 text-gray-300 rounded-lg border border-gray-700/50 z-50 shadow-lg shadow-black/40 transition-all duration-300 landscape:hidden"
+    class="absolute top-24 left-2 right-28 bg-gradient-to-br from-gray-800/80 to-gray-900/90 backdrop-blur-lg px-3 py-3 text-gray-300 rounded-lg border border-gray-700/50 z-20 shadow-lg shadow-black/40 transition-all duration-300 landscape:hidden"
   >
     <div class="flex justify-between items-center gap-2 mb-3">
       <div class="flex gap-1.5">
