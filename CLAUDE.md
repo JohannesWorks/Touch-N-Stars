@@ -154,6 +154,15 @@ through (`scripts/lib/atlasFramingChecks.mjs`), also in all languages at the nar
 typed coordinates (RA/Dec or Alt/Az) and the bright stars live in the atlas only. In the UI the atlas is called "SkyAtlas"; "Celestia
 Atlas" is only the renderer behind it, named in the credits.
 
+A device opens over the current page with `deviceSheetStore.open(id)`; the ids are those of the navigation
+entries (`autofocus`, not `focuser`), see `src/utils/deviceSheets.js`.
+
+With `settingsStore.areaNavigation` a phone held upright has its navigation at the bottom (`nav-bottom` on
+the root element). Anything fixed takes its offsets from `--nav-top`, `--nav-bar-top` and
+`--statusbar-height`, never from 82px or 5rem. `src/utils/navAreas.js` decides what the Rig page lists.
+`/` is the way to the start page only when the app loads; within the app the router stays where it is,
+because the SkyAtlas entry links there.
+
 Android back button: every `backButton` listener hears every press, so one below a dialog or the
 screen lock has to check `isOnTop()` / `dismissTopModal()` (`src/composables/useModalEscape.js`).
 Up to Android 15 the press arrives in `MainActivity.onBackPressed()`, which passes it on only while

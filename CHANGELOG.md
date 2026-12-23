@@ -12,9 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Overview: A new start page shows what is missing before the sequence, whether it runs well and, when it can be told, when it ends, with the HFR of the night as a chart. Settings let you start with the equipment page instead.
 - Images: The full-size view now has the loupe with its measured values. A tap on the picture on the overview opens it; on larger screens the three pictures before it are shown below.
 - Mount: While the mount slews, every page shows a stop button above the status bar. During a sequence it stops the sequence too.
+- App: Red light mode for the night. Switch it with the moon in the status bar or in the settings.
+- Devices: Camera, mount, focuser, guider, filter wheel, rotator, flat panel and switches now open as a sheet over the page from the status bar and the overview.
+- Overview: A checklist for the evening covers devices, mount, cooling, focus and polar alignment, and a line shows how far the night has come.
+- Navigation: Optional layout with the four areas Today, Sky, Plan and Rig, off by default. Turn it on in the interface settings.
 
 ### Changed
 
+- Mount: The direction buttons now come first, and there is only one button for park and unpark.
+- Mount: The "Slew" tab is gone. Targets are chosen in the SkyAtlas, which now also has the bright stars and Alt/Az coordinates.
+- SkyAtlas: More room for the sky on a phone held sideways, and the target card says whether the target fits the picture.
+- Status bar: A parked mount is only shown as an alarm while targets are being imaged.
 - Screen: It now stays on by itself during polar alignment and focusing, and for a while after moving the mount by hand.
 - Overview: Three pictures in a row without stars now show a warning instead of "Everything is running well".
 - Monitor: The page is now part of the overview. "History" has the timeline, the chart, the exposure times and the last autofocus, "Pictures" has all images.
@@ -29,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- SkyAtlas: Many targets were shown with the wrong constellation.
+- Navigation: The SkyAtlas entry now opens the atlas from every page instead of going to the start page.
 - Settings: "Keep Screen Awake" now works from the start of the app, even before the rig answers.
 - Simple mode: The status bar no longer says "no picture yet" when the newest picture has no stars.
 - Sequence: A second tap on "Start sequence" no longer sends a second start, and leaving the page during the check before it cancels the start.
