@@ -862,6 +862,8 @@ let disposed = false;
 const VIEW_STATE_KEY = 'tns.celestia-atlas.view';
 const SEARCH_DEBOUNCE_MS = 120;
 
+// The sheet changes the width of the sky, and with it where the frame and the panel buttons belong
+watch(activeSheet, () => drawSecondaryFieldOfView(), { flush: 'post' });
 const containerClasses = computed(() => ({
   'celestia-atlas-panels': Boolean(store.skyAtlasPlan?.panels),
   'celestia-atlas-portrait': !isLandscape.value,
@@ -1110,6 +1112,9 @@ watch(
     searchQuery.value = '';
     searchResults.value = [];
     showCoordinates.value = false;
+    // The zoom depends on the width of the sky, which the closed sheet gives back
+    await nextTick();
+    if (disposed || !store.showSkyAtlas || plan !== store.skyAtlasPlan) return;
     if (!plan.panels) {
       keepingTarget(() => selectPlanTarget(plan, planFovDeg(plan)));
       return;
@@ -1861,10 +1866,13 @@ onBeforeUnmount(() => {
   /* The toolbar as a rail beside the sheet, only on a phone held sideways */
   --atlas-rail-width: 0px;
   --atlas-side-inset: var(--atlas-sheet-inset);
+  /* Right of the sky: with a sheet open the sky ends beside it, so what it is centred on stays in view */
+  --atlas-sky-side-inset: 0px;
   background: #03060d;
 }
 .celestia-atlas-landscape.celestia-atlas-has-sheet {
   --atlas-sheet-inset: calc(var(--atlas-sheet-width) + 0.5rem);
+  --atlas-sky-side-inset: calc(var(--atlas-side-inset) + 0.5rem + env(safe-area-inset-right, 0px));
 }
 @media (min-width: 560px) and (max-height: 480px) {
   .celestia-atlas-landscape {
@@ -1897,16 +1905,16 @@ onBeforeUnmount(() => {
 .celestia-atlas-viewer,
 .celestia-atlas-secondary-fov,
 .celestia-atlas-crosshair {
+  width: calc(100% - var(--atlas-sky-side-inset));
   height: calc(100% - var(--atlas-sky-inset));
 }
 .celestia-atlas-viewer {
-  width: 100%;
   background: #03060d;
 }
 .celestia-atlas-secondary-fov {
   position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
+  top: 0;
+  left: 0;
   pointer-events: none;
 }
 .celestia-atlas-compass {

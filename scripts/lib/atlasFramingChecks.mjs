@@ -728,7 +728,43 @@ export async function checkAtlasFraming({ screenshotDir, ...options }) {
     await page.close();
   }
 
+  // A phone and a tablet held sideways: the sheet lies beside the sky, not over its centre
+  async function checkTargetInView() {
+    title = 'atlas target beside the sheet';
+    const page = await openRigPage(options, {
+      scenario: 'target',
+      changes: { optics: true },
+      route: '/overview',
+      simpleMode: false,
+    });
+    await page.evaluate(`${STORE('store')}.showSkyAtlas = true`);
+    for (const size of ['844x390', '1024x768']) {
+      await page.setViewport(ACTION_VIEWPORTS[size]);
+      await page.waitFor(`!!document.querySelector('#atlas-search')`, 'the search');
+      await page.evaluate(`(() => {
+        const search = document.querySelector('#atlas-search');
+        search.value = 'M31';
+        search.dispatchEvent(new Event('input'));
+      })()`);
+      await page.waitFor(`!!document.querySelector('.celestia-atlas-result')`, 'the result');
+      await page.evaluate(`document.querySelector('.celestia-atlas-result').click()`);
+      await page.waitFor(`!!document.querySelector('.atlas-sheet')`, 'the target card');
+      await page.evaluate(WAIT(500));
+      const free = await page.evaluate(`(() => {
+        const sky = document.querySelector('.celestia-atlas-viewer');
+        const { left, top, width, height } = sky.getBoundingClientRect();
+        return [-40, 0, 40].every((dx) =>
+          sky.contains(document.elementFromPoint(left + width / 2 + dx, top + height / 2)));
+      })()`);
+      expect(free, `${size} nothing covers the middle of the sky`);
+      await page.evaluate(`document.querySelector('.atlas-sheet [aria-label="Close"]').click()`);
+      await page.evaluate(WAIT(300));
+    }
+    await page.close();
+  }
+
   await checkNavigationEntry();
+  await checkTargetInView();
   await checkFrameSize();
   await checkSaving();
   await checkChosenTarget();
