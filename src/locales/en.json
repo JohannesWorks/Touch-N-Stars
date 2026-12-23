@@ -169,6 +169,11 @@
   },
   "components": {
     "overview": {
+      "tabs": {
+        "now": "Now",
+        "history": "History",
+        "images": "Pictures"
+      },
       "ready": "Ready to start",
       "rigReady": "The rig is ready",
       "notReady": "Check before the start",
@@ -192,6 +197,7 @@
       "coolingTarget": "Target {temp} °C",
       "noPicture": "Your first picture appears here.",
       "noStars": "no stars in the last picture",
+      "hfrOthers": "grey: other filters",
       "tonight": "Tonight",
       "pictures": "{count} picture | {count} pictures",
       "finished": "The sequence is done",
@@ -1674,14 +1680,10 @@
       "monitor": {
         "settings": {
           "title": "View settings",
-          "showImage": "Show last image",
-          "showImageStats": "Show last image stats",
           "showImgStatsGraph": "Show HFR-Chart",
           "showTimeline": "Show timeline & statistics",
           "showGuiderAfGraph": "Show autofocus-chart",
-          "imageRotation": "Image Rotation",
-          "display_status_under_image": "Show status below image",
-          "sequenceCurrentState": "Show Sequence state"
+          "imageRotation": "Image Rotation"
         }
       },
       "graphControls": {
@@ -1694,7 +1696,6 @@
         "timeDisplay": "Time Range"
       },
       "running": "RUNNING",
-      "imageHistory": "Image History",
       "imageHistoryDelete": {
         "button": "Delete image",
         "confirmTitle": "Delete image from disk?",
@@ -11089,7 +11090,6 @@
     "rotator": "Rotator",
     "guider": "Guider",
     "sequence": "Seq.",
-    "monitoring": "Monitor",
     "flatWizard": "Flats",
     "framing": "Framing",
     "skyView": "SkyAtlas",

@@ -169,6 +169,11 @@
   },
   "components": {
     "overview": {
+      "tabs": {
+        "now": "Nu",
+        "history": "Verloop",
+        "images": "Opnamen"
+      },
       "ready": "Klaar om te starten",
       "rigReady": "De apparatuur is klaar",
       "notReady": "Controleren voor de start",
@@ -192,6 +197,7 @@
       "coolingTarget": "Doel {temp} °C",
       "noPicture": "Hier verschijnt je eerste opname.",
       "noStars": "geen sterren in de laatste opname",
+      "hfrOthers": "grijs: andere filters",
       "tonight": "Vannacht",
       "pictures": "{count} opname | {count} opnamen",
       "finished": "De sequentie is klaar",
@@ -1509,13 +1515,9 @@
       "monitor": {
         "settings": {
           "title": "Toon instellingen",
-          "showImage": "Toon laatste beeld",
-          "showImageStats": "Toon laatste beeld eigenschappen",
           "showImgStatsGraph": "Toon HFR-grafiek",
           "showTimeline": "Tijdlijn en statistieken tonen",
           "showGuiderAfGraph": "Toon autofocus-grafiek",
-          "display_status_under_image": "Toon status onder beeld",
-          "sequenceCurrentState": "Toon Sequentie status",
           "imageRotation": "Beeldrotatie"
         }
       },
@@ -1529,7 +1531,6 @@
         "timeDisplay": "Tijd reeks"
       },
       "running": "IN WERKING",
-      "imageHistory": "Beeld geschiedenis",
       "imageHistoryDelete": {
         "button": "Afbeelding verwijderen",
         "confirmTitle": "Afbeelding van de schijf verwijderen?",
@@ -10752,7 +10753,6 @@
     "rotator": "Rotat.",
     "guider": "Guider",
     "sequence": "Seq.",
-    "monitoring": "Monitor",
     "flatWizard": "Flats",
     "framing": "Framing",
     "skyView": "SkyAtlas",

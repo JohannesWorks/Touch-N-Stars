@@ -32,7 +32,6 @@ const ROUTES = [
   '/dome',
   '/settings',
   '/flat',
-  '/seq-mon',
   '/switch',
   '/filterwheel',
   '/rotator',
@@ -769,42 +768,49 @@ async function checkImageHistory(page, viewportName, backend) {
     [...backend.unhandled].filter((request) => request.startsWith('DELETE'));
 
   await page.evaluate(`${API_STORE}.imageHistoryInfo = ${JSON.stringify(IMAGE_HISTORY)}`);
+  // The address of the former monitor page still leads here
   await openRoute(page, '/seq-mon');
-  await page.waitFor(`${loadedImages('.image-container img')} === 1`, 'the last image');
+  expect(
+    await page.evaluate(`location.pathname + location.search === '/overview?tab=history'`),
+    '/seq-mon leads to the history tab'
+  );
   const graphControls = `[...document.querySelectorAll('button')].find((button) => button.innerText.trim() === 'Graph Controls')`;
+  await page.waitFor(`!!${graphControls}`, 'the chart');
   await page.evaluate(`${graphControls}.click()`);
   await page.evaluate(WAIT_FOR_QUIET_DOM);
-  failures.push(...(await checkPage(page, viewportName, '/seq-mon stats', 'seq-mon-stats')));
-  // Graph controls, sequence status and exposure totals sit below the first screen.
+  failures.push(...(await checkPage(page, viewportName, '/overview history', 'overview-history')));
+  // Graph controls and exposure totals sit below the first screen.
   await page.evaluate(`${graphControls}.scrollIntoView({ block: 'start' })`);
   await page.evaluate(SETTLE);
-  await page.screenshot(path.join(SCREENSHOT_DIR, viewportName, 'seq-mon-stats-lower.png'));
+  await page.screenshot(path.join(SCREENSHOT_DIR, viewportName, 'overview-history-lower.png'));
 
   await page.evaluate(`document.querySelector('[aria-label="View settings"]').click()`);
   await page.waitFor(`!!${DIALOG}`, 'the view settings to open');
   await page.evaluate(SETTLE);
-  await page.screenshot(path.join(SCREENSHOT_DIR, viewportName, 'seq-mon-settings.png'));
+  await page.screenshot(path.join(SCREENSHOT_DIR, viewportName, 'overview-history-settings.png'));
   const settings = await page.evaluate(READ_LAST_DIALOG);
   expect(settings.onTop && settings.fitsScreen, 'view settings fit on top');
   await page.pressEscape();
   await page.evaluate(SETTLE);
   expect(await page.evaluate(`!${DIALOG}`), 'view settings close on Escape');
 
-  await page.evaluate(`${SUBNAV_BUTTONS}[1].click()`);
+  await page.evaluate(`${SUBNAV_BUTTONS}[2].click()`);
   const tileImages = '.grid .image-container img';
   await page.waitFor(
     `${loadedImages(tileImages)} === ${IMAGE_HISTORY.length}`,
     'the history thumbnails'
   );
   await page.evaluate(WAIT_FOR_QUIET_DOM);
-  // The tab keeps the scroll position of the stats tab; the toolbar sits at the top.
+  // The tab keeps the scroll position of the history tab; the toolbar sits at the top.
   await page.evaluate(`(() => {
     let scroller = document.querySelector('.grid');
     while (scroller && scroller.scrollHeight <= scroller.clientHeight) scroller = scroller.parentElement;
     scroller?.scrollTo(0, 0);
   })()`);
   await page.evaluate(SETTLE);
-  failures.push(...(await checkPage(page, viewportName, '/seq-mon history', 'seq-mon-history')));
+  failures.push(
+    ...(await checkPage(page, viewportName, '/overview pictures', 'overview-pictures'))
+  );
 
   await setPins(page, true);
   await page.waitFor(
@@ -821,7 +827,7 @@ async function checkImageHistory(page, viewportName, backend) {
   );
   await page.evaluate(SETTLE);
   failures.push(
-    ...(await checkPage(page, viewportName, '/seq-mon selection', 'seq-mon-selection'))
+    ...(await checkPage(page, viewportName, '/overview selection', 'overview-selection'))
   );
 
   await page.evaluate(
@@ -829,7 +835,7 @@ async function checkImageHistory(page, viewportName, backend) {
   );
   await page.waitFor(`!!${DIALOG}`, 'the delete confirmation to open');
   await page.evaluate(SETTLE);
-  await page.screenshot(path.join(SCREENSHOT_DIR, viewportName, 'seq-mon-delete.png'));
+  await page.screenshot(path.join(SCREENSHOT_DIR, viewportName, 'overview-pictures-delete.png'));
   const confirmation = await page.evaluate(READ_LAST_DIALOG);
   expect(confirmation.onTop, 'delete confirmation paints on top');
   expect(confirmation.name?.includes('Delete'), 'delete confirmation is named by its header');

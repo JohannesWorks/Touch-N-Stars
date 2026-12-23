@@ -169,6 +169,11 @@
   },
   "components": {
     "overview": {
+      "tabs": {
+        "now": "現在",
+        "history": "履歴",
+        "images": "画像"
+      },
       "ready": "開始できます",
       "rigReady": "機材の準備ができました",
       "notReady": "開始前に確認",
@@ -192,6 +197,7 @@
       "coolingTarget": "目標 {temp} °C",
       "noPicture": "最初の画像がここに表示されます。",
       "noStars": "最新の画像に星がありません",
+      "hfrOthers": "灰色: 他のフィルター",
       "tonight": "今夜",
       "pictures": "{count}枚 | {count}枚",
       "finished": "シーケンスが完了しました",
@@ -1520,14 +1526,10 @@
       "monitor": {
         "settings": {
           "title": "表示設定",
-          "showImage": "最新画像を表示",
-          "showImageStats": "最新画像の統計情報を表示",
           "showImgStatsGraph": "HFRチャートを表示",
           "showTimeline": "タイムラインと統計を表示",
           "showGuiderAfGraph": "オートフォーカス・チャートを表示",
-          "imageRotation": "画像の回転",
-          "display_status_under_image": "画像の下にステータスを表示",
-          "sequenceCurrentState": "シーケンスの状態を表示"
+          "imageRotation": "画像の回転"
         }
       },
       "graphControls": {
@@ -1540,7 +1542,6 @@
         "timeDisplay": "表示期間"
       },
       "running": "実行中",
-      "imageHistory": "画像履歴",
       "imageHistoryDelete": {
         "button": "画像を削除",
         "confirmTitle": "画像をディスクから削除しますか？",
@@ -10752,7 +10753,6 @@
     "rotator": "ローテーター",
     "guider": "ガイダー",
     "sequence": "シーケンス",
-    "monitoring": "モニター",
     "flatWizard": "フラット",
     "framing": "フレーミング",
     "skyView": "SkyAtlas",

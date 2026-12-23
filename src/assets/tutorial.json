@@ -241,17 +241,17 @@
       }
     },
     {
-      "id": "sequence-monitoring-nav",
-      "icon": "sequence-monitor.svg",
+      "id": "overview-nav",
+      "icon": "overview-nav.svg",
       "title": {
-        "en": "Monitoring",
-        "de": "Überwachung",
-        "fr": "Surveillance",
-        "it": "Monitoraggio",
-        "cz": "Monitorování",
-        "cn": "监控",
-        "pt": "Monitoramento",
-        "es": "Vigilancia"
+        "en": "Overview",
+        "de": "Übersicht",
+        "fr": "Aperçu",
+        "it": "Riepilogo",
+        "cz": "Přehled",
+        "cn": "概览",
+        "pt": "Resumo",
+        "es": "Resumen"
       },
       "content": {
         "en": "Check your ongoing sequence",

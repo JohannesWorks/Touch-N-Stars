@@ -132,7 +132,7 @@
 
     <template v-if="detailsOpen" #actions>
       <div class="grid grid-cols-2 gap-2">
-        <router-link to="/seq-mon" class="tns-btn-secondary">
+        <router-link to="/overview?tab=history" class="tns-btn-secondary">
           {{ $t('components.simpleMode.steps.capture.watch') }}
         </router-link>
         <router-link

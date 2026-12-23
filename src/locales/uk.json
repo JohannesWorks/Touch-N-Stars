@@ -169,6 +169,11 @@
   },
   "components": {
     "overview": {
+      "tabs": {
+        "now": "Зараз",
+        "history": "Історія",
+        "images": "Знімки"
+      },
       "ready": "Готово до запуску",
       "rigReady": "Обладнання готове",
       "notReady": "Перевірте перед запуском",
@@ -192,6 +197,7 @@
       "coolingTarget": "Ціль {temp} °C",
       "noPicture": "Тут з'явиться перший знімок.",
       "noStars": "на останньому знімку немає зірок",
+      "hfrOthers": "сірим: інші фільтри",
       "tonight": "Цієї ночі",
       "pictures": "Знімки: {count} | Знімки: {count}",
       "finished": "Послідовність завершено",
@@ -1454,13 +1460,9 @@
       "monitor": {
         "settings": {
           "title": "Налаштування відображення",
-          "showImage": "Показати останнє зображення",
-          "showImageStats": "Показати статистику останнього зображення",
           "showImgStatsGraph": "Показати графік HFR",
           "showTimeline": "Показати хронологію та статистику",
           "showGuiderAfGraph": "Показати графік автофокусу",
-          "display_status_under_image": "Показати статус під зображенням",
-          "sequenceCurrentState": "Показати стан послідовності",
           "imageRotation": "Поворот зображення"
         }
       },
@@ -1474,7 +1476,6 @@
         "timeDisplay": "Часовий діапазон"
       },
       "running": "ВИКОНУЄТЬСЯ",
-      "imageHistory": "Історія зображень",
       "imageHistoryDelete": {
         "button": "Видалити зображення",
         "confirmTitle": "Видалити зображення з диска?",
@@ -10662,7 +10663,6 @@
     "rotator": "Ротатор",
     "guider": "Гід",
     "sequence": "Посл.",
-    "monitoring": "Монітор",
     "flatWizard": "Флети",
     "framing": "Фреймінг",
     "skyView": "SkyAtlas",

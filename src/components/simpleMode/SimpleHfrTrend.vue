@@ -2,7 +2,7 @@
   <!-- The sharpness of the last pictures as a line: lower HFR = sharper = higher up, so a
        line that sinks during the night asks for focusing again. -->
   <div v-if="series.length >= 2" class="flex flex-col gap-1">
-    <div v-if="!bare" class="flex items-baseline justify-between gap-2">
+    <div class="flex items-baseline justify-between gap-2">
       <span class="tns-label">
         {{ $t('components.simpleMode.live.trendTitle', { count: series.length }) }}
       </span>
@@ -13,7 +13,7 @@
     <svg
       :viewBox="`0 0 ${TREND_W} ${TREND_H}`"
       preserveAspectRatio="none"
-      :class="bare ? 'w-full h-6' : 'w-full h-12 rounded-chip bg-surface-2'"
+      class="w-full h-12 rounded-chip bg-surface-2"
       role="img"
       :aria-label="$t('components.simpleMode.live.trendTitle', { count: series.length })"
     >
@@ -26,9 +26,7 @@
         stroke-linejoin="round"
       />
     </svg>
-    <p v-if="!bare" class="text-xs text-content-faint">
-      {{ $t('components.simpleMode.live.trendHint') }}
-    </p>
+    <p class="text-xs text-content-faint">{{ $t('components.simpleMode.live.trendHint') }}</p>
   </div>
 </template>
 
@@ -39,11 +37,6 @@ import { useImagetStore } from '@/store/imageStore';
 import { hfrSeries } from '@/utils/simpleMode';
 import { historyEntryKey, isHistoryEntryDeleted } from '@/utils/imageHistoryUtils';
 import { localDecimal } from '@/utils/localeNumber';
-
-defineProps({
-  // Only the line, for a tile that names it itself
-  bare: { type: Boolean, default: false },
-});
 
 const store = apiStore();
 const imageStore = useImagetStore();

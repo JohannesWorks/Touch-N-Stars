@@ -138,7 +138,7 @@ const caption = computed(() => {
 .leave-room {
   --taken: calc(
     var(--statusbar-height) + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) +
-      17rem
+      var(--subnav-offset, 0px) + 17rem
   );
   max-height: min(60vh, calc(100dvh - var(--taken)));
 }

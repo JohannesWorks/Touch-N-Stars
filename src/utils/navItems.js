@@ -24,7 +24,6 @@ export const CORE_NAV_ITEMS = [
   { id: 'rotator', labelKey: 'nav.rotator', to: '/rotator', group: 'capture' },
   { id: 'guider', labelKey: 'nav.guider', to: '/guider', group: 'capture' },
   { id: 'sequence', labelKey: 'nav.sequence', to: '/sequence', group: 'capture' },
-  { id: 'monitoring', labelKey: 'nav.monitoring', to: '/seq-mon', group: 'capture' },
   { id: 'flats', labelKey: 'nav.flatWizard', to: '/flats', group: 'after' },
   { id: 'framing', labelKey: 'nav.framing', to: '/framing', group: 'plan' },
   { id: 'skyview', labelKey: 'nav.skyView', to: '/', group: 'plan' },
@@ -55,14 +54,13 @@ export const FORMER_DEFAULT_ORDER = [
   'about',
 ];
 
-// The bar first, in the order of a night: where it stands, choose the target, check a picture, run the sequence,
-// watch it. The rest by how often it is needed, which is also the order within the groups.
+// The bar first, in the order of a night: where it stands, choose the target, check a picture, run
+// the sequence. The rest by how often it is needed, which is also the order within the groups.
 export const DEFAULT_ORDER = [
   'overview',
   'skyview',
   'camera',
   'sequence',
-  'monitoring',
   'guider',
   'equipment',
   'mount',

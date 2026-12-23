@@ -8,7 +8,6 @@ const GuidingPage = () => import('@/views/GuidingPage.vue');
 const DomePage = () => import('@/views/DomePage.vue');
 const SettingsPage = () => import('@/views/SettingsPage.vue');
 const FlatdevicePage = () => import('@/views/FlatdevicePage.vue');
-const SequenceMonitoring = () => import('@/views/SequenceMonitoring.vue');
 const SwitchPage = () => import('@/views/SwitchPage.vue');
 const FilterwheelPage = () => import('@/views/FilterwheelPage.vue');
 const RotatorPage = () => import('@/views/RotatorPage.vue');
@@ -32,7 +31,11 @@ const routes = [
   { path: '/dome', component: DomePage },
   { path: '/settings', component: SettingsPage },
   { path: '/flat', component: FlatdevicePage },
-  { path: '/seq-mon', component: SequenceMonitoring },
+  // The former monitor page is part of the overview
+  {
+    path: '/seq-mon',
+    redirect: ({ query }) => ({ path: '/overview', query: { tab: query.tab ?? 'history' } }),
+  },
   { path: '/switch', component: SwitchPage },
   { path: '/filterwheel', component: FilterwheelPage },
   { path: '/rotator', component: RotatorPage },
@@ -69,7 +72,6 @@ const NAV_ITEM_ROUTES = {
   rotator: '/rotator',
   guider: '/guider',
   sequence: '/sequence',
-  monitoring: '/seq-mon',
   flats: '/flats',
   framing: '/framing',
   settings: '/settings',

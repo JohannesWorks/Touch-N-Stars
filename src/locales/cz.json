@@ -169,6 +169,11 @@
   },
   "components": {
     "overview": {
+      "tabs": {
+        "now": "Nyní",
+        "history": "Průběh",
+        "images": "Snímky"
+      },
       "ready": "Připraveno ke startu",
       "rigReady": "Vybavení je připraveno",
       "notReady": "Zkontrolovat před startem",
@@ -192,6 +197,7 @@
       "coolingTarget": "Cíl {temp} °C",
       "noPicture": "Zde se objeví první snímek.",
       "noStars": "na posledním snímku nejsou hvězdy",
+      "hfrOthers": "šedě: ostatní filtry",
       "tonight": "Dnes v noci",
       "pictures": "Snímky: {count} | Snímky: {count}",
       "finished": "Sekvence je hotová",
@@ -1509,13 +1515,9 @@
       "monitor": {
         "settings": {
           "title": "Zobrazit nastavení",
-          "showImage": "Zobrazit poslední snímek",
-          "showImageStats": "Zobrazit statistiku posledního snímku",
           "showImgStatsGraph": "Zobrazit HFR-Graf",
           "showTimeline": "Zobrazit časovou osu a statistiky",
           "showGuiderAfGraph": "Zobrazit graf-ostření",
-          "display_status_under_image": "Zobrazit stav pod obrázkem",
-          "sequenceCurrentState": "Zobrazit stav sekvence",
           "imageRotation": "Otočení obrazu"
         }
       },
@@ -1529,7 +1531,6 @@
         "timeDisplay": "Časový Rozsah"
       },
       "running": "BĚŽÍCÍ",
-      "imageHistory": "Historie Snímků",
       "imageHistoryDelete": {
         "button": "Smazat snímek",
         "confirmTitle": "Smazat snímek z disku?",
@@ -10752,7 +10753,6 @@
     "rotator": "Rotat.",
     "guider": "Guider",
     "sequence": "Sekv.",
-    "monitoring": "Monitor",
     "flatWizard": "Flaty",
     "framing": "Framing",
     "skyView": "SkyAtlas",

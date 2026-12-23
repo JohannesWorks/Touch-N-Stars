@@ -861,3 +861,44 @@ test('the refocus interval names full hours as hours', () => {
   assert.deepEqual(refocusInterval(90), { unit: 'minutes', count: 90 });
   assert.deepEqual(refocusInterval(120), { unit: 'hours', count: 2 });
 });
+
+const { hfrAxis, hfrOfNight } = await import('@/utils/simpleMode');
+
+test('the HFR of the night takes only measured light frames of that night', () => {
+  const at = (hour, extra) => ({
+    Date: new Date(2026, 10, 20, hour).toISOString(),
+    ImageType: 'LIGHT',
+    Filter: 'L',
+    HFR: 2.5,
+    ...extra,
+  });
+  const history = [
+    at(3), // the night before
+    at(21),
+    at(22, { HFR: 0 }),
+    at(22, { HFR: 'NaN' }),
+    at(22, { ImageType: 'FLAT' }),
+    at(23, { HFR: 3, Filter: 'R' }),
+    at(23, { HFR: 4 }),
+  ];
+  const night = nightKey(new Date(2026, 10, 20, 23));
+  assert.deepEqual(
+    hfrOfNight(history, night, (_, index) => index === 6).map(({ hfr, filter }) => [hfr, filter]),
+    [
+      [2.5, 'L'],
+      [3, 'R'],
+    ]
+  );
+  assert.deepEqual(hfrOfNight(null, night), []);
+});
+
+test('the HFR axis holds all values, stays calm on a steady night and has few ticks', () => {
+  assert.deepEqual(hfrAxis([2.1, 2.1]).ticks, [2, 2.2]);
+  for (const values of [[2.1], [0.1, 0.12], [1.8, 2.4], [2, 9], [3, 60]]) {
+    const { min, max, ticks } = hfrAxis(values);
+    assert.ok(min >= 0 && min <= Math.min(...values) && max >= Math.max(...values), `${values}`);
+    assert.ok(max - min >= 0.5 - 1e-9);
+    assert.ok(ticks.length >= 1 && ticks.length <= 4, `${values}: ${ticks}`);
+    assert.ok(ticks.every((tick) => tick >= min - 1e-9 && tick <= max + 1e-9));
+  }
+});

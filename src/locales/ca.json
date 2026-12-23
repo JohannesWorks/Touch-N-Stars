@@ -169,6 +169,11 @@
   },
   "components": {
     "overview": {
+      "tabs": {
+        "now": "Ara",
+        "history": "Historial",
+        "images": "Imatges"
+      },
       "ready": "A punt per començar",
       "rigReady": "L'equip està a punt",
       "notReady": "Cal revisar abans de començar",
@@ -192,6 +197,7 @@
       "coolingTarget": "Objectiu {temp} °C",
       "noPicture": "Aquí apareixerà la teva primera imatge.",
       "noStars": "cap estrella a l'última imatge",
+      "hfrOthers": "gris: altres filtres",
       "tonight": "Aquesta nit",
       "pictures": "{count} imatge | {count} imatges",
       "finished": "La seqüència ha acabat",
@@ -1555,14 +1561,10 @@
       "monitor": {
         "settings": {
           "title": "Configuració de visualització",
-          "showImage": "Mostra l'última imatge",
-          "showImageStats": "Mostra les estadístiques de l'última imatge",
           "showImgStatsGraph": "Mostra el gràfic HFR",
           "showTimeline": "Mostra cronologia i estadístiques",
           "showGuiderAfGraph": "Mostra el gràfic d'enfocament automàtic",
-          "imageRotation": "Rotació d'imatge",
-          "display_status_under_image": "Mostra l'estat sota la imatge",
-          "sequenceCurrentState": "Mostra l'estat de la seqüència"
+          "imageRotation": "Rotació d'imatge"
         }
       },
       "graphControls": {
@@ -1575,7 +1577,6 @@
         "timeDisplay": "Interval de temps"
       },
       "running": "EN EXECUCIÓ",
-      "imageHistory": "Historial d'imatges",
       "imageHistoryDelete": {
         "button": "Elimina la imatge",
         "confirmTitle": "Vols eliminar la imatge del disc?",
@@ -10536,7 +10537,6 @@
     "rotator": "Rotador",
     "guider": "Guiador",
     "sequence": "Seq.",
-    "monitoring": "Monitor",
     "flatWizard": "Flats",
     "framing": "Enquadrament",
     "skyView": "SkyAtlas",

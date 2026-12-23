@@ -169,6 +169,11 @@
   },
   "components": {
     "overview": {
+      "tabs": {
+        "now": "当前",
+        "history": "历史",
+        "images": "图像"
+      },
       "ready": "可以开始",
       "rigReady": "设备已就绪",
       "notReady": "开始前请检查",
@@ -192,6 +197,7 @@
       "coolingTarget": "目标 {temp} °C",
       "noPicture": "您的第一张图像将显示在这里。",
       "noStars": "最近一张图像中没有星点",
+      "hfrOthers": "灰色：其他滤镜",
       "tonight": "今晚",
       "pictures": "{count} 张图像 | {count} 张图像",
       "finished": "序列已完成",
@@ -1509,13 +1515,9 @@
       "monitor": {
         "settings": {
           "title": "查看设置",
-          "showImage": "显示最后一张图像",
-          "showImageStats": "显示最后一张图像统计",
           "showImgStatsGraph": "显示 HFR 图表",
           "showTimeline": "显示时间线与统计",
           "showGuiderAfGraph": "显示自动对焦图表",
-          "display_status_under_image": "在图片下方显示状态",
-          "sequenceCurrentState": "显示序列状态",
           "imageRotation": "图像旋转"
         }
       },
@@ -1529,7 +1531,6 @@
         "timeDisplay": "时间范围"
       },
       "running": "运行中",
-      "imageHistory": "图像历史",
       "imageHistoryDelete": {
         "button": "删除图像",
         "confirmTitle": "从磁盘删除图像？",
@@ -10752,7 +10753,6 @@
     "rotator": "旋转仪",
     "guider": "导星",
     "sequence": "序列",
-    "monitoring": "监控",
     "flatWizard": "平场向导",
     "framing": "取景",
     "skyView": "SkyAtlas",

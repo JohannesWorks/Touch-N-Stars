@@ -169,6 +169,11 @@
   },
   "components": {
     "overview": {
+      "tabs": {
+        "now": "현재",
+        "history": "기록",
+        "images": "이미지"
+      },
       "ready": "시작 준비 완료",
       "rigReady": "장비가 준비되었습니다",
       "notReady": "시작 전 확인",
@@ -192,6 +197,7 @@
       "coolingTarget": "목표 {temp} °C",
       "noPicture": "첫 번째 이미지가 여기에 표시됩니다.",
       "noStars": "마지막 이미지에 별이 없습니다",
+      "hfrOthers": "회색: 다른 필터",
       "tonight": "오늘 밤",
       "pictures": "{count}장 | {count}장",
       "finished": "시퀀스가 완료되었습니다",
@@ -1555,14 +1561,10 @@
       "monitor": {
         "settings": {
           "title": "보기 설정",
-          "showImage": "마지막 이미지 표시",
-          "showImageStats": "마지막 이미지 통계 표시",
           "showImgStatsGraph": "HFR 차트 표시",
           "showTimeline": "타임라인 및 통계 표시",
           "showGuiderAfGraph": "오토포커스 차트 표시",
-          "imageRotation": "이미지 회전",
-          "display_status_under_image": "이미지 아래에 상태 표시",
-          "sequenceCurrentState": "시퀀스 상태 표시"
+          "imageRotation": "이미지 회전"
         }
       },
       "graphControls": {
@@ -1575,7 +1577,6 @@
         "timeDisplay": "시간 범위"
       },
       "running": "실행 중",
-      "imageHistory": "이미지 기록",
       "imageHistoryDelete": {
         "button": "이미지 삭제",
         "confirmTitle": "디스크에서 이미지를 삭제할까요?",
@@ -10854,7 +10855,6 @@
     "rotator": "로테이터",
     "guider": "가이더",
     "sequence": "시퀀스",
-    "monitoring": "모니터",
     "flatWizard": "플랫",
     "framing": "프레이밍",
     "skyView": "SkyAtlas",

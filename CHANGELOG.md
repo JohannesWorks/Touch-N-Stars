@@ -9,16 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Overview: A new start page shows what is missing before the sequence, whether it runs well and, when it can be told, when it ends. Settings let you start with the equipment page instead.
+- Overview: A new start page shows what is missing before the sequence, whether it runs well and, when it can be told, when it ends, with the HFR of the night as a chart. Settings let you start with the equipment page instead.
 - Images: The full-size view now has the loupe with its measured values. A tap on the picture on the overview opens it; on larger screens the three pictures before it are shown below.
 - Mount: While the mount slews, every page shows a stop button above the status bar. During a sequence it stops the sequence too.
 
 ### Changed
 
+- Monitor: The page is now part of the overview. "History" has the timeline, the chart, the exposure times and the last autofocus, "Pictures" has all images.
 - Navigation: The bar no longer scrolls. It shows the entries you use most, the rest is under "More", and an entry stays in place when its device disconnects.
 - Mount, sequence and equipment: Home, Set as park, Skip to end and Disconnect All now ask before they start.
 - Mount: The buttons that stop a slew and stop tracking are now labelled.
-- Monitor: Less empty space above the filters, so more of the image is visible.
 - Sequence: The control bar now fits in one row and covers less of the plan. Less common actions are behind "More".
 - Sequence: While a sequence runs, a button takes you to the running step whenever it is out of view.
 - Sequence: In the simple view, the general settings fold away while the sequence runs, so the targets come first.

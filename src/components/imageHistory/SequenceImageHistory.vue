@@ -70,7 +70,6 @@
           :selectable="selectionMode"
           :selected="selectedIndices.has(item.index)"
           :hold-to-select="del.canDelete.value"
-          browsable
           @delete="del.request({ index: item.index, stats: item.stats })"
           @toggle-select="toggleSelected(item.index)"
           @hold="enterSelectionMode(item.index)"

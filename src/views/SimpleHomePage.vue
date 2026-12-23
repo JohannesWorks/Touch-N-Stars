@@ -418,7 +418,11 @@
             {{ $t('components.simpleMode.steps.capture.editPlan') }}
           </router-link>
           <!-- Only after "End the night" with the plan still running: else the cockpit stands here -->
-          <router-link v-if="sequenceStore.sequenceRunning" to="/seq-mon" class="tns-btn-secondary">
+          <router-link
+            v-if="sequenceStore.sequenceRunning"
+            to="/overview?tab=history"
+            class="tns-btn-secondary"
+          >
             {{ $t('components.simpleMode.steps.capture.watch') }}
           </router-link>
         </template>
@@ -1679,7 +1683,7 @@ function switchMode(on) {
 }
 
 const moreLinks = [
-  { to: '/seq-mon?tab=images', labelKey: 'components.simpleMode.more.pictures' },
+  { to: '/overview?tab=images', labelKey: 'components.simpleMode.more.pictures' },
   { to: '/equipment', labelKey: 'components.simpleMode.more.equipment' },
   { to: '/mount', labelKey: 'components.simpleMode.more.mount' },
   { to: '/autofocus', labelKey: 'components.simpleMode.more.focus' },

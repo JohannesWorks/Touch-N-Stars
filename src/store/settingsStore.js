@@ -58,13 +58,9 @@ export const useSettingsStore = defineStore('settings', {
     selectedInstanceId: null,
     lastCreatedInstanceId: null,
     monitorViewSetting: {
-      showImage: true,
-      showImageStats: true,
       showImgStatsGraph: true,
       showGuiderGraph: true,
       showGuiderAfGraph: true,
-      showSequenceCurrentState: true,
-      displayStatusUnderImage: false,
       showHistoryImageStats: true,
       historyTimeRange: {
         startIndex: 0, // Index des ersten anzuzeigenden Datenpunkts

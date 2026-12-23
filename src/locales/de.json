@@ -169,6 +169,11 @@
   },
   "components": {
     "overview": {
+      "tabs": {
+        "now": "Jetzt",
+        "history": "Verlauf",
+        "images": "Bilder"
+      },
       "ready": "Startbereit",
       "rigReady": "Die Ausrüstung ist bereit",
       "notReady": "Vor dem Start prüfen",
@@ -192,6 +197,7 @@
       "coolingTarget": "Ziel {temp} °C",
       "noPicture": "Hier erscheint dein erstes Bild.",
       "noStars": "keine Sterne im letzten Bild",
+      "hfrOthers": "grau: andere Filter",
       "tonight": "Heute Nacht",
       "pictures": "{count} Bild | {count} Bilder",
       "finished": "Die Sequenz ist fertig",
@@ -1555,14 +1561,10 @@
       "monitor": {
         "settings": {
           "title": "Ansichtseinstellungen",
-          "showImage": "Letztes Bild anzeigen",
-          "showImageStats": "Statistiken des letzten Bildes anzeigen",
           "showImgStatsGraph": "HFR-Diagramm anzeigen",
           "showTimeline": "Timeline & Statistik anzeigen",
           "showGuiderAfGraph": "Autofokus-Diagramm anzeigen",
-          "imageRotation": "Bilddrehung",
-          "display_status_under_image": "Status unter Bild anzeigen",
-          "sequenceCurrentState": "Sequenzstatus anzeigen"
+          "imageRotation": "Bilddrehung"
         }
       },
       "graphControls": {
@@ -1575,7 +1577,6 @@
         "timeDisplay": "Zeitbereich"
       },
       "running": "WIRD AUSGEFÜHRT",
-      "imageHistory": "Bildverlauf",
       "imageHistoryDelete": {
         "button": "Bild löschen",
         "confirmTitle": "Bild von der Festplatte löschen?",
@@ -10757,7 +10758,6 @@
     "rotator": "Rotator",
     "guider": "Guider",
     "sequence": "Seq.",
-    "monitoring": "Monitor",
     "flatWizard": "Flats",
     "framing": "Framing",
     "skyView": "SkyAtlas",

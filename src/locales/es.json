@@ -169,6 +169,11 @@
   },
   "components": {
     "overview": {
+      "tabs": {
+        "now": "Ahora",
+        "history": "Historial",
+        "images": "Imágenes"
+      },
       "ready": "Listo para empezar",
       "rigReady": "El equipo está listo",
       "notReady": "Revisar antes de empezar",
@@ -192,6 +197,7 @@
       "coolingTarget": "Objetivo {temp} °C",
       "noPicture": "Aquí aparecerá tu primera imagen.",
       "noStars": "sin estrellas en la última imagen",
+      "hfrOthers": "gris: otros filtros",
       "tonight": "Esta noche",
       "pictures": "{count} imagen | {count} imágenes",
       "finished": "La secuencia ha terminado",
@@ -1509,13 +1515,9 @@
       "monitor": {
         "settings": {
           "title": "Ver parámetros",
-          "showImage": "Mostrar última imágen",
-          "showImageStats": "Mostrar estadísticas de la última imágen",
           "showImgStatsGraph": "Mostrar gráfica HFR",
           "showTimeline": "Mostrar cronología y estadísticas",
           "showGuiderAfGraph": "Mostrar gráfica autoenfoque",
-          "display_status_under_image": "Mostrar estado debajo de la imagen",
-          "sequenceCurrentState": "Mostrar estado de secuencia",
           "imageRotation": "Rotación de imagen"
         }
       },
@@ -1529,7 +1531,6 @@
         "timeDisplay": "Rango de Tiempo"
       },
       "running": "EJECUTANDOSE",
-      "imageHistory": "Historial de imágenes",
       "imageHistoryDelete": {
         "button": "Eliminar imagen",
         "confirmTitle": "¿Eliminar la imagen del disco?",
@@ -10752,7 +10753,6 @@
     "rotator": "Rotador",
     "guider": "Guía",
     "sequence": "Sec.",
-    "monitoring": "Monitor",
     "flatWizard": "Flats",
     "framing": "Encuadre",
     "skyView": "SkyAtlas",
