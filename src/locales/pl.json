@@ -202,7 +202,23 @@
       "tonight": "Tej nocy",
       "pictures": "Zdjęcia: {count} | Zdjęcia: {count}",
       "finished": "Sekwencja zakończona",
-      "finishedHint": "To najlepszy moment na flaty: zostaw kamerę i ostrość bez zmian."
+      "finishedHint": "To najlepszy moment na flaty: zostaw kamerę i ostrość bez zmian.",
+      "darkIn": "ciemno za {time}",
+      "dusk": "zmierzch {time}",
+      "dawn": "świt {time}",
+      "steps": {
+        "devices": "Urządzenia",
+        "mount": "Montaż",
+        "camera": "Chłodzenie kamery",
+        "safety": "Monitor bezpieczeństwa",
+        "guider": "Guiding",
+        "unparksItself": "Zaparkowany. Sekwencja go odparkuje.",
+        "coolsItself": "Sekwencja schładza kamerę.",
+        "focusLater": "Gdy tylko będzie widać gwiazdy",
+        "polar": "Raz po każdym rozstawieniu"
+      },
+      "startsAtDusk": "Jeśli ruszy, gdy się ściemni",
+      "startsNow": "Jeśli ruszy teraz"
     },
     "navMore": {
       "prepare": "Przygotowanie",
@@ -809,6 +825,11 @@
         "sequence": "Sekwencja",
         "phd2": "PHD2"
       },
+      "redLight": {
+        "title": "Czerwone światło",
+        "description": "Pokazuje wszystko na czerwono, aby oczy pozostały przyzwyczajone do ciemności. Przełącza je też księżyc na pasku stanu.",
+        "limits": "Klawiatura ekranowa, paski systemowe i otwarte listy wyboru zachowują swoje kolory. Zmniejsz też jasność ekranu."
+      },
       "keepAwake": {
         "title": "Utrzymuj ekran aktywnym",
         "description": "Zapobiega przyciemnieniu lub blokowaniu urządzenia podczas otwartej aplikacji.",
@@ -1100,6 +1121,10 @@
       "startPage": {
         "title": "Strona startowa",
         "equipment": "Sprzęt"
+      },
+      "areaNavigation": {
+        "title": "Nawigacja z czterema obszarami",
+        "description": "Dziś, Niebo, Plan i Sprzęt zamiast osobnej pozycji dla każdej strony. Wszystkie urządzenia, narzędzia i wtyczki są wtedy w obszarze Sprzęt."
       }
     },
     "alpacaDirect": {
@@ -5529,6 +5554,9 @@
         "movingAxis": "Obraca oś",
         "solveAttempt": "Plate solving zdjęcia…"
       },
+      "goodEnough": "Wystarczy, możesz zatrzymać",
+      "pause": "Pauza",
+      "resume": "Wznów",
       "warn_dec_spread_body": "Zgłoszona deklinacja mocowania zmieniała się o {arcsec}” pomiędzy pomiarami. Może to mieć wpływ na dokładność ustawienia biegunowego — upewnij się, że podczas pomiaru porusza się tylko oś RA.",
       "warn_dec_spread_title": "Wykryto rozproszenie deklinacji",
       "warn_east_west_body": "Aktualne pole znajduje się w promieniu 5° od dokładnego wschodu lub zachodu. Jeśli rozwiązanie na żywo jest niestabilne, skieruj się na pole położone dalej od wschodu/zachodu i uruchom ponownie.",
@@ -5961,10 +5989,23 @@
         "clear_selection": "Wróć do środka widoku",
         "camera_field": "Pole kamery",
         "actions": "Akcje",
-        "more": "Więcej"
+        "more": "Więcej",
+        "altitudeNow": "Wysokość teraz",
+        "field": "Pole widzenia kamery",
+        "details": "Wszystkie szczegóły",
+        "fits": "Obiekt mieści się w polu widzenia kamery.",
+        "larger": "Obiekt jest większy niż pole widzenia kamery. Mozaika poniżej obejmie go w całości."
       },
       "tonight": {
         "title": "Widoczne tej nocy",
+        "targets": "Cele",
+        "stars": "Jasne gwiazdy",
+        "targetsIntro": "Najlepsze cele na tę noc w Twojej lokalizacji, od najlepszego. Dotknij celu, aby wybrać go w SkyAtlas.",
+        "starsIntro": "Teraz nad horyzontem, od najwyższej.",
+        "starNow": "{alt}° wysokości, kierunek {direction} · {magnitude} mag",
+        "starsFailed": "Nie udało się wczytać listy gwiazd.",
+        "fits": "mieści się w polu widzenia kamery",
+        "larger": "większy niż pole widzenia kamery",
         "noSite": "Najpierw ustaw swoją lokalizację w profilu, a tu pojawią się najlepsze cele na tę noc.",
         "noDarkNight": "Tej nocy w Twojej lokalizacji nie zrobi się wystarczająco ciemno.",
         "nothing": "Tej nocy żaden cel nie wznosi się dostatecznie wysoko na niebie.",
@@ -6848,6 +6889,17 @@
       "appliedSeveral": "Sterownik jest ustawiony i znalazł kilka urządzeń. Wybierz swoje na liście urządzeń i dotknij „Połącz”.",
       "appliedNoDevice": "Sterownik jest ustawiony, ale nie znaleziono jeszcze urządzenia. Podłącz je, włącz, odśwież listę urządzeń, wybierz je i dotknij „Połącz”.",
       "openButton": "Znajdź sterownik: {device}"
+    },
+    "deviceSheet": {
+      "notConnected": "To urządzenie nie jest połączone.",
+      "allFunctions": "Wszystkie funkcje"
+    },
+    "rigPage": {
+      "devices": "Urządzenia",
+      "tools": "Narzędzia",
+      "system": "System i wtyczki",
+      "notConnected": "niepołączone",
+      "equipment": "Połącz i wybierz urządzenia"
     }
   },
   "plugins": {
@@ -10741,7 +10793,11 @@
     "plan": "Plan",
     "target": "Cel",
     "more": "Więcej",
-    "overview": "Przegląd"
+    "overview": "Przegląd",
+    "today": "Dziś",
+    "sky": "Niebo",
+    "rig": "Sprzęt",
+    "polar": "Biegun (TPPA)"
   },
   "nightsummary": {
     "tnsPluginToOld": "Wtyczka Touch N Stars jest zbyt stara dla tej funkcji. Zaktualizuj do wersji 1.2.8.0 lub nowszej.",

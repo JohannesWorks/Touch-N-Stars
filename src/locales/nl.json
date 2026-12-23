@@ -202,7 +202,23 @@
       "tonight": "Vannacht",
       "pictures": "{count} opname | {count} opnamen",
       "finished": "De sequentie is klaar",
-      "finishedHint": "Dit is het beste moment voor flats: laat de camera en de focus zoals ze zijn."
+      "finishedHint": "Dit is het beste moment voor flats: laat de camera en de focus zoals ze zijn.",
+      "darkIn": "donker over {time}",
+      "dusk": "schemering {time}",
+      "dawn": "ochtend {time}",
+      "steps": {
+        "devices": "Apparaten",
+        "mount": "Montering",
+        "camera": "Camerakoeling",
+        "safety": "Veiligheidsmonitor",
+        "guider": "Guiding",
+        "unparksItself": "Geparkeerd. De sequentie haalt de montering uit de parkeerstand.",
+        "coolsItself": "De sequentie koelt de camera.",
+        "focusLater": "Zodra er sterren te zien zijn",
+        "polar": "Eén keer na elke opbouw"
+      },
+      "startsAtDusk": "Als ze start zodra het donker wordt",
+      "startsNow": "Als ze nu start"
     },
     "navMore": {
       "prepare": "Voorbereiden",
@@ -809,6 +825,11 @@
         "sequence": "Sequentie",
         "phd2": "PHD2"
       },
+      "redLight": {
+        "title": "Rood licht",
+        "description": "Toont alles in rood, zodat je ogen aan het donker gewend blijven. De maan in de statusbalk schakelt het ook om.",
+        "limits": "Het schermtoetsenbord, de systeembalken en geopende keuzelijsten houden hun kleuren. Zet ook de schermhelderheid lager."
+      },
       "keepAwake": {
         "title": "Scherm actief",
         "description": "Voorkom dat het scherm dimt of vergrendeld terwijl de App actief is.",
@@ -1100,6 +1121,10 @@
       "startPage": {
         "title": "Startpagina",
         "equipment": "Apparatuur"
+      },
+      "areaNavigation": {
+        "title": "Navigatie met vier onderdelen",
+        "description": "Vandaag, Hemel, Plan en Setup in plaats van één knop per pagina. Alle apparaten, hulpmiddelen en plug-ins staan dan onder Setup."
       }
     },
     "alpacaDirect": {
@@ -5529,6 +5554,9 @@
         "movingAxis": "Draait de as",
         "solveAttempt": "Plate solving van de opname…"
       },
+      "goodEnough": "Goed genoeg, je kunt stoppen",
+      "pause": "Pauze",
+      "resume": "Hervatten",
       "warn_dec_spread_body": "De gerapporteerde declinatie van de montering is tussen metingen met {arcsec}\" veranderd. Dit kan de nauwkeurigheid van de polaire uitlijning beïnvloeden - zorg ervoor dat alleen de RA-as beweegt tijdens de meting.",
       "warn_dec_spread_title": "Declinatiespreiding gedetecteerd",
       "warn_east_west_body": "Het huidige veld bevindt zich binnen 5° van het exacte oosten of westen. Als de live-oplossing onstabiel is, zwenk dan naar een veld verder van Oost/West en voer het spel opnieuw uit.",
@@ -5961,10 +5989,23 @@
         "clear_selection": "Terug naar midden van beeld",
         "camera_field": "Cameraveld",
         "actions": "Acties",
-        "more": "Meer"
+        "more": "Meer",
+        "altitudeNow": "Hoogte nu",
+        "field": "Beeldveld",
+        "details": "Alle details",
+        "fits": "Het object past in je beeldveld.",
+        "larger": "Het object is groter dan je beeldveld. Met een mozaïek, verderop, leg je het helemaal vast."
       },
       "tonight": {
         "title": "Vannacht zichtbaar",
+        "targets": "Doelen",
+        "stars": "Heldere sterren",
+        "targetsIntro": "De beste doelen voor vannacht op jouw locatie, de beste eerst. Tik er een aan om het in de SkyAtlas te selecteren.",
+        "starsIntro": "Nu boven de horizon, de hoogste eerst.",
+        "starNow": "{alt}° hoog, richting {direction} · {magnitude} mag",
+        "starsFailed": "De lijst met sterren kon niet worden geladen.",
+        "fits": "past in je beeldveld",
+        "larger": "groter dan je beeldveld",
         "noSite": "Stel eerst je locatie in het profiel in, dan verschijnen hier de beste doelen voor vannacht.",
         "noDarkNight": "Vannacht wordt het op jouw locatie niet donker genoeg.",
         "nothing": "Vannacht komt geen enkel doel hoog genoeg aan de hemel.",
@@ -6848,6 +6889,17 @@
       "appliedSeveral": "De driver is ingesteld en vond meerdere apparaten. Kies het jouwe in de apparatenlijst en tik op “Verbinden”.",
       "appliedNoDevice": "De driver is ingesteld, maar er is nog geen apparaat gevonden. Sluit het aan, zet het aan, vernieuw de apparatenlijst, kies het en tik op “Verbinden”.",
       "openButton": "Driver zoeken: {device}"
+    },
+    "deviceSheet": {
+      "notConnected": "Dit apparaat is niet verbonden.",
+      "allFunctions": "Alle functies"
+    },
+    "rigPage": {
+      "devices": "Apparaten",
+      "tools": "Hulpmiddelen",
+      "system": "Systeem en plug-ins",
+      "notConnected": "niet verbonden",
+      "equipment": "Apparaten verbinden en kiezen"
     }
   },
   "plugins": {
@@ -10741,7 +10793,11 @@
     "plan": "Plan",
     "target": "Doel",
     "more": "Meer",
-    "overview": "Overzicht"
+    "overview": "Overzicht",
+    "today": "Vandaag",
+    "sky": "Hemel",
+    "rig": "Setup",
+    "polar": "Pool (TPPA)"
   },
   "nightsummary": {
     "tnsPluginToOld": "De Touch N Stars plugin is te oud voor deze functie. Werk bij naar versie 1.2.8.0 of nieuwer.",

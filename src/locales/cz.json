@@ -202,7 +202,23 @@
       "tonight": "Dnes v noci",
       "pictures": "Snímky: {count} | Snímky: {count}",
       "finished": "Sekvence je hotová",
-      "finishedHint": "Teď je nejlepší chvíle na flaty: kameru a zaostření nech, jak jsou."
+      "finishedHint": "Teď je nejlepší chvíle na flaty: kameru a zaostření nech, jak jsou.",
+      "darkIn": "tma za {time}",
+      "dusk": "soumrak {time}",
+      "dawn": "svítání {time}",
+      "steps": {
+        "devices": "Zařízení",
+        "mount": "Montáž",
+        "camera": "Chlazení kamery",
+        "safety": "Bezpečnostní monitor",
+        "guider": "Navádění",
+        "unparksItself": "Zaparkovaná. Sekvence ji odparkuje.",
+        "coolsItself": "Sekvence kameru zchladí.",
+        "focusLater": "Jakmile budou vidět hvězdy",
+        "polar": "Jednou po každém postavení"
+      },
+      "startsAtDusk": "Pokud začne za tmy",
+      "startsNow": "Pokud začne teď"
     },
     "navMore": {
       "prepare": "Příprava",
@@ -809,6 +825,11 @@
         "sequence": "sekvence",
         "phd2": "PHD2"
       },
+      "redLight": {
+        "title": "Červené světlo",
+        "description": "Zobrazí vše červeně, aby vaše oči zůstaly přivyklé tmě. Přepíná ho i měsíc ve stavovém řádku.",
+        "limits": "Klávesnice na obrazovce, systémové lišty a otevřené seznamy si ponechají své barvy. Snižte také jas obrazovky."
+      },
       "keepAwake": {
         "title": "Udržet Obrazovku Aktivní",
         "description": "Zabraňte usnutí nebo uzamčení zařízení, když je aplikace otevřená.",
@@ -1100,6 +1121,10 @@
       "startPage": {
         "title": "Úvodní stránka",
         "equipment": "Vybavení"
+      },
+      "areaNavigation": {
+        "title": "Navigace se čtyřmi oblastmi",
+        "description": "Dnes, Obloha, Plán a Technika místo jedné položky na stránku. Všechna zařízení, nástroje a pluginy jsou pak v oblasti Technika."
       }
     },
     "alpacaDirect": {
@@ -5529,6 +5554,9 @@
         "movingAxis": "Otáčí osou",
         "solveAttempt": "Plate solving snímku…"
       },
+      "goodEnough": "To stačí, můžete zastavit",
+      "pause": "Pozastavit",
+      "resume": "Pokračovat",
       "warn_dec_spread_body": "Deklinace hlášená montáží se mezi měřeními změnila o {arcsec}\". To může ovlivnit přesnost polárního vyrovnání – zajisti, aby se během měření pohybovala jen osa RA.",
       "warn_dec_spread_title": "Zjištěn rozptyl deklinace",
       "warn_east_west_body": "Aktuální pole leží do 5° od přesného východu nebo západu. Pokud je živé řešení nestabilní, přejeď na pole dál od východu/západu a spusť měření znovu.",
@@ -5961,10 +5989,23 @@
         "clear_selection": "Zpět na střed pohledu",
         "camera_field": "Zorné pole kamery",
         "actions": "Akce",
-        "more": "Více"
+        "more": "Více",
+        "altitudeNow": "Výška nyní",
+        "field": "Zorné pole kamery",
+        "details": "Všechny podrobnosti",
+        "fits": "Objekt se vejde do zorného pole kamery.",
+        "larger": "Objekt je větší než zorné pole kamery. Mozaika níže ho zachytí celý."
       },
       "tonight": {
         "title": "Dnes v noci viditelné",
+        "targets": "Cíle",
+        "stars": "Jasné hvězdy",
+        "targetsIntro": "Nejlepší cíle pro dnešní noc na vaší poloze, od nejlepšího. Klepnutím cíl vyberete ve SkyAtlasu.",
+        "starsIntro": "Právě nad obzorem, od nejvyšší.",
+        "starNow": "{alt}° vysoko, směr {direction} · {magnitude} mag",
+        "starsFailed": "Seznam hvězd se nepodařilo načíst.",
+        "fits": "vejde se do zorného pole kamery",
+        "larger": "větší než zorné pole kamery",
         "noSite": "Nejprve nastavte svou polohu v profilu, pak se tu zobrazí nejlepší cíle pro dnešní noc.",
         "noDarkNight": "Dnes v noci nebude na vaší poloze dost tma.",
         "nothing": "Dnes v noci nevystoupí žádný cíl dostatečně vysoko na oblohu.",
@@ -6848,6 +6889,17 @@
       "appliedSeveral": "Ovladač je nastaven a našel více zařízení. Vyber to své v seznamu zařízení a klepni na „Připojit“.",
       "appliedNoDevice": "Ovladač je nastaven, ale zatím nebylo nalezeno žádné zařízení. Připoj ho kabelem, zapni, obnov seznam zařízení, vyber ho a klepni na „Připojit“.",
       "openButton": "Najít ovladač: {device}"
+    },
+    "deviceSheet": {
+      "notConnected": "Toto zařízení není připojeno.",
+      "allFunctions": "Všechny funkce"
+    },
+    "rigPage": {
+      "devices": "Zařízení",
+      "tools": "Nástroje",
+      "system": "Systém a pluginy",
+      "notConnected": "nepřipojeno",
+      "equipment": "Připojit a vybrat zařízení"
     }
   },
   "plugins": {
@@ -10741,7 +10793,11 @@
     "plan": "Plán",
     "target": "Cíl",
     "more": "Více",
-    "overview": "Přehled"
+    "overview": "Přehled",
+    "today": "Dnes",
+    "sky": "Obloha",
+    "rig": "Technika",
+    "polar": "Pól (TPPA)"
   },
   "nightsummary": {
     "tnsPluginToOld": "Plugin Touch N Stars je příliš starý pro tuto funkci. Aktualizujte na verzi 1.2.8.0 nebo novější.",

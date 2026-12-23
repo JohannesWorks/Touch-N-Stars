@@ -202,7 +202,23 @@
       "tonight": "Stanotte",
       "pictures": "{count} immagine | {count} immagini",
       "finished": "La sequenza è terminata",
-      "finishedHint": "È il momento migliore per i flat: lascia camera e fuoco come sono."
+      "finishedHint": "È il momento migliore per i flat: lascia camera e fuoco come sono.",
+      "darkIn": "buio tra {time}",
+      "dusk": "crepuscolo {time}",
+      "dawn": "alba {time}",
+      "steps": {
+        "devices": "Dispositivi",
+        "mount": "Montatura",
+        "camera": "Raffreddamento camera",
+        "safety": "Monitor di sicurezza",
+        "guider": "Guida",
+        "unparksItself": "Parcheggiata. La sequenza rimuove il parcheggio.",
+        "coolsItself": "La sequenza raffredda la camera.",
+        "focusLater": "Appena si vedono le stelle",
+        "polar": "Una volta dopo ogni montaggio"
+      },
+      "startsAtDusk": "Se parte quando fa buio",
+      "startsNow": "Se parte ora"
     },
     "navMore": {
       "prepare": "Preparare",
@@ -809,6 +825,11 @@
         "sequence": "Sequenza",
         "phd2": "PHD2"
       },
+      "redLight": {
+        "title": "Luce rossa",
+        "description": "Mostra tutto in rosso, così i tuoi occhi restano abituati al buio. Puoi attivarla anche con la luna nella barra di stato.",
+        "limits": "La tastiera su schermo, le barre di sistema e gli elenchi aperti mantengono i loro colori. Abbassa anche la luminosità dello schermo."
+      },
       "keepAwake": {
         "title": "Mantieni schermo acceso",
         "description": "Impedisce al dispositivo di spegnersi o bloccarsi mentre l'app è aperta.",
@@ -1100,6 +1121,10 @@
       "startPage": {
         "title": "Pagina iniziale",
         "equipment": "Attrezzatura"
+      },
+      "areaNavigation": {
+        "title": "Navigazione con quattro aree",
+        "description": "Oggi, Cielo, Piano e Setup invece di una voce per pagina. Tutti i dispositivi, gli strumenti e i plugin si trovano poi in Setup."
       }
     },
     "alpacaDirect": {
@@ -5529,6 +5554,9 @@
         "movingAxis": "Ruota l’asse",
         "solveAttempt": "Plate solving dell’immagine…"
       },
+      "goodEnough": "Va bene così, puoi fermare",
+      "pause": "Pausa",
+      "resume": "Riprendi",
       "warn_dec_spread_body": "La declinazione riportata dalla montatura è cambiata di {arcsec}\" tra le misurazioni. Ciò potrebbe influire sulla precisione dell'allineamento polare: assicurarsi che solo l'asse AR si muova durante la misurazione.",
       "warn_dec_spread_title": "Rilevata diffusione della declinazione",
       "warn_east_west_body": "Il campo attuale è entro 5° dall'est o dall'ovest esatti. Se la soluzione live è instabile, ruotare su un campo più lontano da est/ovest ed eseguire nuovamente.",
@@ -5961,10 +5989,23 @@
         "clear_selection": "Torna al centro della vista",
         "camera_field": "Campo della camera",
         "actions": "Azioni",
-        "more": "Altro"
+        "more": "Altro",
+        "altitudeNow": "Altezza attuale",
+        "field": "Campo inquadrato",
+        "details": "Tutti i dettagli",
+        "fits": "L'oggetto rientra nel campo della tua camera.",
+        "larger": "L'oggetto è più grande del campo della tua camera. Un mosaico, più in basso, lo riprende per intero."
       },
       "tonight": {
         "title": "Visibile stanotte",
+        "targets": "Target",
+        "stars": "Stelle luminose",
+        "targetsIntro": "I target migliori di stanotte nella tua posizione, dal migliore in giù. Toccane uno per selezionarlo nello SkyAtlas.",
+        "starsIntro": "Ora sopra l'orizzonte, le più alte per prime.",
+        "starNow": "{alt}° di altezza, direzione {direction} · {magnitude} mag",
+        "starsFailed": "Impossibile caricare l'elenco delle stelle.",
+        "fits": "rientra nel campo della tua camera",
+        "larger": "più grande del campo della tua camera",
         "noSite": "Imposta prima la tua posizione nel profilo, poi qui compaiono i target migliori di stanotte.",
         "noDarkNight": "Stanotte nella tua posizione non fa abbastanza buio.",
         "nothing": "Stanotte nessun target sale abbastanza in alto nel cielo.",
@@ -6848,6 +6889,17 @@
       "appliedSeveral": "Il driver è impostato e ha trovato più dispositivi. Scegli il tuo nell'elenco dei dispositivi e tocca “Connetti”.",
       "appliedNoDevice": "Il driver è impostato, ma non è stato ancora trovato alcun dispositivo. Collegalo, accendilo, aggiorna l'elenco dei dispositivi, sceglilo e tocca “Connetti”.",
       "openButton": "Trova driver: {device}"
+    },
+    "deviceSheet": {
+      "notConnected": "Questo dispositivo non è connesso.",
+      "allFunctions": "Tutte le funzioni"
+    },
+    "rigPage": {
+      "devices": "Dispositivi",
+      "tools": "Strumenti",
+      "system": "Sistema e plugin",
+      "notConnected": "non connesso",
+      "equipment": "Connetti e scegli i dispositivi"
     }
   },
   "plugins": {
@@ -10746,7 +10798,11 @@
     "plan": "Piano",
     "target": "Target",
     "more": "Altro",
-    "overview": "Riepilogo"
+    "overview": "Riepilogo",
+    "today": "Oggi",
+    "sky": "Cielo",
+    "rig": "Setup",
+    "polar": "Polare (TPPA)"
   },
   "nightsummary": {
     "tnsPluginToOld": "Il plug-in Touch N Stars è troppo vecchio per questa funzione. Aggiornare alla versione 1.2.8.0 o successiva.",

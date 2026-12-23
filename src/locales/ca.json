@@ -202,7 +202,23 @@
       "tonight": "Aquesta nit",
       "pictures": "{count} imatge | {count} imatges",
       "finished": "La seqüència ha acabat",
-      "finishedHint": "Ara és el millor moment per als flats: deixa la càmera i l'enfocament com estan."
+      "finishedHint": "Ara és el millor moment per als flats: deixa la càmera i l'enfocament com estan.",
+      "darkIn": "fosc d'aquí a {time}",
+      "dusk": "capvespre {time}",
+      "dawn": "alba {time}",
+      "steps": {
+        "devices": "Dispositius",
+        "mount": "Muntura",
+        "camera": "Refrigeració de la càmera",
+        "safety": "Monitor de seguretat",
+        "guider": "Guiatge",
+        "unparksItself": "Aparcada. La seqüència la desaparca.",
+        "coolsItself": "La seqüència refreda la càmera.",
+        "focusLater": "Quan es vegin estrelles",
+        "polar": "Un cop després de cada muntatge"
+      },
+      "startsAtDusk": "Si comença quan es faci fosc",
+      "startsNow": "Si comença ara"
     },
     "navMore": {
       "prepare": "Preparació",
@@ -892,6 +908,11 @@
         "sequence": "Seqüència",
         "phd2": "PHD2"
       },
+      "redLight": {
+        "title": "Llum vermella",
+        "description": "Ho mostra tot en vermell perquè els teus ulls continuïn acostumats a la foscor. La lluna de la barra d'estat també l'activa.",
+        "limits": "El teclat en pantalla, les barres del sistema i les llistes obertes conserven els seus colors. Abaixa també la brillantor de la pantalla."
+      },
       "keepAwake": {
         "title": "Mantén la pantalla activa",
         "description": "Evita que el dispositiu s'enfosqueixi o es bloquegi mentre l'aplicació és oberta.",
@@ -1141,6 +1162,10 @@
       "startPage": {
         "title": "Pàgina d'inici",
         "equipment": "Equip"
+      },
+      "areaNavigation": {
+        "title": "Navegació amb quatre àrees",
+        "description": "Avui, Cel, Pla i Equip en lloc d'una entrada per pàgina. Tots els dispositius, eines i connectors són llavors a Equip."
       }
     },
     "alpacaDirect": {
@@ -5582,7 +5607,10 @@
         "slewInitial": "Anant a la posició inicial",
         "movingAxis": "Girant l’eix",
         "solveAttempt": "Resolent la imatge (plate solving)…"
-      }
+      },
+      "goodEnough": "Ja n'hi ha prou, pots aturar",
+      "pause": "Pausa",
+      "resume": "Reprèn"
     },
     "slewAndCenter": {
       "slew": "Desplaça",
@@ -6007,10 +6035,23 @@
         "clear_selection": "Torna al centre de la vista",
         "camera_field": "Camp de la càmera",
         "actions": "Accions",
-        "more": "Més"
+        "more": "Més",
+        "altitudeNow": "Alçada actual",
+        "field": "Camp de la càmera",
+        "details": "Tots els detalls",
+        "fits": "L'objecte cap al camp de la teva càmera.",
+        "larger": "L'objecte és més gran que el camp de la teva càmera. Un mosaic, més avall, l'abasta tot."
       },
       "tonight": {
         "title": "Visible aquesta nit",
+        "targets": "Objectius",
+        "stars": "Estrelles brillants",
+        "targetsIntro": "Els millors objectius d'aquesta nit a la teva ubicació, els millors primer. Toca'n un per seleccionar-lo al SkyAtlas.",
+        "starsIntro": "Ara mateix sobre l'horitzó, les més altes primer.",
+        "starNow": "{alt}° d'alçada, direcció {direction} · {magnitude} mag",
+        "starsFailed": "No s'ha pogut carregar la llista d'estrelles.",
+        "fits": "cap al camp de la teva càmera",
+        "larger": "més gran que el camp de la teva càmera",
         "noSite": "Defineix primer la teva ubicació al perfil i aquí apareixeran els millors objectius d'aquesta nit.",
         "noDarkNight": "Aquesta nit no es fa prou fosc a la teva ubicació.",
         "nothing": "Cap objectiu arriba prou amunt al cel aquesta nit.",
@@ -6848,6 +6889,17 @@
       "appliedSeveral": "El controlador està configurat i ha trobat diversos dispositius. Tria el teu a la llista de dispositius i toca \"Connecta\".",
       "appliedNoDevice": "El controlador està configurat, però encara no s'ha trobat cap dispositiu. Endolla'l, engega'l, actualitza la llista de dispositius, tria'l i toca \"Connecta\".",
       "openButton": "Troba el controlador: {device}"
+    },
+    "deviceSheet": {
+      "notConnected": "Aquest dispositiu no està connectat.",
+      "allFunctions": "Totes les funcions"
+    },
+    "rigPage": {
+      "devices": "Dispositius",
+      "tools": "Eines",
+      "system": "Sistema i connectors",
+      "notConnected": "sense connectar",
+      "equipment": "Connecta i tria dispositius"
     }
   },
   "plugins": {
@@ -10525,7 +10577,11 @@
     "plan": "Pla",
     "target": "Objectiu",
     "more": "Més",
-    "overview": "Resum"
+    "overview": "Resum",
+    "today": "Avui",
+    "sky": "Cel",
+    "rig": "Equip",
+    "polar": "Polar (TPPA)"
   },
   "indi": {
     "config": {

@@ -20,7 +20,8 @@
             @click="openDevice(device)"
           >
             <NavIcon :id="device.id" :disconnected="!device.connected" class="shrink-0" />
-            <span class="min-w-0 flex-1 font-semibold text-content">{{ $t(device.labelKey) }}</span>
+            <!-- Keeps its longest word whole, the model gives way -->
+            <span class="flex-1 font-semibold text-content">{{ $t(device.labelKey) }}</span>
             <span class="min-w-0 max-w-[50%] truncate text-sm text-content-muted">
               {{ device.connected ? device.name : $t('components.rigPage.notConnected') }}
             </span>

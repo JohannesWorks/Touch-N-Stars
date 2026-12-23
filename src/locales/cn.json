@@ -202,7 +202,23 @@
       "tonight": "今晚",
       "pictures": "{count} 张图像 | {count} 张图像",
       "finished": "序列已完成",
-      "finishedHint": "现在最适合拍摄平场：请保持相机和对焦不变。"
+      "finishedHint": "现在最适合拍摄平场：请保持相机和对焦不变。",
+      "darkIn": "{time} 后天黑",
+      "dusk": "黄昏 {time}",
+      "dawn": "黎明 {time}",
+      "steps": {
+        "devices": "设备",
+        "mount": "赤道仪",
+        "camera": "相机制冷",
+        "safety": "安全监控器",
+        "guider": "导星",
+        "unparksItself": "已停靠。序列会解除停靠。",
+        "coolsItself": "序列会为相机制冷。",
+        "focusLater": "看到星星后即可进行",
+        "polar": "每次架设后做一次"
+      },
+      "startsAtDusk": "如果天黑时开始",
+      "startsNow": "如果现在开始"
     },
     "navMore": {
       "prepare": "准备",
@@ -809,6 +825,11 @@
         "sequence": "序列",
         "phd2": "PHD2"
       },
+      "redLight": {
+        "title": "红光模式",
+        "description": "所有内容都显示为红色，让眼睛保持暗适应。也可以用状态栏中的月亮图标切换。",
+        "limits": "屏幕键盘、系统栏和打开的选择列表会保留原来的颜色。请同时调低屏幕亮度。"
+      },
       "keepAwake": {
         "title": "保持屏幕唤醒",
         "description": "防止应用程序打开时设备变暗或锁定。",
@@ -1100,6 +1121,10 @@
       "startPage": {
         "title": "起始页",
         "equipment": "设备"
+      },
+      "areaNavigation": {
+        "title": "四区导航",
+        "description": "用“今晚”、“星空”、“计划”和“器材”代替每页一个入口。所有设备、工具和插件都在“器材”中。"
       }
     },
     "alpacaDirect": {
@@ -5529,6 +5554,9 @@
         "movingAxis": "正在转动轴",
         "solveAttempt": "正在解析图像…"
       },
+      "goodEnough": "已经足够好，可以停止",
+      "pause": "暂停",
+      "resume": "继续",
       "warn_dec_spread_body": "赤道仪报告的赤纬在两次测量之间变化了 {arcsec}\"。这可能影响极轴对准精度——请确保测量期间只有赤经轴在移动。",
       "warn_dec_spread_title": "检测到赤纬偏差",
       "warn_east_west_body": "当前视场距正东或正西不足 5°。如果实时解算不稳定，请转到离东/西更远的视场后重新运行。",
@@ -5961,10 +5989,23 @@
         "clear_selection": "返回视图中心",
         "camera_field": "相机视场",
         "actions": "操作",
-        "more": "更多"
+        "more": "更多",
+        "altitudeNow": "当前高度",
+        "field": "相机视场",
+        "details": "全部详情",
+        "fits": "目标可以完整放入相机视场。",
+        "larger": "目标大于相机视场。使用下方的马赛克可以拍下全貌。"
       },
       "tonight": {
         "title": "今晚可见",
+        "targets": "目标",
+        "stars": "亮星",
+        "targetsIntro": "你所在位置今晚的最佳目标，最好的排在最前。点按即可在 SkyAtlas 中选择。",
+        "starsIntro": "当前位于地平线以上，最高的排在最前。",
+        "starNow": "高度 {alt}°，方向 {direction} · {magnitude} 等",
+        "starsFailed": "无法加载亮星列表。",
+        "fits": "可放入相机视场",
+        "larger": "大于相机视场",
         "noSite": "请先在配置文件中设置你的位置，这里就会显示今晚最适合的目标。",
         "noDarkNight": "今晚你所在的位置天不够黑。",
         "nothing": "今晚没有目标升到足够高。",
@@ -6848,6 +6889,17 @@
       "appliedSeveral": "驱动已设置，并找到多个设备。请在设备列表中选择你的设备，然后点按“连接”。",
       "appliedNoDevice": "驱动已设置，但尚未找到设备。请插好设备、打开电源，刷新设备列表，选择设备，然后点按“连接”。",
       "openButton": "查找驱动：{device}"
+    },
+    "deviceSheet": {
+      "notConnected": "此设备未连接。",
+      "allFunctions": "全部功能"
+    },
+    "rigPage": {
+      "devices": "设备",
+      "tools": "工具",
+      "system": "系统和插件",
+      "notConnected": "未连接",
+      "equipment": "连接并选择设备"
     }
   },
   "plugins": {
@@ -10741,7 +10793,11 @@
     "plan": "计划",
     "target": "目标",
     "more": "更多",
-    "overview": "概览"
+    "overview": "概览",
+    "today": "今晚",
+    "sky": "星空",
+    "rig": "器材",
+    "polar": "极轴 (TPPA)"
   },
   "nightsummary": {
     "tnsPluginToOld": "Touch N Stars 插件版本过旧，不支持此功能。请更新至 1.2.8.0 或更新版本。",

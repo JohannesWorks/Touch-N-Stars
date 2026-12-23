@@ -202,7 +202,23 @@
       "tonight": "Heute Nacht",
       "pictures": "{count} Bild | {count} Bilder",
       "finished": "Die Sequenz ist fertig",
-      "finishedHint": "Jetzt passen Flats am besten: Lass Kamera und Fokus, wie sie sind."
+      "finishedHint": "Jetzt passen Flats am besten: Lass Kamera und Fokus, wie sie sind.",
+      "darkIn": "dunkel in {time}",
+      "dusk": "Dämmerung {time}",
+      "dawn": "Morgen {time}",
+      "steps": {
+        "devices": "Geräte",
+        "mount": "Montierung",
+        "camera": "Kamerakühlung",
+        "safety": "Sicherheitsmonitor",
+        "guider": "Guiding",
+        "unparksItself": "Geparkt. Die Sequenz parkt sie aus.",
+        "coolsItself": "Die Sequenz kühlt die Kamera.",
+        "focusLater": "Sobald Sterne zu sehen sind",
+        "polar": "Einmal nach jedem Aufbau"
+      },
+      "startsAtDusk": "Wenn sie bei Dunkelheit startet",
+      "startsNow": "Wenn sie jetzt startet"
     },
     "navMore": {
       "prepare": "Vorbereiten",
@@ -879,6 +895,11 @@
         "sequence": "Sequenz",
         "phd2": "PHD2"
       },
+      "redLight": {
+        "title": "Rotlicht",
+        "description": "Zeigt alles in Rot, damit deine Augen an die Dunkelheit gewöhnt bleiben. Der Mond in der Statusleiste schaltet es auch um.",
+        "limits": "Bildschirmtastatur, Systemleisten und geöffnete Auswahllisten behalten ihre Farben. Stelle auch die Bildschirmhelligkeit herunter."
+      },
       "keepAwake": {
         "title": "Bildschirm aktiv halten",
         "description": "Verhindert, dass das Gerät den Bildschirm dimmt oder sperrt, während die App geöffnet ist. ",
@@ -1141,6 +1162,10 @@
       "startPage": {
         "title": "Startseite",
         "equipment": "Geräte"
+      },
+      "areaNavigation": {
+        "title": "Navigation mit vier Bereichen",
+        "description": "Heute, Himmel, Plan und Rig statt eines Eintrags pro Seite. Alle Geräte, Werkzeuge und Plugins findest du dann unter Rig."
       }
     },
     "alpacaDirect": {
@@ -5570,6 +5595,9 @@
         "movingAxis": "Dreht die Achse",
         "solveAttempt": "Löst das Bild per Plate Solving…"
       },
+      "goodEnough": "Gut genug, du kannst stoppen",
+      "pause": "Pause",
+      "resume": "Fortsetzen",
       "warn_dec_spread_body": "Die gemeldete Deklination der Montierung änderte sich zwischen den Messungen um {arcsec}\". Dies kann die Genauigkeit der Polausrichtung beeinträchtigen. Stellen Sie sicher, dass sich während der Messung nur die RA-Achse bewegt.",
       "warn_dec_spread_title": "Deklinationsausbreitung erkannt",
       "warn_east_west_body": "Das aktuelle Feld liegt innerhalb von 5° vom genauen Osten oder Westen. Wenn die Live-Lösung instabil ist, schwenken Sie zu einem Feld, das weiter von Ost/West entfernt ist, und führen Sie es erneut aus.",
@@ -6002,10 +6030,23 @@
         "clear_selection": "Zurück zur Ansichtsmitte",
         "camera_field": "Kamerafeld",
         "actions": "Aktionen",
-        "more": "Mehr"
+        "more": "Mehr",
+        "altitudeNow": "Höhe jetzt",
+        "field": "Bildfeld",
+        "details": "Alle Details",
+        "fits": "Das Objekt passt in dein Bildfeld.",
+        "larger": "Das Objekt ist größer als dein Bildfeld. Mit einem Mosaik weiter unten erfasst du es ganz."
       },
       "tonight": {
         "title": "Heute Nacht sichtbar",
+        "targets": "Ziele",
+        "stars": "Helle Sterne",
+        "targetsIntro": "Die besten Ziele für heute Nacht an deinem Standort, die besten zuerst. Tippe eines an, um es im SkyAtlas auszuwählen.",
+        "starsIntro": "Gerade über dem Horizont, die höchsten zuerst.",
+        "starNow": "{alt}° hoch, Richtung {direction} · {magnitude} mag",
+        "starsFailed": "Die Sternliste konnte nicht geladen werden.",
+        "fits": "passt in dein Bildfeld",
+        "larger": "größer als dein Bildfeld",
         "noSite": "Lege zuerst deinen Standort im Profil fest, dann erscheinen hier die besten Ziele für heute Nacht.",
         "noDarkNight": "Heute Nacht wird es an deinem Standort nicht dunkel genug.",
         "nothing": "Heute Nacht steigt kein Ziel hoch genug am Himmel.",
@@ -6848,6 +6889,17 @@
       "appliedSeveral": "Der Treiber ist eingestellt und hat mehrere Geräte gefunden. Wähle deines in der Geräteliste aus und tippe auf „Verbinden“.",
       "appliedNoDevice": "Der Treiber ist eingestellt, aber es wurde noch kein Gerät gefunden. Schließe es an, schalte es ein, aktualisiere die Geräteliste, wähle es aus und tippe auf „Verbinden“.",
       "openButton": "Treiber finden: {device}"
+    },
+    "deviceSheet": {
+      "notConnected": "Dieses Gerät ist nicht verbunden.",
+      "allFunctions": "Alle Funktionen"
+    },
+    "rigPage": {
+      "devices": "Geräte",
+      "tools": "Werkzeuge",
+      "system": "System und Plugins",
+      "notConnected": "nicht verbunden",
+      "equipment": "Geräte verbinden und auswählen"
     }
   },
   "plugins": {
@@ -10746,7 +10798,11 @@
     "plan": "Plan",
     "target": "Ziel",
     "more": "Mehr",
-    "overview": "Übersicht"
+    "overview": "Übersicht",
+    "today": "Heute",
+    "sky": "Himmel",
+    "rig": "Rig",
+    "polar": "Polar (TPPA)"
   },
   "nightsummary": {
     "tnsPluginToOld": "Das Touch N Stars Plugin ist zu alt für diese Funktion. Bitte aktualisieren Sie auf Version 1.2.8.0 oder neuer.",
