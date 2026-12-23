@@ -11,7 +11,10 @@
       :aria-label="title"
     >
       <header class="atlas-sheet-header">
-        <h3 class="min-w-0 flex-1 truncate text-sm font-semibold text-content">{{ title }}</h3>
+        <div class="min-w-0 flex-1">
+          <h3 class="truncate text-sm font-semibold text-content">{{ title }}</h3>
+          <slot name="subtitle" />
+        </div>
         <slot name="header-actions" />
         <button
           class="atlas-sheet-close"

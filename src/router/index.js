@@ -82,9 +82,8 @@ const NAV_ITEM_ROUTES = {
   settings: '/settings',
 };
 
-function getFirstVisibleRoute(settingsStore) {
+function getFirstVisibleRoute(settingsStore, hidden) {
   const order = settingsStore.navbar?.itemOrder ?? Object.keys(NAV_ITEM_ROUTES);
-  const hidden = settingsStore.navbar?.hiddenItems ?? [];
   for (const id of order) {
     if (!hidden.includes(id) && NAV_ITEM_ROUTES[id]) {
       return NAV_ITEM_ROUTES[id];
@@ -99,7 +98,9 @@ function getFirstVisibleRoute(settingsStore) {
 router.beforeEach((to, from, next) => {
   const settingsStore = useSettingsStore();
 
-  const hidden = settingsStore.navbar?.hiddenItems ?? [];
+  // Hidden entries belong to the classic navigation; the four areas show all of theirs. Hiding
+  // only decides where the app starts: a link to a hidden page still has to lead there.
+  const hidden = settingsStore.areaNavigation ? [] : (settingsStore.navbar?.hiddenItems ?? []);
 
   if (to.path === '/' && from.matched.length > 0) {
     // Within the app only the SkyAtlas entry links here. The atlas opens over the current page;
@@ -107,9 +108,9 @@ router.beforeEach((to, from, next) => {
     next(false);
   } else if (to.path === '/') {
     const start = settingsStore.startPage === 'equipment' ? 'equipment' : 'overview';
-    next(hidden.includes(start) ? getFirstVisibleRoute(settingsStore) : NAV_ITEM_ROUTES[start]);
-  } else if (to.path === '/equipment' && hidden.includes('equipment')) {
-    next(getFirstVisibleRoute(settingsStore));
+    next(
+      hidden.includes(start) ? getFirstVisibleRoute(settingsStore, hidden) : NAV_ITEM_ROUTES[start]
+    );
   } else {
     next();
   }

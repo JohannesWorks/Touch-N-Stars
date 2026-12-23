@@ -1,9 +1,10 @@
 <template>
-  <infoCamera />
-  <settingsCameraCooler
-    v-if="store.cameraInfo.CanSetTemperature || store.cameraInfo.HasDewHeater"
-    compact
-  />
+  <infoCamera>
+    <settingsCameraCooler
+      v-if="store.cameraInfo.CanSetTemperature || store.cameraInfo.HasDewHeater"
+      compact
+    />
+  </infoCamera>
 </template>
 
 <script setup>

@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mount: The direction buttons now come first, and there is only one button for park and unpark.
 - Mount: The "Slew" tab is gone. Targets are chosen in the SkyAtlas, which now also has the bright stars and Alt/Az coordinates.
 - SkyAtlas: More room for the sky on a phone held sideways, the chosen target is no longer covered by its card, and the target card says whether the target fits the picture.
+- Camera: The camera sheet shows the cooling first, states it once and in full, and the buttons for cooling and warming are larger.
+- SkyAtlas: The altitude of the target stays in view while its card scrolls.
 - Status bar: A parked mount is only shown as an alarm while targets are being imaged.
 - Screen: It now stays on by itself during polar alignment and focusing, and for a while after moving the mount by hand.
 - Overview: Three pictures in a row without stars now show a warning instead of "Everything is running well".
@@ -39,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - SkyAtlas: Many targets were shown with the wrong constellation.
+- Equipment: "To the equipment page" now leads there even when the page is hidden in the navigation, instead of going round in circles.
+- Mount: A connected mount whose slew rates cannot be read is no longer reported as not connected.
 - Navigation: The SkyAtlas entry now opens the atlas from every page instead of going to the start page.
 - Settings: "Keep Screen Awake" now works from the start of the app, even before the rig answers.
 - Simple mode: The status bar no longer says "no picture yet" when the newest picture has no stars.

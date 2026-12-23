@@ -424,7 +424,7 @@ test('reuses the complete selected-target workflow at the Atlas J2000 command bo
   assert.match(selectedObject, /<FitsPlateSolve[\s\S]*variant="button"/);
   // The atlas is where framing happens; it does not send anyone to the framing assistant.
   assert.doesNotMatch(selectedObject, /\/framing'/);
-  assert.match(selectedObject, /defineEmits\(\['clear-selection', 'scrub', 'edit'\]\)/);
+  assert.match(selectedObject, /defineEmits\(\['clear-selection', 'scrub', 'edit', 'altitude'\]\)/);
   assert.match(sheet, /atlas-sheet-landscape/);
   assert.match(sheet, /overflow-y: auto/);
   // The save dialog has to escape the scrolling sheet, which Modal does by teleporting.

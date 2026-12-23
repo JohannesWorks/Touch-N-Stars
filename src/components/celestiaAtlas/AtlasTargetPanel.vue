@@ -23,19 +23,9 @@
         </template>
         <span v-else>{{ $t('components.celestiaAtlas.target.source_view') }}</span>
       </div>
-      <div v-if="altAzLabel || fieldLabel" class="flex gap-2">
-        <div v-if="altAzLabel" class="tns-stat-tile min-w-0 flex-1">
-          <span class="tns-stat-label">
-            {{ $t('components.celestiaAtlas.target.altitudeNow') }}
-          </span>
-          <span class="tns-stat-value" :class="{ 'text-status-warn': altitudeNow < 0 }">
-            {{ Math.round(altitudeNow) }}°
-          </span>
-        </div>
-        <div v-if="fieldLabel" class="tns-stat-tile min-w-0 flex-1">
-          <span class="tns-stat-label">{{ $t('components.celestiaAtlas.target.field') }}</span>
-          <span class="tns-stat-value whitespace-nowrap">{{ fieldLabel }}</span>
-        </div>
+      <div v-if="fieldLabel" class="tns-stat-tile">
+        <span class="tns-stat-label">{{ $t('components.celestiaAtlas.target.field') }}</span>
+        <span class="tns-stat-value whitespace-nowrap">{{ fieldLabel }}</span>
       </div>
       <p v-if="hasValidCoordinates && !hasSiteLocation" class="text-xs text-content-muted">
         {{ $t('components.celestiaAtlas.selected_object.missing_location') }}
@@ -361,7 +351,7 @@ const props = defineProps({
     default: null,
   },
 });
-const emit = defineEmits(['clear-selection', 'scrub', 'edit']);
+const emit = defineEmits(['clear-selection', 'scrub', 'edit', 'altitude']);
 
 const store = apiStore();
 const framingStore = useFramingStore();
@@ -525,7 +515,12 @@ const altAzNow = computed(() => {
     siteCoordinates.value.longitude
   );
 });
-const altitudeNow = computed(() => altAzNow.value?.altDeg ?? null);
+// Shown in the header of the sheet, where it does not scroll away.
+watch(
+  () => altAzNow.value?.altDeg ?? null,
+  (altitude) => emit('altitude', altitude),
+  { immediate: true }
+);
 const altAzLabel = computed(() => {
   if (!altAzNow.value) return '';
   const { altDeg, azDeg } = altAzNow.value;

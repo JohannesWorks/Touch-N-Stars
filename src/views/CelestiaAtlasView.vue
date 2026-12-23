@@ -240,6 +240,17 @@
       :peek="rulerScrubbing"
       @close="closeSheet"
     >
+      <template v-if="activeSheet === 'target' && targetAltitude !== null" #subtitle>
+        <p
+          class="truncate text-xs text-content-muted tabular-nums"
+          data-testid="atlas-target-altitude"
+        >
+          {{ t('components.celestiaAtlas.target.altitudeNow') }}
+          <strong :class="targetAltitude < 0 ? 'text-status-warn' : 'text-content'"
+            >{{ Math.round(targetAltitude) }}°</strong
+          >
+        </p>
+      </template>
       <AtlasTargetPanel
         v-if="activeSheet === 'target'"
         :selection="selectedObjectCommand"
@@ -254,6 +265,7 @@
         @edit="beginDraft()"
         @clear-selection="hideSelectedTargetDetails"
         @scrub="rulerScrubbing = $event"
+        @altitude="targetAltitude = $event"
       />
       <div v-else-if="activeSheet === 'clock'" class="grid gap-3">
         <div class="grid grid-cols-2 gap-2">
@@ -878,6 +890,8 @@ const showFovControls = computed(
     Boolean(store.profileInfo?.TelescopeSettings?.FocalLength)
 );
 const selectedObjectCommand = computed(() => atlasSelectionToCommandModel(selectedTarget.value));
+// Of what the target sheet shows, null while it is unknown
+const targetAltitude = ref(null);
 const sheetTitle = computed(() => {
   if (activeSheet.value === 'target') {
     return selectedObjectCommand.value?.names[0] ?? t('components.celestiaAtlas.target.title');

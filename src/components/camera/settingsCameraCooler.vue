@@ -91,7 +91,7 @@
           <button
             @click="onCoolDown"
             :disabled="coolBtnDisabled"
-            class="flex items-center justify-center gap-2 rounded-control border px-3 py-1.5 h-7 md:h-8 text-xs md:text-sm font-medium text-content disabled:opacity-50 disabled:cursor-not-allowed"
+            class="flex items-center justify-center gap-2 rounded-control border px-3 py-1.5 min-h-touch text-sm font-medium text-content disabled:opacity-50 disabled:cursor-not-allowed"
             :class="
               isCoolingActive
                 ? 'border-accent/60 bg-accent/15 text-accent'
@@ -125,7 +125,7 @@
           <button
             @click="onWarmUp"
             :disabled="warmBtnDisabled"
-            class="flex items-center justify-center gap-2 rounded-control border px-3 py-1.5 h-7 md:h-8 text-xs md:text-sm font-medium text-content disabled:opacity-50 disabled:cursor-not-allowed"
+            class="flex items-center justify-center gap-2 rounded-control border px-3 py-1.5 min-h-touch text-sm font-medium text-content disabled:opacity-50 disabled:cursor-not-allowed"
             :class="
               isWarmingActive
                 ? 'border-status-warn/60 bg-status-warn/15 text-status-warn'

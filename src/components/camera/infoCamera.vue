@@ -1,20 +1,13 @@
 <template>
   <div class="gap-2 grid grid-cols-2 landscape:grid-cols-3">
-    <StatusString
+    <!-- The cooling first: one line for its state, then the figures, then its controls (slot) -->
+    <StatusBool
+      v-if="store.cameraInfo.CanSetTemperature"
       class="col-span-full"
-      :isEnabled="store.cameraInfo.Name !== ''"
-      :Name="$t('components.camera.name')"
-      :Value="store.cameraInfo.Name"
-    />
-    <StatusString
-      :isEnabled="store.cameraInfo.Gain !== ''"
-      :Name="$t('components.camera.gain')"
-      :Value="store.cameraInfo.Gain"
-    />
-    <StatusString
-      :isEnabled="store.cameraInfo.CanSetOffset"
-      :Name="$t('components.camera.offset')"
-      :Value="store.cameraInfo.Offset"
+      :state="coolerState"
+      :isEnabled="cameraStore.coolingState !== 'off'"
+      :enabledText="coolerStateText"
+      :disabledText="$t('components.camera.cooler_off')"
     />
     <StatusString
       :isEnabled="isTemperatureEnabled"
@@ -27,15 +20,21 @@
       :Value="formattedTemperatureSetpoint"
     />
     <StatusString
+      class="col-span-2 landscape:col-span-1"
       :isEnabled="store.cameraInfo.CoolerOn"
       :Name="$t('components.camera.cooler_power')"
       :Value="isNaN(store.cameraInfo.CoolerPower) ? 0 : Math.round(store.cameraInfo.CoolerPower)"
     />
+    <div v-if="$slots.default" class="col-span-full"><slot /></div>
     <StatusString
-      v-if="store.cameraInfo.CanSetTemperature"
-      :isEnabled="cameraStore.coolingState !== 'off'"
-      :Name="$t('components.camera.cooler_status')"
-      :Value="coolerStateText"
+      :isEnabled="store.cameraInfo.Gain !== ''"
+      :Name="$t('components.camera.gain')"
+      :Value="store.cameraInfo.Gain"
+    />
+    <StatusString
+      :isEnabled="store.cameraInfo.CanSetOffset"
+      :Name="$t('components.camera.offset')"
+      :Value="store.cameraInfo.Offset"
     />
     <StatusBool
       :isEnabled="store.cameraInfo.IsExposing"
@@ -43,22 +42,16 @@
       :disabledText="$t('components.camera.standby')"
     />
     <StatusBool
-      v-if="store.cameraInfo.CanSetTemperature"
-      :isEnabled="store.cameraInfo.AtTargetTemp"
-      :enabledText="$t('components.camera.at_target_temp')"
-      :disabledText="$t('components.camera.at_target_temp')"
-    />
-    <StatusBool
-      v-if="store.cameraInfo.CanSetTemperature"
-      :isEnabled="store.cameraInfo.CoolerOn"
-      :enabledText="$t('components.camera.cooler_on')"
-      :disabledText="$t('components.camera.cooler_off')"
-    />
-    <StatusBool
       v-if="store.cameraInfo.HasDewHeater"
       :isEnabled="store.cameraInfo.DewHeaterOn"
       :enabledText="$t('components.camera.dew_heater_on')"
       :disabledText="$t('components.camera.dew_heater_off')"
+    />
+    <StatusString
+      class="col-span-full"
+      :isEnabled="store.cameraInfo.Name !== ''"
+      :Name="$t('components.camera.name')"
+      :Value="store.cameraInfo.Name"
     />
   </div>
 </template>
@@ -92,13 +85,20 @@ const coolerStateText = computed(() => {
     case 'cooling':
       return `${t('components.camera.cooler_status_cooling')}${targetText}`;
     case 'holding':
-      return t('components.camera.cooler_status_holding');
+      // A ramp that was cancelled holds a temperature on the way to the target.
+      return store.cameraInfo.AtTargetTemp === false
+        ? t('components.camera.cooler_on')
+        : t('components.camera.cooler_status_holding');
     case 'warming':
       return t('components.camera.cooler_status_warming');
     default:
       return t('components.camera.cooler_status_off');
   }
 });
+
+const coolerState = computed(
+  () => ({ off: 'idle', warming: 'warn' })[cameraStore.coolingState] ?? 'ok'
+);
 
 // Computed properties für die Temperatur
 const isTemperatureEnabled = computed(() => {
