@@ -3,14 +3,14 @@
     class="shrink-0 bg-ground"
     :class="
       isLandscape
-        ? 'flex w-44 items-center border-l border-line overflow-y-auto scrollbar-thin'
+        ? 'flex w-36 items-center border-l border-line overflow-y-auto scrollbar-thin'
         : 'border-t border-line px-2 pb-2'
     "
   >
     <!-- What the next picture is taken with; a tap opens the ruler or the choices -->
     <div
       class="flex"
-      :class="isLandscape ? 'h-full max-h-120 w-20 flex-col justify-evenly' : 'w-full'"
+      :class="isLandscape ? 'h-full max-h-96 w-18 flex-col justify-evenly' : 'w-full'"
     >
       <button
         v-for="{ id, label, value } in values"
@@ -18,7 +18,7 @@
         type="button"
         class="flex min-h-touch min-w-0 flex-1 flex-col items-center justify-center px-1 transition-colors"
         :class="[
-          isLandscape ? 'max-h-20 border-r-2' : 'py-2 border-b-2',
+          isLandscape ? 'max-h-16 border-r-2' : 'py-1 border-b-2',
           active === id ? 'border-accent text-accent' : 'border-transparent text-content',
         ]"
         :aria-expanded="active === id"
@@ -28,7 +28,7 @@
         <span class="max-w-full truncate text-xs leading-tight text-content-muted">{{
           label
         }}</span>
-        <span class="max-w-full truncate text-lg font-bold leading-tight tabular-nums">
+        <span class="max-w-full truncate text-sm font-semibold leading-tight tabular-nums">
           {{ value }}
         </span>
       </button>
@@ -38,26 +38,26 @@
       class="items-center"
       :class="
         isLandscape
-          ? 'flex h-full max-h-120 flex-1 flex-col justify-evenly gap-1'
-          : 'grid grid-cols-3 justify-items-center pt-2'
+          ? 'flex h-full max-h-96 flex-1 flex-col justify-evenly gap-1'
+          : 'grid grid-cols-3 items-center justify-items-center pt-1.5'
       "
     >
       <button
         type="button"
-        class="h-12 w-12 shrink-0 rounded-full border border-line-strong bg-surface-2 flex items-center justify-center text-content"
+        class="h-12 w-12 shrink-0 rounded-control border border-line-strong bg-surface-2 flex items-center justify-center text-content"
         :class="isLandscape ? 'order-3' : ''"
         :aria-label="$t('components.camera.settings')"
         :title="$t('components.camera.settings')"
         data-testid="capture-settings"
         @click="openSettings = true"
       >
-        <Cog6ToothIcon class="h-6 w-6" />
+        <Cog6ToothIcon class="h-5 w-5" />
       </button>
 
       <!-- Shutter: takes the picture, stops what runs -->
       <button
         type="button"
-        class="relative h-18 w-18 shrink-0 rounded-full flex items-center justify-center active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 transition-all duration-150 ease-out"
+        class="relative h-14 w-14 shrink-0 rounded-full flex items-center justify-center active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 transition-all duration-150 ease-out"
         :class="[canStop ? 'bg-status-danger' : 'bg-surface-3', isLandscape ? 'order-2' : '']"
         :aria-label="shutterLabel"
         :title="shutterLabel"
@@ -82,11 +82,11 @@
               d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
             />
           </svg>
-          <span class="z-10 flex flex-col items-center gap-1 text-white">
-            <span class="h-3.5 w-3.5 rounded-xs bg-white"></span>
+          <span class="z-10 flex flex-col items-center gap-0.5 text-white">
+            <span class="h-3 w-3 rounded-xs bg-white"></span>
             <span
               v-if="store.cameraInfo.IsExposing"
-              class="text-xs font-semibold leading-none tabular-nums"
+              class="text-[0.6875rem] font-semibold leading-none tabular-nums"
             >
               {{ cameraStore.exposureCountdown }}s
             </span>
@@ -102,22 +102,17 @@
       <!-- One picture after the other until stopped -->
       <button
         type="button"
-        class="flex min-h-touch min-w-touch shrink-0 flex-col items-center justify-center gap-0.5"
+        class="flex h-12 min-w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-control border bg-surface-2 px-1"
         :class="[
-          showsSeries ? 'text-status-ok' : 'text-content-muted',
+          showsSeries ? 'border-status-ok text-status-ok' : 'border-line-strong text-content',
           isLandscape ? 'order-1' : '',
         ]"
         :aria-pressed="showsSeries"
         data-testid="capture-series"
         @click="setSeries(!showsSeries)"
       >
-        <span
-          class="flex h-10 w-10 items-center justify-center rounded-full border bg-surface-2"
-          :class="showsSeries ? 'border-status-ok' : 'border-line-strong'"
-        >
-          <ArrowPathIcon class="h-6 w-6" />
-        </span>
-        <span class="max-w-20 truncate text-xs font-semibold leading-tight">
+        <ArrowPathIcon class="h-5 w-5 shrink-0" />
+        <span class="max-w-20 truncate text-[0.6875rem] font-medium leading-tight">
           {{ $t('components.camera.capture.series') }}
         </span>
       </button>

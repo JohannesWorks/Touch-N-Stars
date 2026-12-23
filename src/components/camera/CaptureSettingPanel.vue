@@ -37,7 +37,7 @@
         <button
           v-else
           type="button"
-          class="flex min-h-touch items-center gap-2 px-4 text-3xl font-bold leading-none tabular-nums text-accent"
+          class="flex min-h-touch items-center gap-2 px-4 text-xl font-semibold leading-none tabular-nums text-accent"
           :aria-label="$t('components.camera.capture.typeValue')"
           :title="$t('components.camera.capture.typeValue')"
           data-testid="capture-type-value"
@@ -63,7 +63,7 @@
           v-for="choice in choices"
           :key="choice.id"
           type="button"
-          class="min-h-touch min-w-14 shrink-0 rounded-control px-3 text-base font-semibold transition-colors disabled:cursor-not-allowed"
+          class="min-h-touch min-w-14 shrink-0 rounded-control px-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed"
           :class="
             choice.active
               ? 'bg-accent-action text-white'
