@@ -5506,6 +5506,7 @@
         "stop": "Stop",
         "time": "Time",
         "typeValue": "Type a value",
+        "gainFixed": "This camera offers no other gain.",
         "locked": "Can be changed once the picture is done."
       },
       "tools": {

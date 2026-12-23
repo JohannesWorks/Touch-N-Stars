@@ -1,6 +1,15 @@
 <template>
   <div class="shrink-0 border-t border-line bg-ground px-2 py-2" data-testid="capture-panel">
-    <template v-if="ruler">
+    <!-- Some cameras, such as the simulator of N.I.N.A., report one fixed gain -->
+    <p
+      v-if="setting === 'gain' && capture.gainStops.length < 2"
+      class="py-3 text-center text-sm text-content-muted"
+      data-testid="capture-gain-fixed"
+    >
+      {{ $t('components.camera.capture.gainFixed') }}
+    </p>
+
+    <template v-else-if="ruler">
       <div class="flex h-12 items-center justify-center gap-2">
         <template v-if="typing">
           <NumberInputPicker
