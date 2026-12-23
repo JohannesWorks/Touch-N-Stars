@@ -11,7 +11,7 @@
       <Spinner size="sm" />{{ $t('components.deviceProfile.loading') }}
     </p>
     <template v-else>
-      <div class="flex items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-x-2.5">
         <span
           class="tns-dot w-3! h-3! shrink-0"
           :class="ready ? 'bg-status-ok' : 'bg-status-warn'"
@@ -19,7 +19,11 @@
         <h1 class="min-w-0 flex-1 text-lg font-bold leading-tight text-content">
           {{ $t(`components.overview.${titleKey}`) }}
         </h1>
-        <span v-if="darkText" class="shrink-0 text-sm text-content-muted">{{ darkText }}</span>
+        <span
+          v-if="darkText"
+          class="shrink-0 text-sm text-content-muted max-[359px]:w-full max-[359px]:pl-5.5"
+          >{{ darkText }}</span
+        >
       </div>
 
       <ul class="flex flex-col divide-y divide-line">

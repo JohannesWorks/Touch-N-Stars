@@ -343,7 +343,6 @@ import { App as CapacitorApp } from '@capacitor/app';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { useKeepAwake, useKeepAwakeWhile } from '@/composables/useKeepAwake';
 import { useRedLightClass } from '@/composables/useRedLight';
-import { useAreaNavigationClass } from '@/composables/useAreaNavigation';
 import NavigationComp from '@/components/NavigationComp.vue';
 import { useLogStore } from '@/store/logStore';
 import { useSequenceStore } from './store/sequenceStore';
@@ -585,7 +584,6 @@ watch(
 const cameraStore = useCameraStore();
 useKeepAwake();
 useRedLightClass();
-useAreaNavigationClass();
 // Focusing: the app takes picture after picture, and the loop ends with the screen
 useKeepAwakeWhile(() => cameraStore.isLooping);
 const dialogStore = useDialogStore();
@@ -761,7 +759,7 @@ watch(frameColor, updateFrameColor);
 
 const statusBarClasses = computed(() => ({
   // Above the four areas, if they are at the bottom edge
-  'fixed bottom-[max(var(--keyboard-inset),var(--area-bar-space))] w-full z-20': !isLandscape.value,
+  'fixed bottom-(--keyboard-inset) w-full z-20': !isLandscape.value,
   'fixed bottom-(--keyboard-inset) left-(--nav-width) right-0 z-20': isLandscape.value,
 }));
 

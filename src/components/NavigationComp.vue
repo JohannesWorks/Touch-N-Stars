@@ -1,12 +1,5 @@
 <template>
-  <NavAreaBar
-    v-if="areaNavigation && !isLandscape"
-    :items="barItems"
-    :activeId="activeId"
-    @select="selectItem"
-  />
   <div
-    v-else
     ref="navContainerRef"
     class="navigation-container overflow-hidden"
     :class="[activeInstanceColor, orientationClasses]"
@@ -117,7 +110,6 @@ import { useOrientation } from '@/composables/useOrientation';
 import { useNavItems } from '@/composables/useNavItems';
 import { areaOfPath } from '@/utils/navAreas';
 import { isNavItemActive } from '@/utils/navItems';
-import NavAreaBar from './navigation/NavAreaBar.vue';
 import NavIcon from './navigation/NavIcon.vue';
 import NavMoreMenu from './navigation/NavMoreMenu.vue';
 

@@ -13,7 +13,6 @@ module.exports = {
         60: '60',
         70: '70',
         modal: '40', // Modal.vue default, below the navigation
-        navigation: '50', // the bar with the areas
         'modal-raised': '50', // level with the navigation, painted above it by DOM order
         'modal-nested': '60', // opened from a raised modal
         loading: '60', // LoadingOverlay: above modals, below the setup wizard

@@ -92,19 +92,6 @@
   /* Held upright: where the page begins, below the navigation at the top */
   --nav-top: 82px;
   --nav-bar-top: 5rem; /* the bar itself, for what lies right below or beneath it */
-  /* The navigation with four areas at the bottom edge, below the status bar (nav-bottom) */
-  --bottom-nav-height: 0px;
-  --area-bar-space: 0px; /* the bar with the safe area below it */
-}
-
-/* The four areas at the bottom edge (composables/useAreaNavigation.js). --statusbar-height is what
-   everything above both bars keeps clear of, so it counts them together. */
-:root.nav-bottom {
-  --nav-top: env(safe-area-inset-top, 0px);
-  --nav-bar-top: 0px;
-  --bottom-nav-height: 3.75rem;
-  --area-bar-space: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
-  --statusbar-height: calc(3.5rem + var(--bottom-nav-height));
 }
 
 /* Dark-only app: declare it to the browser so scrollbars and native form
@@ -181,8 +168,7 @@
   scroll-padding-top: calc(var(--nav-top) + var(--subnav-offset));
   scroll-padding-bottom: calc(var(--statusbar-height) + env(safe-area-inset-bottom, 0px));
 
-  [data-status-bar],
-  [data-testid='nav-areas'] {
+  [data-status-bar] {
     display: none;
   }
 

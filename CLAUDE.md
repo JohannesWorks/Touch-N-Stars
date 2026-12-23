@@ -157,8 +157,8 @@ Atlas" is only the renderer behind it, named in the credits.
 A device opens over the current page with `deviceSheetStore.open(id)`; the ids are those of the navigation
 entries (`autofocus`, not `focuser`), see `src/utils/deviceSheets.js`.
 
-With `settingsStore.areaNavigation` a phone held upright has its navigation at the bottom (`nav-bottom` on
-the root element). Anything fixed takes its offsets from `--nav-top`, `--nav-bar-top` and
+With `settingsStore.areaNavigation` the navigation bar shows four areas, in the same place as the classic
+one. Anything fixed takes its offsets from `--nav-top`, `--nav-bar-top` and
 `--statusbar-height`, never from 82px or 5rem. `src/utils/navAreas.js` decides what the Rig page lists.
 `/` is the way to the start page only when the app loads; within the app the router stays where it is,
 because the SkyAtlas entry links there.

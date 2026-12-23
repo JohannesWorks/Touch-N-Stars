@@ -753,13 +753,6 @@ function handleProgressClick() {
   z-index: 1;
 }
 
-/* The four areas below it keep clear of the edge of the screen */
-:root.nav-bottom .safe-area-bottom {
-  height: 3.5rem;
-  min-height: 3.5rem;
-  padding-bottom: 0;
-}
-
 /* Prevent content from being cut off on curved screens */
 .safe-area-bottom > * {
   margin-bottom: 0;
