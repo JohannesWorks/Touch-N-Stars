@@ -5493,7 +5493,6 @@
       "warn_dec_spread_body": "La declinació reportada per la muntura ha canviat {arcsec}\" entre mesures. Això pot afectar la precisió de l'alineació polar — assegura't que només es mogui l'eix AR durant la mesura.",
       "warn_east_west_title": "Camp de correcció dins de {deg}° d'Est/Oest",
       "warn_east_west_body": "El camp actual és dins de 5° d'exactament Est o Oest. Si la solució en directe és inestable, desplaça't a un camp més allunyat d'Est/Oest i torna a executar.",
-      "running": "EN EXECUCIÓ",
       "movingToStart": "Movent-se a l'inici…",
       "plate_solve_start": "Inicia la resolució de placa",
       "plate_solve_ok": "Resolució de placa correcta",
@@ -5550,7 +5549,6 @@
         "help_log_error": "Quan s'activa, es crearà un fitxer de registre amb els ajustos de l'error d'alineació polar."
       },
       "error_modal": {},
-      "tppa": "TPPA",
       "problem": {
         "cannotStart": "L'alineació polar no pot començar",
         "refused": "L'equip ha rebutjat iniciar l'alineació polar",
@@ -5562,7 +5560,6 @@
       "trackingOffAfterStop": "L'alineació polar ha desactivat el seguiment en aturar-se.",
       "resumeTracking": "Torna a activar el seguiment",
       "goodEnoughHint": "Un error total inferior a 1′ (un minut d'arc) és bo. Quan s'assoleixi, atura l'alineació.",
-      "tabSimple": "Alineació polar",
       "simpleIntroMove": "Primer la muntura va sola a una posició inicial a prop del pol celeste i després gira dues vegades una mica sobre el seu eix mentre fa imatges. Comprova que els cables siguin prou llargs i que res no faci nosa.",
       "simpleIntroAdjust": "Després aquesta pàgina mostra cap a on cal girar els cargols d’altura i d’azimut. Els valors s’actualitzen després de cada imatge. Continua ajustant fins que l’error total sigui inferior a 1′ (un minut d’arc) i llavors atura tu l’alineació.",
       "adjustHint": "Gira els cargols d’altura i d’azimut a poc a poc en el sentit de les fletxes. Els valors s’actualitzen després de cada imatge.",

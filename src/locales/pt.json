@@ -5439,7 +5439,6 @@
       "down": "Baixo",
       "up": "Cima",
       "not_available": "Não disponível",
-      "running": "EXECUTANDO",
       "movingToStart": "Movendo para o início…",
       "plate_solve_start": "Início do Platesolve",
       "plate_solve_ok": "Platesolve bem-sucedido",
@@ -5496,7 +5495,6 @@
         "help_log_error": "Quando ativado, será criado um arquivo de log com os ajustes do erro de alinhamento polar e os erros contínuos após cada ajuste."
       },
       "error_modal": {},
-      "tppa": "TPPA",
       "problem": {
         "cannotStart": "O alinhamento polar não pode iniciar",
         "refused": "O equipamento recusou iniciar o alinhamento polar",
@@ -5508,7 +5506,6 @@
       "trackingOffAfterStop": "O alinhamento polar desligou o rastreamento ao parar.",
       "resumeTracking": "Ligar o rastreamento novamente",
       "goodEnoughHint": "Um erro total abaixo de 1′ (um minuto de arco) é bom. Ao atingi-lo, pare o alinhamento.",
-      "tabSimple": "Alinhamento polar",
       "simpleIntroMove": "Primeiro a montagem vai sozinha para uma posição inicial perto do polo celeste e depois roda duas vezes um pouco em torno do seu eixo enquanto tira imagens. Verifica se os cabos são compridos o suficiente e se nada está no caminho.",
       "simpleIntroAdjust": "Depois esta página mostra para onde rodar os parafusos de altitude e azimute. Os valores atualizam-se após cada imagem. Continue a ajustar até o erro total ficar abaixo de 1′ (um minuto de arco) e depois pare o alinhamento manualmente.",
       "adjustHint": "Roda os parafusos de altitude e azimute aos poucos no sentido das setas. Os valores atualizam-se após cada imagem.",

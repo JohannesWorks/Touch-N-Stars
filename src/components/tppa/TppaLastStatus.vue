@@ -1,11 +1,5 @@
 <template>
-  <div
-    v-if="tppaStore.isRunning && (statusText || progressPercent !== null)"
-    class="border border-line-strong rounded-card"
-  >
-    <p>{{ statusText }}</p>
-    <p v-if="progressPercent !== null">{{ progressPercent }}%</p>
-  </div>
+  <p v-if="text">{{ text }}</p>
 </template>
 <script setup>
 import { computed } from 'vue';
@@ -22,6 +16,12 @@ const statusText = computed(() => {
   if (!status) return;
   const key = tppaStatusKey(status);
   return key ? t(`components.tppa.status.${key}`) : status;
+});
+
+const text = computed(() => {
+  if (!tppaStore.isRunning) return '';
+  const percent = progressPercent.value === null ? null : `${progressPercent.value}%`;
+  return [statusText.value, percent].filter(Boolean).join(' · ');
 });
 
 const progressPercent = computed(() => {

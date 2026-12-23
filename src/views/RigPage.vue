@@ -114,16 +114,10 @@ function openDevice(device) {
   else router.push(device.to);
 }
 
-const polarAlignment = {
-  id: 'polar',
-  labelKey: 'components.simpleMode.steps.polar.title',
-  to: '/mount',
-  run: () => (store.mount.currentTab = 'showTppa'),
-};
 const groups = computed(() => {
   const { tools, system } = rigEntries(allItems.value);
   return [
-    { id: 'tools', items: [polarAlignment, ...tools] },
+    { id: 'tools', items: tools },
     {
       id: 'system',
       items: system.map((item) =>

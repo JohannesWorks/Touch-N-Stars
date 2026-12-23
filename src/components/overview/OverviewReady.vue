@@ -285,8 +285,7 @@ const polarStep = computed(() =>
         state: 'open',
         text: t('components.overview.steps.polar'),
         open: () => {
-          store.mount.currentTab = 'showTppa';
-          router.push('/mount');
+          router.push('/polar-alignment');
         },
       }
     : null

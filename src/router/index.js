@@ -17,6 +17,7 @@ const SequencePage = () => import('@/views/SequencePage.vue');
 const FramingPage = () => import('@/views/FramingPage.vue');
 const PinsPage = () => import('@/views/PinsPage.vue');
 const OverviewPage = () => import('@/views/OverviewPage.vue');
+const PolarAlignmentPage = () => import('@/views/PolarAlignmentPage.vue');
 const RigPage = () => import('@/views/RigPage.vue');
 const SimpleHomePage = () => import('@/views/SimpleHomePage.vue');
 
@@ -28,6 +29,7 @@ const routes = [
   { path: '/equipment', component: EquipmentPage },
   { path: '/camera', component: CameraPage },
   { path: '/mount', component: MountPage },
+  { path: '/polar-alignment', component: PolarAlignmentPage },
   { path: '/autofocus', component: FocusPage },
   { path: '/guider', component: GuidingPage },
   { path: '/dome', component: DomePage },
@@ -67,6 +69,7 @@ const NAV_ITEM_ROUTES = {
   camera: '/camera',
   autofocus: '/autofocus',
   mount: '/mount',
+  polar: '/polar-alignment',
   dome: '/dome',
   flat: '/flat',
   switch: '/switch',

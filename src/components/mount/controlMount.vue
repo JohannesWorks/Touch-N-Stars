@@ -37,6 +37,10 @@
       <MagnifyingGlassIcon class="h-5 w-5 shrink-0" />
       {{ $t('components.simpleMode.steps.target.action') }}
     </button>
+    <router-link to="/polar-alignment" class="tns-btn-secondary short:col-span-2">
+      <ViewfinderCircleIcon class="h-5 w-5 shrink-0" />
+      {{ $t('components.simpleMode.steps.polar.title') }}
+    </router-link>
 
     <section class="border-t border-line short:col-span-2">
       <button
@@ -83,7 +87,11 @@
 
 <script setup>
 import { ref, useId } from 'vue';
-import { ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/vue/24/outline';
+import {
+  ChevronDownIcon,
+  MagnifyingGlassIcon,
+  ViewfinderCircleIcon,
+} from '@heroicons/vue/24/outline';
 import moveAxis from '@/components/mount/moveAxis.vue';
 import ButtonSetAsPark from '@/components/mount/ButtonSetAsPark.vue';
 import ButtonHome from '@/components/mount/ButtonHome.vue';

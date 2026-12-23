@@ -1,17 +1,46 @@
 <template>
-  <div class="container flex items-center justify-center">
-    <div class="container max-w-md">
-      <div v-if="!isConnected" class="text-content-muted">
-        {{ $t('components.tppa.not_available') }}
-      </div>
-      <div v-else>
-        <h5 class="text-xl text-center font-bold text-content mb-4">
-          {{ $t('components.tppa.title') }}
-        </h5>
-        <div v-if="!store.cameraInfo.Connected">
-          <p class="text-status-danger">{{ $t('components.tppa.camera_mount_required') }}</p>
+  <!-- Its own width decides, not the one of the screen: it also opens inside the NINA dialog -->
+  <div class="@container w-full">
+    <p v-if="!isConnected" class="text-center text-content-muted">
+      {{ $t('components.tppa.not_available') }}
+    </p>
+    <div
+      v-else
+      class="mx-auto grid max-w-md gap-4"
+      :class="{
+        '@xl:max-w-none @xl:grid-cols-2 @xl:grid-rows-[auto_1fr] @xl:items-start': showReadout,
+      }"
+    >
+      <div>
+        <div class="mb-3 flex min-h-12 items-center justify-between gap-3">
+          <h1 class="text-xl font-bold text-content">
+            {{ $t('components.simpleMode.steps.polar.title') }}
+            <template v-if="!simpleModeActive">(TPPA)</template>
+          </h1>
+          <div
+            v-if="store.cameraInfo.Connected"
+            data-testid="tppa-actions"
+            class="flex shrink-0 gap-2"
+          >
+            <ErrorCircle />
+            <QuickAccessButton
+              v-if="!tppaStore.isRunning"
+              :title="$t('components.tppa.settings.title')"
+              @click="showSettings = true"
+            >
+              <Cog6ToothIcon class="w-6 h-6" />
+            </QuickAccessButton>
+            <MountButton
+              v-if="store.mountInfo.Connected && tppaStore.settings.ManualMode"
+              :isActive="showMount"
+              @click="toggleMount"
+            />
+          </div>
         </div>
-        <div v-else>
+        <p v-if="!store.cameraInfo.Connected" class="text-center text-status-danger">
+          {{ $t('components.tppa.camera_mount_required') }}
+        </p>
+        <template v-else>
           <!-- What is about to happen, before the mount moves: ASIAIR users are used to it -->
           <div
             v-if="simpleModeActive && !tppaStore.isRunning && !movingToStart"
@@ -20,44 +49,20 @@
             <p>{{ $t('components.tppa.simpleIntroMove') }}</p>
             <p>{{ $t('components.tppa.simpleIntroAdjust') }}</p>
           </div>
-          <div data-testid="tppa-actions" class="pb-2 flex justify-center gap-2">
-            <QuickAccessButton
-              v-if="!tppaStore.isRunning"
-              :title="$t('components.tppa.settings.title')"
-              @click="showSettings = true"
-            >
-              <Cog6ToothIcon class="w-6 h-6" />
-            </QuickAccessButton>
-            <QuickAccessButton
-              v-if="tppaStore.isRunning"
-              :title="$t('common.showImage')"
-              @click="showImageModal = true"
-            >
-              <PhotoIcon class="w-6 h-6" />
-            </QuickAccessButton>
-            <MountButton
-              v-if="store.mountInfo.Connected && tppaStore.settings.ManualMode"
-              :isActive="showMount"
-              @click="toggleMount"
-            />
-            <CurrentErrorModal />
-            <ErrorCircle />
-          </div>
           <div class="flex gap-2">
             <button
+              v-if="!tppaStore.isRunning"
               class="tns-btn-primary"
               @click="startAlignment"
-              :disabled="tppaStore.isRunning || movingToStart"
+              :disabled="movingToStart"
             >
               {{
                 movingToStart
                   ? $t('components.tppa.movingToStart')
-                  : tppaStore.isRunning
-                    ? $t('components.tppa.running')
-                    : $t('components.tppa.start_alignment')
+                  : $t('components.tppa.start_alignment')
               }}
             </button>
-            <ButtonPause class="w-28" v-if="tppaStore.isRunning" />
+            <ButtonPause v-else labelled />
             <!-- Stop stays available (it also clears a run the page did not see start), but only
                  looks urgent while something runs -->
             <button
@@ -96,178 +101,35 @@
               {{ $t('components.tppa.resumeTracking') }}
             </button>
           </div>
+        </template>
+      </div>
 
-          <p
-            v-if="!tppaStore.isRunning || tppaStore.showTotalError"
-            class="mt-3 text-xs text-content-muted"
-          >
-            {{ $t('components.tppa.goodEnoughHint') }}
-          </p>
-          <p
-            v-if="simpleModeActive && tppaStore.isRunning && tppaStore.showTotalError"
-            class="mt-1 text-xs text-content-muted"
-          >
-            {{ $t('components.tppa.adjustHint') }}
-          </p>
-          <p v-if="polarMarkedDone" class="mt-2 flex items-center gap-2 text-xs text-status-ok">
-            <span class="tns-dot bg-status-ok"></span>
-            {{ $t('components.tppa.markedDone') }}
-          </p>
-          <router-link
-            v-if="simpleModeActive && !tppaStore.isRunning"
-            to="/start"
-            class="tns-btn-ghost w-full! mt-2"
-          >
-            {{ $t('components.simpleMode.backToNight') }}
-          </router-link>
-        </div>
-        <div v-if="tppaStore.currentMessage" class="mt-10">
-          <p
-            v-if="!tppaStore.isRunning && tppaStore.showTotalError"
-            class="mb-2 text-xs text-content-faint"
-          >
-            {{ $t('components.tppa.lastMeasurement') }}
-          </p>
-          <div class="space-y-4">
-            <div class="flex space-x-4">
-              <p class="w-52">
-                <strong>{{ $t('components.tppa.altitude_error') }}</strong>
-              </p>
-              <p class="whitespace-nowrap">{{ tppaStore.showAltitudeError || '?' }}</p>
-              <div v-if="tppaStore.showAltitudeError">
-                <div
-                  v-if="tppaStore.altitudeCorDirectionTop && !tppaStore.isSouthernHemisphere"
-                  class="flex flex-row space-x-2"
-                >
-                  <ArrowUpIcon class="size-6 text-accent" />
-                  <p>{{ $t('components.tppa.up') }}</p>
-                </div>
-                <div
-                  v-if="!tppaStore.altitudeCorDirectionTop && !tppaStore.isSouthernHemisphere"
-                  class="flex flex-row space-x-2"
-                >
-                  <ArrowDownIcon class="size-6 text-accent" />
-                  <p>{{ $t('components.tppa.down') }}</p>
-                </div>
-                <div
-                  v-if="!tppaStore.altitudeCorDirectionTop && tppaStore.isSouthernHemisphere"
-                  class="flex flex-row space-x-2"
-                >
-                  <ArrowUpIcon class="size-6 text-accent" />
-                  <p>{{ $t('components.tppa.up') }}</p>
-                </div>
-                <div
-                  v-if="tppaStore.altitudeCorDirectionTop && tppaStore.isSouthernHemisphere"
-                  class="flex flex-row space-x-2"
-                >
-                  <ArrowDownIcon class="size-6 text-accent" />
-                  <p>{{ $t('components.tppa.down') }}</p>
-                </div>
-              </div>
-            </div>
-            <div class="flex space-x-4">
-              <p class="w-52">
-                <strong>{{ $t('components.tppa.azimuth_error') }}</strong>
-              </p>
-              <p class="whitespace-nowrap">{{ tppaStore.showAzimuthError || '?' }}</p>
-              <div v-if="tppaStore.showAzimuthError">
-                <div
-                  v-if="tppaStore.azimuthCorDirectionLeft && !tppaStore.isSouthernHemisphere"
-                  class="flex flex-row space-x-2"
-                >
-                  <ArrowLeftIcon class="size-6 text-accent" />
-                  <p>{{ $t('components.tppa.west') }}</p>
-                </div>
-                <div
-                  v-if="!tppaStore.azimuthCorDirectionLeft && !tppaStore.isSouthernHemisphere"
-                  class="flex flex-row space-x-2"
-                >
-                  <ArrowRightIcon class="size-6 text-accent" />
-                  <p>{{ $t('components.tppa.east') }}</p>
-                </div>
-                <div
-                  v-if="!tppaStore.azimuthCorDirectionLeft && tppaStore.isSouthernHemisphere"
-                  class="flex flex-row space-x-2"
-                >
-                  <ArrowRightIcon class="size-6 text-accent" />
-                  <p>{{ $t('components.tppa.west') }}</p>
-                </div>
-                <div
-                  v-if="tppaStore.azimuthCorDirectionLeft && tppaStore.isSouthernHemisphere"
-                  class="flex flex-row space-x-2"
-                >
-                  <ArrowLeftIcon class="size-6 text-accent" />
-                  <p>{{ $t('components.tppa.east') }}</p>
-                </div>
-              </div>
-            </div>
-            <div class="flex space-x-4">
-              <p class="w-52">
-                <strong>{{ $t('components.tppa.total_error') }}</strong>
-              </p>
-              <p class="whitespace-nowrap">{{ tppaStore.showTotalError || '?' }}</p>
-              <!-- Smiley Display -->
-              <span v-if="tppaStore.showTotalError">
-                <span v-if="tppaStore.isWithinTolerance">
-                  <!-- Happy SVG -->
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="h-6 w-6 text-status-ok"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M12 23.25C18.2132 23.25 23.25 18.2132 23.25 12C23.25 5.7868 18.2132 0.75 12 0.75C5.7868 0.75 0.75 5.7868 0.75 12C0.75 18.2132 5.7868 23.25 12 23.25Z"
-                      stroke="#71717A"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M11.9982 18.7542C13.2563 18.7542 14.4893 18.4027 15.5583 17.7394C16.6202 17.0804 17.4782 16.1399 18.0371 15.0224L5.94824 15C6.50681 16.1273 7.3692 17.076 8.43818 17.7394C9.50715 18.4027 10.7402 18.7542 11.9982 18.7542Z"
-                      stroke="#71717A"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M18.75 10.5005C18.595 10.0617 18.3077 9.68178 17.9278 9.41305C17.5478 9.14432 17.0939 9.00001 16.6285 9.00001C16.1631 9.00001 15.7092 9.14432 15.3292 9.41305C14.9572 9.67617 14.6741 10.0459 14.5169 10.4731"
-                      stroke="#71717A"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M5.25004 10.5005C5.40506 10.0617 5.69233 9.68178 6.07228 9.41305C6.45223 9.14432 6.90616 9.00001 7.37154 9.00001C7.83692 9.00001 8.29085 9.14432 8.6708 9.41305C9.04416 9.67713 9.32804 10.0486 9.48486 10.4778"
-                      stroke="#71717A"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span v-else>
-                  <!-- Sad SVG -->
-                  <svg
-                    viewBox="0 0 256 256"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="10"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="h-6 w-6 text-status-danger"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <circle cx="128" cy="128" r="100" stroke="currentColor" />
-                    <path d="M160 160c-10-10-20-15-32-15s-22 5-32 15" stroke="currentColor" />
-                    <path d="M96 96h0" stroke="currentColor" />
-                    <path d="M160 96h0" stroke="currentColor" />
-                  </svg>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
+      <TppaReadout v-if="showReadout" class="@xl:col-start-1 @xl:row-start-1 @xl:row-span-2" />
+
+      <div v-if="store.cameraInfo.Connected">
+        <p
+          v-if="!tppaStore.isRunning || tppaStore.showTotalError"
+          class="mt-3 text-xs text-content-muted"
+        >
+          {{ $t('components.tppa.goodEnoughHint') }}
+        </p>
+        <p
+          v-if="simpleModeActive && tppaStore.isRunning && tppaStore.showTotalError"
+          class="mt-1 text-xs text-content-muted"
+        >
+          {{ $t('components.tppa.adjustHint') }}
+        </p>
+        <p v-if="polarMarkedDone" class="mt-2 flex items-center gap-2 text-xs text-status-ok">
+          <span class="tns-dot bg-status-ok"></span>
+          {{ $t('components.tppa.markedDone') }}
+        </p>
+        <router-link
+          v-if="simpleModeActive && !tppaStore.isRunning"
+          to="/start"
+          class="tns-btn-ghost w-full! mt-2"
+        >
+          {{ $t('components.simpleMode.backToNight') }}
+        </router-link>
 
         <!-- Warning banners -->
         <div
@@ -315,11 +177,20 @@
           </p>
           <p>{{ $t('components.tppa.warn_east_west_body') }}</p>
         </div>
+
+        <!-- The picture the values come from -->
+        <button
+          v-if="tppaStore.isRunning && imageStore.imageData"
+          type="button"
+          class="mt-4 block w-full overflow-hidden rounded-card border border-line"
+          :aria-label="$t('common.showImage')"
+          @click="showImageModal = true"
+        >
+          <img :src="imageStore.imageData" alt="" class="max-h-72 w-full object-cover" />
+        </button>
       </div>
     </div>
   </div>
-  <TppaLastStatus class="bg-surface-1/80 p-5 m-5" />
-  <div></div>
 
   <!-- Settings Modal -->
   <Modal :show="showSettings" zIndex="z-dialog" @close="showSettings = false">
@@ -381,18 +252,10 @@ import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 const emit = defineEmits(['close']);
 import websocketService from '@/services/websocketTppa';
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  PhotoIcon,
-} from '@heroicons/vue/24/outline';
 import { apiStore } from '@/store/store';
 import { useTppaStore } from '@/store/tppaStore';
 import { useImagetStore } from '@/store/imageStore';
-import TppaLastStatus from '@/components/tppa/TppaLastStatus.vue';
-import CurrentErrorModal from '@/components/tppa/CurrentErrorModal.vue';
+import TppaReadout from '@/components/tppa/TppaReadout.vue';
 import ButtonPause from '@/components/tppa/ButtonPause.vue';
 import ErrorCircle from '@/components/tppa/ErrorCircle.vue';
 import TppaSettings from './TppaSettings.vue';
@@ -438,6 +301,10 @@ const isConnected = ref(false);
 const showSettings = ref(false);
 const showImageModal = ref(false);
 const showMount = ref(false);
+// Also after the stop: the last measurement is the result one worked towards
+const showReadout = computed(
+  () => store.cameraInfo.Connected && (tppaStore.isRunning || Boolean(tppaStore.showTotalError))
+);
 let lastMessageTimeout = null;
 
 function toggleMount() {

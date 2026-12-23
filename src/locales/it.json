@@ -5439,7 +5439,6 @@
       "down": "Giù",
       "up": "Su",
       "not_available": "Non disponibile",
-      "running": "IN ESECUZIONE",
       "movingToStart": "Spostamento alla posizione di partenza…",
       "plate_solve_start": "Inizio Platesolve",
       "plate_solve_ok": "Platesolve riuscito",
@@ -5496,7 +5495,6 @@
         "help_log_error": "Se attivato, verrà creato un file di log con le correzioni dell'errore di allineamento polare e gli errori continui dopo ogni regolazione."
       },
       "error_modal": {},
-      "tppa": "TPPA",
       "problem": {
         "cannotStart": "Impossibile avviare l'allineamento polare",
         "refused": "L'attrezzatura ha rifiutato di avviare l'allineamento polare",
@@ -5508,7 +5506,6 @@
       "trackingOffAfterStop": "L'allineamento polare ha disattivato l'inseguimento quando si è fermato.",
       "resumeTracking": "Riattiva l'inseguimento",
       "goodEnoughHint": "Un errore totale inferiore a 1′ (un primo d'arco) è buono. Una volta raggiunto, ferma l'allineamento.",
-      "tabSimple": "Allineamento polare",
       "simpleIntroMove": "Prima la montatura va da sola a una posizione iniziale vicino al polo celeste, poi ruota due volte di un tratto attorno al suo asse scattando immagini. Controlla che i cavi siano abbastanza lunghi e che nulla sia d’intralcio.",
       "simpleIntroAdjust": "Poi questa pagina mostra in che verso girare le viti di altezza e azimut. I valori si aggiornano dopo ogni immagine. Continua a regolare finché l’errore totale è sotto 1′ (un primo d’arco), poi ferma tu l’allineamento.",
       "adjustHint": "Gira le viti di altezza e azimut a piccoli passi nel verso delle frecce. I valori si aggiornano dopo ogni immagine.",

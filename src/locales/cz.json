@@ -5439,7 +5439,6 @@
       "down": "Dolů",
       "up": "Nahoru",
       "not_available": "Není k dispozici",
-      "running": "PROBÍHÁ",
       "movingToStart": "Přejíždím na začátek…",
       "plate_solve_start": "Zahájit řešení",
       "plate_solve_ok": "Řešení úspěšné",
@@ -5496,7 +5495,6 @@
         "help_log_error": "Při zapnutí bude vytvořen soubor protokolu s úpravami chyby polárního nastavení a průběžnými chybami po každé úpravě."
       },
       "error_modal": {},
-      "tppa": "TPPA",
       "problem": {
         "cannotStart": "Polární zarovnání nelze spustit",
         "refused": "Sestava odmítla spustit polární zarovnání",
@@ -5508,7 +5506,6 @@
       "trackingOffAfterStop": "Polární zarovnání při zastavení vypnulo sledování.",
       "resumeTracking": "Znovu zapnout sledování",
       "goodEnoughHint": "Celková chyba pod 1′ (jedna oblouková minuta) je dobrá. Po jejím dosažení zarovnání zastavte.",
-      "tabSimple": "Polární zarovnání",
       "simpleIntroMove": "Nejdřív montáž sama najede do výchozí polohy u nebeského pólu, pak se dvakrát kousek otočí kolem své osy a pořizuje snímky. Zkontroluj, že kabely jsou dost dlouhé a nic nepřekáží.",
       "simpleIntroAdjust": "Potom tato stránka ukáže, kterým směrem točit šrouby výšky a azimutu. Hodnoty se po každém snímku aktualizují. Dolaďuj, dokud celková chyba neklesne pod 1′ (jednu obloukovou minutu), a pak zarovnání ručně zastav.",
       "adjustHint": "Toč šrouby výšky a azimutu po malých krocích ve směru šipek. Hodnoty se po každém snímku aktualizují.",

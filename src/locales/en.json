@@ -5518,7 +5518,6 @@
       "warn_dec_spread_body": "The mount's reported declination changed by {arcsec}\" between measurements. This may affect polar alignment accuracy — ensure only the RA axis moves during measurement.",
       "warn_east_west_title": "Correction field within {deg}° of East/West",
       "warn_east_west_body": "The current field is within 5° of exact East or West. If the live solution is unstable, slew to a field farther from East/West and rerun.",
-      "running": "RUNNING",
       "movingToStart": "Moving to the start…",
       "plate_solve_start": "Platesolve start",
       "plate_solve_ok": "Platesolve successful",
@@ -5575,7 +5574,6 @@
         "help_log_error": "When enabled, a log file will be created with the polar alignment error adjustments and continuous errors after each adjustment."
       },
       "error_modal": {},
-      "tppa": "TPPA",
       "problem": {
         "cannotStart": "Polar alignment cannot start",
         "refused": "The rig refused to start the polar alignment",
@@ -5587,7 +5585,6 @@
       "trackingOffAfterStop": "Polar alignment switched tracking off when it stopped.",
       "resumeTracking": "Turn tracking back on",
       "goodEnoughHint": "A total error below 1′ (one arc minute) is good. Once it is reached, stop the alignment.",
-      "tabSimple": "Polar alignment",
       "simpleIntroMove": "First the mount moves by itself to a start position near the celestial pole, then it turns twice a little around its axis while it takes pictures. Check that the cables are long enough and nothing is in the way.",
       "simpleIntroAdjust": "Then this page shows which way to turn the altitude and azimuth knobs. The numbers update after every picture. Keep adjusting until the total error is below 1′ (one arc minute), then stop the alignment yourself.",
       "adjustHint": "Turn the altitude and azimuth knobs a little at a time the way the arrows point. The numbers update after every picture.",
@@ -5610,7 +5607,10 @@
         "slewInitial": "Moving to the start position",
         "movingAxis": "Turning the axis",
         "solveAttempt": "Plate solving the picture…"
-      }
+      },
+      "goodEnough": "Good enough, you can stop",
+      "pause": "Pause",
+      "resume": "Resume"
     },
     "slewAndCenter": {
       "slew": "Slew",
@@ -11133,7 +11133,8 @@
     "overview": "Overview",
     "today": "Today",
     "sky": "Sky",
-    "rig": "Rig"
+    "rig": "Rig",
+    "polar": "Polar (TPPA)"
   },
   "luckycapture": {
     "noCamera": "No connected camera",

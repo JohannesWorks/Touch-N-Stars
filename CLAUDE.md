@@ -163,6 +163,10 @@ the root element). Anything fixed takes its offsets from `--nav-top`, `--nav-bar
 `/` is the way to the start page only when the app loads; within the app the router stays where it is,
 because the SkyAtlas entry links there.
 
+Polar alignment (TPPA) is the page `/polar-alignment`, not a tab of the mount. `TppaPage` also opens inside
+the NINA dialog, so its layout follows its own width (`@container`), not the screen.
+`npm run test:browser -- --tppa` checks both.
+
 Android back button: every `backButton` listener hears every press, so one below a dialog or the
 screen lock has to check `isOnTop()` / `dismissTopModal()` (`src/composables/useModalEscape.js`).
 Up to Android 15 the press arrives in `MainActivity.onBackPressed()`, which passes it on only while

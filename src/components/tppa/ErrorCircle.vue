@@ -119,7 +119,7 @@
           <div v-if="tppaStore.showAzimuthError" class="flex items-center justify-center pt-2">
             <ButtonPause class="w-12 h-12" />
           </div>
-          <TppaLastStatus class="mt-4 p-3" />
+          <TppaLastStatus class="mt-4 rounded-card border border-line-strong p-3 text-center" />
         </div>
       </template>
     </Modal>

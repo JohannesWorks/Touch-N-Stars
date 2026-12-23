@@ -1163,8 +1163,7 @@ async function endTestPictures() {
 
 async function openPolarAlignment() {
   if (!(await endTestPictures())) return;
-  store.mount.currentTab = 'showTppa';
-  router.push('/mount');
+  router.push('/polar-alignment');
 }
 
 function openAtlas() {

@@ -5439,7 +5439,6 @@
       "down": "Abajo",
       "up": "Arriba",
       "not_available": "No disponible",
-      "running": "PROCESANDO",
       "movingToStart": "Moviendo al inicio…",
       "plate_solve_start": "Iniciar resolución de placa",
       "plate_solve_ok": "Platesove exitoso",
@@ -5496,7 +5495,6 @@
         "help_log_error": "Cuando está activado, se creará un archivo de registro con los ajustes del error de alineación polar y los errores continuos después de cada ajuste."
       },
       "error_modal": {},
-      "tppa": "TPPA",
       "problem": {
         "cannotStart": "La alineación polar no puede empezar",
         "refused": "El equipo rechazó iniciar la alineación polar",
@@ -5508,7 +5506,6 @@
       "trackingOffAfterStop": "La alineación polar desactivó el seguimiento al detenerse.",
       "resumeTracking": "Reactivar el seguimiento",
       "goodEnoughHint": "Un error total por debajo de 1′ (un minuto de arco) es bueno. Cuando lo alcances, detén la alineación.",
-      "tabSimple": "Alineación polar",
       "simpleIntroMove": "Primero la montura va sola a una posición inicial cerca del polo celeste y luego gira dos veces un poco sobre su eje mientras toma imágenes. Comprueba que los cables sean lo bastante largos y que nada estorbe.",
       "simpleIntroAdjust": "Después esta página muestra hacia dónde girar los tornillos de altura y azimut. Los valores se actualizan tras cada imagen. Sigue ajustando hasta que el error total esté por debajo de 1′ (un minuto de arco) y entonces detén tú la alineación.",
       "adjustHint": "Gira los tornillos de altura y azimut poco a poco en la dirección de las flechas. Los valores se actualizan tras cada imagen.",

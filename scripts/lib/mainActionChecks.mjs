@@ -117,6 +117,7 @@ export const PAGE_ACTIONS = [
     action: 'Open the equipment page',
   },
   { name: 'mount-parked', route: '/mount', scenario: 'mount', action: 'Unpark' },
+  { name: 'polar', route: '/polar-alignment', scenario: 'plan-ready', action: 'Start Alignment' },
   { name: 'autofocus', route: '/autofocus', scenario: 'focus', action: 'Start autofocus' },
   { name: 'guider', route: '/guider', scenario: 'guide', action: 'Guide' },
   {

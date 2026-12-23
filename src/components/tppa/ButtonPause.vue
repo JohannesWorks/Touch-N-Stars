@@ -1,15 +1,30 @@
 <template>
-  <button class="tns-btn-primary p-1" @click="pausResume">
-    <PauseIcon class="w-full h-full" v-show="!tppaStore.isPause" />
-    <PlayIcon class="w-full h-full" v-show="tppaStore.isPause" />
+  <button
+    :class="labelled ? 'tns-btn-secondary' : 'tns-btn-secondary p-1!'"
+    :aria-label="label"
+    @click="pausResume"
+  >
+    <component
+      :is="tppaStore.isPause ? PlayIcon : PauseIcon"
+      :class="labelled ? 'size-5 shrink-0' : 'w-full h-full'"
+    />
+    <span v-if="labelled">{{ label }}</span>
   </button>
 </template>
 <script setup>
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import websocketService from '@/services/websocketTppa';
 import { useTppaStore } from '@/store/tppaStore';
 import { PauseIcon, PlayIcon } from '@heroicons/vue/24/outline';
 
+defineProps({ labelled: { type: Boolean, default: false } });
+
+const { t } = useI18n();
 const tppaStore = useTppaStore();
+const label = computed(() =>
+  t(tppaStore.isPause ? 'components.tppa.resume' : 'components.tppa.pause')
+);
 
 async function pausResume() {
   if (tppaStore.isPause) {

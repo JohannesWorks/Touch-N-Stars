@@ -5439,7 +5439,6 @@
       "down": "Dół",
       "up": "Góra",
       "not_available": "Niedostępny",
-      "running": "W TRAKCIE",
       "movingToStart": "Przemieszczanie do pozycji startowej…",
       "plate_solve_start": "Start plate solve",
       "plate_solve_ok": "Plate solve udany",
@@ -5496,7 +5495,6 @@
         "help_log_error": "Po włączeniu zostanie utworzony plik dziennika z korektami błędu wyrównania polarnego i ciągłymi błędami po każdej korekcie."
       },
       "error_modal": {},
-      "tppa": "TPPA",
       "problem": {
         "cannotStart": "Nie można rozpocząć ustawiania na biegun",
         "refused": "Zestaw odmówił rozpoczęcia ustawiania na biegun",
@@ -5508,7 +5506,6 @@
       "trackingOffAfterStop": "Ustawianie na biegun wyłączyło śledzenie po zatrzymaniu.",
       "resumeTracking": "Włącz śledzenie ponownie",
       "goodEnoughHint": "Całkowity błąd poniżej 1′ (jedna minuta łuku) jest dobry. Gdy go osiągniesz, zatrzymaj ustawianie.",
-      "tabSimple": "Ustawianie na biegun",
       "simpleIntroMove": "Najpierw montaż sam jedzie do pozycji startowej blisko bieguna niebieskiego, potem dwa razy obraca się trochę wokół swojej osi i robi zdjęcia. Sprawdź, czy kable są wystarczająco długie i nic nie przeszkadza.",
       "simpleIntroAdjust": "Potem ta strona pokazuje, w którą stronę kręcić śrubami wysokości i azymutu. Wartości odświeżają się po każdym zdjęciu. Reguluj dalej, aż błąd całkowity spadnie poniżej 1′ (jednej minuty łuku), a potem samodzielnie zatrzymaj ustawianie.",
       "adjustHint": "Kręć śrubami wysokości i azymutu małymi krokami w kierunku strzałek. Wartości odświeżają się po każdym zdjęciu.",

@@ -5480,7 +5480,6 @@
       "down": "Unten",
       "up": "Oben",
       "not_available": "Nicht verfügbar",
-      "running": "WIRD AUSGEFÜHRT",
       "movingToStart": "Fährt zum Start…",
       "plate_solve_start": "Plate Solve gestartet",
       "plate_solve_ok": "Platesolve ok",
@@ -5537,7 +5536,6 @@
         "help_log_error": "Bei Aktivierung wird eine Protokolldatei mit den Polarausrichtungsfehlern und den kontinuierlichen Fehlern nach jeder Anpassung erstellt."
       },
       "error_modal": {},
-      "tppa": "TPPA",
       "problem": {
         "cannotStart": "Polausrichtung kann nicht starten",
         "refused": "Das Setup hat den Start der Polausrichtung abgelehnt",
@@ -5549,7 +5547,6 @@
       "trackingOffAfterStop": "Die Polausrichtung hat die Nachführung beim Beenden ausgeschaltet.",
       "resumeTracking": "Nachführung wieder einschalten",
       "goodEnoughHint": "Ein Gesamtfehler unter 1′ (eine Bogenminute) ist gut. Wenn er erreicht ist, beende die Ausrichtung.",
-      "tabSimple": "Polausrichtung",
       "simpleIntroMove": "Zuerst fährt die Montierung von selbst zu einer Startposition nahe dem Himmelspol, dann dreht sie sich zweimal ein Stück um ihre Achse und macht dabei Bilder. Prüfe, dass die Kabel lang genug sind und nichts im Weg ist.",
       "simpleIntroAdjust": "Danach zeigt diese Seite, in welche Richtung du die Höhen- und Azimutschrauben drehen sollst. Die Werte aktualisieren sich nach jedem Bild. Stelle nach, bis der Gesamtfehler unter 1′ (einer Bogenminute) liegt, und beende die Ausrichtung dann selbst.",
       "adjustHint": "Drehe die Höhen- und Azimutschrauben in kleinen Schritten in Pfeilrichtung. Die Werte aktualisieren sich nach jedem Bild.",

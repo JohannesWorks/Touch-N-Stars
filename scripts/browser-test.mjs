@@ -4,6 +4,7 @@
 // actions are checked against a simulated rig of their own (lib/mainActionChecks.mjs);
 // `--main-actions` runs only these, `--main-actions=cool,flats` only the named ones.
 // `--atlas-framing` runs only the framing of sequence targets in the sky atlas.
+// `--tppa` runs only the polar alignment page and its dialogs.
 //
 // Screenshots land in .cache/browser-tests/ for before/after comparisons of UI refactors.
 // Run `npm run build:app` first.
@@ -27,6 +28,7 @@ const ROUTES = [
   '/equipment',
   '/camera',
   '/mount',
+  '/polar-alignment',
   '/autofocus',
   '/guider',
   '/dome',
@@ -405,6 +407,7 @@ const CONNECT_CAMERA = (connected) => `Object.assign(${STORES}.store, {
   cameraInfo: { Connected: ${connected}, BinningModes: [], ReadoutModes: [] },
 })`;
 const TPPA_ACTIONS = `document.querySelector('[data-testid="tppa-actions"]')`;
+const TPPA_READOUT = `document.querySelector('[data-testid="tppa-readout"]')`;
 const TPPA_BUTTON = (index) => `${TPPA_ACTIONS}.querySelectorAll('button')[${index}]`;
 const SET_TPPA_RUNNING = (running) => `Object.assign(${STORES}.tppaStore, {
   isRunning: ${running},
@@ -704,16 +707,24 @@ async function checkTppa(page, viewportName, backend) {
   const checkDialogs = async (openCount, prefix) => {
     const count = openCount + 1;
     await page.evaluate(SET_TPPA_WAITING);
-    await page.waitFor(`${TPPA_ACTIONS}.querySelectorAll('button').length === 3`, 'TPPA to run');
-    await checkWaiting(TPPA_BUTTON(1), count, `${prefix}waiting readout`);
-    await closeDialog(openCount, `${prefix}waiting readout`);
-    await checkWaiting(TPPA_BUTTON(2), count, `${prefix}waiting circle`);
+    await page.waitFor(`!!${TPPA_READOUT}`, 'the readout');
+    expect(
+      await page.evaluate(
+        `${TPPA_READOUT}.innerText.includes('Waiting for the first measurement')`
+      ),
+      `${prefix}readout says it is waiting`
+    );
+    await checkWaiting(TPPA_BUTTON(0), count, `${prefix}waiting circle`);
     await closeDialog(openCount, `${prefix}waiting circle`);
 
     await page.evaluate(SET_TPPA_RUNNING(true));
-    await openDialog(TPPA_BUTTON(1), count, `${prefix}error readout`);
-    await closeDialog(openCount, `${prefix}error readout`);
-    await openDialog(TPPA_BUTTON(2), count, `${prefix}error circle`);
+    await page.evaluate(SETTLE);
+    const readout = await page.evaluate(`${TPPA_READOUT}.innerText`);
+    expect(
+      ['15′ 42″', '12′ 34″', '9′ 21″', 'Down', 'East'].every((text) => readout.includes(text)),
+      `${prefix}readout shows the errors and which way to turn`
+    );
+    await openDialog(TPPA_BUTTON(0), count, `${prefix}error circle`);
     expect(
       await page.evaluate(`${LAST_DIALOG}.innerText.includes('Capturing image')`),
       `${prefix}error circle shows the status`
@@ -721,18 +732,19 @@ async function checkTppa(page, viewportName, backend) {
     await closeDialog(openCount, `${prefix}error circle`);
 
     await page.evaluate(SET_TPPA_RUNNING(false));
-    await page.waitFor(`${TPPA_ACTIONS}.querySelectorAll('button').length === 1`, 'TPPA to stop');
+    await page.evaluate(SETTLE);
     await openDialog(TPPA_BUTTON(0), count, `${prefix}settings`);
     await closeDialog(openCount, `${prefix}settings`);
   };
 
-  await openRoute(page, '/mount');
+  await openRoute(page, '/polar-alignment');
   await page.evaluate(CONNECT_CAMERA(true));
-  await page.evaluate(`${STORES}.store.mount.currentTab = 'showTppa'`);
   await page.waitFor(`!!${TPPA_ACTIONS}`, 'the TPPA page');
   await page.evaluate(SET_TPPA_RUNNING(true));
   await page.evaluate(WAIT_FOR_QUIET_DOM);
-  failures.push(...(await checkPage(page, viewportName, '/mount TPPA', 'mount-tppa')));
+  failures.push(
+    ...(await checkPage(page, viewportName, '/polar-alignment running', 'polar-alignment-running'))
+  );
   await checkDialogs(0, '');
 
   await page.evaluate(`${STORES}.store.isPINS = true`);
@@ -750,7 +762,6 @@ async function checkTppa(page, viewportName, backend) {
   ninaDialogs = [];
   await page.waitFor(`!${DIALOG}`, 'the NINA dialog to go away');
   await page.evaluate(CONNECT_CAMERA(false));
-  await page.evaluate(`${STORES}.store.mount.currentTab = 'showMount'`);
   return failures;
 }
 
@@ -1580,10 +1591,11 @@ const mainActionsFlag = process.argv.find((arg) => arg.startsWith('--main-action
 const onlyMainActions = mainActionsFlag?.split('=')[1]?.split(',') ?? null;
 const deviceProblemsFlag = process.argv.includes('--device-problems');
 const atlasFramingFlag = process.argv.includes('--atlas-framing');
-const runAll = !mainActionsFlag && !deviceProblemsFlag && !atlasFramingFlag;
+const tppaFlag = process.argv.includes('--tppa');
+const runAll = !mainActionsFlag && !deviceProblemsFlag && !atlasFramingFlag && !tppaFlag;
 
 try {
-  for (const [viewportName, viewport] of runAll ? Object.entries(VIEWPORTS) : []) {
+  for (const [viewportName, viewport] of runAll || tppaFlag ? Object.entries(VIEWPORTS) : []) {
     const page = await openPage(chrome.devTools, {
       allowedOrigin: backend.origin,
       originAliases: { [daemonOrigin]: `${backend.origin}${PINS_DAEMON_PATH}` },
@@ -1592,6 +1604,11 @@ try {
     });
     await page.navigate(`${backend.origin}/equipment`);
     await page.waitFor(`!!document.querySelector('.stage-frame')`, 'the app to connect');
+    if (tppaFlag) {
+      failures.push(...(await checkTppa(page, viewportName, backend)));
+      await page.close();
+      continue;
+    }
     for (const type of ['deviceorientationabsolute', 'deviceorientation']) {
       if (await page.windowListenerCount(type)) {
         failures.push(`${viewportName}: unexpected ${type} listener at startup`);

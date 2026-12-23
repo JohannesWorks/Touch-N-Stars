@@ -15,13 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - App: Red light mode for the night. Switch it with the moon in the status bar or in the settings.
 - Devices: Camera, mount, focuser, guider, filter wheel, rotator, flat panel and switches now open as a sheet over the page from the status bar and the overview.
 - Overview: A checklist for the evening covers devices, mount, cooling, focus and polar alignment, and a line shows how far the night has come.
+- Polar alignment: TPPA now has a page of its own instead of a tab of the mount. It shows the error and which way to turn large enough to read from the tripod, next to the current picture.
 - Navigation: Optional layout with the four areas Today, Sky, Plan and Rig, off by default. Turn it on in the interface settings.
 
 ### Changed
 
 - Mount: The direction buttons now come first, and there is only one button for park and unpark.
 - Mount: The "Slew" tab is gone. Targets are chosen in the SkyAtlas, which now also has the bright stars and Alt/Az coordinates.
-- SkyAtlas: More room for the sky on a phone held sideways, and the target card says whether the target fits the picture.
+- SkyAtlas: More room for the sky on a phone held sideways, the chosen target is no longer covered by its card, and the target card says whether the target fits the picture.
 - Status bar: A parked mount is only shown as an alarm while targets are being imaged.
 - Screen: It now stays on by itself during polar alignment and focusing, and for a while after moving the mount by hand.
 - Overview: Three pictures in a row without stars now show a warning instead of "Everything is running well".

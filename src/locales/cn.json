@@ -5439,7 +5439,6 @@
       "down": "下",
       "up": "上",
       "not_available": "不可用",
-      "running": "运行中",
       "movingToStart": "正在移动到起点…",
       "plate_solve_start": "天文定位开始",
       "plate_solve_ok": "天文定位成功",
@@ -5496,7 +5495,6 @@
         "help_log_error": "启用后，将创建一个日志文件，记录极轴对准误差调整及每次调整后的连续误差。"
       },
       "error_modal": {},
-      "tppa": "极轴对准 (TPPA)",
       "problem": {
         "cannotStart": "无法开始极轴校准",
         "refused": "设备拒绝开始极轴校准",
@@ -5508,7 +5506,6 @@
       "trackingOffAfterStop": "极轴校准停止时关闭了跟踪。",
       "resumeTracking": "重新打开跟踪",
       "goodEnoughHint": "总误差低于 1′（一角分）即为良好。达到后请停止校准。",
-      "tabSimple": "极轴校准",
       "simpleIntroMove": "赤道仪会先自行移动到天极附近的起始位置，然后一边拍摄一边绕轴转动两次。请确认线缆足够长，且没有东西阻挡。",
       "simpleIntroAdjust": "之后此页面会显示高度和方位螺丝该往哪个方向拧。每拍一张图数值都会更新。请继续调整，直到总误差低于 1′（一角分），然后手动停止校准。",
       "adjustHint": "按箭头方向一点点地拧高度和方位螺丝。每拍一张图数值都会更新。",
