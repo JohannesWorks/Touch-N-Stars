@@ -211,6 +211,7 @@
         "mount": "Montatura",
         "safety": "Monitor di sicurezza",
         "guider": "Guida",
+        "noGuiding": "La sequenza non avvia la guida.",
         "unparksItself": "Parcheggiata. La sequenza rimuove il parcheggio.",
         "coolsItself": "La sequenza raffredda la camera.",
         "focusLater": "Appena si vedono le stelle",

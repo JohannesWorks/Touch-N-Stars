@@ -211,6 +211,7 @@
         "mount": "Muntura",
         "safety": "Monitor de seguretat",
         "guider": "Guiatge",
+        "noGuiding": "La seqüència no inicia el guiatge.",
         "unparksItself": "Aparcada. La seqüència la desaparca.",
         "coolsItself": "La seqüència refreda la càmera.",
         "focusLater": "Quan es vegin estrelles",

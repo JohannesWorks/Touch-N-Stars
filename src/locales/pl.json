@@ -211,6 +211,7 @@
         "mount": "Montaż",
         "safety": "Monitor bezpieczeństwa",
         "guider": "Guiding",
+        "noGuiding": "Sekwencja nie uruchamia guidingu.",
         "unparksItself": "Zaparkowany. Sekwencja go odparkuje.",
         "coolsItself": "Sekwencja schładza kamerę.",
         "focusLater": "Gdy tylko będzie widać gwiazdy",

@@ -211,6 +211,7 @@
         "mount": "마운트",
         "safety": "안전 모니터",
         "guider": "가이딩",
+        "noGuiding": "이 시퀀스는 가이딩을 시작하지 않습니다.",
         "unparksItself": "파킹됨. 시퀀스가 파킹을 해제합니다.",
         "coolsItself": "시퀀스가 카메라를 냉각합니다.",
         "focusLater": "별이 보이면 바로",

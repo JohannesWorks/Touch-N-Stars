@@ -211,6 +211,7 @@
         "mount": "赤道仪",
         "safety": "安全监控器",
         "guider": "导星",
+        "noGuiding": "该序列不会启动导星。",
         "unparksItself": "已停靠。序列会解除停靠。",
         "coolsItself": "序列会为相机制冷。",
         "focusLater": "看到星星后即可进行",

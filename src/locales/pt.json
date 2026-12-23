@@ -211,6 +211,7 @@
         "mount": "Montagem",
         "safety": "Monitor de segurança",
         "guider": "Guiagem",
+        "noGuiding": "A sequência não inicia a guiagem.",
         "unparksItself": "Estacionada. A sequência desestaciona-a.",
         "coolsItself": "A sequência resfria a câmera.",
         "focusLater": "Assim que houver estrelas visíveis",

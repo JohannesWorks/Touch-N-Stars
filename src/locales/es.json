@@ -211,6 +211,7 @@
         "mount": "Montura",
         "safety": "Monitor de seguridad",
         "guider": "Guiado",
+        "noGuiding": "La secuencia no inicia el guiado.",
         "unparksItself": "Aparcada. La secuencia la desaparca.",
         "coolsItself": "La secuencia enfría la cámara.",
         "focusLater": "En cuanto se vean estrellas",

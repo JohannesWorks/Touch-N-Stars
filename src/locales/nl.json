@@ -211,6 +211,7 @@
         "mount": "Montering",
         "safety": "Veiligheidsmonitor",
         "guider": "Guiding",
+        "noGuiding": "De sequentie start geen guiding.",
         "unparksItself": "Geparkeerd. De sequentie haalt de montering uit de parkeerstand.",
         "coolsItself": "De sequentie koelt de camera.",
         "focusLater": "Zodra er sterren te zien zijn",

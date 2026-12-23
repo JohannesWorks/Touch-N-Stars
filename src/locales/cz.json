@@ -211,6 +211,7 @@
         "mount": "Montáž",
         "safety": "Bezpečnostní monitor",
         "guider": "Navádění",
+        "noGuiding": "Sekvence nespouští pointaci.",
         "unparksItself": "Zaparkovaná. Sekvence ji odparkuje.",
         "coolsItself": "Sekvence kameru zchladí.",
         "focusLater": "Jakmile budou vidět hvězdy",
