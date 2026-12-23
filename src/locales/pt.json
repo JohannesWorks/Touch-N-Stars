@@ -5461,7 +5461,8 @@
         "time": "Tempo",
         "typeValue": "Introduzir um valor",
         "gainFixed": "Esta câmara não oferece outro ganho.",
-        "locked": "Pode ser alterado quando a imagem terminar."
+        "locked": "Pode ser alterado quando a imagem terminar.",
+        "moveHint": "Move-se enquanto mantém premido"
       },
       "tools": {
         "title": "Mais ferramentas",

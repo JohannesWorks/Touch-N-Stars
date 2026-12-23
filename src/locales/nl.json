@@ -5461,7 +5461,8 @@
         "time": "Tijd",
         "typeValue": "Waarde invoeren",
         "gainFixed": "Deze camera biedt geen andere gain.",
-        "locked": "Te wijzigen zodra de opname klaar is."
+        "locked": "Te wijzigen zodra de opname klaar is.",
+        "moveHint": "Beweegt zolang je ingedrukt houdt"
       },
       "tools": {
         "title": "Meer gereedschap",

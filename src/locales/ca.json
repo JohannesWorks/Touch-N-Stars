@@ -5507,7 +5507,8 @@
         "time": "Temps",
         "typeValue": "Introdueix un valor",
         "gainFixed": "Aquesta càmera no ofereix cap altre guany.",
-        "locked": "Es podrà canviar quan acabi la imatge."
+        "locked": "Es podrà canviar quan acabi la imatge.",
+        "moveHint": "Es mou mentre ho mantens premut"
       },
       "tools": {
         "title": "Més eines",

@@ -5461,7 +5461,8 @@
         "time": "Čas",
         "typeValue": "Zadat hodnotu",
         "gainFixed": "Tato kamera nenabízí jiné zesílení.",
-        "locked": "Lze změnit po dokončení snímku."
+        "locked": "Lze změnit po dokončení snímku.",
+        "moveHint": "Pohybuje se, dokud držíte"
       },
       "tools": {
         "title": "Další nástroje",

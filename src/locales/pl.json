@@ -5461,7 +5461,8 @@
         "time": "Czas",
         "typeValue": "Wpisz wartość",
         "gainFixed": "Ta kamera nie oferuje innego gainu.",
-        "locked": "Można zmienić po zakończeniu zdjęcia."
+        "locked": "Można zmienić po zakończeniu zdjęcia.",
+        "moveHint": "Porusza się, dopóki trzymasz"
       },
       "tools": {
         "title": "Więcej narzędzi",

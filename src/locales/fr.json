@@ -5461,7 +5461,8 @@
         "time": "Temps",
         "typeValue": "Saisir une valeur",
         "gainFixed": "Cette caméra ne propose pas d'autre gain.",
-        "locked": "Modifiable une fois l'image terminée."
+        "locked": "Modifiable une fois l'image terminée.",
+        "moveHint": "Bouge tant que vous appuyez"
       },
       "tools": {
         "title": "Plus d'outils",

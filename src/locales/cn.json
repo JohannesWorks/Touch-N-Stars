@@ -5461,7 +5461,8 @@
         "time": "时间",
         "typeValue": "输入数值",
         "gainFixed": "此相机没有其他增益可选。",
-        "locked": "拍摄完成后才能更改。"
+        "locked": "拍摄完成后才能更改。",
+        "moveHint": "按住时移动"
       },
       "tools": {
         "title": "更多工具",
