@@ -5498,7 +5498,26 @@
       "tab_filter": "Filtre",
       "tab_snapshot": "Desa i resol",
       "imageTimeoutTitle": "No s'ha rebut cap imatge",
-      "imageTimeout": "La imatge no ha arribat a temps."
+      "imageTimeout": "La imatge no ha arribat a temps.",
+      "capture": {
+        "series": "Sèrie",
+        "start": "Fes una imatge",
+        "startSeries": "Inicia la sèrie",
+        "stop": "Atura",
+        "time": "Temps",
+        "typeValue": "Introdueix un valor",
+        "gainFixed": "Aquesta càmera no ofereix cap altre guany.",
+        "locked": "Es podrà canviar quan acabi la imatge."
+      },
+      "tools": {
+        "title": "Més eines",
+        "center": "Centra aquí",
+        "centerHint": "Primer resol la placa de la imatge.",
+        "crosshair": "Punt de mira",
+        "stats": "Estadístiques de la imatge",
+        "rotate": "Gira la imatge",
+        "download": "Baixa la imatge"
+      }
     },
     "tppa": {
       "title": "Alineació polar de tres punts",

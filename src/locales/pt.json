@@ -5452,7 +5452,26 @@
       "tab_filter": "Filtro",
       "tab_snapshot": "Salvar e resolver",
       "imageTimeoutTitle": "Nenhuma imagem recebida",
-      "imageTimeout": "A imagem não chegou a tempo."
+      "imageTimeout": "A imagem não chegou a tempo.",
+      "capture": {
+        "series": "Série",
+        "start": "Fazer uma imagem",
+        "startSeries": "Iniciar a série",
+        "stop": "Parar",
+        "time": "Tempo",
+        "typeValue": "Introduzir um valor",
+        "gainFixed": "Esta câmara não oferece outro ganho.",
+        "locked": "Pode ser alterado quando a imagem terminar."
+      },
+      "tools": {
+        "title": "Mais ferramentas",
+        "center": "Centrar aqui",
+        "centerHint": "Faça primeiro o Plate Solve da imagem.",
+        "crosshair": "Mira",
+        "stats": "Estatísticas da imagem",
+        "rotate": "Rodar imagem",
+        "download": "Transferir imagem"
+      }
     },
     "tppa": {
       "title": "Alinhamento polar de três pontos",

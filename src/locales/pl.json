@@ -5388,7 +5388,7 @@
       "gain_iso": "Wzmocnienie / ISO:",
       "gainDefault": "Domyślne kamery",
       "name": "Nazwa kamery",
-      "gain": "Wzmocnienie",
+      "gain": "Gain",
       "offset": "Offset",
       "temperature": "Temperatura (°C)",
       "standby": "Czuwanie",
@@ -5452,7 +5452,26 @@
       "tab_filter": "Filtr",
       "tab_snapshot": "Zapisz i rozwiąż",
       "imageTimeoutTitle": "Nie odebrano obrazu",
-      "imageTimeout": "Obraz nie dotarł na czas."
+      "imageTimeout": "Obraz nie dotarł na czas.",
+      "capture": {
+        "series": "Seria",
+        "start": "Zrób zdjęcie",
+        "startSeries": "Rozpocznij serię",
+        "stop": "Stop",
+        "time": "Czas",
+        "typeValue": "Wpisz wartość",
+        "gainFixed": "Ta kamera nie oferuje innego gainu.",
+        "locked": "Można zmienić po zakończeniu zdjęcia."
+      },
+      "tools": {
+        "title": "Więcej narzędzi",
+        "center": "Wycentruj tutaj",
+        "centerHint": "Najpierw wykonaj Plate solve zdjęcia.",
+        "crosshair": "Krzyż celowniczy",
+        "stats": "Statystyki obrazu",
+        "rotate": "Obróć obraz",
+        "download": "Pobierz obraz"
+      }
     },
     "tppa": {
       "title": "Wyrównanie biegunowe trzypunktowe",

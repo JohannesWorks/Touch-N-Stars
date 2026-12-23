@@ -5452,7 +5452,26 @@
       "tab_filter": "Filtr",
       "tab_snapshot": "Uložit a vyřešit",
       "imageTimeoutTitle": "Nebyl přijat žádný snímek",
-      "imageTimeout": "Snímek nedorazil včas."
+      "imageTimeout": "Snímek nedorazil včas.",
+      "capture": {
+        "series": "Série",
+        "start": "Pořídit snímek",
+        "startSeries": "Spustit sérii",
+        "stop": "Stop",
+        "time": "Čas",
+        "typeValue": "Zadat hodnotu",
+        "gainFixed": "Tato kamera nenabízí jiné zesílení.",
+        "locked": "Lze změnit po dokončení snímku."
+      },
+      "tools": {
+        "title": "Další nástroje",
+        "center": "Vycentrovat zde",
+        "centerHint": "Nejprve na snímku proveďte Plate Solve.",
+        "crosshair": "Zaměřovací kříž",
+        "stats": "Statistika snímku",
+        "rotate": "Otočit snímek",
+        "download": "Stáhnout snímek"
+      }
     },
     "tppa": {
       "title": "Tříbodové Polární Zarovnání",

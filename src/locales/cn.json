@@ -5452,7 +5452,26 @@
       "tab_filter": "滤镜",
       "tab_snapshot": "保存并解析",
       "imageTimeoutTitle": "未收到图像",
-      "imageTimeout": "图像未能及时到达。"
+      "imageTimeout": "图像未能及时到达。",
+      "capture": {
+        "series": "连拍",
+        "start": "拍摄一张",
+        "startSeries": "开始连拍",
+        "stop": "停止",
+        "time": "时间",
+        "typeValue": "输入数值",
+        "gainFixed": "此相机没有其他增益可选。",
+        "locked": "拍摄完成后才能更改。"
+      },
+      "tools": {
+        "title": "更多工具",
+        "center": "在此居中",
+        "centerHint": "请先对图像进行天文定位。",
+        "crosshair": "十字准线",
+        "stats": "图像统计",
+        "rotate": "旋转图像",
+        "download": "下载图像"
+      }
     },
     "tppa": {
       "title": "三点极轴对准",

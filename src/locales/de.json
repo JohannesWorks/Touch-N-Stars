@@ -5493,7 +5493,26 @@
       "tab_filter": "Filter",
       "tab_snapshot": "Speichern & lösen",
       "imageTimeoutTitle": "Kein Bild empfangen",
-      "imageTimeout": "Das Bild kam nicht rechtzeitig an."
+      "imageTimeout": "Das Bild kam nicht rechtzeitig an.",
+      "capture": {
+        "series": "Serie",
+        "start": "Bild aufnehmen",
+        "startSeries": "Serie starten",
+        "stop": "Stopp",
+        "time": "Zeit",
+        "typeValue": "Wert eingeben",
+        "gainFixed": "Diese Kamera bietet keinen anderen Gain.",
+        "locked": "Änderbar, sobald das Bild fertig ist."
+      },
+      "tools": {
+        "title": "Weitere Werkzeuge",
+        "center": "Hier zentrieren",
+        "centerHint": "Zuerst Plate Solve auf das Bild anwenden.",
+        "crosshair": "Fadenkreuz",
+        "stats": "Bildstatistik",
+        "rotate": "Bild drehen",
+        "download": "Bild herunterladen"
+      }
     },
     "tppa": {
       "title": "Drei-Punkt-Polarausrichtung",

@@ -5461,7 +5461,26 @@
       "tab_filter": "フィルター",
       "tab_snapshot": "保存 & ソルブ",
       "imageTimeoutTitle": "画像を受信できませんでした",
-      "imageTimeout": "画像が時間内に届きませんでした。"
+      "imageTimeout": "画像が時間内に届きませんでした。",
+      "capture": {
+        "series": "連続",
+        "start": "1枚撮影",
+        "startSeries": "連続撮影を開始",
+        "stop": "停止",
+        "time": "時間",
+        "typeValue": "値を入力",
+        "gainFixed": "このカメラでは他のゲインを選べません。",
+        "locked": "撮影が終わると変更できます。"
+      },
+      "tools": {
+        "title": "その他のツール",
+        "center": "ここをセンタリング",
+        "centerHint": "先に画像をプレートソルブしてください。",
+        "crosshair": "クロスヘア",
+        "stats": "画像の統計",
+        "rotate": "画像を回転",
+        "download": "画像をダウンロード"
+      }
     },
     "tppa": {
       "title": "3点極軸合わせ (TPPA)",

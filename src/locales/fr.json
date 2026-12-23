@@ -5401,7 +5401,7 @@
       "target_temperature": "Température cible (°C)",
       "warm_up_time": "Temps de réchauffement (min)",
       "cooling_time": "Temps de refroidissement (min)",
-      "binning_mode": "Regroupement",
+      "binning_mode": "Binning",
       "readout_mode": "Mode de lecture",
       "usb_limit": "Limite USB",
       "set_use_platesolve": "Utiliser Platesolve",
@@ -5452,7 +5452,26 @@
       "tab_filter": "Filtre",
       "tab_snapshot": "Enregistrer et résoudre",
       "imageTimeoutTitle": "Aucune image reçue",
-      "imageTimeout": "L'image n'est pas arrivée à temps."
+      "imageTimeout": "L'image n'est pas arrivée à temps.",
+      "capture": {
+        "series": "Série",
+        "start": "Prendre une image",
+        "startSeries": "Démarrer la série",
+        "stop": "Arrêter",
+        "time": "Temps",
+        "typeValue": "Saisir une valeur",
+        "gainFixed": "Cette caméra ne propose pas d'autre gain.",
+        "locked": "Modifiable une fois l'image terminée."
+      },
+      "tools": {
+        "title": "Plus d'outils",
+        "center": "Centrer ici",
+        "centerHint": "Lancez d'abord la résolution de plaques sur l'image.",
+        "crosshair": "Réticule",
+        "stats": "Statistiques de l'image",
+        "rotate": "Faire pivoter l'image",
+        "download": "Télécharger l'image"
+      }
     },
     "tppa": {
       "title": "Alignement polaire à trois points",

@@ -5452,7 +5452,26 @@
       "tab_filter": "Filter",
       "tab_snapshot": "Opslaan en oplossen",
       "imageTimeoutTitle": "Geen afbeelding ontvangen",
-      "imageTimeout": "De afbeelding kwam niet op tijd aan."
+      "imageTimeout": "De afbeelding kwam niet op tijd aan.",
+      "capture": {
+        "series": "Serie",
+        "start": "Opname maken",
+        "startSeries": "Serie starten",
+        "stop": "Stop",
+        "time": "Tijd",
+        "typeValue": "Waarde invoeren",
+        "gainFixed": "Deze camera biedt geen andere gain.",
+        "locked": "Te wijzigen zodra de opname klaar is."
+      },
+      "tools": {
+        "title": "Meer gereedschap",
+        "center": "Hier centreren",
+        "centerHint": "Los eerst de plaat van de opname op.",
+        "crosshair": "Richtkruis",
+        "stats": "Beeldstatistieken",
+        "rotate": "Beeld draaien",
+        "download": "Beeld downloaden"
+      }
     },
     "tppa": {
       "title": "Driepuntspolaire uitlijning",

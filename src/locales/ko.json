@@ -5498,7 +5498,26 @@
       "tab_filter": "필터",
       "tab_snapshot": "저장 및 솔브",
       "imageTimeoutTitle": "이미지를 받지 못했습니다",
-      "imageTimeout": "이미지가 제시간에 도착하지 않았습니다."
+      "imageTimeout": "이미지가 제시간에 도착하지 않았습니다.",
+      "capture": {
+        "series": "연속",
+        "start": "사진 촬영",
+        "startSeries": "연속 촬영 시작",
+        "stop": "중지",
+        "time": "시간",
+        "typeValue": "값 입력",
+        "gainFixed": "이 카메라에는 다른 게인이 없습니다.",
+        "locked": "촬영이 끝나면 변경할 수 있습니다."
+      },
+      "tools": {
+        "title": "추가 도구",
+        "center": "여기로 센터링",
+        "centerHint": "먼저 이미지를 플레이트 솔브하세요.",
+        "crosshair": "십자선",
+        "stats": "이미지 통계",
+        "rotate": "이미지 회전",
+        "download": "이미지 다운로드"
+      }
     },
     "tppa": {
       "title": "삼점 극축 정렬",
