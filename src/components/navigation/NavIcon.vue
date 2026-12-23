@@ -164,6 +164,8 @@ import {
   LinkIcon,
   LinkSlashIcon,
   ListBulletIcon,
+  ViewfinderCircleIcon,
+  WrenchScrewdriverIcon,
 } from '@heroicons/vue/24/outline';
 import CameraFramingIcon from '@/components/icons/CameraFramingIcon.vue';
 import CassiopeiaIcon from '@/components/icons/CassiopeiaIcon.vue';
@@ -195,6 +197,8 @@ const PLAIN_ICONS = {
   pins: PinsIcon,
   settings: Cog6ToothIcon,
   about: InformationCircleIcon,
+  polar: ViewfinderCircleIcon,
+  rig: WrenchScrewdriverIcon,
 };
 const icon = computed(() => props.pluginIcon ?? PLAIN_ICONS[props.id]);
 

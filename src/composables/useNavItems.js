@@ -2,8 +2,10 @@ import { computed } from 'vue';
 import { apiStore } from '@/store/store';
 import { useSettingsStore } from '@/store/settingsStore';
 import { usePluginStore } from '@/store/pluginStore';
+import { useAreaNavigation } from '@/composables/useAreaNavigation';
 import { useOrientation } from '@/composables/useOrientation';
 import { useSimpleMode } from '@/composables/useSimpleMode';
+import { NAV_AREAS } from '@/utils/navAreas';
 import { isHiddenInSimpleMode, simpleNavOrder } from '@/utils/simpleMode';
 import {
   CORE_NAV_ITEMS,
@@ -46,6 +48,7 @@ export function useNavItems() {
   const settingsStore = useSettingsStore();
   const { isLandscape, orientation } = useOrientation();
   const { active: simpleModeActive } = useSimpleMode();
+  const { active: areaNavigation } = useAreaNavigation();
   const allItems = useAllNavItems();
 
   // Joined to a string: the polled device infos are replaced all the time, and an unchanged
@@ -82,6 +85,7 @@ export function useNavItems() {
 
   const split = computed(() => {
     if (simpleModeActive.value) return { bar: simpleItems.value, more: [] };
+    if (areaNavigation.value) return { bar: NAV_AREAS, more: [] };
     const offline = disconnectedIds.value.split(',');
     const hidden = settingsStore.navbar?.hiddenItems ?? [];
     const items = allItems.value
@@ -94,5 +98,6 @@ export function useNavItems() {
     barItems: computed(() => split.value.bar),
     moreItems: computed(() => split.value.more),
     simpleModeActive,
+    areaNavigation,
   };
 }

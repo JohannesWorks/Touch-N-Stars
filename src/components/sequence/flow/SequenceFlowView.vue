@@ -358,7 +358,7 @@ provide('sequenceReadOnly', true);
 /* Where reveal() lands an element: below the fixed navbar and SubNav, and above the control
    strip plus the folded sheet bar (48px and its gap). */
 :deep([data-flow-id]) {
-  scroll-margin-top: calc(82px + var(--subnav-offset) + 0.5rem);
+  scroll-margin-top: calc(var(--nav-top) + var(--subnav-offset) + 0.5rem);
   scroll-margin-bottom: calc(
     var(--above-statusbar) + var(--status-panel-height) + var(--seq-controls-height, 4.75rem) + 4rem
   );

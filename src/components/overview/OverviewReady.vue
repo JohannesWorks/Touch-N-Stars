@@ -59,7 +59,24 @@
       {{ $t('components.overview.noSteps') }}
     </p>
     <template v-else>
-      <p v-if="targets.length" class="font-bold text-content break-words">
+      <template v-if="timeline.length">
+        <p class="text-sm text-content-muted">
+          {{ $t(`components.overview.${span.isDark ? 'startsNow' : 'startsAtDusk'}`) }}
+        </p>
+        <ol class="flex flex-col" data-testid="plan-timeline">
+          <li v-for="entry in timeline" :key="entry.id" class="flex gap-3">
+            <span class="w-11 shrink-0 pt-px text-sm text-content-muted tabular-nums">
+              {{ entry.time }}
+            </span>
+            <span class="relative flex-1 border-l-2 border-accent/50 pb-2 pl-3 leading-tight">
+              <span class="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-accent"></span>
+              <span class="block font-bold text-content break-words">{{ entry.name }}</span>
+              <span class="block text-sm text-content-muted">{{ entry.length }}</span>
+            </span>
+          </li>
+        </ol>
+      </template>
+      <p v-else-if="targets.length" class="font-bold text-content break-words">
         {{ targets.join(', ') }}
       </p>
       <p v-if="timeLeft?.seconds" class="text-sm text-content-muted">
@@ -101,7 +118,13 @@ import { isBackendRefusal, toastBackendError } from '@/utils/backendErrors';
 import { slotForApiName, slotNameKey } from '@/utils/deviceSlots';
 import { localDecimal } from '@/utils/localeNumber';
 import { sequencePreflight } from '@/utils/rigChecks';
-import { formatClock, formatDuration } from '@/utils/sequenceSimple';
+import {
+  FRAME_OVERHEAD_SECONDS,
+  formatClock,
+  formatDuration,
+  summarizeTargets,
+} from '@/utils/sequenceSimple';
+import { dsoContainerName } from '@/utils/sequenceTargets';
 import { isInNight, nightKey } from '@/utils/simpleMode';
 
 const props = defineProps({
@@ -303,6 +326,24 @@ const ready = computed(() => steps.value.every(({ state }) => state !== 'warn'))
 const titleKey = computed(() => {
   if (!ready.value) return 'notReady';
   return props.hasSequence ? 'ready' : 'rigReady';
+});
+
+// When which target is due, only where the sequence proves its length: a loop that ends with the
+// altitude or the safety monitor has no clock times
+const timeline = computed(() => {
+  if (!props.span || !props.timeLeft?.seconds || props.timeLeft.atMost) return [];
+  const startMs = props.span.isDark ? props.nowMs : props.span.duskMs;
+  return summarizeTargets(sequenceV2Store.data, {
+    overheadSeconds: FRAME_OVERHEAD_SECONDS,
+    nowMs: startMs,
+  })
+    .targets.filter(({ remainingSeconds }) => remainingSeconds > 0)
+    .map(({ container, startMs: from, remainingSeconds }) => ({
+      id: container.Id,
+      time: formatClock(from),
+      name: dsoContainerName(container),
+      length: formatDuration(remainingSeconds),
+    }));
 });
 
 const SOON_MS = 3 * 3600000;

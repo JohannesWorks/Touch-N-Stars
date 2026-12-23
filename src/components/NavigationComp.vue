@@ -1,5 +1,12 @@
 <template>
+  <NavAreaBar
+    v-if="areaNavigation && !isLandscape"
+    :items="barItems"
+    :activeId="activeId"
+    @select="selectItem"
+  />
   <div
+    v-else
     ref="navContainerRef"
     class="navigation-container overflow-hidden"
     :class="[activeInstanceColor, orientationClasses]"
@@ -108,7 +115,9 @@ import AboutModal from './status/AboutModal.vue';
 import version from '@/version';
 import { useOrientation } from '@/composables/useOrientation';
 import { useNavItems } from '@/composables/useNavItems';
+import { areaOfPath } from '@/utils/navAreas';
 import { isNavItemActive } from '@/utils/navItems';
+import NavAreaBar from './navigation/NavAreaBar.vue';
 import NavIcon from './navigation/NavIcon.vue';
 import NavMoreMenu from './navigation/NavMoreMenu.vue';
 
@@ -172,14 +181,16 @@ const wrapperClasses = computed(() => ({
   'flex flex-col px-2': isLandscape.value,
 }));
 
-const { barItems, moreItems, simpleModeActive } = useNavItems();
+const { barItems, moreItems, simpleModeActive, areaNavigation } = useNavItems();
 
-const activeId = computed(
-  () =>
+const activeId = computed(() => {
+  if (areaNavigation.value) return store.showSkyAtlas ? 'skyview' : areaOfPath(route.path);
+  return (
     [...barItems.value, ...moreItems.value].find((item) =>
       isNavItemActive(item, route.path, store.showSkyAtlas)
     )?.id ?? null
-);
+  );
+});
 
 function selectItem(item) {
   showMore.value = false;

@@ -343,6 +343,7 @@ import { App as CapacitorApp } from '@capacitor/app';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { useKeepAwake, useKeepAwakeWhile } from '@/composables/useKeepAwake';
 import { useRedLightClass } from '@/composables/useRedLight';
+import { useAreaNavigationClass } from '@/composables/useAreaNavigation';
 import NavigationComp from '@/components/NavigationComp.vue';
 import { useLogStore } from '@/store/logStore';
 import { useSequenceStore } from './store/sequenceStore';
@@ -584,6 +585,7 @@ watch(
 const cameraStore = useCameraStore();
 useKeepAwake();
 useRedLightClass();
+useAreaNavigationClass();
 // Focusing: the app takes picture after picture, and the loop ends with the screen
 useKeepAwakeWhile(() => cameraStore.isLooping);
 const dialogStore = useDialogStore();
@@ -723,7 +725,7 @@ const navContainerClasses = computed(() => ({
 // .stage-frame mask so the corners stay pinned while the sheet scrolls.
 const stageClasses = computed(() => ({
   'stage-sheet bg-ground transition-all': true,
-  'mt-[calc(82px+var(--subnav-offset))] mx-[var(--stage-inset)] mb-[calc(var(--statusbar-height)+env(safe-area-inset-bottom)+var(--stage-inset))]':
+  'mt-[calc(var(--nav-top)+var(--subnav-offset))] mx-[var(--stage-inset)] mb-[calc(var(--statusbar-height)+env(safe-area-inset-bottom)+var(--stage-inset))]':
     !isLandscape.value,
   'ml-[calc(var(--nav-width)+var(--stage-inset))] mr-(--stage-right) mt-[calc(var(--stage-inset)+var(--subnav-offset))] mb-[calc(var(--statusbar-height)+env(safe-area-inset-bottom)+var(--stage-inset))]':
     isLandscape.value,
@@ -732,7 +734,7 @@ const stageClasses = computed(() => ({
 const stageStyle = computed(() => ({
   minHeight: isLandscape.value
     ? 'calc(100dvh - var(--stage-inset) - var(--subnav-offset) - var(--statusbar-height) - env(safe-area-inset-bottom) - var(--stage-inset))'
-    : 'calc(100dvh - 82px - var(--subnav-offset) - var(--statusbar-height) - env(safe-area-inset-bottom) - var(--stage-inset))',
+    : 'calc(100dvh - var(--nav-top) - var(--subnav-offset) - var(--statusbar-height) - env(safe-area-inset-bottom) - var(--stage-inset))',
 }));
 
 // Viewport rect of the frame mask. The panels sit above the mask (they are
@@ -758,7 +760,8 @@ function updateFrameColor() {
 watch(frameColor, updateFrameColor);
 
 const statusBarClasses = computed(() => ({
-  'fixed bottom-(--keyboard-inset) w-full z-20': !isLandscape.value,
+  // Above the four areas, if they are at the bottom edge
+  'fixed bottom-[max(var(--keyboard-inset),var(--area-bar-space))] w-full z-20': !isLandscape.value,
   'fixed bottom-(--keyboard-inset) left-(--nav-width) right-0 z-20': isLandscape.value,
 }));
 

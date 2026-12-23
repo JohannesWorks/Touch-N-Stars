@@ -136,7 +136,7 @@ test('uses app-owned photographic survey data without any public online tile sou
   assert.match(about, /Photographic sky survey/);
   assert.match(about, /STScI\/NASA/);
   assert.match(about, /does not fetch public survey tiles/);
-  assert.match(view, /\.celestia-atlas-portrait\s*{[\s\S]*top: 5rem/);
+  assert.match(view, /\.celestia-atlas-portrait\s*{[\s\S]*top: var\(--nav-bar-top\)/);
 
   const localeDirectory = new URL('../../../locales/', import.meta.url);
   const localeFiles = (await readdir(localeDirectory)).filter((name) => name.endsWith('.json'));

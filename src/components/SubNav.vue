@@ -77,7 +77,7 @@ const { isLandscape } = useOrientation();
 // Responsive positioning classes - basierend auf tatsächlicher Navbar-Breite
 const subnavClasses = computed(() => ({
   // Portrait mode - below main navigation (left: 0, top: after nav)
-  'left-0 top-20 w-full': !isLandscape.value,
+  'left-0 top-(--nav-top) w-full': !isLandscape.value,
   // Landscape mode - top of screen, starting after the navbar sidebar
   'left-(--nav-width) top-0 w-[calc(100vw-var(--nav-width))]': isLandscape.value,
 }));
@@ -187,7 +187,7 @@ watch(
 /* Safe Area Support for portrait only */
 @supports (padding-top: env(safe-area-inset-top)) {
   :root[data-orientation='portrait'] .subnav {
-    top: calc(5rem + env(safe-area-inset-top)) !important;
+    top: calc(var(--nav-bar-top) + env(safe-area-inset-top)) !important;
   }
 }
 

@@ -216,7 +216,9 @@
         "coolsItself": "The sequence cools the camera.",
         "focusLater": "As soon as stars are visible",
         "polar": "Once after every setup"
-      }
+      },
+      "startsAtDusk": "If it starts when it gets dark",
+      "startsNow": "If it starts now"
     },
     "navMore": {
       "prepare": "Set up",
@@ -1160,6 +1162,10 @@
       "startPage": {
         "title": "Start page",
         "equipment": "Equipment"
+      },
+      "areaNavigation": {
+        "title": "Navigation with four areas",
+        "description": "Today, Sky, Plan and Rig instead of one entry per page. All devices, tools and plugins are then under Rig."
       }
     },
     "alpacaDirect": {
@@ -6887,6 +6893,13 @@
     "deviceSheet": {
       "notConnected": "This device is not connected.",
       "allFunctions": "All functions"
+    },
+    "rigPage": {
+      "devices": "Devices",
+      "tools": "Tools",
+      "system": "System and plugins",
+      "notConnected": "not connected",
+      "equipment": "Connect and choose devices"
     }
   },
   "plugins": {
@@ -11117,7 +11130,10 @@
     "plan": "Plan",
     "target": "Target",
     "more": "More",
-    "overview": "Overview"
+    "overview": "Overview",
+    "today": "Today",
+    "sky": "Sky",
+    "rig": "Rig"
   },
   "luckycapture": {
     "noCamera": "No connected camera",

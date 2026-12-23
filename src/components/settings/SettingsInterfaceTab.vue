@@ -128,7 +128,23 @@
       </select>
     </div>
 
-    <NavbarCustomizationSettings />
+    <!-- Navigation with four areas; the simple mode has its own -->
+    <div v-if="!simpleModeActive" class="tns-card flex flex-col gap-2 sm:gap-3">
+      <h3 class="tns-section-title">{{ $t('components.settings.areaNavigation.title') }}</h3>
+      <div class="flex items-center justify-between">
+        <p class="text-content text-sm mr-4">
+          {{ $t('components.settings.areaNavigation.description') }}
+        </p>
+        <ToggleButton
+          :statusValue="settingsStore.areaNavigation"
+          data-testid="area-navigation"
+          @update:statusValue="settingsStore.areaNavigation = $event"
+        />
+      </div>
+    </div>
+
+    <!-- The four areas have nothing to sort -->
+    <NavbarCustomizationSettings v-if="simpleModeActive || !settingsStore.areaNavigation" />
 
     <StatusBarCustomizationSettings />
   </div>

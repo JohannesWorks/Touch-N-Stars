@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="store.isBackendReachable"
-    class="w-full transition-opacity h-(--statusbar-height) text-sm text-content flex items-center justify-start overflow-x-auto scrollbar-hide safe-area-bottom"
+    class="w-full transition-opacity h-14 text-sm text-content flex items-center justify-start overflow-x-auto scrollbar-hide safe-area-bottom"
     :class="[activeInstanceColor]"
   >
     <!-- Red light mode -->
@@ -723,7 +723,7 @@ function handleProgressClick() {
   /* Add safe area padding for iOS devices */
   padding-bottom: env(safe-area-inset-bottom);
   /* Ensure minimum height is maintained */
-  min-height: calc(var(--statusbar-height) + env(safe-area-inset-bottom)); /* bar + safe area */
+  min-height: calc(3.5rem + env(safe-area-inset-bottom)); /* bar + safe area */
 
   /* Ensure content is properly centered when safe area is applied */
   display: flex;
@@ -735,7 +735,7 @@ function handleProgressClick() {
 @supports not (padding-bottom: env(safe-area-inset-bottom)) {
   .safe-area-bottom {
     padding-bottom: 0.5rem; /* Add some padding for non-iOS devices */
-    min-height: calc(var(--statusbar-height) + 0.5rem); /* bar + padding */
+    min-height: calc(3.5rem + 0.5rem); /* bar + padding */
   }
 }
 
@@ -743,7 +743,7 @@ function handleProgressClick() {
 @media screen and (max-device-width: 428px) and (-webkit-device-pixel-ratio: 3) {
   .safe-area-bottom {
     padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
-    min-height: calc(var(--statusbar-height) + max(env(safe-area-inset-bottom), 0.75rem));
+    min-height: calc(3.5rem + max(env(safe-area-inset-bottom), 0.75rem));
   }
 }
 
@@ -751,6 +751,13 @@ function handleProgressClick() {
 .safe-area-bottom button {
   margin-bottom: 0;
   z-index: 1;
+}
+
+/* The four areas below it keep clear of the edge of the screen */
+:root.nav-bottom .safe-area-bottom {
+  height: 3.5rem;
+  min-height: 3.5rem;
+  padding-bottom: 0;
 }
 
 /* Prevent content from being cut off on curved screens */

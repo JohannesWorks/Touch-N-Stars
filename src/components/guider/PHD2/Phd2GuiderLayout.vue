@@ -466,7 +466,7 @@ const containerStyle = computed(() => {
     // so the picture is never behind the graph
     return {
       position: 'fixed',
-      top: 'calc(82px + var(--subnav-offset))', // Start after navbar + SubNav
+      top: 'calc(var(--nav-top) + var(--subnav-offset))', // Start after navbar + SubNav
       left: '0',
       right: '0',
       bottom:

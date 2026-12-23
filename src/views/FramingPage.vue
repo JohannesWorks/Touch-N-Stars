@@ -266,7 +266,7 @@ watch(
      Side-Navbar (Landscape) und Status-Bar. Das Targetbild kann so die
      volle verfügbare Fläche rechteckig ausfüllen. */
   position: fixed;
-  top: 82px;
+  top: var(--nav-top);
   left: 0;
   right: 0;
   bottom: calc(var(--above-statusbar) + var(--status-panel-height));

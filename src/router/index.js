@@ -17,12 +17,14 @@ const SequencePage = () => import('@/views/SequencePage.vue');
 const FramingPage = () => import('@/views/FramingPage.vue');
 const PinsPage = () => import('@/views/PinsPage.vue');
 const OverviewPage = () => import('@/views/OverviewPage.vue');
+const RigPage = () => import('@/views/RigPage.vue');
 const SimpleHomePage = () => import('@/views/SimpleHomePage.vue');
 
 const routes = [
   // The guard below sends it on to the start page the user picked
   { path: '/', component: EquipmentPage },
   { path: '/overview', component: OverviewPage },
+  { path: '/rig', component: RigPage },
   { path: '/equipment', component: EquipmentPage },
   { path: '/camera', component: CameraPage },
   { path: '/mount', component: MountPage },

@@ -2033,10 +2033,13 @@ onBeforeUnmount(() => {
   height: calc(100dvh - 2rem - env(safe-area-inset-bottom, 0px));
 }
 .celestia-atlas-portrait {
-  top: 5rem;
+  top: var(--nav-bar-top);
   left: 0;
   width: 100vw;
-  height: calc(100dvh - 6.5rem - env(safe-area-inset-bottom, 0px));
+  height: calc(
+    100dvh - var(--nav-bar-top) - var(--bottom-nav-height) - 1.5rem -
+      env(safe-area-inset-bottom, 0px)
+  );
 }
 .celestia-atlas-loading,
 .celestia-atlas-error {

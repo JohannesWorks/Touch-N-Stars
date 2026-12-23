@@ -136,6 +136,6 @@ const caption = computed(() => {
   max-height: min(60vh, calc(100dvh - var(--taken)));
 }
 :root[data-orientation='portrait'] .leave-room {
-  max-height: min(60vh, calc(100dvh - var(--taken) - 5rem));
+  max-height: min(60vh, calc(100dvh - var(--taken) - var(--nav-bar-top)));
 }
 </style>

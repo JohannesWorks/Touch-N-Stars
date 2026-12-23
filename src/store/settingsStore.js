@@ -202,6 +202,9 @@ export const useSettingsStore = defineStore('settings', {
     // Device/screen behavior
     // Red light mode. Per device: only the screen next to the telescope has to be dark.
     redLight: false,
+    // Navigation with four areas instead of one entry per page. Per device, off by default: who
+    // knows the app keeps the usual ways.
+    areaNavigation: false,
     keepAwakeEnabled: false,
     // Android: bind app process to Wi-Fi when the instance IP is in its subnet
     wifiBindingEnabled: true,
