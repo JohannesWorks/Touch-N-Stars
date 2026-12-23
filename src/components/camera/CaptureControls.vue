@@ -3,29 +3,29 @@
     class="shrink-0 bg-ground"
     :class="
       isLandscape
-        ? 'flex w-36 items-center border-l border-line overflow-y-auto scrollbar-thin'
-        : 'border-t border-line px-2 pb-2'
+        ? 'flex w-30 items-center border-l border-line overflow-y-auto scrollbar-thin'
+        : 'border-t border-line px-2 pb-1'
     "
   >
     <!-- What the next picture is taken with; a tap opens the ruler or the choices -->
     <div
       class="flex"
-      :class="isLandscape ? 'h-full max-h-96 w-18 flex-col justify-evenly' : 'w-full'"
+      :class="isLandscape ? 'h-full max-h-96 w-15 flex-col justify-evenly' : 'w-full'"
     >
       <button
         v-for="{ id, label, value } in values"
         :key="id"
         type="button"
-        class="flex min-h-touch min-w-0 flex-1 flex-col items-center justify-center px-1 transition-colors"
+        class="flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center transition-colors"
         :class="[
-          isLandscape ? 'max-h-16 border-r-2' : 'py-1 border-b-2',
+          isLandscape ? 'max-h-16 border-r-2' : 'border-b-2',
           active === id ? 'border-accent text-accent' : 'border-transparent text-content',
         ]"
         :aria-expanded="active === id"
         :data-testid="`capture-${id}`"
         @click="active = active === id ? '' : id"
       >
-        <span class="max-w-full truncate text-xs leading-tight text-content-muted">{{
+        <span class="max-w-full truncate text-[0.6875rem] leading-tight text-content-muted">{{
           label
         }}</span>
         <span class="max-w-full truncate text-sm font-semibold leading-tight tabular-nums">
@@ -39,7 +39,7 @@
       :class="
         isLandscape
           ? 'flex h-full max-h-96 flex-1 flex-col justify-evenly gap-1'
-          : 'grid grid-cols-3 items-center justify-items-center pt-1.5'
+          : 'grid grid-cols-3 items-center justify-items-center pt-1'
       "
     >
       <button
@@ -57,7 +57,7 @@
       <!-- Shutter: takes the picture, stops what runs -->
       <button
         type="button"
-        class="relative h-14 w-14 shrink-0 rounded-full flex items-center justify-center active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 transition-all duration-150 ease-out"
+        class="relative h-12 w-12 shrink-0 rounded-full flex items-center justify-center active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 transition-all duration-150 ease-out"
         :class="[canStop ? 'bg-status-danger' : 'bg-surface-3', isLandscape ? 'order-2' : '']"
         :aria-label="shutterLabel"
         :title="shutterLabel"
@@ -102,7 +102,7 @@
       <!-- One picture after the other until stopped -->
       <button
         type="button"
-        class="flex h-12 min-w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-control border bg-surface-2 px-1"
+        class="flex h-12 min-w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-control border bg-surface-2 px-0.5"
         :class="[
           showsSeries ? 'border-status-ok text-status-ok' : 'border-line-strong text-content',
           isLandscape ? 'order-1' : '',
