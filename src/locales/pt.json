@@ -5375,6 +5375,11 @@
       }
     },
     "camera": {
+      "defaults": {
+        "title": "Captura",
+        "hint": "O ganho e o desvio aplicam-se também às exposições da sequência, exceto às que têm valores próprios. O binning é definido na sequência para cada exposição.",
+        "locked": "O binning e o modo de leitura podem ser alterados quando a exposição terminar."
+      },
       "connect": "Conecte a câmera",
       "settings": "Configurações",
       "capture_running": "Captura em execução",

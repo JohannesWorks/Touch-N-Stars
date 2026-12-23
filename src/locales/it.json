@@ -5375,6 +5375,11 @@
       }
     },
     "camera": {
+      "defaults": {
+        "title": "Ripresa",
+        "hint": "Guadagno e offset valgono anche per le esposizioni della sequenza, tranne quelle con valori propri. Il binning si imposta nella sequenza per ogni esposizione.",
+        "locked": "Binning e modalità di lettura si possono cambiare al termine dell'esposizione."
+      },
       "connect": "Connetti la fotocamera",
       "settings": "Impostazioni",
       "capture_running": "Acquisizione in corso",

@@ -5375,6 +5375,11 @@
       }
     },
     "camera": {
+      "defaults": {
+        "title": "Snímání",
+        "hint": "Zesílení a offset platí i pro expozice v sekvenci, kromě těch s vlastními hodnotami. Binning se nastavuje v sekvenci pro každou expozici.",
+        "locked": "Binning a režim čtení lze změnit po dokončení expozice."
+      },
       "connect": "Připojte kameru",
       "settings": "Nastavení",
       "capture_running": "Snímání probíhá",

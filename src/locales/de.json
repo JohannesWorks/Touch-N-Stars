@@ -5416,6 +5416,11 @@
       }
     },
     "camera": {
+      "defaults": {
+        "title": "Aufnahme",
+        "hint": "Gain und Offset gelten auch für Aufnahmen in der Sequenz, außer sie haben eigene Werte. Das Binning legt die Sequenz für jede Aufnahme selbst fest.",
+        "locked": "Binning und Auslesemodus lassen sich ändern, sobald die Belichtung fertig ist."
+      },
       "connect": "Bitte Kamera verbinden",
       "settings": "Einstellungen",
       "capture_running": "Aufnahme läuft",

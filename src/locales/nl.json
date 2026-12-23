@@ -5375,6 +5375,11 @@
       }
     },
     "camera": {
+      "defaults": {
+        "title": "Opname",
+        "hint": "Gain en offset gelden ook voor belichtingen in de sequentie, behalve die met eigen waarden. De binning wordt in de sequentie per belichting ingesteld.",
+        "locked": "Binning en uitleesmodus kunnen worden gewijzigd zodra de belichting klaar is."
+      },
       "connect": "Maak verbinding met camera",
       "settings": "Instellingen",
       "capture_running": "Camera actief",

@@ -5375,6 +5375,11 @@
       }
     },
     "camera": {
+      "defaults": {
+        "title": "Captura",
+        "hint": "La ganancia y el offset también se aplican a las exposiciones de la secuencia, salvo a las que tienen valores propios. El binning se define en la secuencia para cada exposición.",
+        "locked": "El binning y el modo de lectura se pueden cambiar cuando termine la exposición."
+      },
       "connect": "Por favor conectar cámara",
       "settings": "Parámetros",
       "capture_running": "Captura activa",

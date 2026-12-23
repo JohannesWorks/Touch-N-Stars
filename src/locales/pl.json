@@ -5375,6 +5375,11 @@
       }
     },
     "camera": {
+      "defaults": {
+        "title": "Ekspozycja",
+        "hint": "Wzmocnienie i offset dotyczą też ekspozycji w sekwencji, oprócz tych z własnymi wartościami. Binowanie ustawia się w sekwencji dla każdej ekspozycji.",
+        "locked": "Binowanie i tryb odczytu można zmienić po zakończeniu ekspozycji."
+      },
       "connect": "Proszę podłączyć kamerę",
       "settings": "Ustawienia",
       "capture_running": "Trwa przechwytywanie",

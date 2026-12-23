@@ -5375,6 +5375,11 @@
       }
     },
     "camera": {
+      "defaults": {
+        "title": "Prise de vue",
+        "hint": "Le gain et le décalage s'appliquent aussi aux poses de la séquence, sauf à celles qui ont leurs propres valeurs. Le regroupement est défini dans la séquence pour chaque pose.",
+        "locked": "Le regroupement et le mode de lecture pourront être modifiés une fois la pose terminée."
+      },
       "connect": "Veuillez connecter la caméra",
       "settings": "Paramètres",
       "capture_running": "Prise de vue en cours",

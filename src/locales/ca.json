@@ -5421,6 +5421,11 @@
       }
     },
     "camera": {
+      "defaults": {
+        "title": "Captura",
+        "hint": "El guany i l'offset també s'apliquen a les exposicions de la seqüència, tret de les que tenen valors propis. El binning es defineix a la seqüència per a cada exposició.",
+        "locked": "El binning i el mode de lectura es poden canviar quan acabi l'exposició."
+      },
       "connect": "Connecta la càmera",
       "settings": "Configuració",
       "capture_running": "Captura en curs",
