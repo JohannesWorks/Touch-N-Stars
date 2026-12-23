@@ -40,14 +40,9 @@ import settingsCamera from './settingsCamera.vue';
 import setSolve from './setSolve.vue';
 import setSaveSnapshot from './setSaveSnapshot.vue';
 
-const props = defineProps({
-  // 'camera', 'cooler', 'filter' or 'snapshot'
-  initialTab: { type: String, default: 'camera' },
-});
-
 const { t } = useI18n();
 const store = apiStore();
-const activeTab = ref(props.initialTab);
+const activeTab = ref('camera');
 
 const visibleTabs = computed(() => {
   const tabs = [{ value: 'camera', label: t('components.camera.tab_camera') }];

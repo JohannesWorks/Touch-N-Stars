@@ -5500,12 +5500,11 @@
       "imageTimeoutTitle": "No image received",
       "imageTimeout": "The image did not arrive in time.",
       "capture": {
-        "single": "Single",
         "series": "Series",
         "start": "Take a picture",
         "startSeries": "Start the series",
         "stop": "Stop",
-        "save": "Save"
+        "otherGain": "Other value …"
       },
       "tools": {
         "title": "More tools",

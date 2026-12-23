@@ -33,7 +33,7 @@
             :showSolve="true"
             :loading="imageStore.isImageFetching || stretchRendering"
             height="100%"
-            controlsClass="top-2 right-2 portrait:left-20 landscape:left-40 short:right-40 *:min-w-touch *:min-h-touch"
+            controlsClass="top-2 right-2 portrait:left-20 landscape:left-40 short:right-56 *:min-w-touch *:min-h-touch"
             altText="Captured Astrophoto"
             placeholderText="No image captured yet"
             @download="handleDownload"
