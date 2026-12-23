@@ -702,6 +702,33 @@ export async function checkAtlasFraming({ screenshotDir, ...options }) {
     await page.close();
   }
 
+  // The entry links to '/', which also is the way to the start page
+  async function checkNavigationEntry() {
+    title = 'atlas navigation entry';
+    const page = await openRigPage(options, {
+      scenario: 'target',
+      route: '/sequence',
+      simpleMode: false,
+    });
+    for (const areas of [false, true]) {
+      const name = areas ? 'four areas' : 'bar';
+      await page.evaluate(`${STORE('settings')}.areaNavigation = ${areas}`);
+      await page.evaluate(WAIT(300));
+      const tapLink = (href) =>
+        page.evaluate(`document.querySelector('a[href="${href}"]').click()`);
+      const state = () =>
+        page.evaluate(`[${STORE('store')}.showSkyAtlas, location.pathname].join(' ')`);
+      await tapLink('/');
+      await page.evaluate(WAIT(600));
+      expect((await state()) === 'true /sequence', `${name}: opens over the current page`);
+      await tapLink('/sequence');
+      await page.evaluate(WAIT(600));
+      expect((await state()) === 'false /sequence', `${name}: the entry of the page closes it`);
+    }
+    await page.close();
+  }
+
+  await checkNavigationEntry();
   await checkFrameSize();
   await checkSaving();
   await checkChosenTarget();

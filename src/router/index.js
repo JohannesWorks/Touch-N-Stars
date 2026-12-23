@@ -98,7 +98,11 @@ router.beforeEach((to, from, next) => {
 
   const hidden = settingsStore.navbar?.hiddenItems ?? [];
 
-  if (to.path === '/') {
+  if (to.path === '/' && from.matched.length > 0) {
+    // Within the app only the SkyAtlas entry links here. The atlas opens over the current page;
+    // going on to the start page would close it again.
+    next(false);
+  } else if (to.path === '/') {
     const start = settingsStore.startPage === 'equipment' ? 'equipment' : 'overview';
     next(hidden.includes(start) ? getFirstVisibleRoute(settingsStore) : NAV_ITEM_ROUTES[start]);
   } else if (to.path === '/equipment' && hidden.includes('equipment')) {
