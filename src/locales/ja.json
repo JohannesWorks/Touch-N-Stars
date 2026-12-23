@@ -1532,7 +1532,19 @@
         "searchPlaceholder": "検索…",
         "noResults": "結果なし",
         "recent": "最近使用",
-        "recommended": "おすすめ"
+        "recommended": "おすすめ",
+        "groups": {
+          "camera": "カメラと撮影",
+          "mount": "対象と赤道儀",
+          "focus": "フォーカスとフィルター",
+          "guiding": "ガイド",
+          "wait": "待機",
+          "flats": "フラット",
+          "devices": "機器",
+          "flow": "構成とツール",
+          "plugins": "プラグイン",
+          "all": "すべて"
+        }
       },
       "details": {},
       "hfr": "HFR",

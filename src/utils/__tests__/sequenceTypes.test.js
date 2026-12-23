@@ -123,6 +123,29 @@ test('filterTypes: words of a language written without spaces', () => {
   assert.equal(filterTypes(types, '温度', 'cn').length, 1);
 });
 
+test('filterTypes: every app language brings its own words', () => {
+  const unpark = [{ Name: 'x', FullTypeName: N + 'SequenceItem.Telescope.UnparkScope' }];
+  const mount = {
+    ca: 'muntura',
+    cn: '赤道仪',
+    cz: 'montáž',
+    de: 'montierung',
+    en: 'mount',
+    es: 'montura',
+    fr: 'monture',
+    it: 'montatura',
+    ja: '赤道儀',
+    ko: '마운트',
+    nl: 'montering',
+    pl: 'montaż',
+    pt: 'montagem',
+    uk: 'монтування',
+  };
+  for (const [locale, word] of Object.entries(mount)) {
+    assert.equal(filterTypes(unpark, word, locale).length, 1, locale);
+  }
+});
+
 test('typeGroup: by task; what is unknown is a tool of N.I.N.A. or belongs to a plugin', () => {
   const group = (name) => typeGroup({ FullTypeName: name });
   assert.equal(group(N + 'SequenceItem.Camera.CoolCamera'), 'camera');

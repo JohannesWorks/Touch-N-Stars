@@ -1523,7 +1523,19 @@
         "searchPlaceholder": "Zoeken…",
         "noResults": "Geen resultaten",
         "recent": "Recent gebruikt",
-        "recommended": "Aanbevolen"
+        "recommended": "Aanbevolen",
+        "groups": {
+          "camera": "Camera & opname",
+          "mount": "Doel & montering",
+          "focus": "Focus & filters",
+          "guiding": "Guiding",
+          "wait": "Wachten",
+          "flats": "Flats",
+          "devices": "Apparaten",
+          "flow": "Structuur & hulpmiddelen",
+          "plugins": "Plug-ins",
+          "all": "Alles"
+        }
       },
       "details": {},
       "hfr": "HFR",

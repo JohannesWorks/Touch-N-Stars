@@ -1567,7 +1567,19 @@
         "searchPlaceholder": "Cerca…",
         "noResults": "Sense resultats",
         "recent": "Usats recentment",
-        "recommended": "Recomanats"
+        "recommended": "Recomanats",
+        "groups": {
+          "camera": "Càmera i captura",
+          "mount": "Objectiu i muntura",
+          "focus": "Enfocament i filtres",
+          "guiding": "Guiatge",
+          "wait": "Espera",
+          "flats": "Flats",
+          "devices": "Dispositius",
+          "flow": "Estructura i eines",
+          "plugins": "Connectors",
+          "all": "Tots"
+        }
       },
       "details": {},
       "hfr": "HFR",

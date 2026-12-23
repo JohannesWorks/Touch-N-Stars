@@ -1567,7 +1567,19 @@
         "searchPlaceholder": "검색…",
         "noResults": "결과 없음",
         "recent": "최근 사용",
-        "recommended": "추천"
+        "recommended": "추천",
+        "groups": {
+          "camera": "카메라 및 촬영",
+          "mount": "대상 및 마운트",
+          "focus": "초점 및 필터",
+          "guiding": "가이딩",
+          "wait": "대기",
+          "flats": "플랫",
+          "devices": "장치",
+          "flow": "구성 및 도구",
+          "plugins": "플러그인",
+          "all": "전체"
+        }
       },
       "details": {},
       "hfr": "HFR",

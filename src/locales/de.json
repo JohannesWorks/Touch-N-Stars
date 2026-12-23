@@ -1567,7 +1567,19 @@
         "searchPlaceholder": "Suchen…",
         "noResults": "Keine Ergebnisse",
         "recent": "Zuletzt verwendet",
-        "recommended": "Empfohlen"
+        "recommended": "Empfohlen",
+        "groups": {
+          "camera": "Kamera & Aufnahme",
+          "mount": "Ziel & Montierung",
+          "focus": "Fokus & Filter",
+          "guiding": "Guiding",
+          "wait": "Warten",
+          "flats": "Flats",
+          "devices": "Geräte",
+          "flow": "Ablauf & Werkzeuge",
+          "plugins": "Plugins",
+          "all": "Alle"
+        }
       },
       "details": {},
       "hfr": "HFR",

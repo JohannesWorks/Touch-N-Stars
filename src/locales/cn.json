@@ -1523,7 +1523,19 @@
         "searchPlaceholder": "搜索…",
         "noResults": "无结果",
         "recent": "最近使用",
-        "recommended": "推荐"
+        "recommended": "推荐",
+        "groups": {
+          "camera": "相机与拍摄",
+          "mount": "目标与赤道仪",
+          "focus": "对焦与滤镜",
+          "guiding": "导星",
+          "wait": "等待",
+          "flats": "平场",
+          "devices": "设备",
+          "flow": "流程与工具",
+          "plugins": "插件",
+          "all": "全部"
+        }
       },
       "details": {},
       "hfr": "HFR",

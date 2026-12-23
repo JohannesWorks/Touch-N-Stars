@@ -1523,7 +1523,19 @@
         "searchPlaceholder": "Buscar…",
         "noResults": "Sin resultados",
         "recent": "Usados recientemente",
-        "recommended": "Recomendados"
+        "recommended": "Recomendados",
+        "groups": {
+          "camera": "Cámara y captura",
+          "mount": "Objetivo y montura",
+          "focus": "Enfoque y filtros",
+          "guiding": "Guiado",
+          "wait": "Espera",
+          "flats": "Flats",
+          "devices": "Dispositivos",
+          "flow": "Estructura y herramientas",
+          "plugins": "Plugins",
+          "all": "Todo"
+        }
       },
       "details": {},
       "hfr": "HFR",

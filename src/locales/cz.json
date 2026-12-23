@@ -1523,7 +1523,19 @@
         "searchPlaceholder": "Hledat…",
         "noResults": "Žádné výsledky",
         "recent": "Naposledy použité",
-        "recommended": "Doporučené"
+        "recommended": "Doporučené",
+        "groups": {
+          "camera": "Kamera a snímání",
+          "mount": "Cíl a montáž",
+          "focus": "Ostření a filtry",
+          "guiding": "Pointace",
+          "wait": "Čekání",
+          "flats": "Flaty",
+          "devices": "Zařízení",
+          "flow": "Struktura a nástroje",
+          "plugins": "Pluginy",
+          "all": "Vše"
+        }
       },
       "details": {},
       "hfr": "HFR",
