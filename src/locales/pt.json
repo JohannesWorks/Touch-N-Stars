@@ -5568,8 +5568,33 @@
       "warn_large_title": "O erro inicial de alinhamento polar é grande"
     },
     "slewAndCenter": {
+      "goToTarget": "Ir para o alvo",
+      "stop": "Parar",
+      "modeTitle": "Como ir para o alvo?",
+      "noRotator": "Nenhum rotacionador conectado",
+      "modes": {
+        "slew": {
+          "title": "Só mover",
+          "short": "só mover",
+          "hint": "Rápido. O alvo pode ficar um pouco fora do centro."
+        },
+        "center": {
+          "title": "Mover e centralizar (recomendado)",
+          "short": "com centralização",
+          "hint": "Tira imagens de teste e corrige até o alvo ficar no centro."
+        },
+        "rotate": {
+          "title": "Centralizar e girar a câmara",
+          "short": "com centralização e rotação",
+          "hint": "Gira também o rotacionador para o ângulo escolhido."
+        }
+      },
+      "steps": {
+        "slewing": "A mover …",
+        "centering": "A centralizar …",
+        "rotating": "A girar …"
+      },
       "slew": "Mover",
-      "slew_and_center": "Mover e centralizar",
       "slew_modal": {
         "deviation_target": "Desvio do alvo:"
       },
@@ -5980,8 +6005,8 @@
         "mount_center": "Centrar na montagem",
         "mount_follow": "Seguir a montagem",
         "layers": "Camadas",
-        "mount_center_short": "Ver montagem",
-        "mount_follow_short": "Seguir montagem",
+        "mount_center_short": "Montagem",
+        "mount_follow_short": "Seguir",
         "framing": "Framing"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "Terminar a noite primeiro",
       "shutdownAnyway": "Desligar mesmo assim",
       "restartAnyway": "Reiniciar mesmo assim",
+      "noExposures": "A sequência não tira imagens: não contém nenhuma exposição.",
       "unsafe": "O monitor de segurança indica inseguro.",
       "mountNotConnected": "A montagem não está ligada.",
       "mountParked": "A montagem está estacionada e a sequência não a desestaciona.",

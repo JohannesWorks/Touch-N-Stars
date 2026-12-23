@@ -152,8 +152,8 @@ defineEmits(['focus-mount', 'toggle-follow', 'toggle-sheet']);
     background-color 0.15s ease,
     color 0.15s ease;
 }
-/* Two lines at most: "Montierung zeigen" and friends do not fit one 50-60 px line on a
-   phone, and an ellipsis would leave both mount buttons reading "Montierun…". A single
+/* Two lines at most: some languages do not fit one 50-60 px line on a phone, and
+   an ellipsis would cut the word that matters. A single
    word longer than the button still breaks rather than clips (overflow-wrap). */
 .celestia-atlas-toolbar-label {
   max-width: 100%;
@@ -196,6 +196,12 @@ defineEmits(['focus-mount', 'toggle-follow', 'toggle-sheet']);
   .celestia-atlas-toolbar-group {
     gap: 0.125rem;
   }
+  .celestia-atlas-toolbar-button {
+    padding: 0;
+  }
+  .celestia-atlas-toolbar-label {
+    letter-spacing: -0.02em;
+  }
   .celestia-atlas-toolbar-clock-long {
     display: none;
   }
@@ -224,6 +230,7 @@ defineEmits(['focus-mount', 'toggle-follow', 'toggle-sheet']);
   .celestia-atlas-toolbar-label {
     font-size: 0.5625rem;
     line-height: 1.05;
+    letter-spacing: -0.03em;
   }
   .celestia-atlas-toolbar-clock-long {
     display: none;

@@ -5568,8 +5568,33 @@
       "warn_large_title": "Počáteční chyba polárního vyrovnání je velká"
     },
     "slewAndCenter": {
+      "goToTarget": "Přejet na cíl",
+      "stop": "Stop",
+      "modeTitle": "Jak přejet na cíl?",
+      "noRotator": "Rotátor není připojen",
+      "modes": {
+        "slew": {
+          "title": "Jen přejet",
+          "short": "jen přejet",
+          "hint": "Rychlé. Cíl může být trochu mimo střed."
+        },
+        "center": {
+          "title": "Přejet a vycentrovat (doporučeno)",
+          "short": "s centrováním",
+          "hint": "Pořizuje zkušební snímky a opravuje polohu, dokud není cíl uprostřed."
+        },
+        "rotate": {
+          "title": "Vycentrovat a otočit kameru",
+          "short": "s centrováním a rotací",
+          "hint": "Navíc otočí rotátor na zvolený úhel."
+        }
+      },
+      "steps": {
+        "slewing": "Přejíždí …",
+        "centering": "Centruje …",
+        "rotating": "Otáčí …"
+      },
       "slew": "Přejet",
-      "slew_and_center": "Přejet a Vycentrovat",
       "slew_modal": {
         "deviation_target": "Odchylka od cíle:"
       },
@@ -5980,8 +6005,8 @@
         "mount_center": "Vycentrovat na montáž",
         "mount_follow": "Sledovat montáž",
         "layers": "Vrstvy",
-        "mount_center_short": "Ukázat montáž",
-        "mount_follow_short": "Sledovat montáž",
+        "mount_center_short": "Montáž",
+        "mount_follow_short": "Sledovat",
         "framing": "Framing"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "Nejprve ukončit noc",
       "shutdownAnyway": "Přesto vypnout",
       "restartAnyway": "Přesto restartovat",
+      "noExposures": "Sekvence nepořizuje snímky: neobsahuje žádné expozice.",
       "unsafe": "Bezpečnostní monitor hlásí nebezpečí.",
       "mountNotConnected": "Montáž není připojena.",
       "mountParked": "Montáž je zaparkovaná a sekvence ji neodparkuje.",

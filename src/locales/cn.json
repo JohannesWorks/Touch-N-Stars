@@ -5568,8 +5568,33 @@
       "warn_large_title": "初始极轴误差较大"
     },
     "slewAndCenter": {
+      "goToTarget": "前往目标",
+      "stop": "停止",
+      "modeTitle": "如何前往目标？",
+      "noRotator": "未连接旋转器",
+      "modes": {
+        "slew": {
+          "title": "仅转动",
+          "short": "仅转动",
+          "hint": "速度快。目标可能略微偏离中央。"
+        },
+        "center": {
+          "title": "转动并居中（推荐）",
+          "short": "并居中",
+          "hint": "拍摄测试图像并修正，直到目标位于中央。"
+        },
+        "rotate": {
+          "title": "居中并旋转相机",
+          "short": "并居中和旋转",
+          "hint": "还会将旋转器转到所选角度。"
+        }
+      },
+      "steps": {
+        "slewing": "转动中 …",
+        "centering": "居中 …",
+        "rotating": "旋转中 …"
+      },
       "slew": "转动",
-      "slew_and_center": "转动与居中",
       "slew_modal": {
         "deviation_target": "与目标偏差："
       },
@@ -5980,8 +6005,8 @@
         "mount_center": "以赤道仪为中心",
         "mount_follow": "跟随赤道仪",
         "layers": "图层",
-        "mount_center_short": "显示赤道仪",
-        "mount_follow_short": "跟随赤道仪",
+        "mount_center_short": "赤道仪",
+        "mount_follow_short": "跟随",
         "framing": "构图"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "先结束观测",
       "shutdownAnyway": "仍然关机",
       "restartAnyway": "仍然重启",
+      "noExposures": "该序列不会拍摄图像：其中没有任何曝光。",
       "unsafe": "安全监控器报告不安全。",
       "mountNotConnected": "赤道仪未连接。",
       "mountParked": "赤道仪处于停靠状态，序列不会解除停靠。",

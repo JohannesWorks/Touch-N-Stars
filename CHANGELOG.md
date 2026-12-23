@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Sequence: A sequence without a single exposure is no longer shown as ready, and the app asks before it starts.
+- Mount and SkyAtlas: The slew button is now called "Go to target" and says whether it also centers and rotates. The arrow beside it explains the three ways, and while it runs the button shows the step.
 - Devices: Where a page asks you to connect a device, you can now connect it right there or go to the equipment page.
 - Mount: The direction buttons now come first, and there is only one button for park and unpark.
 - Mount: The "Slew" tab is gone. Targets are chosen in the SkyAtlas, which now also has the bright stars and Alt/Az coordinates.

@@ -126,14 +126,14 @@ export const PAGE_ACTIONS = [
     scenario: 'target',
     // Without a position there is nothing to slew to
     prepare: `${STORE('FramingStore')}.chooseTarget({ Name: 'M 31', RA: 10.6847, Dec: 41.2687 })`,
-    action: 'Slew',
+    action: 'Go to target\nslew only',
   },
   {
     name: 'atlas-target',
     route: '/equipment',
     scenario: 'target',
     prepare: SHOW_IN_ATLAS('M31'),
-    action: 'Slew',
+    action: 'Go to target\nslew only',
   },
   {
     name: 'atlas-target-simple',

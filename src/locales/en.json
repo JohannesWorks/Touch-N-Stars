@@ -5614,8 +5614,29 @@
       "resume": "Resume"
     },
     "slewAndCenter": {
+      "goToTarget": "Go to target",
+      "stop": "Stop",
+      "modeTitle": "How to go to the target",
+      "noRotator": "No rotator connected",
+      "modes": {
+        "slew": {
+          "title": "Slew only",
+          "short": "slew only",
+          "hint": "Fast. The target may be a little off the middle."
+        },
+        "center": {
+          "title": "Slew and center (recommended)",
+          "short": "with centering",
+          "hint": "Takes test pictures and corrects until the target is in the middle."
+        },
+        "rotate": {
+          "title": "Center and rotate the camera",
+          "short": "with centering and rotating",
+          "hint": "Also turns the rotator to the chosen angle."
+        }
+      },
+      "steps": { "slewing": "Slewing …", "centering": "Centering …", "rotating": "Rotating …" },
       "slew": "Slew",
-      "slew_and_center": "Slew and Center",
       "slew_modal": {
         "deviation_target": "Deviation to the target:"
       },

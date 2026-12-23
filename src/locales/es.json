@@ -5568,8 +5568,33 @@
       "warn_large_title": "El error de alineación polar inicial es grande"
     },
     "slewAndCenter": {
+      "goToTarget": "Ir al objetivo",
+      "stop": "Parar",
+      "modeTitle": "¿Cómo ir al objetivo?",
+      "noRotator": "Ningún rotador conectado",
+      "modes": {
+        "slew": {
+          "title": "Solo desplazar",
+          "short": "solo desplazar",
+          "hint": "Rápido. El objetivo puede quedar algo descentrado."
+        },
+        "center": {
+          "title": "Desplazar y centrar (recomendado)",
+          "short": "con centrado",
+          "hint": "Toma imágenes de prueba y corrige hasta que el objetivo está en el centro."
+        },
+        "rotate": {
+          "title": "Centrar y girar la cámara",
+          "short": "con centrado y giro",
+          "hint": "Gira además el rotador al ángulo elegido."
+        }
+      },
+      "steps": {
+        "slewing": "Desplazando …",
+        "centering": "Centrando …",
+        "rotating": "Girando …"
+      },
       "slew": "Desplazar",
-      "slew_and_center": "Desplazar y Centrar",
       "slew_modal": {
         "deviation_target": "Desviación al objetivo:"
       },
@@ -5980,8 +6005,8 @@
         "mount_center": "Centrar en la montura",
         "mount_follow": "Seguir la montura",
         "layers": "Capas",
-        "mount_center_short": "Ver montura",
-        "mount_follow_short": "Seguir montura",
+        "mount_center_short": "Montura",
+        "mount_follow_short": "Seguir",
         "framing": "Framing"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "Primero termina la noche",
       "shutdownAnyway": "Apagar de todos modos",
       "restartAnyway": "Reiniciar de todos modos",
+      "noExposures": "La secuencia no toma imágenes: no contiene ninguna exposición.",
       "unsafe": "El monitor de seguridad indica inseguro.",
       "mountNotConnected": "La montura no está conectada.",
       "mountParked": "La montura está aparcada y la secuencia no la desaparca.",

@@ -5614,8 +5614,33 @@
       "resume": "Reprèn"
     },
     "slewAndCenter": {
+      "goToTarget": "Ves a l'objectiu",
+      "stop": "Atura",
+      "modeTitle": "Com anar a l'objectiu?",
+      "noRotator": "Cap rotador connectat",
+      "modes": {
+        "slew": {
+          "title": "Només desplaça",
+          "short": "només desplaça",
+          "hint": "Ràpid. L'objectiu pot quedar una mica descentrat."
+        },
+        "center": {
+          "title": "Desplaça i centra (recomanat)",
+          "short": "amb centrat",
+          "hint": "Fa imatges de prova i corregeix fins que l'objectiu és al mig."
+        },
+        "rotate": {
+          "title": "Centra i gira la càmera",
+          "short": "amb centrat i gir",
+          "hint": "També gira el rotador fins a l'angle triat."
+        }
+      },
+      "steps": {
+        "slewing": "Desplaçant …",
+        "centering": "Centrant …",
+        "rotating": "Girant …"
+      },
       "slew": "Desplaça",
-      "slew_and_center": "Desplaça i centra",
       "slew_modal": {
         "deviation_target": "Desviació respecte a l'objectiu:"
       },
@@ -6026,8 +6051,8 @@
         "mount_center": "Centra en la muntura",
         "mount_follow": "Segueix la muntura",
         "layers": "Capes",
-        "mount_center_short": "Mostra muntura",
-        "mount_follow_short": "Segueix muntura",
+        "mount_center_short": "Muntura",
+        "mount_follow_short": "Segueix",
         "framing": "Framing"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "Primer acaba la nit",
       "shutdownAnyway": "Apaga igualment",
       "restartAnyway": "Reinicia igualment",
+      "noExposures": "La seqüència no fa cap imatge: no conté cap exposició.",
       "unsafe": "El monitor de seguretat indica que no és segur.",
       "mountNotConnected": "La muntura no està connectada.",
       "mountParked": "La muntura està aparcada i la seqüència no la desaparca.",

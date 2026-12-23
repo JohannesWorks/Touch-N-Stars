@@ -258,8 +258,9 @@
             :decAngle="decDeg"
             :name="effectiveTargetName"
           />
+          <!-- Its two lines and the arrow need more of the row -->
           <ButtonSlewCenterRotate
-            class="min-w-min flex-1"
+            class="min-w-min flex-1 basis-40"
             :raAngle="raDeg"
             :decAngle="decDeg"
             :name="effectiveTargetName"

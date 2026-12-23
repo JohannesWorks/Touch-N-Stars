@@ -5568,8 +5568,33 @@
       "warn_large_title": "De initiële polaire uitlijningsfout is groot"
     },
     "slewAndCenter": {
+      "goToTarget": "Ga naar doel",
+      "stop": "Stop",
+      "modeTitle": "Hoe naar het doel gaan?",
+      "noRotator": "Geen rotator verbonden",
+      "modes": {
+        "slew": {
+          "title": "Alleen zwenken",
+          "short": "alleen zwenken",
+          "hint": "Snel. Het doel kan iets naast het midden liggen."
+        },
+        "center": {
+          "title": "Zwenken en centreren (aanbevolen)",
+          "short": "met centreren",
+          "hint": "Maakt testopnamen en corrigeert tot het doel in het midden staat."
+        },
+        "rotate": {
+          "title": "Centreren en camera draaien",
+          "short": "met centreren en roteren",
+          "hint": "Draait ook de rotator naar de gekozen hoek."
+        }
+      },
+      "steps": {
+        "slewing": "Zwenkt …",
+        "centering": "Centreert …",
+        "rotating": "Roteert …"
+      },
       "slew": "Zwenken",
-      "slew_and_center": "Slew en Centreer",
       "slew_modal": {
         "deviation_target": "Afwijking tot doel:"
       },
@@ -5980,8 +6005,8 @@
         "mount_center": "Centreren op montering",
         "mount_follow": "Montering volgen",
         "layers": "Lagen",
-        "mount_center_short": "Toon montering",
-        "mount_follow_short": "Volg montering",
+        "mount_center_short": "Montering",
+        "mount_follow_short": "Volgen",
         "framing": "Framing"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "Eerst de nacht afsluiten",
       "shutdownAnyway": "Toch uitschakelen",
       "restartAnyway": "Toch herstarten",
+      "noExposures": "De sequentie maakt geen opnamen: ze bevat geen belichtingen.",
       "unsafe": "De veiligheidsmonitor meldt onveilig.",
       "mountNotConnected": "De montering is niet verbonden.",
       "mountParked": "De montering is geparkeerd en de sequentie parkeert haar niet uit.",

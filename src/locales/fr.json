@@ -5568,8 +5568,33 @@
       "warn_large_title": "L'erreur d'alignement polaire initiale est importante"
     },
     "slewAndCenter": {
+      "goToTarget": "Aller à la cible",
+      "stop": "Stop",
+      "modeTitle": "Comment aller à la cible ?",
+      "noRotator": "Aucun rotateur connecté",
+      "modes": {
+        "slew": {
+          "title": "Déplacer seulement",
+          "short": "déplacer seulement",
+          "hint": "Rapide. La cible peut être un peu décentrée."
+        },
+        "center": {
+          "title": "Déplacer et centrer (recommandé)",
+          "short": "avec centrage",
+          "hint": "Prend des images test et corrige jusqu'à ce que la cible soit au centre."
+        },
+        "rotate": {
+          "title": "Centrer et tourner la caméra",
+          "short": "avec centrage et rotation",
+          "hint": "Tourne aussi le rotateur à l'angle choisi."
+        }
+      },
+      "steps": {
+        "slewing": "Déplacement …",
+        "centering": "Centrage …",
+        "rotating": "Rotation …"
+      },
       "slew": "Déplacer",
-      "slew_and_center": "Déplacer et centrer",
       "slew_modal": {
         "deviation_target": "Déviation vers la cible:"
       },
@@ -5980,8 +6005,8 @@
         "mount_center": "Centrer sur la monture",
         "mount_follow": "Suivre la monture",
         "layers": "Calques",
-        "mount_center_short": "Voir monture",
-        "mount_follow_short": "Suivre monture",
+        "mount_center_short": "Monture",
+        "mount_follow_short": "Suivre",
         "framing": "Framing"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "Terminer d'abord la nuit",
       "shutdownAnyway": "Éteindre quand même",
       "restartAnyway": "Redémarrer quand même",
+      "noExposures": "La séquence ne prend aucune image : elle ne contient aucune pose.",
       "unsafe": "Le moniteur de sécurité signale un danger.",
       "mountNotConnected": "La monture n'est pas connectée.",
       "mountParked": "La monture est parquée et la séquence ne la déparque pas.",

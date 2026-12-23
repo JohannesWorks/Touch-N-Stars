@@ -5614,8 +5614,33 @@
       "warn_large_title": "초기 극축 정렬 오류가 큼"
     },
     "slewAndCenter": {
+      "goToTarget": "대상으로 이동",
+      "stop": "정지",
+      "modeTitle": "대상으로 이동하는 방법",
+      "noRotator": "연결된 로테이터 없음",
+      "modes": {
+        "slew": {
+          "title": "이동만",
+          "short": "이동만",
+          "hint": "빠릅니다. 대상이 중앙에서 조금 벗어날 수 있습니다."
+        },
+        "center": {
+          "title": "이동 후 센터링(권장)",
+          "short": "센터링 포함",
+          "hint": "테스트 이미지를 촬영하며 대상이 중앙에 올 때까지 보정합니다."
+        },
+        "rotate": {
+          "title": "센터링 후 카메라 회전",
+          "short": "센터링 및 회전 포함",
+          "hint": "로테이터도 선택한 각도로 회전합니다."
+        }
+      },
+      "steps": {
+        "slewing": "이동 중 …",
+        "centering": "센터링 중 …",
+        "rotating": "회전 중 …"
+      },
       "slew": "슬루",
-      "slew_and_center": "슬루 및 센터링",
       "slew_modal": {
         "deviation_target": "목표와의 편차:"
       },
@@ -6026,8 +6051,8 @@
         "mount_center": "마운트 위치로 중심 이동",
         "mount_follow": "마운트 따라가기",
         "layers": "레이어",
-        "mount_center_short": "마운트 표시",
-        "mount_follow_short": "마운트 추적",
+        "mount_center_short": "마운트",
+        "mount_follow_short": "추적",
         "framing": "프레이밍"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "먼저 관측 종료",
       "shutdownAnyway": "그래도 시스템 종료",
       "restartAnyway": "그래도 재시작",
+      "noExposures": "이 시퀀스는 촬영하지 않습니다. 노출이 없습니다.",
       "unsafe": "안전 모니터가 위험을 보고합니다.",
       "mountNotConnected": "마운트가 연결되지 않았습니다.",
       "mountParked": "마운트가 파킹되어 있고 시퀀스가 파킹을 해제하지 않습니다.",

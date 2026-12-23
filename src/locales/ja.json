@@ -5577,8 +5577,33 @@
       "warn_large_title": "初期極軸誤差が大きい"
     },
     "slewAndCenter": {
+      "goToTarget": "ターゲットへ移動",
+      "stop": "停止",
+      "modeTitle": "ターゲットへの移動方法",
+      "noRotator": "ローテーターが接続されていません",
+      "modes": {
+        "slew": {
+          "title": "導入のみ",
+          "short": "導入のみ",
+          "hint": "高速です。ターゲットが中央から少しずれることがあります。"
+        },
+        "center": {
+          "title": "導入してセンタリング（推奨）",
+          "short": "センタリングあり",
+          "hint": "テスト撮影を行い、ターゲットが中央に来るまで補正します。"
+        },
+        "rotate": {
+          "title": "センタリングしてカメラを回転",
+          "short": "センタリングと回転あり",
+          "hint": "さらにローテーターを選択した角度まで回転します。"
+        }
+      },
+      "steps": {
+        "slewing": "導入中 …",
+        "centering": "センタリング中 …",
+        "rotating": "回転中 …"
+      },
       "slew": "導入 (Slew)",
-      "slew_and_center": "導入と中心合わせ",
       "slew_modal": {
         "deviation_target": "目標との偏差:"
       },
@@ -5989,8 +6014,8 @@
         "mount_center": "架台位置に中央揃え",
         "mount_follow": "架台に追従",
         "layers": "レイヤー",
-        "mount_center_short": "架台を表示",
-        "mount_follow_short": "架台に追従",
+        "mount_center_short": "架台",
+        "mount_follow_short": "追従",
         "framing": "フレーミング"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "先に観測を終了",
       "shutdownAnyway": "このままシャットダウン",
       "restartAnyway": "このまま再起動",
+      "noExposures": "このシーケンスは撮影しません。露光が含まれていません。",
       "unsafe": "セーフティ・モニターが危険を報告しています。",
       "mountNotConnected": "赤道儀が接続されていません。",
       "mountParked": "赤道儀がパーク中で、シーケンスはアンパークしません。",

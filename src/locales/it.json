@@ -5568,8 +5568,33 @@
       "warn_large_title": "L'errore iniziale di allineamento polare è ampio"
     },
     "slewAndCenter": {
+      "goToTarget": "Vai al target",
+      "stop": "Stop",
+      "modeTitle": "Come raggiungere il target?",
+      "noRotator": "Nessun rotatore connesso",
+      "modes": {
+        "slew": {
+          "title": "Solo spostamento",
+          "short": "solo spostamento",
+          "hint": "Veloce. Il target può essere un po' fuori centro."
+        },
+        "center": {
+          "title": "Sposta e centra (consigliato)",
+          "short": "con centratura",
+          "hint": "Scatta immagini di prova e corregge finché il target è al centro."
+        },
+        "rotate": {
+          "title": "Centra e ruota la camera",
+          "short": "con centratura e rotazione",
+          "hint": "Ruota anche il rotatore all'angolo scelto."
+        }
+      },
+      "steps": {
+        "slewing": "Spostamento …",
+        "centering": "Centratura …",
+        "rotating": "Rotazione …"
+      },
       "slew": "Sposta",
-      "slew_and_center": "Sposta e centra",
       "slew_modal": {
         "deviation_target": "Deviazione dal target:"
       },
@@ -5980,8 +6005,8 @@
         "mount_center": "Centra sulla montatura",
         "mount_follow": "Segui la montatura",
         "layers": "Livelli",
-        "mount_center_short": "Mostra montatura",
-        "mount_follow_short": "Segui montatura",
+        "mount_center_short": "Montatura",
+        "mount_follow_short": "Segui",
         "framing": "Framing"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "Prima termina la notte",
       "shutdownAnyway": "Spegni comunque",
       "restartAnyway": "Riavvia comunque",
+      "noExposures": "La sequenza non scatta immagini: non contiene nessuna esposizione.",
       "unsafe": "Il monitor di sicurezza segnala non sicuro.",
       "mountNotConnected": "La montatura non è connessa.",
       "mountParked": "La montatura è parcheggiata e la sequenza non la toglie dal parcheggio.",

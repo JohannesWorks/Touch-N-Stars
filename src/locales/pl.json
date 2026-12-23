@@ -5568,8 +5568,33 @@
       "warn_large_title": "Początkowy błąd ustawienia biegunowego jest duży"
     },
     "slewAndCenter": {
+      "goToTarget": "Jedź do celu",
+      "stop": "Stop",
+      "modeTitle": "Jak dojechać do celu?",
+      "noRotator": "Rotator nie jest podłączony",
+      "modes": {
+        "slew": {
+          "title": "Tylko przejazd",
+          "short": "tylko przejazd",
+          "hint": "Szybko. Cel może leżeć trochę obok środka."
+        },
+        "center": {
+          "title": "Przejazd i centrowanie (zalecane)",
+          "short": "z centrowaniem",
+          "hint": "Robi zdjęcia testowe i koryguje, aż cel będzie na środku."
+        },
+        "rotate": {
+          "title": "Centrowanie i obrót kamery",
+          "short": "z centrowaniem i obrotem",
+          "hint": "Obraca też rotator do wybranego kąta."
+        }
+      },
+      "steps": {
+        "slewing": "Przejazd …",
+        "centering": "Centrowanie …",
+        "rotating": "Obrót …"
+      },
       "slew": "Obróć",
-      "slew_and_center": "Obróć i wyśrodkuj",
       "slew_modal": {
         "deviation_target": "Odchylenie od celu:"
       },
@@ -5980,8 +6005,8 @@
         "mount_center": "Wyśrodkuj na montażu",
         "mount_follow": "Śledź montaż",
         "layers": "Warstwy",
-        "mount_center_short": "Pokaż montaż",
-        "mount_follow_short": "Śledź montaż",
+        "mount_center_short": "Montaż",
+        "mount_follow_short": "Śledź",
         "framing": "Framing"
       },
       "target": {
@@ -6864,6 +6889,7 @@
       "endNightFirst": "Najpierw zakończ noc",
       "shutdownAnyway": "Wyłącz mimo to",
       "restartAnyway": "Uruchom ponownie mimo to",
+      "noExposures": "Sekwencja nie robi zdjęć: nie zawiera żadnych ekspozycji.",
       "unsafe": "Monitor bezpieczeństwa zgłasza zagrożenie.",
       "mountNotConnected": "Montaż nie jest podłączony.",
       "mountParked": "Montaż jest zaparkowany, a sekwencja go nie odparkuje.",

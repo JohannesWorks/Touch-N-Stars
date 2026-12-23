@@ -131,7 +131,6 @@ export const useSettingsStore = defineStore('settings', {
       reverseSecondaryAxis: false,
       useCenter: false,
       useRotate: false,
-      settingsVisited: false,
     },
     camera: {
       exposureTime: 2,

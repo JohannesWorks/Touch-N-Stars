@@ -5609,8 +5609,29 @@
       "warn_large_title": "Der anfängliche Polausrichtungsfehler ist groß"
     },
     "slewAndCenter": {
+      "goToTarget": "Ziel anfahren",
+      "stop": "Stopp",
+      "modeTitle": "Wie das Ziel anfahren?",
+      "noRotator": "Kein Rotator verbunden",
+      "modes": {
+        "slew": {
+          "title": "Nur schwenken",
+          "short": "nur schwenken",
+          "hint": "Schnell. Das Ziel kann etwas neben der Mitte liegen."
+        },
+        "center": {
+          "title": "Schwenken und zentrieren (empfohlen)",
+          "short": "mit Zentrieren",
+          "hint": "Macht Testbilder und korrigiert, bis das Ziel in der Mitte ist."
+        },
+        "rotate": {
+          "title": "Zentrieren und Kamera drehen",
+          "short": "mit Zentrieren und Rotieren",
+          "hint": "Dreht zusätzlich den Rotator auf den gewählten Winkel."
+        }
+      },
+      "steps": { "slewing": "Schwenkt …", "centering": "Zentriert …", "rotating": "Rotiert …" },
       "slew": "Schwenken",
-      "slew_and_center": "Schwenken und zentrieren",
       "slew_modal": {
         "deviation_target": "Abweichung zum Ziel:"
       },
@@ -6021,8 +6042,8 @@
         "mount_center": "Auf Montierung zentrieren",
         "mount_follow": "Montierung folgen",
         "layers": "Ebenen",
-        "mount_center_short": "Montierung zeigen",
-        "mount_follow_short": "Montierung folgen",
+        "mount_center_short": "Montierung",
+        "mount_follow_short": "Folgen",
         "framing": "Framing"
       },
       "target": {
@@ -6864,6 +6885,7 @@
       "endNightFirst": "Erst die Nacht beenden",
       "shutdownAnyway": "Trotzdem herunterfahren",
       "restartAnyway": "Trotzdem neu starten",
+      "noExposures": "Die Sequenz macht keine Bilder: Sie enthält keine Belichtungen.",
       "unsafe": "Der Sicherheitsmonitor meldet unsicher.",
       "mountNotConnected": "Die Montierung ist nicht verbunden.",
       "mountParked": "Die Montierung ist geparkt und die Sequenz parkt sie nicht aus.",
