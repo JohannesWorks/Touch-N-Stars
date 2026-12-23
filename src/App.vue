@@ -339,6 +339,7 @@ import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { useKeepAwake, useKeepAwakeWhile } from '@/composables/useKeepAwake';
+import { useRedLightClass } from '@/composables/useRedLight';
 import NavigationComp from '@/components/NavigationComp.vue';
 import { useLogStore } from '@/store/logStore';
 import { useSequenceStore } from './store/sequenceStore';
@@ -578,6 +579,7 @@ watch(
 );
 const cameraStore = useCameraStore();
 useKeepAwake();
+useRedLightClass();
 // Focusing: the app takes picture after picture, and the loop ends with the screen
 useKeepAwakeWhile(() => cameraStore.isLooping);
 const dialogStore = useDialogStore();

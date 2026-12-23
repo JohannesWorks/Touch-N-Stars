@@ -4,6 +4,22 @@
     class="w-full transition-opacity h-(--statusbar-height) text-sm text-content flex items-center justify-start overflow-x-auto scrollbar-hide safe-area-bottom"
     :class="[activeInstanceColor]"
   >
+    <!-- Red light mode -->
+    <button
+      v-if="!isStatusItemHidden('redlight')"
+      type="button"
+      class="tns-status-seg min-w-touch items-center!"
+      :class="{ 'text-accent': redLight }"
+      :style="{ order: getStatusOrder('redlight') }"
+      :aria-label="t('components.settings.redLight.title')"
+      :title="t('components.settings.redLight.title')"
+      :aria-pressed="redLight"
+      data-testid="red-light"
+      @click="redLight = !redLight"
+    >
+      <MoonSolidIcon v-if="redLight" class="w-5 h-5" />
+      <MoonIcon v-else class="w-5 h-5" />
+    </button>
     <!-- Screen lock (screen-lock plugin) -->
     <button
       v-if="isScreenLockPluginEnabled && !isStatusItemHidden('screenlock')"
@@ -348,6 +364,7 @@ import { useCameraStore } from '@/store/cameraStore';
 import { useStatusBarStore } from '@/store/statusBarStore';
 import { useSequenceStore } from '@/store/sequenceStore';
 import { useOrientation } from '@/composables/useOrientation';
+import { useRedLight } from '@/composables/useRedLight';
 import { useSlewStop } from '@/composables/useSlewStop';
 import infoCamera from '../camera/infoCamera.vue';
 import settingsCameraCooler from '../camera/settingsCameraCooler.vue';
@@ -360,7 +377,8 @@ import PanelChevron from './PanelChevron.vue';
 import ControlSwitch from '../switch/ControlSwitch.vue';
 import InfoSwitch from '../switch/InfoSwitch.vue';
 import { usePluginStore } from '@/store/pluginStore';
-import { LockOpenIcon, PowerIcon } from '@heroicons/vue/24/outline';
+import { LockOpenIcon, MoonIcon, PowerIcon } from '@heroicons/vue/24/outline';
+import { MoonIcon as MoonSolidIcon } from '@heroicons/vue/24/solid';
 import SimpleQualityInfo from '../simpleMode/SimpleQualityInfo.vue';
 import SimpleHfrTrend from '../simpleMode/SimpleHfrTrend.vue';
 import SimpleMountActions from '../simpleMode/SimpleMountActions.vue';
@@ -382,6 +400,8 @@ const pluginStore = usePluginStore();
 const isScreenLockPluginEnabled = computed(
   () => pluginStore.plugins.find((plugin) => plugin.id === 'screen-lock')?.enabled === true
 );
+
+const { redLight } = useRedLight();
 
 function handleScreenLockClick() {
   settingsStore.lockScreen();
@@ -484,6 +504,7 @@ function showDot(state) {
 // items stay stored for that.
 const { active: simpleModeActive } = useSimpleMode();
 const SIMPLE_MODE_ORDER = [
+  'redlight',
   'screenlock',
   'safety',
   'camera',

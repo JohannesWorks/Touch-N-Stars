@@ -893,6 +893,11 @@
         "sequence": "Sequence",
         "phd2": "PHD2"
       },
+      "redLight": {
+        "title": "Red light",
+        "description": "Shows everything in red, so your eyes stay used to the dark. The moon in the status bar switches it, too.",
+        "limits": "The on-screen keyboard, the system bars and opened selection lists keep their colors. Turn down the screen brightness as well."
+      },
       "keepAwake": {
         "title": "Keep Screen Awake",
         "description": "Prevent the device from dimming or locking while the app is open.",

@@ -124,6 +124,36 @@
   }
 }
 
+/* Red light mode (composables/useRedLight.js): two layers over everything take the colors away and
+   let only the red part through, so pictures, charts, the atlas canvas and pages with raw colors
+   turn red without knowing about it. Gray first, because cyan has hardly any red and would be
+   nearly black. Not a filter on the root element: that would move everything position: fixed.
+   What the system draws itself stays as it is (keyboard, system bars, open select lists). */
+/* Red alone is much darker than the same gray: lift what is faint already */
+:root.red-light {
+  --color-content-muted: #cbd5e1;
+  --color-content-faint: #a9b8cc;
+  --color-line: rgba(203, 213, 225, 0.3);
+  --color-line-strong: rgba(203, 213, 225, 0.5);
+}
+:root.red-light body::before,
+:root.red-light body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+:root.red-light body::before {
+  z-index: 10001;
+  -webkit-backdrop-filter: grayscale(1);
+  backdrop-filter: grayscale(1);
+}
+:root.red-light body::after {
+  z-index: 10002;
+  background: #f00;
+  mix-blend-mode: multiply;
+}
+
 /* The on-screen keyboard is open for a field on a page (services/keyboardInset.js). The status bar
    and its panel give up their room. Everything that ends above the status bar ends above the
    keyboard instead, so the page can scroll its last field clear of it. !important beats the values
@@ -248,7 +278,7 @@
     hover:bg-surface-2 disabled:hover:bg-surface-3;
 }
 
-/* Danger: destructive/stopping actions ONLY (park, stop, abort) — solid backing so the
+/* Danger: destructive/stopping actions ONLY (stop, abort, delete), not parking or pausing — solid backing so the
    red border/text stays legible over any page background, image, or overlay. */
 @utility tns-btn-danger {
   @apply tns-btn bg-surface-3 border border-status-danger/50 text-status-danger

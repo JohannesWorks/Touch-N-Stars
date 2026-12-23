@@ -35,6 +35,18 @@
       </p>
     </div>
 
+    <!-- Red light mode -->
+    <div class="tns-card flex flex-col gap-2 sm:gap-3">
+      <h3 class="tns-section-title">{{ $t('components.settings.redLight.title') }}</h3>
+      <div class="flex items-center justify-between">
+        <p class="text-content text-sm mr-4">
+          {{ $t('components.settings.redLight.description') }}
+        </p>
+        <ToggleButton :statusValue="redLight" @update:statusValue="redLight = $event" />
+      </div>
+      <p class="text-xs text-content-muted">{{ $t('components.settings.redLight.limits') }}</p>
+    </div>
+
     <!-- Keep Screen Awake -->
     <div v-if="keepAwakeSupported" class="tns-card flex flex-col gap-2 sm:gap-3">
       <h3 class="tns-section-title">
@@ -127,6 +139,7 @@ import { ref, onMounted, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { getAvailableLanguages, getBackendLanguageCode, setLocaleLanguage } from '@/i18n';
 import apiService from '@/services/apiService';
+import { useRedLight } from '@/composables/useRedLight';
 import { useSimpleMode } from '@/composables/useSimpleMode';
 import { useSettingsStore } from '@/store/settingsStore';
 import { apiStore } from '@/store/store';
@@ -142,6 +155,7 @@ const settingsStore = useSettingsStore();
 const store = apiStore();
 const router = useRouter();
 const { active: simpleModeActive } = useSimpleMode();
+const { redLight } = useRedLight();
 
 // Switching the simple mode on lands on its home page, so the change is visible at once.
 function onToggleSimpleMode(enabled) {

@@ -21,6 +21,7 @@ migrateCelestiaAtlasSettingsStorage();
 // Status bar chips in their factory order. Also the source of truth for which
 // chips exist, so stored orders from older versions can be topped up on load.
 const DEFAULT_STATUSBAR_ORDER = [
+  'redlight',
   'screenlock',
   'camera',
   'guider',
@@ -199,6 +200,8 @@ export const useSettingsStore = defineStore('settings', {
       'bg-rose-900',
     ],
     // Device/screen behavior
+    // Red light mode. Per device: only the screen next to the telescope has to be dark.
+    redLight: false,
     keepAwakeEnabled: false,
     // Android: bind app process to Wi-Fi when the instance IP is in its subnet
     wifiBindingEnabled: true,
@@ -498,7 +501,10 @@ export const useSettingsStore = defineStore('settings', {
           (id) => !this.statusbar.itemOrder.includes(id)
         );
         if (missing.length) {
-          this.statusbar.itemOrder = [...this.statusbar.itemOrder, ...missing];
+          // The red light is needed in the dark: in front, not behind a scroll to the end
+          const front = missing.filter((id) => id === 'redlight');
+          const back = missing.filter((id) => id !== 'redlight');
+          this.statusbar.itemOrder = [...front, ...this.statusbar.itemOrder, ...back];
         }
       } else if (response?.StatusCode === 404) {
         this.saveStatusBarSettings();
