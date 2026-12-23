@@ -331,12 +331,7 @@ const guidingStep = computed(() => {
     return { ...step, state: 'warn', text: stateText('LostLock') };
   }
   if (store.sequenceEditorAvailable && sequenceImagesUnguided(sequenceV2Store.data)) {
-    return {
-      ...step,
-      state: 'warn',
-      text: t('components.overview.steps.noGuiding'),
-      open: () => router.push('/sequence'),
-    };
+    return { ...step, state: 'warn', text: t('components.overview.steps.noGuiding') };
   }
   // Only the built-in guider tells whether it is calibrated
   if (!usesNativeGuider.value) {
