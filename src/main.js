@@ -5,9 +5,7 @@ import { createPinia } from 'pinia';
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import './assets/tailwind.css';
 import { createHead } from '@unhead/vue/client';
-import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
-import { EdgeToEdge } from '@capawesome/capacitor-android-edge-to-edge-support';
 import i18n, { initializeI18n } from '@/i18n';
 import { usePluginStore } from '@/store/pluginStore';
 import { useSettingsStore } from '@/store/settingsStore';
@@ -19,14 +17,13 @@ import { markAppReady } from '@/services/updateService';
 import { initWifiBinding } from '@/services/wifiBindingService';
 import { installGlobalHaptics } from '@/services/globalHaptics';
 import { installKeyboardInset } from '@/services/keyboardInset';
+import { applySystemBars } from '@/services/systemBars';
 import { useHaptics } from '@/composables/useHaptics';
 import {
   initializeRigConnectionSupervisor,
   recoverRigConnection,
 } from '@/services/rigConnectionSupervisor';
 import { initializeRigSharedSettingsSync } from '@/services/rigSharedSettingsService';
-
-const SYSTEM_BAR_COLOR = '#1F2937';
 
 // Tooltip directive
 const tooltipDirective = {
@@ -85,16 +82,6 @@ try {
   /* noop */
 }
 
-async function applyAndroidSystemBarColors() {
-  if (Capacitor.getPlatform() !== 'android') return;
-  try {
-    await EdgeToEdge.setStatusBarColor({ color: SYSTEM_BAR_COLOR });
-    await EdgeToEdge.setNavigationBarColor({ color: SYSTEM_BAR_COLOR });
-  } catch (error) {
-    console.warn('EdgeToEdge color sync failed:', error);
-  }
-}
-
 app.use(pinia).use(head).use(i18n).use(router);
 
 // App-wide haptic feedback for every button, toggle and navigation entry.
@@ -127,7 +114,7 @@ installKeyboardInset();
 
   // Some Android builds/OEM skins can ignore static config and apply dynamic theme colors.
   // Re-applying at runtime keeps system bars aligned with the app theme.
-  await applyAndroidSystemBarColors();
+  await applySystemBars(settingsStore.redLight);
 
   // Keep the backend reachable on internet-less Wi-Fi (PINS hotspot) on Android
   initWifiBinding();
@@ -141,7 +128,7 @@ installKeyboardInset();
 
   CapacitorApp.addListener('appStateChange', async ({ isActive }) => {
     if (isActive) {
-      await applyAndroidSystemBarColors();
+      await applySystemBars(settingsStore.redLight);
       void recoverRigConnection({ timeoutMs: 12000, includeFieldFallback: true }).catch(() => {});
     }
   });

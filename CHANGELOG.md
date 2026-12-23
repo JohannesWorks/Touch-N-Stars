@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Overview: A new start page shows what is missing before the sequence, whether it runs well and, when it can be told, when it ends, with the HFR of the night as a chart. Settings let you start with the equipment page instead.
 - Images: The full-size view now has the loupe with its measured values. A tap on the picture on the overview opens it; on larger screens the three pictures before it are shown below.
 - Mount: While the mount slews, every page shows a stop button above the status bar. During a sequence it stops the sequence too.
-- App: Red light mode for the night. Switch it with the moon in the status bar or in the settings.
+- App: Red light mode for the night. Switch it with the moon in the status bar or in the settings. On Android it dims the bars of the system too.
 - Devices: Camera, mount, focuser, guider, filter wheel, rotator, flat panel and switches now open as a sheet over the page from the status bar and the overview.
 - Overview: A checklist for the evening covers devices, mount, cooling, focus and polar alignment, and a line shows how far the night has come.
 - Polar alignment: TPPA now has a page of its own instead of a tab of the mount. It shows the error and which way to turn large enough to read from the tripod, next to the current picture.

@@ -1,4 +1,5 @@
 import { computed, watchEffect } from 'vue';
+import { applySystemBars } from '@/services/systemBars';
 import { useSettingsStore } from '@/store/settingsStore';
 
 /**
@@ -17,5 +18,8 @@ export function useRedLight() {
 /** Applies the mode to the page. Mounted once, in App.vue. */
 export function useRedLightClass() {
   const { redLight } = useRedLight();
-  watchEffect(() => document.documentElement.classList.toggle('red-light', redLight.value));
+  watchEffect(() => {
+    document.documentElement.classList.toggle('red-light', redLight.value);
+    applySystemBars(redLight.value);
+  });
 }
