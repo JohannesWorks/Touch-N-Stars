@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - SkyAtlas: Many targets were shown with the wrong constellation.
 - Equipment: "To the equipment page" now leads there even when the page is hidden in the navigation, instead of going round in circles.
 - Mount: A connected mount whose slew rates cannot be read is no longer reported as not connected.
+- Android: The back button now closes the open dialog, such as the settings, instead of changing the page behind it.
 - Navigation: The SkyAtlas entry now opens the atlas from every page instead of going to the start page.
 - Settings: "Keep Screen Awake" now works from the start of the app, even before the rig answers.
 - Simple mode: The status bar no longer says "no picture yet" when the newest picture has no stars.

@@ -167,8 +167,9 @@ Polar alignment (TPPA) is the page `/polar-alignment`, not a tab of the mount. `
 the NINA dialog, so its layout follows its own width (`@container`), not the screen.
 `npm run test:browser -- --tppa` checks both.
 
-Android back button: every `backButton` listener hears every press, so one below a dialog or the
-screen lock has to check `isOnTop()` / `dismissTopModal()` (`src/composables/useModalEscape.js`).
+Android back button: only through `useBackButton()` (`src/composables/useBackButton.js`), never with a
+`backButton` listener of its own - each listener hears every press. `Modal` and `useModalEscape` do it
+by themselves; a handler that may be covered returns false while it is not on top (`isOnTop()`).
 Up to Android 15 the press arrives in `MainActivity.onBackPressed()`, which passes it on only while
 the page listens and asks to close the app otherwise; Android 16 skips that method.
 

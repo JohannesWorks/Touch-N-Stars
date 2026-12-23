@@ -43,7 +43,6 @@ import { useRoute } from 'vue-router';
 import { ChevronRightIcon } from '@heroicons/vue/24/outline';
 import DeviceNotConnected from '@/components/helpers/DeviceNotConnected.vue';
 import Modal from '@/components/helpers/Modal.vue';
-import { useBackDismiss } from '@/composables/useBackDismiss';
 import { useOrientation } from '@/composables/useOrientation';
 import { useDeviceSheetStore } from '@/store/deviceSheetStore';
 import { apiStore } from '@/store/store';
@@ -71,7 +70,6 @@ const isTablet = computed(
   () => Math.min(orientation.value.width, orientation.value.height) >= TABLET_MIN_SIDE
 );
 
-useBackDismiss(() => Boolean(device.value));
 // A link in the sheet leads to another page, the mount's to the atlas
 watch([() => route.fullPath, () => store.showSkyAtlas], () => sheet.close());
 </script>

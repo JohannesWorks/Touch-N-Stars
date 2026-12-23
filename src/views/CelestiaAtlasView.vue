@@ -376,7 +376,8 @@
 import AtlasFramingEditor from '@/components/celestiaAtlas/AtlasFramingEditor.vue';
 import { createFramingGesture, pointOnSky } from '@/integrations/celestiaAtlas/framingGesture';
 import { useHaptics } from '@/composables/useHaptics';
-import { dismissTopModal, isOnTop } from '@/composables/useModalEscape';
+import { useBackButton } from '@/composables/useBackButton';
+import { isOnTop } from '@/composables/useModalEscape';
 import { shallowRef, toRaw, computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import {
   calculateCameraFieldOfView,
@@ -384,7 +385,6 @@ import {
   equatorialToHorizontal,
 } from '@acocalypso/celestia-atlas';
 import { Capacitor } from '@capacitor/core';
-import { App as CapacitorApp } from '@capacitor/app';
 import { useI18n } from 'vue-i18n';
 import { useMediaQuery } from '@vueuse/core';
 import { useOrientation } from '@/composables/useOrientation';
@@ -690,38 +690,27 @@ function cancelDraft() {
 // Escape and the Android back button leave the framing like Cancel does, also while the atlas is
 // still loading. A dialog, the number pad or the screen lock above the atlas keeps it as it is.
 const atlasContainer = ref(null);
-let backButton = null;
 
 function cancelFromTop() {
-  if (isOnTop(atlasContainer.value)) cancelDraft();
+  if (!isOnTop(atlasContainer.value)) return false;
+  cancelDraft();
+  return true;
 }
 function onFramingKeydown(event) {
   // Holding the key down that closed a dialog must not leave the edit below it as well.
   if (event.key !== 'Escape' || event.repeat || event.defaultPrevented) return;
   cancelFromTop();
 }
-// Every listener hears the back button, so it has to find out itself what the user wants to leave.
-function onBackButton() {
-  if (!dismissTopModal()) cancelFromTop();
-}
 function listenForLeaving(active) {
   if (active) {
     window.addEventListener('keydown', onFramingKeydown);
-    // A registered listener replaces Capacitor's default, which leaves the page below.
-    if (Capacitor.getPlatform() === 'android') {
-      backButton ??= CapacitorApp.addListener('backButton', onBackButton);
-    }
   } else {
     window.removeEventListener('keydown', onFramingKeydown);
-    backButton?.then((handle) => handle.remove());
-    backButton = null;
   }
 }
-watch(
-  () => store.showSkyAtlas && Boolean(original.value || store.skyAtlasPlan?.edit),
-  listenForLeaving,
-  { immediate: true }
-);
+const framingOpen = () => store.showSkyAtlas && Boolean(original.value || store.skyAtlasPlan?.edit);
+watch(framingOpen, listenForLeaving, { immediate: true });
+useBackButton(framingOpen, cancelFromTop);
 
 function applyDraft() {
   if (original.value?.edit) return applySequenceEdit();

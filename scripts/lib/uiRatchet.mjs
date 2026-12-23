@@ -90,6 +90,13 @@ export const METRICS = {
     extensions: ['.vue', '.js'],
     pattern: FORCE_FALLBACK_RE,
   },
+  backButtonListeners: {
+    label: 'backButton listeners outside useBackButton',
+    hint: 'every listener hears every press; use useBackButton (src/composables/useBackButton.js), Modal needs nothing',
+    extensions: ['.vue', '.js'],
+    pattern: /addListener\(\s*(["'])backButton\1/g,
+    excludeFiles: ['src/composables/useBackButton.js'],
+  },
   orientationMediaQueries: {
     label: '@media (orientation: ...)',
     hint: "the on-screen keyboard flips it; use landscape:/portrait: or :root[data-orientation='landscape'], see CLAUDE.md",
