@@ -19,6 +19,7 @@
           <p class="text-status-danger font-medium text-center">
             {{ $t('components.guider.notConnected') }}
           </p>
+          <ConnectDevice device="guider" class="mt-3" />
         </div>
 
         <!-- Portrait Layout: vertical button column on the right -->
@@ -419,6 +420,7 @@
 </template>
 
 <script setup>
+import ConnectDevice from '@/components/equipment/ConnectDevice.vue';
 import { ref, computed } from 'vue';
 import { apiStore } from '@/store/store';
 import { useGuiderStore } from '@/store/guiderStore';

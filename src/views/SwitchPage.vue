@@ -2,7 +2,7 @@
   <DeviceNotConnected
     v-if="!store.switchInfo.Connected"
     messageKey="components.switch.please_connect_switch"
-    offerEquipment
+    device="switch"
   />
   <div v-else class="flex flex-col items-center justify-center max-w-md mx-auto">
     <div class="flex-col w-full space-y-2 mt-4 bg-surface-1 border border-line rounded-card p-4">

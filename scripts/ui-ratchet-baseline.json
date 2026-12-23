@@ -8,6 +8,7 @@
   "webkitSelectionBlocks": 17,
   "draggableWithoutFallbackOnBody": 2,
   "forceFallback": 4,
+  "deviceHintsWithoutDevice": 1,
   "backButtonListeners": 0,
   "orientationMediaQueries": 7
 }

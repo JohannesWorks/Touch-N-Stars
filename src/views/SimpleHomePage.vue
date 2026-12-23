@@ -183,6 +183,7 @@
           <DeviceNotConnected
             v-if="!store.cameraInfo.Connected"
             messageKey="components.simpleMode.needsCamera"
+            device="camera"
           />
           <SimpleCoolingSetup
             v-else-if="step.status !== 'done' && coolingSetupMissing"

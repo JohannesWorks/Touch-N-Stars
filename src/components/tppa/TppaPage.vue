@@ -37,9 +37,12 @@
             />
           </div>
         </div>
-        <p v-if="!store.cameraInfo.Connected" class="text-center text-status-danger">
-          {{ $t('components.tppa.camera_mount_required') }}
-        </p>
+        <div v-if="!store.cameraInfo.Connected" class="flex flex-col gap-3">
+          <p class="text-center text-status-danger">
+            {{ $t('components.tppa.camera_mount_required') }}
+          </p>
+          <ConnectDevice device="camera" />
+        </div>
         <template v-else>
           <!-- What is about to happen, before the mount moves: ASIAIR users are used to it -->
           <div
@@ -247,6 +250,7 @@
 </template>
 
 <script setup>
+import ConnectDevice from '@/components/equipment/ConnectDevice.vue';
 import { ref, onMounted, onBeforeUnmount, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n();

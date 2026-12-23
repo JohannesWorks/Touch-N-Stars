@@ -31,7 +31,7 @@
         <DeviceNotConnected
           v-if="currentTab === 'showFocus' && !store.focuserInfo.Connected"
           messageKey="components.focuser.please_connect_focuser"
-          offerEquipment
+          device="focuser"
           class="mt-4"
         />
         <Transition name="slide-in" mode="out-in">

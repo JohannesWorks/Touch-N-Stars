@@ -19,7 +19,7 @@
         v-if="!store.cameraInfo.Connected"
         class="mb-4 w-full"
         messageKey="components.camera.connect"
-        offerEquipment
+        device="camera"
       />
       <SlewToZenith />
 

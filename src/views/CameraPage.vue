@@ -7,7 +7,7 @@
           <DeviceNotConnected
             v-if="!store.cameraInfo.Connected"
             messageKey="components.camera.connect"
-            offerEquipment
+            device="camera"
           />
         </div>
       </div>

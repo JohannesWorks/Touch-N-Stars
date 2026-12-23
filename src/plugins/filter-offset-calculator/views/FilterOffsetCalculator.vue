@@ -91,11 +91,12 @@
         <!-- Connection warnings -->
         <div v-if="connectionWarnings.length" class="space-y-1">
           <div
-            v-for="(warn, i) in connectionWarnings"
-            :key="'cw' + i"
+            v-for="warn in connectionWarnings"
+            :key="warn.device"
             class="rounded-lg bg-amber-900/40 px-4 py-2 text-center text-sm text-amber-200"
           >
-            {{ warn }}
+            {{ warn.text }}
+            <ConnectDevice :device="warn.device" compact class="mt-2" />
           </div>
         </div>
 
@@ -350,6 +351,7 @@
 </template>
 
 <script setup>
+import ConnectDevice from '@/components/equipment/ConnectDevice.vue';
 import { ref, computed, onMounted } from 'vue';
 import { usePolling } from '@/composables/usePolling';
 import { useI18n } from 'vue-i18n';
@@ -397,24 +399,20 @@ const applyError = ref('');
 const issues = ref([]);
 
 // ── Connection warnings (computed, no state) ────────────────────────────────
-const connectionWarnings = computed(() => {
-  const warns = [];
-  if (!store.isCameraConnected)
-    warns.push(
-      t('plugins.filterOffset.notConnected', { device: t('plugins.filterOffset.deviceCamera') })
-    );
-  if (!store.isFocuserConnected)
-    warns.push(
-      t('plugins.filterOffset.notConnected', { device: t('plugins.filterOffset.deviceFocuser') })
-    );
-  if (!store.isFilterConnected)
-    warns.push(
-      t('plugins.filterOffset.notConnected', {
-        device: t('plugins.filterOffset.deviceFilterWheel'),
-      })
-    );
-  return warns;
-});
+const connectionWarnings = computed(() =>
+  [
+    { device: 'camera', connected: store.isCameraConnected, nameKey: 'deviceCamera' },
+    { device: 'focuser', connected: store.isFocuserConnected, nameKey: 'deviceFocuser' },
+    { device: 'filter', connected: store.isFilterConnected, nameKey: 'deviceFilterWheel' },
+  ]
+    .filter(({ connected }) => !connected)
+    .map(({ device, nameKey }) => ({
+      device,
+      text: t('plugins.filterOffset.notConnected', {
+        device: t(`plugins.filterOffset.${nameKey}`),
+      }),
+    }))
+);
 
 const statusPoller = usePolling(() => fetchStatus(), 2000, {
   autoStart: false,

@@ -171,6 +171,54 @@ class DeviceProblemChecks {
     await reopen();
   }
 
+  // "Please connect ..." on the page of a device and in its sheet: the way out stands beside it.
+  async connectInPlace() {
+    const { rig, t } = this;
+    const box = byTestId('connect-device-camera');
+    const button = `${box}?.querySelector('[data-testid="connect-device-button"]')`;
+    const link = `${box}?.querySelector('a[href="/equipment"]')`;
+
+    const page = await this.open('/camera', {
+      scenario: 'eight-disconnected',
+      changes: { refuses: ['camera'] },
+    });
+    const state = rig.current();
+    await page.waitFor(`!!${button}`, 'the camera page to offer to connect');
+    this.expect(await page.evaluate(`!!${link}`), 'a page without its device links to equipment');
+    await this.sizes(page, 'connect-in-place', box);
+
+    await page.evaluate(`${button}.click()`);
+    await page.waitFor(`!!${card('camera')}`, 'the help on the camera page');
+    await this.expectNoToast(page, 'a failed connect on a page shows no toast');
+    await this.sizes(page, 'connect-in-place-failed', box);
+    state.refuses = [];
+    await page.evaluate(`${card('camera')}.querySelector('[data-testid="device-retry"]').click()`);
+    await page.waitFor(
+      `${STORE('store')}.cameraInfo.Connected && !${box}`,
+      'the camera page to go on',
+      25000
+    );
+    this.expect(
+      JSON.stringify(state.connected) === JSON.stringify(['camera']),
+      'only the device of the page is connected'
+    );
+
+    await page.evaluate(`(${STORE('deviceSheetStore')}.open('mount'), 1)`);
+    const sheet = byTestId('connect-device-mount');
+    await page.waitFor(`!!${sheet}`, 'the sheet to offer to connect');
+    await this.sizes(page, 'connect-in-sheet', DIALOG);
+    await page.close();
+
+    const empty = await this.open('/dome', { scenario: 'eight-disconnected' });
+    const dome = byTestId('connect-device-dome');
+    await empty.waitFor(`!!${dome}`, 'the dome page');
+    this.expect(
+      (await empty.evaluate(`${dome}.innerText.trim()`)) === t('components.connectEquipment.open'),
+      'a device the profile does not have is only chosen on the equipment page'
+    );
+    await empty.close();
+  }
+
   async equipmentPage() {
     const { rig, t } = this;
     const page = await this.open('/equipment', {
@@ -610,6 +658,7 @@ export async function checkDeviceProblems(options) {
   const failures = [];
   for (const language of ['en', 'de']) {
     const checks = new DeviceProblemChecks(options, language);
+    await checks.connectInPlace();
     await checks.equipmentPage();
     await checks.startPage();
     await checks.profileStates();

@@ -14,6 +14,7 @@
         <p class="text-xs text-content-muted">
           {{ store.summary.reason || t('components.guider.native.notConnectedHint') }}
         </p>
+        <ConnectDevice device="guider" class="mt-2" />
       </div>
 
       <template v-if="currentTab !== 'settings'">
@@ -94,6 +95,7 @@
 </template>
 
 <script setup>
+import ConnectDevice from '@/components/equipment/ConnectDevice.vue';
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';

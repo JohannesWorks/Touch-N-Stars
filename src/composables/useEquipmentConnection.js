@@ -247,13 +247,14 @@ export function useEquipmentConnection({ selectedGuiderDevice = '' } = {}) {
   /**
    * Connects one device of the profile again, for pages without a device dropdown. Goes by the
    * device list, so an OFFLINE device is looked for again as the dropdown's connect does.
+   * @returns {Promise<boolean>} whether the device is connected now
    */
   async function retryDevice(apiName) {
     const apiAction = apiActionForApiName(apiName);
-    if (!apiAction || isConnecting.value || problemStore.isAttemptRunning(apiAction)) return;
+    if (!apiAction || isConnecting.value || problemStore.isAttemptRunning(apiAction)) return false;
     if (await isReallyConnected(apiName)) {
       problemStore.clear(apiAction);
-      return;
+      return true;
     }
     const listDevices = async () => {
       const response = await apiService[apiAction]('list-devices');
@@ -261,11 +262,19 @@ export function useEquipmentConnection({ selectedGuiderDevice = '' } = {}) {
     };
     const { id } = store.existingEquipmentList.find((d) => d.apiName === apiName) ?? {};
     const entry = (await listDevices()).find((device) => String(device.Id) === String(id));
-    if (!entry) return connectProfileSlot(apiName);
     try {
-      await connectDevice(apiAction, entry, { t, refreshDevices: listDevices });
+      if (entry) {
+        const { status } = await connectDevice(apiAction, entry, {
+          t,
+          refreshDevices: listDevices,
+        });
+        return status === 'connected';
+      }
+      if (apiName === 'mount' && !(await checkMountConnectionPermission(t))) return false;
+      return (await connectProfileDevice(apiAction)).status === 'connected';
     } catch (error) {
       console.warn(`[Connect Equipment] ${apiName} did not connect:`, error.message);
+      return false;
     }
   }
 

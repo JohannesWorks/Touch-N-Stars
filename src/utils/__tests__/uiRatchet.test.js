@@ -98,6 +98,15 @@ test('per-component webkit selection rules are counted in components', () => {
   assert.equal(countMetric(webkitSelectionBlocks, 'a.vue', 'class="select-text"'), 0);
 });
 
+test('a missing-device hint names its device', () => {
+  const { deviceHintsWithoutDevice } = METRICS;
+  const count = (attrs) =>
+    countMetric(deviceHintsWithoutDevice, 'a.vue', `<DeviceNotConnected\n  ${attrs}\n/>`);
+  assert.equal(count('messageKey="a.b"'), 1);
+  assert.equal(count('messageKey="a.b" device="mount"'), 0);
+  assert.equal(count('messageKey="a.b" :device="device.apiName"'), 0);
+});
+
 test('draggables need fallbackOnBody, forceFallback is counted', () => {
   const tag = (attrs) => `<draggable v-model="list" ${attrs} @end="(e) => e.to > 0">`;
   assert.equal(countMetric(draggableWithoutFallbackOnBody, 'a.vue', tag('')), 1);

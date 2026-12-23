@@ -15,7 +15,7 @@
         <DeviceNotConnected
           v-if="!store.filterInfo.Connected && currentTab === 'showFilterwheel'"
           messageKey="components.filterwheel.please_connect_filterwheel"
-          offerEquipment
+          device="filter"
         />
 
         <Transition name="slide-in" mode="out-in">

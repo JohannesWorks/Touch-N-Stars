@@ -29,7 +29,7 @@
         <DeviceNotConnected
           v-if="!store[device.infoKey].Connected"
           messageKey="components.deviceSheet.notConnected"
-          offerEquipment
+          :device="device.apiName"
         />
         <component :is="CONTENT[device.id]" v-else />
       </div>

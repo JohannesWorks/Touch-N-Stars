@@ -22,7 +22,7 @@
         <DeviceNotConnected
           v-if="!store.guiderInfo.Connected"
           messageKey="components.guider.notConnected"
-          offerEquipment
+          device="guider"
         />
         <div v-else>
           <!-- Original control buttons layout -->

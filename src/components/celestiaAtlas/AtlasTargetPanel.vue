@@ -243,9 +243,12 @@
         :name="effectiveTargetName"
       />
       <template v-else>
-        <p v-if="!store.mountInfo.Connected" class="pb-2 text-xs text-status-warn">
-          {{ $t('components.mount.info.notConnected') }}
-        </p>
+        <div v-if="!store.mountInfo.Connected" class="flex items-center gap-2 pb-2">
+          <p class="min-w-0 flex-1 text-xs text-status-warn">
+            {{ $t('components.mount.info.notConnected') }}
+          </p>
+          <ConnectDevice device="mount" compact />
+        </div>
         <!-- Side by side only while the longest word of each label fits, otherwise below each other -->
         <div class="flex flex-wrap items-start gap-2 [&_button]:px-2!">
           <setSequenceTarget
@@ -269,6 +272,7 @@
 </template>
 
 <script setup>
+import ConnectDevice from '@/components/equipment/ConnectDevice.vue';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Capacitor } from '@capacitor/core';

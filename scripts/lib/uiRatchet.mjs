@@ -31,6 +31,13 @@ function countDraggablesWithoutFallbackOnBody(source) {
   return tags.filter((tag) => !/fallback-?[oO]n-?[bB]ody/.test(tag)).length;
 }
 
+const DEVICE_HINT_TAG_RE = /<DeviceNotConnected\b(?:[^>"']|"[^"]*"|'[^']*')*>/g;
+
+function countDeviceHintsWithoutDevice(source) {
+  const tags = source.match(DEVICE_HINT_TAG_RE) ?? [];
+  return tags.filter((tag) => !/\s:?device=/.test(tag)).length;
+}
+
 // Every metric ratchets against scripts/ui-ratchet-baseline.json and may only go down; once
 // a metric reaches 0 it works as a plain ban.
 export const METRICS = {
@@ -89,6 +96,12 @@ export const METRICS = {
     hint: 'use :fallbackOnBody="true" instead, see CLAUDE.md',
     extensions: ['.vue', '.js'],
     pattern: FORCE_FALLBACK_RE,
+  },
+  deviceHintsWithoutDevice: {
+    label: '<DeviceNotConnected> without device',
+    hint: 'pass device="camera" etc. so the hint offers to connect it, see CLAUDE.md',
+    extensions: ['.vue'],
+    count: countDeviceHintsWithoutDevice,
   },
   backButtonListeners: {
     label: 'backButton listeners outside useBackButton',

@@ -144,6 +144,10 @@ outcome there, and show it with `DeviceProblemCard`; which helper fits is decide
 `store.profileStatus === 'ready'`. `npm run test:browser -- --device-problems` plays the failures
 through in English and German (`scripts/lib/deviceProblemChecks.mjs`).
 
+A hint that a device is missing always offers the way out: `DeviceNotConnected` with `device` (apiName from
+`deviceSlots.js`), or `ConnectDevice` under a text of its own (`compact` for tight rows). It connects in
+place, shows the problem card, and links to `/equipment`.
+
 Open the sky atlas on a target only through `useSkyAtlas()` (`src/composables/useSkyAtlas.js`), never by
 writing `framingStore` and pushing a route: it resets rotation and mosaic of the target before.
 Nothing but the navigation links to `/framing`, which is going away. A sequence target opened for
