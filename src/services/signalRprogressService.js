@@ -8,16 +8,12 @@ class SignalRProgressService {
   constructor() {
     this.statusCallback = null;
     this.progressCallback = null;
-    this.reconnectCallback = null;
 
     this._service = createSignalRService({
       name: 'SignalRProgressService',
       path: '/hubs/progress',
       emitStatus: (s) => {
         if (this.statusCallback) this.statusCallback(s);
-      },
-      onReconnected: () => {
-        if (this.reconnectCallback) this.reconnectCallback();
       },
       registerHandlers: (connection, ctx) => {
         connection.on('ReceiveProgress', (progressMessage) => {
@@ -53,10 +49,6 @@ class SignalRProgressService {
 
   setProgressCallback(callback) {
     this.progressCallback = callback;
-  }
-
-  setReconnectCallback(callback) {
-    this.reconnectCallback = callback;
   }
 
   connect() {

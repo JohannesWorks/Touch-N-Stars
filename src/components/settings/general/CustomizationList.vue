@@ -79,7 +79,12 @@
             :class="{ 'opacity-50': isHidden(element.id) }"
           >
             <!-- Drag handle -->
-            <div class="drag-handle cursor-grab active:cursor-grabbing text-content-muted shrink-0">
+            <div
+              class="text-content-muted shrink-0"
+              :class="
+                element.pinned ? 'invisible' : 'drag-handle cursor-grab active:cursor-grabbing'
+              "
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="w-4 h-4"
@@ -142,7 +147,8 @@ import toggleButton from '@/components/helpers/toggleButton.vue';
 const props = defineProps({
   title: { type: String, required: true },
   hint: { type: String, required: true },
-  // Already in display order: [{ id, labelKey?, label?, alwaysVisible?, badgeKey? }]
+  // Already in display order: [{ id, labelKey?, label?, alwaysVisible?, badgeKey?, pinned? }]
+  // A pinned entry has a fixed place, the parent puts it there. It can still be hidden.
   items: { type: Array, required: true },
   hiddenIds: { type: Array, default: () => [] },
   // Only the list, without the card and its header to fold it

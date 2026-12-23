@@ -6261,10 +6261,15 @@
         "switch": "Switch",
         "weather": "Weather",
         "safety": "Safety",
-        "progress": "Progress",
+        "progress": "Current action",
         "log": "Log",
         "power": "Power",
         "instance": "Instance"
+      },
+      "activity": {
+        "label": "Now",
+        "idle": "Idle",
+        "nothing": "Nothing is running right now."
       },
       "camera": {
         "idle": "Idle"

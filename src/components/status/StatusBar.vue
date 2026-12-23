@@ -201,23 +201,16 @@
         <span class="chip-value">{{ weatherValue }}</span>
       </span>
     </button>
-    <!--Progress -->
-    <button
+    <!-- What PINS is doing. Always the first segment: at its place in the user's order it would be out of
+         sight on a phone. -->
+    <ActivitySegment
       v-if="store.isPINS && !isStatusItemHidden('progress')"
-      class="tns-status-seg"
       :class="segClass('idle', statusBarStore.isPanelOpen('progress'))"
       :aria-expanded="statusBarStore.isPanelOpen('progress')"
-      :style="{ order: getStatusOrder('progress') }"
+      :open="statusBarStore.isPanelOpen('progress')"
+      :style="{ order: -1 }"
       @click.stop.prevent="handleProgressClick"
-    >
-      <span class="chip-value-line">
-        <span class="chip-value">{{ t('components.statusBar.labels.progress') }}</span>
-        <PanelChevron
-          class="w-3.5 h-3.5 -my-0.5 text-content"
-          :open="statusBarStore.isPanelOpen('progress')"
-        />
-      </span>
-    </button>
+    />
     <!--Log -->
     <button
       v-if="!isStatusItemHidden('log')"
@@ -372,6 +365,7 @@ import infoMount from '../mount/infoMount.vue';
 import SlewStopBar from '../mount/SlewStopBar.vue';
 import InfoFilterwheel from '../filterwheel/InfoFilterwheel.vue';
 import FilterButtons from '../filterwheel/FilterButtons.vue';
+import ActivitySegment from './ActivitySegment.vue';
 import infoProgress from './infoProgress.vue';
 import PanelChevron from './PanelChevron.vue';
 import ControlSwitch from '../switch/ControlSwitch.vue';
