@@ -689,14 +689,18 @@ const showTestPicture = computed(
 function takeTestPicture({ loop = cameraStore.isLooping } = {}) {
   if (store.cameraInfo.IsExposing || cameraStore.loading) return;
   cameraStore.isLooping = loop;
-  ownCapture.value = { atMs: Date.now(), exposure: exposureTime.value };
+  const startedAtMs = Date.now();
   // The camera's default gain (set below the button), the one the plan's exposures use too.
   // -1 leaves it to N.I.N.A., which falls back to the same profile default.
-  cameraStore.capturePhoto(
-    apiService,
-    exposureTime.value,
-    store.profileInfo?.CameraSettings?.Gain ?? -1
-  );
+  const readSettings = () => {
+    ownCapture.value = { atMs: startedAtMs, exposure: exposureTime.value };
+    return {
+      exposureTime: exposureTime.value,
+      gain: store.profileInfo?.CameraSettings?.Gain ?? -1,
+    };
+  };
+  const { exposureTime: exposure, gain } = readSettings();
+  cameraStore.capturePhoto(apiService, exposure, gain, false, readSettings);
 }
 
 function stopTestPictures() {

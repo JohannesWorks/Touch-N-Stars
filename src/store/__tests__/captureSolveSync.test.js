@@ -80,3 +80,41 @@ test('a successful solve leaves the mount alone while sync to mount is off', asy
   assert.equal(sync.mock.callCount(), 0);
   assert.deepEqual(cameraStore.plateSolveResult, SOLVED);
 });
+
+test('a series takes changed settings from the next picture on, but no empty exposure time', async () => {
+  freshPinia();
+  apiStore().profileInfo = { SnapShotControlSettings: { Save: false } };
+  const cameraStore = useCameraStore();
+  const imageStore = useImagetStore();
+  imageStore.isImageFetching = true;
+  cameraStore.isLooping = true;
+
+  let settings = { exposureTime: 0.01, gain: 100, solve: false };
+  const later = [{ exposureTime: 0.02, gain: 200, solve: true }, { exposureTime: '' }];
+  const taken = [];
+  let ended;
+  const end = new Promise((resolve) => (ended = resolve));
+  const fakeApi = {
+    startCapture: async (exposureTime, gain, solve) => {
+      taken.push([exposureTime, gain, solve]);
+      if (later.length > 0) settings = { ...settings, ...later.shift() };
+      else {
+        cameraStore.isLooping = false;
+        ended();
+      }
+      return { Success: true };
+    },
+    getImageData: async () => {
+      imageStore.imageData = `blob:${taken.length}`;
+      return { Success: true, Response: { PlateSolveResult: SOLVED } };
+    },
+  };
+  cameraStore.capturePhoto(fakeApi, 0.01, 100, false, () => settings);
+  await end;
+
+  assert.deepEqual(taken, [
+    [0.01, 100, false],
+    [0.02, 200, true],
+    [0.02, 200, true],
+  ]);
+});

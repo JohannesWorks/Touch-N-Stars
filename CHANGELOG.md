@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - SkyAtlas: More room for the sky on a phone held sideways, the chosen target is no longer covered by its card, and the target card says whether the target fits the picture.
 - Camera: The camera sheet shows the cooling first, states it once and in full, and the buttons for cooling and warming are larger.
 - Camera: Gain, offset, binning and readout mode can now be changed in the camera sheet.
+- Camera: The capture bar now switches between single pictures and a series, and shows gain, binning, filter and whether pictures are saved. A tap on a value opens its setting.
+- Camera: Only histogram, loupe and plate solve stay on the picture. The other tools are in a menu with names.
 - SkyAtlas: The altitude of the target stays in view while its card scrolls.
 - Status bar: A parked mount is only shown as an alarm while targets are being imaged.
 - Screen: It now stays on by itself during polar alignment and focusing, and for a while after moving the mount by hand.
@@ -44,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Camera: Changing exposure time, gain or plate solve during a series now takes effect with the next picture. Before, the series kept the values it was started with.
 - Camera: Changing the binning no longer changes only one axis with INDI cameras.
 - Rig: The list now also shows guide camera, safety monitor and weather station, which were only counted before.
 - SkyAtlas: Many targets were shown with the wrong constellation.

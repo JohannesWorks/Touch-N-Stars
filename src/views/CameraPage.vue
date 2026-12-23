@@ -26,13 +26,14 @@
           <ZoomableImage
             :imageData="stretchedImageUrl"
             :showControls="true"
-            :showDownload="true"
+            :showDownload="false"
+            :showCrosshairButton="false"
             :showFullscreen="false"
             :showHistogram="true"
             :showSolve="true"
             :loading="imageStore.isImageFetching || stretchRendering"
             height="100%"
-            controlsClass="top-2 right-2 portrait:left-20 landscape:left-40"
+            controlsClass="top-2 right-2 portrait:left-20 landscape:left-40 short:right-40 *:min-w-touch *:min-h-touch"
             altText="Captured Astrophoto"
             placeholderText="No image captured yet"
             @download="handleDownload"
@@ -53,74 +54,16 @@
               </div>
             </template>
 
-            <template #extra-buttons>
-              <!-- PINS: Stats Toggle Button -->
-              <!-- Overlay buttons match ZoomableImage's own control cluster (same
-                 size/shape) so the toolbar stays visually uniform. -->
-              <button
-                v-if="store.isPINS"
-                @click.stop="toggleCaptureStats"
-                :class="[
-                  'w-10 h-10 rounded-lg shadow-lg flex items-center justify-center transition-colors',
-                  showCaptureStats
-                    ? 'bg-accent-action hover:brightness-110 text-white'
-                    : 'bg-surface-1/90 hover:bg-surface-2 text-white',
-                ]"
-                title="Image Statistics"
-              >
-                <ChartBarIcon class="w-5 h-5" />
-              </button>
-              <!-- Image Rotation Button -->
-              <button
-                @click.stop="rotateImage"
-                :class="[
-                  'w-10 h-10 rounded-lg shadow-lg flex items-center justify-center transition-colors',
-                  settingsStore.currentImageRotation !== 0
-                    ? 'bg-accent-action hover:brightness-110 text-white'
-                    : 'bg-surface-1/90 hover:bg-surface-2 text-white',
-                ]"
-                :title="'Rotate image (' + settingsStore.currentImageRotation + '°)'"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke-width="1.5"
-                  stroke="currentColor"
-                  class="w-5 h-5"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
-                  />
-                </svg>
-              </button>
-              <!-- Center Here Button -->
-              <button
-                v-if="imageStore.imageData"
-                @click.stop="openSlewModal"
-                class="w-10 h-10 bg-surface-1/90 hover:enabled:bg-surface-2 text-white rounded-lg shadow-lg flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                title="Center Here"
-                :disabled="
-                  !cameraStore.plateSolveResult || !cameraStore.plateSolveResult.Coordinates
-                "
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke-width="1.5"
-                  stroke="currentColor"
-                  class="w-6 h-6"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M9 9V4.5M9 9H4.5M9 9 3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5 5.25 5.25"
-                  />
-                </svg>
-              </button>
+            <template #extra-buttons="{ download, crosshairActive, toggleCrosshair }">
+              <ImageToolsMenu
+                :crosshairActive="crosshairActive"
+                :statsActive="showCaptureStats"
+                :canCenter="Boolean(cameraStore.plateSolveResult?.Coordinates)"
+                @download="download"
+                @toggle-crosshair="toggleCrosshair"
+                @toggle-stats="toggleCaptureStats"
+                @center="openSlewModal"
+              />
             </template>
           </ZoomableImage>
 
@@ -149,7 +92,7 @@
               <span class="text-accent text-xs">updating…</span>
             </div>
             <div
-              :class="isLandscape ? 'grid grid-cols-2 pt-14' : 'grid grid-cols-3 pt-36'"
+              :class="isLandscape ? 'grid grid-cols-2 pt-14' : 'grid grid-cols-2 pt-14 pl-18'"
               class="gap-x-2 gap-y-0.5"
             >
               <div v-if="store.lastImageStats.Stars !== undefined" class="flex gap-1 min-w-0">
@@ -475,6 +418,7 @@ import DeviceNotConnected from '@/components/helpers/DeviceNotConnected.vue';
 import ZoomableImage from '@/components/helpers/ZoomableImage.vue';
 import HistogramChart from '@/components/helpers/HistogramChart.vue';
 import CenterHere from '@/components/camera/CenterHere.vue';
+import ImageToolsMenu from '@/components/camera/ImageToolsMenu.vue';
 import CaptureButton from '@/components/camera/CaptureButton.vue';
 import QuickAccessButtons from '@/components/camera/QuickAccessButtons.vue';
 import ModalTransparent from '@/components/helpers/ModalTransparent.vue';
@@ -484,12 +428,10 @@ import changeFilter from '@/components/filterwheel/changeFilter.vue';
 import controlRotator from '@/components/rotator/controlRotator.vue';
 import { downloadImage as downloadImageHelper } from '@/utils/imageDownloader';
 import apiService from '@/services/apiService';
-import { ChartBarIcon } from '@heroicons/vue/24/outline';
 
 // Stores
 import { useRawStretch } from '@/composables/useRawStretch';
 import { useRegionStats } from '@/composables/useRegionStats';
-import { useSettingsStore } from '@/store/settingsStore';
 
 const store = apiStore();
 const cameraStore = useCameraStore();
@@ -498,7 +440,6 @@ useModalEscape(slewOverlay, () => {
   cameraStore.slewModal = false;
 });
 const imageStore = useImagetStore();
-const settingsStore = useSettingsStore();
 
 const isSaveEnabled = computed(() => store.profileInfo?.SnapShotControlSettings?.Save !== false);
 
@@ -628,10 +569,6 @@ const openModal = (modalType) => {
 // Image overlay actions
 const toggleCaptureStats = () => {
   showCaptureStats.value = !showCaptureStats.value;
-};
-
-const rotateImage = () => {
-  settingsStore.setImageRotation((settingsStore.currentImageRotation + 90) % 360);
 };
 
 const openSlewModal = () => {

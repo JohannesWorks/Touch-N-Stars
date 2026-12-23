@@ -5498,7 +5498,24 @@
       "tab_filter": "Filter",
       "tab_snapshot": "Save & Solve",
       "imageTimeoutTitle": "No image received",
-      "imageTimeout": "The image did not arrive in time."
+      "imageTimeout": "The image did not arrive in time.",
+      "capture": {
+        "single": "Single",
+        "series": "Series",
+        "start": "Take a picture",
+        "startSeries": "Start the series",
+        "stop": "Stop",
+        "save": "Save"
+      },
+      "tools": {
+        "title": "More tools",
+        "center": "Center here",
+        "centerHint": "Plate solve the image first.",
+        "crosshair": "Crosshair",
+        "stats": "Image statistics",
+        "rotate": "Rotate image",
+        "download": "Download image"
+      }
     },
     "tppa": {
       "title": "Three Point Polar Alignment",
@@ -5640,7 +5657,11 @@
           "hint": "Also turns the rotator to the chosen angle."
         }
       },
-      "steps": { "slewing": "Slewing …", "centering": "Centering …", "rotating": "Rotating …" },
+      "steps": {
+        "slewing": "Slewing …",
+        "centering": "Centering …",
+        "rotating": "Rotating …"
+      },
       "slew": "Slew",
       "slew_modal": {
         "deviation_target": "Deviation to the target:"

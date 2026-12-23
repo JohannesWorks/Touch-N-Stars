@@ -1,203 +1,202 @@
 <template>
   <div
-    class="fixed flex items-center justify-center z-50 bg-ground/70 backdrop-blur-md p-3 rounded-card border border-line shadow-lg shadow-black transition-all duration-300"
-    :class="[containerClasses, gapClasses]"
+    class="fixed z-50 bg-ground/70 backdrop-blur-md p-1.5 rounded-card border border-line shadow-lg shadow-black transition-all duration-300"
+    :class="containerClasses"
     :style="containerStyle"
   >
-    <!-- Capture & Cancel Buttons. Kept inside the root: a comment before it turns the
-         component into a fragment in dev, and CameraPage measures its $el. -->
+    <!-- Kept inside the root: a comment before it turns the component into a fragment in dev,
+         and CameraPage measures its $el. -->
     <!-- Close dropdown when clicking outside -->
     <div v-if="showDropdown" class="dropdown-backdrop" @click="showDropdown = false"></div>
-    <!-- Capture / Cancel Combined Button -->
-    <button
-      class="relative shrink-0 rounded-full flex items-center justify-center shadow-md shadow-black border border-line-strong active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 transition-all duration-150 ease-out"
-      :class="[
-        store.cameraInfo.IsExposing ? 'bg-status-danger' : 'bg-surface-3',
-        buttonSizeClasses,
-      ]"
-      @click="handleCaptureClick"
-      :data-haptic="store.cameraInfo.IsExposing ? 'medium' : 'light'"
-      :disabled="
-        (cameraStore.loading && !store.cameraInfo.IsExposing) || sequenceStore.sequenceRunning
-      "
+
+    <!-- What the next picture is taken with; a tap opens the setting -->
+    <div
+      class="grid gap-1"
+      :class="isLandscape ? 'order-last grid-cols-2' : 'auto-cols-fr grid-flow-col'"
     >
-      <!-- Phase 1: Belichtungsfortschritt mit Server-Countdown -->
-      <template v-if="store.cameraInfo.IsExposing">
-        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 36 36">
-          <path
-            class="text-white/30 fill-none stroke-current stroke-[2.8]"
-            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-          />
-          <path
-            class="fill-none stroke-white stroke-[2.8]"
-            :style="{ strokeDasharray: cameraStore.exposureProgress + ', 100' }"
-            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-          />
-        </svg>
-        <span :class="['text-white font-semibold z-10', progressTextClasses]">
-          {{ cameraStore.exposureCountdown }}s
+      <button
+        v-for="tile in tiles"
+        :key="tile.id"
+        type="button"
+        class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-chip bg-surface-2 px-1 hover:bg-surface-3"
+        :class="isLandscape ? 'min-h-9' : 'min-h-touch'"
+        :data-testid="`capture-${tile.id}`"
+        @click="openCameraSettings(tile.tab)"
+      >
+        <span class="tns-stat-label max-w-full tracking-normal!">{{ tile.label }}</span>
+        <span class="max-w-full truncate text-sm font-semibold leading-none text-content">
+          {{ tile.value }}
         </span>
-      </template>
+      </button>
+    </div>
 
-      <!-- Phase 2: Bild-Laden oder Idle -->
-      <template v-else>
-        <!-- Loading Image - Spinner -->
-        <template v-if="cameraStore.isLoadingImage">
-          <div :class="['loader', loaderSizeClasses]"></div>
-        </template>
-        <!-- Idle State - Kamera Icon -->
-        <template v-else>
-          <svg
-            :class="iconSizeClasses"
-            viewBox="0 0 72 72"
-            id="emoji"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <g id="color" />
-            <g id="line">
-              <circle
-                cx="36"
-                cy="36"
-                r="25"
-                fill="none"
-                stroke="#D1D5DB"
-                stroke-linejoin="round"
-                stroke-miterlimit="10"
-                stroke-width="2"
-              />
-              <circle cx="36" cy="36" r="10" fill="#D1D5DB" stroke="none" />
-            </g>
-            <g id="color-foreground">
-              <circle cx="36" cy="36" r="10" fill="#DC2626" stroke="none" />
-            </g>
-          </svg>
-        </template>
-      </template>
-    </button>
-
-    <button
-      @click="toggleLooping"
-      :class="[
-        'shrink-0 rounded-full bg-surface-3 flex items-center justify-center shadow-md shadow-black border transition-colors duration-200',
-        cameraStore.isLooping
-          ? 'text-status-ok border-status-ok'
-          : 'text-content-muted border-line-strong',
-        buttonSizeClasses,
-      ]"
+    <div
+      class="items-center"
+      :class="isLandscape ? 'flex flex-col gap-1.5' : 'grid grid-cols-[1fr_auto_1fr] gap-3'"
     >
-      <ArrowPathIcon :class="smallIconSizeClasses" />
-    </button>
-
-    <!-- Exposure Time Input with Dropdown -->
-    <div class="flex flex-col items-center gap-1 shrink-0">
-      <!-- Label -->
-      <label for="exposure" :class="labelClasses">
-        {{ $t('components.camera.exposure_time') }}
-      </label>
-
-      <!-- Combined Input and Dropdown -->
-      <div class="relative">
-        <!-- Zeit-Eingabe -->
-        <input
-          id="exposure"
-          v-model.number="settingsStore.camera.exposureTime"
-          type="number"
-          min="0"
-          step="0.1"
-          :class="inputClasses"
-          placeholder="Sek."
-          @focus="showDropdown = false"
-        />
-
-        <!-- Dropdown Button -->
+      <!-- One picture or one after the other -->
+      <div
+        class="grid w-full grid-cols-2 gap-0.5 rounded-control border border-line-strong bg-surface-2 p-0.5"
+        :class="isLandscape ? 'order-2' : ''"
+        role="group"
+      >
         <button
-          @click="showDropdown = !showDropdown"
-          :class="[
-            'absolute right-0 top-0 h-full bg-surface-3 border-l border-line-strong rounded-r-control hover:bg-surface-2 transition-colors',
-            dropdownButtonClasses,
-          ]"
+          v-for="series in [false, true]"
+          :key="String(series)"
           type="button"
+          class="min-h-11 min-w-0 truncate rounded-chip px-0.5 text-xs font-semibold transition-colors min-[380px]:text-sm"
+          :class="showsSeries === series ? 'bg-accent-action text-white' : 'text-content-muted'"
+          :aria-pressed="showsSeries === series"
+          :data-testid="series ? 'capture-series' : 'capture-single'"
+          @click="setSeries(series)"
         >
-          <svg
-            class="w-3 h-3 text-content-muted"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 9l-7 7-7-7"
-            ></path>
+          {{ $t(`components.camera.capture.${series ? 'series' : 'single'}`) }}
+        </button>
+      </div>
+
+      <div class="flex items-center justify-center gap-2" :class="isLandscape ? 'order-1' : ''">
+        <!-- Shutter: takes the picture, stops what runs -->
+        <button
+          type="button"
+          class="relative shrink-0 rounded-full flex items-center justify-center shadow-md shadow-black border border-line-strong active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 transition-all duration-150 ease-out lg:w-16 lg:h-16"
+          :class="[
+            canStop ? 'bg-status-danger' : 'bg-surface-3',
+            isLandscape ? 'w-14 h-14' : 'w-16 h-16',
+          ]"
+          :aria-label="shutterLabel"
+          :title="shutterLabel"
+          data-testid="capture-shutter"
+          :data-haptic="canStop ? 'medium' : 'light'"
+          :disabled="shutterDisabled"
+          @click="handleCaptureClick"
+        >
+          <template v-if="canStop">
+            <svg
+              v-if="store.cameraInfo.IsExposing"
+              class="absolute inset-0 w-full h-full"
+              viewBox="0 0 36 36"
+            >
+              <path
+                class="text-white/30 fill-none stroke-current stroke-[2.8]"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              />
+              <path
+                class="fill-none stroke-white stroke-[2.8]"
+                :style="{ strokeDasharray: cameraStore.exposureProgress + ', 100' }"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              />
+            </svg>
+            <span class="z-10 flex flex-col items-center gap-1 text-white">
+              <span class="h-3.5 w-3.5 rounded-xs bg-white"></span>
+              <span
+                v-if="store.cameraInfo.IsExposing"
+                class="text-xs font-semibold leading-none tabular-nums"
+              >
+                {{ cameraStore.exposureCountdown }}s
+              </span>
+            </span>
+          </template>
+          <Spinner v-else-if="cameraStore.isLoadingImage" size="md" class="text-content" />
+          <svg v-else class="w-full h-full" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="25" fill="none" stroke="#D1D5DB" stroke-width="2" />
+            <circle cx="36" cy="36" r="13" fill="#DC2626" stroke="none" />
           </svg>
         </button>
-
-        <!-- Dropdown Menu -->
-        <div
-          v-if="showDropdown"
-          :class="[
-            'absolute z-50 bg-surface-2 border border-line-strong rounded-control shadow-lg max-h-48 overflow-y-auto scrollbar-hide',
-            dropdownClasses,
-          ]"
+        <button
+          v-if="isLandscape"
+          type="button"
+          class="min-h-touch min-w-touch rounded-full bg-surface-3 flex items-center justify-center border border-line-strong"
+          :aria-label="$t('components.camera.settings')"
+          :title="$t('components.camera.settings')"
+          @click="openCameraSettings('camera')"
         >
-          <div class="py-1">
-            <!-- Quick Times -->
-            <button
-              v-for="time in quickTimes"
-              :key="'quick-' + time"
-              @click="selectTime(time)"
-              class="w-full text-left px-3 min-h-touch text-sm text-content hover:bg-surface-3 transition-colors"
-            >
-              {{ formatTime(time) }}
-            </button>
+          <Cog6ToothIcon class="w-6 h-6 text-content-muted" />
+        </button>
+      </div>
 
-            <!-- Common Times -->
-            <button
-              v-for="time in commonTimes"
-              :key="'common-' + time"
-              @click="selectTime(time)"
-              class="w-full text-left px-3 min-h-touch text-sm text-content hover:bg-surface-3 transition-colors"
-            >
-              {{ formatTime(time) }}
-            </button>
+      <!-- Exposure Time Input with Dropdown -->
+      <div
+        class="flex min-w-0 w-full flex-col items-center gap-1"
+        :class="isLandscape ? 'order-3' : ''"
+      >
+        <label for="exposure" class="max-w-full truncate text-xs leading-none text-content-muted">
+          {{ $t('components.camera.exposure_time') }}
+        </label>
 
-            <!-- Long Exposure -->
-            <button
-              v-for="time in longTimes"
-              :key="'long-' + time"
-              @click="selectTime(time)"
-              class="w-full text-left px-3 min-h-touch text-sm text-content hover:bg-surface-3 transition-colors"
-            >
-              {{ formatTime(time) }}
-            </button>
+        <div class="relative w-full">
+          <input
+            id="exposure"
+            v-model.number="settingsStore.camera.exposureTime"
+            type="number"
+            min="0"
+            step="0.1"
+            class="tns-input w-full text-center pl-1! pr-9!"
+            @focus="showDropdown = false"
+          />
+
+          <button
+            type="button"
+            class="absolute right-0 top-0 h-full w-8 flex items-center justify-center bg-surface-3 border-l border-line-strong rounded-r-control hover:bg-surface-2 transition-colors"
+            :aria-label="$t('components.camera.exposure_time')"
+            :aria-expanded="showDropdown"
+            @click="showDropdown = !showDropdown"
+          >
+            <ChevronDownIcon class="w-4 h-4 text-content-muted" />
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div
+            v-if="showDropdown"
+            :class="[
+              'absolute z-50 bg-surface-2 border border-line-strong rounded-control shadow-lg max-h-48 overflow-y-auto scrollbar-hide',
+              dropdownClasses,
+            ]"
+          >
+            <div class="py-1">
+              <!-- Quick Times -->
+              <button
+                v-for="time in quickTimes"
+                :key="'quick-' + time"
+                @click="selectTime(time)"
+                class="w-full text-left px-3 min-h-touch text-sm text-content hover:bg-surface-3 transition-colors"
+              >
+                {{ formatTime(time) }}
+              </button>
+
+              <!-- Common Times -->
+              <button
+                v-for="time in commonTimes"
+                :key="'common-' + time"
+                @click="selectTime(time)"
+                class="w-full text-left px-3 min-h-touch text-sm text-content hover:bg-surface-3 transition-colors"
+              >
+                {{ formatTime(time) }}
+              </button>
+
+              <!-- Long Exposure -->
+              <button
+                v-for="time in longTimes"
+                :key="'long-' + time"
+                @click="selectTime(time)"
+                class="w-full text-left px-3 min-h-touch text-sm text-content hover:bg-surface-3 transition-colors"
+              >
+                {{ formatTime(time) }}
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="shrink-0">
-      <button
-        @click="openCameraSettings"
-        :class="[
-          'rounded-full bg-surface-3 flex items-center justify-center shadow-md shadow-black border border-line-strong transition-colors duration-200',
-          buttonSizeClasses,
-        ]"
-      >
-        <Cog6ToothIcon :class="smallIconSizeClasses" class="text-content-muted" />
-      </button>
+    <Modal :show="settingsTab !== ''" @close="settingsTab = ''">
+      <template #header>
+        <h2 class="text-2xl font-semibold">{{ $t('components.camera.settings') }}</h2>
+      </template>
 
-      <Modal :show="openSettings" @close="openSettings = false">
-        <template #header>
-          <h2 class="text-2xl font-semibold">{{ $t('components.camera.settings') }}</h2>
-        </template>
-
-        <template #body>
-          <!-- Beliebiger Inhalt hier -->
-          <SettingsModal />
-        </template>
-      </Modal>
-    </div>
+      <template #body>
+        <SettingsModal :initialTab="settingsTab" />
+      </template>
+    </Modal>
   </div>
 </template>
 
@@ -208,10 +207,11 @@ import { useCameraStore } from '@/store/cameraStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { useSequenceStore } from '@/store/sequenceStore';
 import { apiStore } from '@/store/store';
-import { ArrowPathIcon } from '@heroicons/vue/24/outline';
 import Modal from '@/components/helpers/Modal.vue';
 import SettingsModal from '@/components/camera/SettingsModal.vue';
-import { Cog6ToothIcon } from '@heroicons/vue/24/outline';
+import { ChevronDownIcon, Cog6ToothIcon } from '@heroicons/vue/24/outline';
+import Spinner from '@/components/helpers/Spinner.vue';
+import { useI18n } from 'vue-i18n';
 import { useOrientation } from '@/composables/useOrientation';
 
 const props = defineProps({
@@ -227,7 +227,9 @@ const cameraStore = useCameraStore();
 const settingsStore = useSettingsStore();
 const sequenceStore = useSequenceStore();
 const store = apiStore();
-const openSettings = ref(false);
+const { t } = useI18n();
+// Tab of the settings dialog, empty while it is closed
+const settingsTab = ref('');
 const showDropdown = ref(false);
 
 let saveDebounce;
@@ -244,26 +246,84 @@ const quickTimes = [0.1, 0.2, 0.5, 1, 2, 3, 5];
 const commonTimes = [10, 15, 20, 30, 45, 60, 90, 120];
 const longTimes = [180, 240, 300, 480, 600, 900];
 
-// Functions
+// --- What the next picture is taken with ---
+const gain = computed(() => {
+  const values = [
+    store.profileInfo?.SnapShotControlSettings?.Gain,
+    store.profileInfo?.CameraSettings?.Gain,
+    store.cameraInfo.Gain,
+  ];
+  // -1 leaves it to the next one in line
+  return values.find((value) => typeof value === 'number' && value !== -1) ?? '–';
+});
+
+const tiles = computed(() => {
+  const { BinX, BinY } = store.cameraInfo;
+  const list = [
+    { id: 'gain', tab: 'camera', label: t('components.camera.gain'), value: gain.value },
+    {
+      id: 'binning',
+      tab: 'camera',
+      label: t('components.camera.binning_mode'),
+      value: `${BinX ?? 1}x${BinY ?? 1}`,
+    },
+  ];
+  if (store.filterInfo.Connected) {
+    list.push({
+      id: 'filter',
+      tab: 'filter',
+      label: t('components.camera.tab_filter'),
+      value: store.filterInfo.SelectedFilter?.Name ?? '–',
+    });
+  }
+  list.push({
+    id: 'save',
+    tab: 'snapshot',
+    label: t('components.camera.capture.save'),
+    value: store.profileInfo?.SnapShotControlSettings?.Save ? t('general.yes') : t('general.no'),
+  });
+  return list;
+});
+
+// --- Shutter ---
+const showsSeries = computed(() => cameraStore.isLooping || cameraStore.seriesMode);
+const canStop = computed(() => store.cameraInfo.IsExposing || cameraStore.isLooping);
+const shutterDisabled = computed(
+  () =>
+    sequenceStore.sequenceRunning ||
+    (!canStop.value && (cameraStore.loading || !(settingsStore.camera.exposureTime > 0)))
+);
+const shutterLabel = computed(() => {
+  if (canStop.value) return t('components.camera.capture.stop');
+  return t(`components.camera.capture.${cameraStore.seriesMode ? 'startSeries' : 'start'}`);
+});
+
+const readCaptureSettings = () => ({
+  exposureTime: settingsStore.camera.exposureTime,
+  gain: store.profileInfo.SnapShotControlSettings.Gain,
+  solve: settingsStore.camera.useSolve,
+});
+
 const handleCaptureClick = () => {
-  if (store.cameraInfo.IsExposing) {
-    cameraStore.abortExposure(apiService);
+  if (canStop.value) {
+    // Cleared first, so no further picture starts while the abort is on its way
+    cameraStore.isLooping = false;
+    if (store.cameraInfo.IsExposing) cameraStore.abortExposure(apiService);
     return;
   }
-  cameraStore.capturePhoto(
-    apiService,
-    settingsStore.camera.exposureTime,
-    store.profileInfo.SnapShotControlSettings.Gain,
-    settingsStore.camera.useSolve
-  );
+  cameraStore.isLooping = cameraStore.seriesMode;
+  const { exposureTime, gain: captureGain, solve } = readCaptureSettings();
+  cameraStore.capturePhoto(apiService, exposureTime, captureGain, solve, readCaptureSettings);
 };
 
-const toggleLooping = () => {
-  cameraStore.isLooping = !cameraStore.isLooping;
+// Takes effect on a running capture too: it goes on as a series, or ends with this picture.
+const setSeries = (series) => {
+  cameraStore.seriesMode = series;
+  cameraStore.isLooping = series && (cameraStore.isLooping || cameraStore.loading);
 };
 
-const openCameraSettings = () => {
-  openSettings.value = true;
+const openCameraSettings = (tab) => {
+  settingsTab.value = tab;
 };
 
 const selectTime = (time) => {
@@ -290,21 +350,11 @@ const formatTime = (seconds) => {
 // Check if in landscape mode
 const { isLandscape } = useOrientation();
 
-// Container positioning classes
-const containerClasses = computed(() => ({
-  // Portrait mode - bottom center
-  'right-1/2 translate-x-1/2 flex-row': !isLandscape.value,
-  // Landscape mode - left side vertical (changed from right to left)
-  'top-1/2 -translate-y-1/2 flex-col': isLandscape.value,
-}));
-
-// Gap classes for different orientations
-const gapClasses = computed(() => {
-  if (isLandscape.value) {
-    return 'gap-3'; // All landscape devices
-  }
-  return 'gap-4'; // Portrait mode
-});
+const containerClasses = computed(() =>
+  isLandscape.value
+    ? 'top-1/2 -translate-y-1/2 flex w-36 flex-col gap-1.5'
+    : 'right-1/2 translate-x-1/2 flex w-[min(24rem,calc(100vw-1rem))] flex-col gap-2'
+);
 
 // Container dynamic styles.
 // Anchored to --above-statusbar (bar height + safe area); --status-panel-height
@@ -317,71 +367,14 @@ const containerStyle = computed(() => {
   if (isLandscape.value) {
     return {
       right: 'calc(0.5rem + env(safe-area-inset-right, 0px))',
-      // Centred in what the on-screen keyboard leaves free, so the exposure time stays visible
-      top: 'calc((100% - var(--keyboard-inset)) / 2)',
+      // Centred above the status bar, or in what the on-screen keyboard leaves free, so the
+      // exposure time stays visible
+      top: 'calc((100% - max(var(--above-statusbar), var(--keyboard-inset))) / 2)',
     };
   }
   const offset = props.dockOffset;
   const dock = offset > 0 ? ` + var(--stage-inset) + ${offset}px + 0.5rem` : '';
   return { bottom: `calc(var(--above-statusbar) + var(--status-panel-height)${dock})` };
-});
-
-// Responsive button sizes — never below the 48px touch target
-const buttonSizeClasses = computed(() => {
-  if (isLandscape.value) {
-    return 'w-12 h-12 lg:w-16 lg:h-16';
-  }
-  return 'w-12 h-12 lg:w-16 lg:h-16'; // Portrait mode
-});
-
-// Icon sizes
-const iconSizeClasses = computed(() => {
-  if (isLandscape.value) {
-    return 'w-12 h-12'; // All landscape
-  }
-  return 'w-16 h-16'; // Portrait
-});
-
-// Progress text size classes
-const progressTextClasses = computed(() => {
-  if (isLandscape.value) {
-    return 'text-xs md:text-sm lg:text-base'; // Responsive text size
-  }
-  return 'text-sm lg:text-base'; // Portrait mode
-});
-
-// Loader size classes - proportional to button size
-const loaderSizeClasses = computed(() => {
-  if (isLandscape.value) {
-    return 'w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10'; // Responsive to button size
-  }
-  return 'w-8 h-8 lg:w-10 lg:h-10'; // Portrait mode
-});
-
-const smallIconSizeClasses = computed(() => {
-  if (isLandscape.value) {
-    return 'w-6 h-6'; // All landscape
-  }
-  return 'w-8 h-8'; // Portrait
-});
-
-// Input field classes
-const inputClasses = computed(() => {
-  const baseClasses = 'tns-input text-center';
-
-  if (isLandscape.value) {
-    return `${baseClasses} pr-5 w-20 text-sm`; // All landscape devices
-  }
-
-  return `${baseClasses} pr-8 w-24`; // Portrait mode
-});
-
-// Dropdown button classes
-const dropdownButtonClasses = computed(() => {
-  if (isLandscape.value) {
-    return 'w-4 px-0.5'; // All landscape devices
-  }
-  return 'w-8 px-2'; // Portrait mode
 });
 
 // Dropdown positioning classes
@@ -391,58 +384,9 @@ const dropdownClasses = computed(() => {
   }
   return 'bottom-full mb-2 right-0 w-44'; // Above input in portrait (changed from top-full)
 });
-
-// Label classes
-const labelClasses = computed(() => {
-  if (isLandscape.value) {
-    return 'text-xs text-content-muted text-center'; // All landscape
-  }
-  return 'text-sm text-content-muted'; // Portrait
-});
 </script>
 
 <style scoped>
-.loader {
-  border: 2px solid #f3f3f3;
-  border-top: 2px solid #3498db;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/* Additional responsive adjustments */
-@media (max-height: 600px) and (orientation: landscape) {
-  /* Very small landscape screens - reduce gap */
-  .gap-4 {
-    gap: 0.5rem !important;
-  }
-  .gap-3 {
-    gap: 0.375rem !important;
-  }
-}
-
-@media (max-width: 480px) and (orientation: landscape) {
-  /* Very small landscape screens */
-  .left-2 {
-    left: 0.5rem !important;
-  }
-}
-
-/* Smooth transitions for orientation changes */
-.transition-all {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 300ms;
-}
-
 /* Scrollbar for dropdown */
 .scrollbar-hide {
   -ms-overflow-style: none;

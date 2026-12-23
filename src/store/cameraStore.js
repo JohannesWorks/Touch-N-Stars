@@ -49,6 +49,8 @@ export const useCameraStore = defineStore('cameraStore', () => {
   const isLoadingImage = ref(false);
   const loadingTimeout = ref(null);
   const isLooping = ref(false);
+  // What the capture bar is set to; isLooping says whether a series is running.
+  const seriesMode = ref(false);
   const isAbort = ref(false);
   const showInfo = ref(false);
   const plateSolveError = ref(false);
@@ -556,7 +558,11 @@ export const useCameraStore = defineStore('cameraStore', () => {
   }
 
   // Start capture + image fetch
-  async function capturePhoto(apiService, exposureTime, gain, solve = false) {
+  /**
+   * @param {(() => { exposureTime: number, gain: number, solve?: boolean }) | null} readSettings
+   *   read again before each further picture of a series, so a change counts from the next one on
+   */
+  async function capturePhoto(apiService, exposureTime, gain, solve = false, readSettings = null) {
     if (exposureTime <= 0) {
       exposureTime = 2; // Default value
       return;
@@ -659,8 +665,10 @@ export const useCameraStore = defineStore('cameraStore', () => {
       // Continuous loop?
       if (isLooping.value && !isAbort.value) {
         console.log('[cameraStore] Starting next looped exposure...');
-        capturePhoto(apiService, exposureTime, gain, solve, false, save);
-        console.log('[cameraStore] save value in loop: ', save);
+        const next = { exposureTime, gain, solve, ...readSettings?.() };
+        // An exposure field that is being typed in is empty for a moment
+        if (!(Number(next.exposureTime) > 0)) next.exposureTime = exposureTime;
+        capturePhoto(apiService, next.exposureTime, next.gain, next.solve, readSettings);
       }
     }
   }
@@ -955,6 +963,7 @@ export const useCameraStore = defineStore('cameraStore', () => {
     loading,
     isLoadingImage,
     isLooping,
+    seriesMode,
     isAbort,
     showInfo,
     coolingPending,
