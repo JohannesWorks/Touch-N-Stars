@@ -22,25 +22,9 @@
           <div
             v-if="currentTab === 'showFilterwheel' && store.filterInfo.Connected"
             key="filterwheel-tab"
+            class="mt-4 flex flex-col gap-3"
           >
-            <div>
-              <InfoFilterwheel
-                compact
-                class="mt-4 p-3 bg-surface-1 rounded-card border border-line"
-              />
-            </div>
-
-            <div class="mt-4 tns-card">
-              <strong>{{ $t('components.filterwheel.filter') }}</strong>
-              <changeFilter />
-              <PinsSettingToggle
-                v-if="store.isPINS"
-                class="mt-2"
-                device="filter"
-                settingName="Unidirectional"
-                labelKey="components.filterwheel.Unidirectional"
-              />
-            </div>
+            <FilterwheelPanel />
           </div>
         </Transition>
 
@@ -62,22 +46,15 @@
 <script setup>
 import DeviceNotConnected from '@/components/helpers/DeviceNotConnected.vue';
 import { ref } from 'vue';
-import changeFilter from '@/components/filterwheel/changeFilter.vue';
-import InfoFilterwheel from '@/components/filterwheel/InfoFilterwheel.vue';
+import FilterwheelPanel from '@/components/devices/FilterwheelPanel.vue';
 import FilterSettings from '@/components/filterwheel/settings/FilterSettings.vue';
-import PinsSettingToggle from '@/components/helpers/settings/PinsSettingToggle.vue';
 import SubNav from '@/components/SubNav.vue';
 import { apiStore } from '@/store/store';
-import { useFilterStore } from '@/store/filterStore';
 import { useI18n } from 'vue-i18n';
-import { usePolling } from '@/composables/usePolling';
 
 const { t } = useI18n();
 const store = apiStore();
-const filterStore = useFilterStore();
 const currentTab = ref('showFilterwheel');
-
-usePolling(() => filterStore.readSettings(), 2000);
 </script>
 
 <style scoped>

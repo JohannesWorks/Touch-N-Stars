@@ -317,7 +317,7 @@
       </div>
       <div v-show="statusBarStore.isPanelOpen('filter')" class="p-5 flex flex-col gap-3">
         <InfoFilterwheel />
-        <changeFilter class="sm:max-w-xs" />
+        <FilterButtons />
       </div>
       <div
         v-show="statusBarStore.isPanelOpen('switch')"
@@ -371,7 +371,7 @@ import settingsCameraCooler from '../camera/settingsCameraCooler.vue';
 import infoMount from '../mount/infoMount.vue';
 import SlewStopBar from '../mount/SlewStopBar.vue';
 import InfoFilterwheel from '../filterwheel/InfoFilterwheel.vue';
-import changeFilter from '../filterwheel/changeFilter.vue';
+import FilterButtons from '../filterwheel/FilterButtons.vue';
 import infoProgress from './infoProgress.vue';
 import PanelChevron from './PanelChevron.vue';
 import ControlSwitch from '../switch/ControlSwitch.vue';

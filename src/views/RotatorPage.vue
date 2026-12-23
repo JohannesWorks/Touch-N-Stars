@@ -24,14 +24,8 @@
       <div class="container max-w-3xl">
         <!-- Rotator Tab -->
         <Transition name="slide-in" mode="out-in">
-          <div v-if="currentTab === 'showRotator'" class="mt-4" key="rotator">
-            <div>
-              <infoRotator compact class="p-3 bg-surface-1 rounded-card border border-line" />
-            </div>
-            <div class="mt-4 tns-card">
-              <strong>{{ $t('components.rotator.control') }}</strong>
-              <controlRotator />
-            </div>
+          <div v-if="currentTab === 'showRotator'" class="mt-4 flex flex-col gap-3" key="rotator">
+            <RotatorPanel />
           </div>
         </Transition>
 
@@ -50,8 +44,7 @@ import DeviceNotConnected from '@/components/helpers/DeviceNotConnected.vue';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { EyeIcon, Cog6ToothIcon } from '@heroicons/vue/24/outline';
-import controlRotator from '@/components/rotator/controlRotator.vue';
-import infoRotator from '@/components/rotator/infoRotator.vue';
+import RotatorPanel from '@/components/devices/RotatorPanel.vue';
 import RotatorSettingsPanel from '@/components/rotator/RotatorSettingsPanel.vue';
 import SubNav from '@/components/SubNav.vue';
 import { apiStore } from '@/store/store';

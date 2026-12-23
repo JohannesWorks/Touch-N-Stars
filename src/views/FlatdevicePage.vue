@@ -24,13 +24,8 @@
       <div class="container max-w-3xl">
         <!-- Flat Tab -->
         <Transition name="slide-in" mode="out-in">
-          <div v-if="currentTab === 'showFlat'" class="mt-4" key="flat">
-            <div>
-              <InfoFlatdevice compact class="p-3 bg-surface-1 rounded-card border border-line" />
-            </div>
-            <div class="mt-4 tns-card">
-              <controlFlatdevice class="w-full" />
-            </div>
+          <div v-if="currentTab === 'showFlat'" class="mt-4 flex flex-col gap-3" key="flat">
+            <FlatdevicePanel />
           </div>
         </Transition>
 
@@ -49,8 +44,7 @@
 import DeviceNotConnected from '@/components/helpers/DeviceNotConnected.vue';
 import { ref } from 'vue';
 import { EyeIcon, Cog6ToothIcon } from '@heroicons/vue/24/outline';
-import InfoFlatdevice from '@/components/flatdevice/InfoFlatdevice.vue';
-import controlFlatdevice from '@/components/flatdevice/controlFlatdevice.vue';
+import FlatdevicePanel from '@/components/devices/FlatdevicePanel.vue';
 import FlatdeviceSettingsPanel from '@/components/flatdevice/FlatdeviceSettingsPanel.vue';
 import SubNav from '@/components/SubNav.vue';
 import { apiStore } from '@/store/store';

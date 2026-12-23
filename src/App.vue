@@ -83,6 +83,9 @@
       </div>
     </div>
 
+    <!-- A device over the page -->
+    <DeviceSheet v-if="settingsStore.setupCompleted && !shouldShowConnectionSplash" />
+
     <!-- Tutorial Modal -->
     <TutorialModal v-if="showTutorial" :steps="tutorialSteps" @close="closeTutorial" />
     <!-- First-run setup wizard (cancellable) -->
@@ -350,6 +353,7 @@ import { usePickerStore } from '@/store/pickerStore';
 import { useI18n } from 'vue-i18n';
 import ToastModal from '@/components/app/ToastModal.vue';
 import StatusBar from '@/components/status/StatusBar.vue';
+import DeviceSheet from '@/components/devices/DeviceSheet.vue';
 import ConnectionHelp from '@/components/app/ConnectionHelp.vue';
 import Spinner from '@/components/helpers/Spinner.vue';
 import LocationSyncModal from '@/components/app/LocationSyncModal.vue';

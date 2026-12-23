@@ -6869,6 +6869,10 @@
       "appliedSeveral": "The driver is set and found several devices. Choose yours in the device list and tap Connect.",
       "appliedNoDevice": "The driver is set, but no device was found yet. Plug it in, switch it on, refresh the device list, choose it and tap Connect.",
       "openButton": "Find driver: {device}"
+    },
+    "deviceSheet": {
+      "notConnected": "This device is not connected.",
+      "allFunctions": "All functions"
     }
   },
   "plugins": {

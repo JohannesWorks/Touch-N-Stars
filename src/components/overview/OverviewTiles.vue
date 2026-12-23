@@ -1,22 +1,25 @@
 <template>
   <div v-if="tiles.length" class="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
-    <router-link
+    <button
       v-for="tile in tiles"
       :key="tile.key"
-      :to="tile.to"
-      class="tns-stat-tile min-w-0"
+      type="button"
+      class="tns-stat-tile min-w-0 text-left"
+      aria-haspopup="dialog"
+      @click="deviceSheet.open(tile.device)"
       :class="tile.warn ? 'tns-stat-tile-warn' : ''"
     >
       <span class="tns-stat-label">{{ tile.label }}</span>
       <span class="text-lg font-bold text-content tabular-nums">{{ tile.value }}</span>
       <span class="text-xs leading-tight text-content-muted">{{ tile.note }}</span>
-    </router-link>
+    </button>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useDeviceSheetStore } from '@/store/deviceSheetStore';
 import { apiStore } from '@/store/store';
 import { fmt, useImagingQuality } from '@/composables/useImagingQuality';
 import { formatDuration } from '@/utils/sequenceSimple';
@@ -29,6 +32,7 @@ const props = defineProps({
 
 const { t } = useI18n();
 const store = apiStore();
+const deviceSheet = useDeviceSheetStore();
 const { coolingQuality, coolingTarget, guideRms, guiding, guidingQuality, sensorTemp } =
   useImagingQuality();
 
@@ -42,7 +46,7 @@ const tiles = computed(() => {
     const rms = guideRms.value?.total;
     list.push({
       key: 'guiding',
-      to: '/guider',
+      device: 'guider',
       label: t('components.simpleMode.cockpit.explain.guiding.title'),
       value: rms ? `${fmt(rms)}″` : '–',
       // Guiding has started, but there is no value yet: that is not "not running"
@@ -57,7 +61,7 @@ const tiles = computed(() => {
     const missing = props.triggers?.length === 0;
     list.push({
       key: 'flip',
-      to: '/mount',
+      device: 'mount',
       label: t('components.overview.flip'),
       value: formatDuration(hours * 3600),
       note: missing
@@ -69,7 +73,7 @@ const tiles = computed(() => {
   if (coolingTarget.value !== null) {
     list.push({
       key: 'cooling',
-      to: '/camera',
+      device: 'camera',
       label: t('components.simpleMode.cockpit.explain.cooling.title'),
       value: `${fmt(sensorTemp.value, 1)} °C`,
       note: t('components.overview.coolingTarget', { temp: coolingTarget.value }),
