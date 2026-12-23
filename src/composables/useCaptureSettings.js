@@ -134,12 +134,6 @@ export function useCaptureSettings() {
     { immediate: true }
   );
 
-  // --- Whether the pictures are kept as files or only shown ---
-  const { value: saveImages, save: setSaveImages } = useProfileSetting(
-    'SnapShotControlSettings-Save',
-    { fallback: false }
-  );
-
   return reactive({
     exposure,
     setExposure: (value) => (settingsStore.camera.exposureTime = value),
@@ -164,8 +158,6 @@ export function useCaptureSettings() {
     filterName,
     filterMoving,
     setFilter,
-    saveImages,
-    setSaveImages,
     locked,
     // Read again before each picture of a series
     readForCapture: () => ({

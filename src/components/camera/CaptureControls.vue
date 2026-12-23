@@ -50,42 +50,17 @@
           : 'grid grid-cols-[1fr_auto_1fr] items-center justify-items-center pt-1'
       "
     >
-      <div
-        :class="
-          isLandscape ? 'contents' : 'flex items-center gap-1 justify-self-stretch justify-evenly'
-        "
+      <button
+        type="button"
+        class="h-12 w-14 shrink-0 rounded-control border border-line-strong bg-surface-2 flex items-center justify-center text-content"
+        :class="isLandscape ? 'order-3' : ''"
+        :aria-label="$t('components.camera.settings')"
+        :title="$t('components.camera.settings')"
+        data-testid="capture-settings"
+        @click="openSettings = true"
       >
-        <button
-          type="button"
-          class="h-12 w-14 shrink-0 rounded-control border border-line-strong bg-surface-2 flex items-center justify-center text-content"
-          :class="isLandscape ? 'order-3' : ''"
-          :aria-label="$t('components.camera.settings')"
-          :title="$t('components.camera.settings')"
-          data-testid="capture-settings"
-          @click="openSettings = true"
-        >
-          <Cog6ToothIcon class="h-5 w-5" />
-        </button>
-
-        <!-- Kept as files, or only shown -->
-        <button
-          type="button"
-          class="flex h-12 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-control border"
-          :class="[toggleClass(capture.saveImages), isLandscape ? 'order-3' : '']"
-          :aria-label="$t('components.camera.set_save_snapshot')"
-          :title="$t('components.camera.set_save_snapshot')"
-          :aria-pressed="capture.saveImages"
-          data-testid="capture-save"
-          @click="capture.setSaveImages(!capture.saveImages)"
-        >
-          <FolderArrowDownIcon class="h-5 w-5 shrink-0" />
-          <span
-            class="max-w-full truncate text-[0.6875rem] font-medium leading-tight tracking-tight"
-          >
-            {{ $t('components.settings.save') }}
-          </span>
-        </button>
-      </div>
+        <Cog6ToothIcon class="h-5 w-5" />
+      </button>
 
       <!-- Shutter: takes the picture, stops what runs -->
       <button
@@ -177,7 +152,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { ArrowPathIcon, Cog6ToothIcon, FolderArrowDownIcon } from '@heroicons/vue/24/outline';
+import { ArrowPathIcon, Cog6ToothIcon } from '@heroicons/vue/24/outline';
 import apiService from '@/services/apiService';
 import { useCameraStore } from '@/store/cameraStore';
 import { useSettingsStore } from '@/store/settingsStore';
