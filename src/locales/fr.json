@@ -275,7 +275,6 @@
           "Planet": "Planète",
           "Comet": "Comète",
           "StellariumObject": "Objet",
-          "Star": "Étoile",
           "Moon": "Lune"
         }
       },
@@ -2039,7 +2038,6 @@
     },
     "mount": {
       "title": "Monture",
-      "slew": "Déplacer",
       "skyChart": {
         "title": "Position actuelle de la monture",
         "parked": "La monture est parquée, il n'y a donc aucune position à afficher."
@@ -2065,7 +2063,6 @@
         "home": "Position de référence",
         "set_as_park": "Définir Park",
         "trackingMode": "Mode de suivi",
-        "manuellControl": "Contrôle manuel",
         "slewRate": "Vitesse de déplacement",
         "siderial": "Sidéral",
         "sync_coordinates_to_mount": "Synchroniser les coordonnées avec la monture",
@@ -2078,7 +2075,6 @@
         "reverse_axis": "Direction des axes",
         "slewRateDriverControlled": "La vitesse de déplacement est contrôlée par le pilote",
         "slewRateUnavailable": "Connectez une monture pour ajuster la vitesse de déplacement",
-        "parkedNotice": "La monture est parquée — déparquez-la pour changer le mode de suivi",
         "parkedShort": "Monture parquée",
         "parkedHint": "Déparquez la monture pour la déplacer manuellement",
         "stopSlewAndSequence": "Arrêter le déplacement et la séquence",
@@ -5546,26 +5542,8 @@
       "warn_large_title": "L'erreur d'alignement polaire initiale est importante"
     },
     "slewAndCenter": {
-      "title": "Déplacer et centrer",
-      "LastSelectedImageSource_wrong": "Veuillez sélectionner la carte du ciel hors ligne comme source d'image dans @:{'general.backendName'} / Cadrage",
-      "ra": "RA :",
-      "dec": "Déc:",
-      "ra_placeholder": "RA 03:47:28.2",
-      "dec_placeholder": "Déc +24:06:19",
       "slew": "Déplacer",
       "slew_and_center": "Déplacer et centrer",
-      "errors": {
-        "invalidRAInput": "Entrée RA invalide.",
-        "invalidDECInput": "Entrée DEC invalide.",
-        "apiResponseError": "Erreur dans la réponse de l'API:",
-        "mountInfoError": "Erreur lors de la récupération des informations de la monture:",
-        "invalidAltInput": "Entrée Alt invalide.",
-        "invalidAzInput": "Entrée Az invalide.",
-        "invalidInputTitle": "Entrée invalide"
-      },
-      "visibleStars": "Recherche d'étoiles visibles",
-      "alt": "Alt :",
-      "az": "Az :",
       "slew_modal": {
         "deviation_target": "Déviation vers la cible:"
       },
@@ -5982,7 +5960,6 @@
       },
       "target": {
         "title": "Framing",
-        "source_object": "Objet sélectionné",
         "source_view": "Centre de la vue",
         "clear_selection": "Revenir au centre de la vue",
         "camera_field": "Champ de la caméra",
@@ -5991,7 +5968,6 @@
       },
       "tonight": {
         "title": "Visible cette nuit",
-        "intro": "Les meilleures cibles de cette nuit à votre position, les meilleures en premier. Touchez-en une pour la sélectionner dans le SkyAtlas.",
         "noSite": "Définissez d'abord votre position dans le profil : les meilleures cibles de la nuit s'afficheront ici.",
         "noDarkNight": "Il ne fait pas assez sombre cette nuit à votre position.",
         "nothing": "Aucune cible ne monte assez haut dans le ciel cette nuit.",

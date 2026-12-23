@@ -112,9 +112,9 @@ defineEmits(['focus-mount', 'toggle-follow', 'toggle-sheet']);
   position: absolute;
   z-index: 20;
   left: calc(0.5rem + env(safe-area-inset-left, 0px));
-  /* --atlas-side-inset keeps the bar clear of the landscape sheet column. */
-  right: calc(0.5rem + env(safe-area-inset-right, 0px) + var(--atlas-side-inset, 0px));
-  bottom: calc(var(--above-statusbar) + var(--status-panel-height));
+  /* --atlas-sheet-inset keeps the bar clear of the landscape sheet column. */
+  right: calc(0.5rem + env(safe-area-inset-right, 0px) + var(--atlas-sheet-inset, 0px));
+  bottom: var(--atlas-bar-bottom);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -201,6 +201,41 @@ defineEmits(['focus-mount', 'toggle-follow', 'toggle-sheet']);
   }
   .celestia-atlas-toolbar-clock-short {
     display: inline;
+  }
+}
+/* A phone held sideways: a rail at the right edge instead of a bar across the sky */
+@media (min-width: 560px) and (max-height: 480px) {
+  .celestia-atlas-toolbar {
+    top: calc(0.75rem + env(safe-area-inset-top, 0px));
+    left: auto;
+    flex-direction: column;
+    align-items: stretch;
+    width: var(--atlas-rail-width);
+    height: auto;
+  }
+  .celestia-atlas-toolbar-group {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .celestia-atlas-toolbar-button {
+    min-height: 0;
+    padding: 0;
+  }
+  .celestia-atlas-toolbar-label {
+    font-size: 0.5625rem;
+    line-height: 1.05;
+  }
+  .celestia-atlas-toolbar-clock-long {
+    display: none;
+  }
+  .celestia-atlas-toolbar-clock-short {
+    display: inline;
+  }
+}
+/* No room for words below the icons; every button keeps its name for screen readers */
+@media (min-width: 560px) and (max-height: 350px) {
+  .celestia-atlas-toolbar-label {
+    display: none;
   }
 }
 .celestia-atlas-toolbar-badge {

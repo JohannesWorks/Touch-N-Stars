@@ -146,7 +146,7 @@ async function checkLanguages(options, { screenshotDir, changes, expect }) {
     await page.setViewport(ACTION_VIEWPORTS['360x740']);
     await page.evaluate(`${buttonIn(NOTE, open)}.click()`);
     await page.waitFor(
-      `document.querySelector('.atlas-sheet')?.innerText.includes('M 42')`,
+      `/M ?42/.test(document.querySelector('.atlas-sheet')?.innerText)`,
       'the target'
     );
     await page.evaluate(WAIT(500));
@@ -429,29 +429,47 @@ export async function checkAtlasFraming({ screenshotDir, ...options }) {
     );
     await page.evaluate(`${SLEW}.click()`);
 
-    // The target search: rotation and mosaic of the target before are gone
+    // From the mount page into the atlas: a bright star, then a place given as altitude and azimuth
     await PAGE_ROUTE(page, '/mount');
-    await page.evaluate(`${STORE('store')}.mount.currentTab = 'showSlew'`);
-    await page.waitFor(`!!document.querySelector('#visibleStars')`, 'the target search');
-    await page.waitFor(`document.querySelector('#visibleStars').options.length > 0`, 'the stars');
-    await page.evaluate(`Object.assign(${STORE('FramingStore')}, {
-      rotationAngle: 57, isMosaicMode: true, mosaicCols: 3, mosaicRows: 2,
-    })`);
-    await search(
-      `document.querySelector('#visibleStars').closest('.max-w-md').querySelector('input')`,
-      'Achernar',
-      'li'
-    );
-    await page.evaluate(`${buttonIn('document', 'Open in SkyAtlas')}.click()`);
+    const CHOOSE = `document.querySelector('[data-testid="mount-choose-target"]')`;
+    await page.waitFor(`!!${CHOOSE}`, 'the mount page');
+    await page.evaluate(`${CHOOSE}.click()`);
     await page.waitFor(`!!document.querySelector('#atlas-search')`, 'the atlas');
-    await page.evaluate(WAIT(800));
-    expect(
-      await page.evaluate(
-        `(({ rotationAngle, isMosaicMode }) => rotationAngle === 0 && !isMosaicMode)(${STORE('FramingStore')})`
-      ),
-      'a newly searched object starts without rotation and mosaic'
+    const TONIGHT = `document.querySelector('[data-testid="atlas-tonight-panel"]')`;
+    await page.evaluate(`document.querySelector('[data-testid="atlas-tonight-toggle"]').click()`);
+    await page.waitFor(`!!${TONIGHT}`, 'the list of tonight');
+    await page.evaluate(`${TONIGHT}.querySelectorAll('[role="tab"]')[1].click()`);
+    await page.waitFor(`!!${TONIGHT}.querySelector('.atlas-tonight-row')`, 'the bright stars');
+    const star = await page.evaluate(`(() => {
+      const row = ${TONIGHT}.querySelector('.atlas-tonight-row');
+      const name = row.querySelector('.atlas-tonight-name').innerText;
+      row.click();
+      return name;
+    })()`);
+    await page.evaluate(WAIT(500));
+    expect((await chosen())?.name === star, `a bright star is the target (${star})`);
+
+    await page.evaluate(`document.querySelector('[aria-controls="atlas-coordinates"]').click()`);
+    await page.evaluate(WAIT(200));
+    await page.evaluate(`document.querySelectorAll('#atlas-coordinates [role="tab"]')[1].click()`);
+    await page.evaluate(WAIT(200));
+    await page.evaluate(`(async () => {
+      for (const [axis, value] of [['alt', '89,9'], ['az', '180']]) {
+        const input = document.querySelector('[data-testid="atlas-' + axis + '"]');
+        input.value = value;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      document.querySelector('#atlas-coordinates button[type="submit"]').click();
+    })()`);
+    await page.evaluate(WAIT(500));
+    const latitude = await page.evaluate(
+      `${STORE('store')}.profileInfo.AstrometrySettings.Latitude`
     );
-    expect((await chosen())?.name === 'Achernar', 'a searched object is the target');
+    expect(
+      near((await chosen())?.decDeg, latitude, 0.5),
+      `straight up is at the declination of the latitude (${JSON.stringify(await chosen())})`
+    );
 
     // A pick in the atlas takes its place
     await search(`document.querySelector('#atlas-search')`, 'M42', '.celestia-atlas-result');
@@ -728,10 +746,12 @@ export async function checkAtlasFraming({ screenshotDir, ...options }) {
   await page.waitFor(`!!${NOTE}`, 'the note to come back');
   await page.evaluate(`${buttonIn(NOTE, 'Open SkyAtlas')}.click()`);
   await page.waitFor(
-    `document.querySelector('.atlas-sheet, .celestia-atlas-container')?.innerText.includes('M 42')`,
+    `/M ?42/.test(document.querySelector('.atlas-sheet')?.innerText)`,
     'the target'
   );
   await page.evaluate(WAIT(800));
+  await page.evaluate(`document.querySelector('[data-testid="atlas-target-details"]').click()`);
+  await page.evaluate(WAIT(200));
   const text = await page.evaluate(`document.querySelector('.celestia-atlas-container').innerText`);
   expect(/5:35:17/.test(text) && /-0?5:23:27/.test(text), 'the atlas shows its coordinates');
   expect(
@@ -743,6 +763,9 @@ export async function checkAtlasFraming({ screenshotDir, ...options }) {
     'rotation and mosaic come along'
   );
   await page.screenshot(path.join(screenshotDir, 'framing-to-atlas.png'));
+  // On a phone the entry is in the "More" menu
+  await page.evaluate(`document.querySelector('nav button[aria-haspopup="dialog"]').click()`);
+  await page.waitFor(`!!document.querySelector('a[href="/framing"]')`, 'the entry of the page');
   await page.evaluate(`document.querySelector('a[href="/framing"]').click()`);
   await page.evaluate(WAIT(300));
   expect(

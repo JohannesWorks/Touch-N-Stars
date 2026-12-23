@@ -275,7 +275,6 @@
           "Planet": "Planeta",
           "Comet": "Kometa",
           "StellariumObject": "Objekt",
-          "Star": "Hvězda",
           "Moon": "Měsíc"
         }
       },
@@ -2039,7 +2038,6 @@
     },
     "mount": {
       "title": "Montáž",
-      "slew": "Přejezd",
       "skyChart": {
         "title": "Aktuální pozice montáže",
         "parked": "Montáž je zaparkovaná, takže není co zobrazit."
@@ -2065,7 +2063,6 @@
         "home": "Domov",
         "set_as_park": "Nastavit jako park",
         "trackingMode": "Režim Sledování",
-        "manuellControl": "Ruční Ovládání",
         "slewRate": "Rychlost pohybu",
         "siderial": "Hvězdný",
         "sync_coordinates_to_mount": "Synchronizace souřadnic s montáží",
@@ -2078,7 +2075,6 @@
         "reverse_axis": "Směr os",
         "slewRateDriverControlled": "Rychlost přejezdu řídí ovladač",
         "slewRateUnavailable": "Pro nastavení rychlosti přejezdu připoj montáž",
-        "parkedNotice": "Montáž je zaparkovaná — pro změnu režimu sledování ji odparkujte",
         "parkedShort": "Montáž je zaparkovaná",
         "parkedHint": "Pro ruční pohyb montáž odparkujte",
         "stopSlewAndSequence": "Zastavit přejezd i sekvenci",
@@ -5546,26 +5542,8 @@
       "warn_large_title": "Počáteční chyba polárního vyrovnání je velká"
     },
     "slewAndCenter": {
-      "title": "Přejet a Vycentrovat",
-      "LastSelectedImageSource_wrong": "Vyberte offline mapu oblohy jako zdroj obrázku v @:{'general.backendName'} / Snímkování",
-      "ra": "RA:",
-      "dec": "Dec:",
-      "ra_placeholder": "RA 03:47:28.2",
-      "dec_placeholder": "Dec +24:06:19",
       "slew": "Přejet",
       "slew_and_center": "Přejet a Vycentrovat",
-      "errors": {
-        "invalidRAInput": "Neplatný vstup RA.",
-        "invalidDECInput": "Neplatný vstup DEC.",
-        "apiResponseError": "Chyba v odpovědi API:",
-        "mountInfoError": "Chyba při získávání informací o montáži:",
-        "invalidAltInput": "Neplatný vstup alt.",
-        "invalidAzInput": "Neplatný vstup az.",
-        "invalidInputTitle": "Neplatný vstup"
-      },
-      "visibleStars": "Hledání Viditelných Hvězd",
-      "alt": "Alt:",
-      "az": "Az:",
       "slew_modal": {
         "deviation_target": "Odchylka od cíle:"
       },
@@ -5982,7 +5960,6 @@
       },
       "target": {
         "title": "Framing",
-        "source_object": "Vybraný objekt",
         "source_view": "Střed pohledu",
         "clear_selection": "Zpět na střed pohledu",
         "camera_field": "Zorné pole kamery",
@@ -5991,7 +5968,6 @@
       },
       "tonight": {
         "title": "Dnes v noci viditelné",
-        "intro": "Nejlepší cíle pro dnešní noc na vaší poloze, nejlepší první. Klepnutím cíl vyberete ve SkyAtlasu.",
         "noSite": "Nejprve nastavte svou polohu v profilu, pak se tu zobrazí nejlepší cíle pro dnešní noc.",
         "noDarkNight": "Dnes v noci nebude na vaší poloze dost tma.",
         "nothing": "Dnes v noci nevystoupí žádný cíl dostatečně vysoko na oblohu.",

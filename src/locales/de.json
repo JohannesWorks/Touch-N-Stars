@@ -339,7 +339,6 @@
           "Planet": "Planet",
           "Comet": "Komet",
           "StellariumObject": "Objekt",
-          "Star": "Stern",
           "Moon": "Mond"
         }
       },
@@ -2080,7 +2079,6 @@
     },
     "mount": {
       "title": "Montierung",
-      "slew": "Schwenken",
       "skyChart": {
         "title": "Aktuelle Position der Montierung",
         "parked": "Die Montierung ist geparkt, daher gibt es keine Position zum Anzeigen."
@@ -2106,7 +2104,6 @@
         "home": "Home",
         "set_as_park": "Als Park setzen",
         "trackingMode": "Nachführungsmodus",
-        "manuellControl": "Manuelle Bedienung",
         "slewRate": "Bewegungsrate",
         "siderial": "Siderisch",
         "sync_coordinates_to_mount": "Koordinaten zur Montierung senden",
@@ -2119,7 +2116,6 @@
         "reverse_axis": "Achsenrichtung",
         "slewRateDriverControlled": "Die Schwenkgeschwindigkeit wird vom Treiber gesteuert",
         "slewRateUnavailable": "Verbinden Sie eine Montierung, um die Schwenkgeschwindigkeit anzupassen",
-        "parkedNotice": "Montierung ist geparkt — zum Ändern der Nachführung ausparken",
         "parkedShort": "Montierung ist geparkt",
         "parkedHint": "Zum manuellen Bewegen die Montierung ausparken",
         "stopSlewAndSequence": "Schwenken und Sequenz stoppen",
@@ -5587,26 +5583,8 @@
       "warn_large_title": "Der anfängliche Polausrichtungsfehler ist groß"
     },
     "slewAndCenter": {
-      "title": "Schwenken und zentrieren",
-      "LastSelectedImageSource_wrong": "Bitte offline Himmelskarte als Bildquelle in @:{'general.backendName'} / Framing auswählen",
-      "ra": "RA:",
-      "dec": "Dec:",
-      "ra_placeholder": "RA 03:47:28.2",
-      "dec_placeholder": "Dec +24:06:19",
       "slew": "Schwenken",
       "slew_and_center": "Schwenken und zentrieren",
-      "errors": {
-        "invalidRAInput": "Ungültige RA-Eingabe.",
-        "invalidDECInput": "Ungültige DEC-Eingabe.",
-        "apiResponseError": "Fehler in API-Antwort:",
-        "mountInfoError": "Fehler beim Abrufen der Montierungsinformationen:",
-        "invalidAltInput": "Ungültige Alt-Eingabe.",
-        "invalidAzInput": "Ungültige Az-Eingabe.",
-        "invalidInputTitle": "Ungültige Eingabe"
-      },
-      "visibleStars": "Sichtbare Sternsuche",
-      "alt": "Alt:",
-      "az": "Az:",
       "slew_modal": {
         "deviation_target": "Abweichung zum Ziel:"
       },
@@ -6023,7 +6001,6 @@
       },
       "target": {
         "title": "Framing",
-        "source_object": "Ausgewähltes Objekt",
         "source_view": "Ansichtsmitte",
         "clear_selection": "Zurück zur Ansichtsmitte",
         "camera_field": "Kamerafeld",
@@ -6032,7 +6009,6 @@
       },
       "tonight": {
         "title": "Heute Nacht sichtbar",
-        "intro": "Die besten Ziele für heute Nacht an deinem Standort, die besten zuerst. Tippe eines an, um es im SkyAtlas auszuwählen.",
         "noSite": "Lege zuerst deinen Standort im Profil fest, dann erscheinen hier die besten Ziele für heute Nacht.",
         "noDarkNight": "Heute Nacht wird es an deinem Standort nicht dunkel genug.",
         "nothing": "Heute Nacht steigt kein Ziel hoch genug am Himmel.",

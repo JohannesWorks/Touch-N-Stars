@@ -339,7 +339,6 @@
           "Planet": "Planet",
           "Comet": "Comet",
           "StellariumObject": "Object",
-          "Star": "Star",
           "Moon": "Moon"
         }
       },
@@ -2085,7 +2084,6 @@
     },
     "mount": {
       "title": "Mount",
-      "slew": "Slew",
       "skyChart": {
         "title": "Current mount position",
         "parked": "The mount is parked, so there is no position to chart."
@@ -2111,11 +2109,9 @@
         "home": "Home",
         "set_as_park": "Set as park",
         "trackingMode": "Tracking Mode",
-        "manuellControl": "Manual control",
         "slewRate": "Slew rate",
         "slewRateDriverControlled": "Slew rate is controlled by the driver",
         "slewRateUnavailable": "Connect a mount to adjust the slew rate",
-        "parkedNotice": "Mount is parked — unpark it to change the tracking mode",
         "parkedShort": "Mount is parked",
         "parkedHint": "Unpark the mount to move it manually",
         "stopSlewAndSequence": "Stop slew and sequence",
@@ -5597,26 +5593,8 @@
       }
     },
     "slewAndCenter": {
-      "title": "Slew and Center",
-      "LastSelectedImageSource_wrong": "Please select offline sky map as image source in @:{'general.backendName'} / Framing",
-      "ra": "RA:",
-      "dec": "Dec:",
-      "ra_placeholder": "RA 03:47:28.2",
-      "dec_placeholder": "Dec +24:06:19",
       "slew": "Slew",
       "slew_and_center": "Slew and Center",
-      "errors": {
-        "invalidRAInput": "Invalid RA input.",
-        "invalidDECInput": "Invalid DEC input.",
-        "apiResponseError": "Error in API response:",
-        "mountInfoError": "Error fetching mount information:",
-        "invalidAltInput": "Invalid alt input.",
-        "invalidAzInput": "Invalid az input.",
-        "invalidInputTitle": "Invalid input"
-      },
-      "visibleStars": "Visible Star Search",
-      "alt": "Alt:",
-      "az": "Az:",
       "slew_modal": {
         "deviation_target": "Deviation to the target:"
       },
@@ -6033,16 +6011,27 @@
       },
       "target": {
         "title": "Framing",
-        "source_object": "Selected object",
         "source_view": "View centre",
         "clear_selection": "Back to view centre",
         "camera_field": "Camera field",
         "actions": "Actions",
-        "more": "More"
+        "more": "More",
+        "altitudeNow": "Altitude now",
+        "field": "Camera field",
+        "details": "All details",
+        "fits": "The object fits into your camera field.",
+        "larger": "The object is larger than your camera field. A mosaic below shows all of it."
       },
       "tonight": {
         "title": "Visible tonight",
-        "intro": "The best targets for tonight at your location, best first. Tap one to select it in the SkyAtlas.",
+        "targets": "Targets",
+        "stars": "Bright stars",
+        "targetsIntro": "The best targets for tonight at your location, best first. Tap one to select it in the SkyAtlas.",
+        "starsIntro": "Above the horizon right now, highest first.",
+        "starNow": "{alt}° high in the {direction} · {magnitude} mag",
+        "starsFailed": "The list of stars could not be loaded.",
+        "fits": "fits your camera field",
+        "larger": "larger than your camera field",
         "noSite": "Set your location in the profile first, then the best targets for tonight show up here.",
         "noDarkNight": "It does not get dark enough tonight at your location.",
         "nothing": "No target gets high enough in the sky tonight.",

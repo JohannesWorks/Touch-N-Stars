@@ -150,9 +150,8 @@ Nothing but the navigation links to `/framing`, which is going away. A sequence 
 editing (`store.skyAtlasPlan.edit`) is written back only by `sequenceV2Store.applyDsoTargetEdit()`.
 What slews to "the target" reads `framingStore.chosenTarget`, which is null until one was chosen - never
 `RAangle`/`DECangle`, which start at the pole. `npm run test:browser -- --atlas-framing` plays that
-through (`scripts/lib/atlasFramingChecks.mjs`), also in all languages at the narrowest sizes. Typed
-coordinates go through `useManualCoordinates()`: they drop the chosen object, and count
-(`framingStore.hasPosition`) only once complete. In the UI the atlas is called "SkyAtlas"; "Celestia
+through (`scripts/lib/atlasFramingChecks.mjs`), also in all languages at the narrowest sizes. Search,
+typed coordinates (RA/Dec or Alt/Az) and the bright stars live in the atlas only. In the UI the atlas is called "SkyAtlas"; "Celestia
 Atlas" is only the renderer behind it, named in the credits.
 
 Android back button: every `backButton` listener hears every press, so one below a dialog or the

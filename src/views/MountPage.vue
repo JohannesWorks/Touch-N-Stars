@@ -34,21 +34,6 @@
         </Transition>
 
         <Transition name="slide-in" mode="out-in">
-          <div
-            v-if="store.mount.currentTab === 'showSlew' && store.mountInfo.Connected"
-            key="slew-tab"
-          >
-            <div class="mt-4 border border-line rounded-card shadow-lg bg-surface-1">
-              <div class="container pl-5 pb-5 pr-5">
-                <div class="mt-5">
-                  <TargetSearch class="w-full mt-2" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </Transition>
-
-        <Transition name="slide-in" mode="out-in">
           <div v-if="store.mount.currentTab === 'showTppa'" key="tppa-tab">
             <div
               :class="[
@@ -97,7 +82,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import TppaPage from '@/components/tppa/TppaPage.vue';
-import TargetSearch from '@/components/framing/TargetSearch.vue';
 import infoMount from '@/components/mount/infoMount.vue';
 import controlMount from '@/components/mount/controlMount.vue';
 import MountSkyChart from '@/components/mount/MountSkyChart.vue';
@@ -124,7 +108,6 @@ const isNativeOnStepX = computed(
 
 const subNavItems = computed(() => [
   { name: t('components.mount.title'), value: 'showMount' },
-  { name: t('components.mount.slew'), value: 'showSlew' },
   // Simple mode avoids the acronym; the full app keeps the name NINA users know.
   {
     name: simpleModeActive.value ? t('components.tppa.tabSimple') : t('components.tppa.tppa'),

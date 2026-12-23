@@ -275,7 +275,6 @@
           "Planet": "Planeet",
           "Comet": "Komeet",
           "StellariumObject": "Voorwerp",
-          "Star": "Ster",
           "Moon": "Maan"
         }
       },
@@ -2039,7 +2038,6 @@
     },
     "mount": {
       "title": "Montering",
-      "slew": "Zwenken",
       "skyChart": {
         "title": "Huidige positie van de montering",
         "parked": "De montering is geparkeerd, dus er is geen positie om weer te geven."
@@ -2065,7 +2063,6 @@
         "home": "Home",
         "set_as_park": "Stel in als park",
         "trackingMode": "Volgmodus",
-        "manuellControl": "Manuele controle",
         "slewRate": "Slew snelheid",
         "siderial": "Siderisch",
         "sync_coordinates_to_mount": "Sync coordinaten met montering",
@@ -2078,7 +2075,6 @@
         "reverse_axis": "Asrichting",
         "slewRateDriverControlled": "De slew-snelheid wordt geregeld door het stuurprogramma",
         "slewRateUnavailable": "Sluit een montering aan om de slew-snelheid aan te passen",
-        "parkedNotice": "Montering is geparkeerd — uitparkeren om de volgmodus te wijzigen",
         "parkedShort": "Montering is geparkeerd",
         "parkedHint": "Parkeer de montering uit om handmatig te bewegen",
         "stopSlewAndSequence": "Slew en sequentie stoppen",
@@ -5546,26 +5542,8 @@
       "warn_large_title": "De initiële polaire uitlijningsfout is groot"
     },
     "slewAndCenter": {
-      "title": "Slew en Centreer",
-      "LastSelectedImageSource_wrong": "Selecteer offline sky map als beeldbron in @:{'general.backendName'} / Framing",
-      "ra": "RA:",
-      "dec": "Dec:",
-      "ra_placeholder": "RA 03:47:28.2",
-      "dec_placeholder": "Dec +24:06:19",
       "slew": "Zwenken",
       "slew_and_center": "Slew en Centreer",
-      "errors": {
-        "invalidRAInput": "Ongeldige RA input.",
-        "invalidDECInput": "Ongeldige DEC input.",
-        "apiResponseError": "Fout in API antwoord:",
-        "mountInfoError": "Fout bij ophalen monteringsinformatie:",
-        "invalidAltInput": "Ongeldige alt input.",
-        "invalidAzInput": "Ongeldige az input.",
-        "invalidInputTitle": "Ongeldige invoer"
-      },
-      "visibleStars": "Zichtbare Ster zoeken",
-      "alt": "Alt:",
-      "az": "Az:",
       "slew_modal": {
         "deviation_target": "Afwijking tot doel:"
       },
@@ -5982,7 +5960,6 @@
       },
       "target": {
         "title": "Framing",
-        "source_object": "Geselecteerd object",
         "source_view": "Midden van beeld",
         "clear_selection": "Terug naar midden van beeld",
         "camera_field": "Cameraveld",
@@ -5991,7 +5968,6 @@
       },
       "tonight": {
         "title": "Vannacht zichtbaar",
-        "intro": "De beste doelen voor vannacht op jouw locatie, de beste eerst. Tik op een doel om het in de SkyAtlas te selecteren.",
         "noSite": "Stel eerst je locatie in het profiel in, dan verschijnen hier de beste doelen voor vannacht.",
         "noDarkNight": "Vannacht wordt het op jouw locatie niet donker genoeg.",
         "nothing": "Vannacht komt geen enkel doel hoog genoeg aan de hemel.",

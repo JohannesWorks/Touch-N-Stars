@@ -5,112 +5,43 @@
     :class="{ 'pointer-events-none': !actionsArmed }"
     :aria-busy="!actionsArmed"
   >
-    <button class="tns-btn-secondary" type="button" @click="emit('edit')">
-      {{ $t('components.celestiaAtlas.editor.edit') }}
-    </button>
-    <!-- What the actions below refer to: the tapped object, or the view centre -->
-    <div class="grid grid-cols-[minmax(0,1fr)] gap-1.5">
-      <div class="flex items-center gap-2">
-        <span class="atlas-target-chip" :class="{ 'is-object': hasSelection }">
-          <MapPinIcon v-if="hasSelection" class="h-3.5 w-3.5" />
-          <ViewfinderCircleIcon v-else class="h-3.5 w-3.5" />
-          {{
-            $t(
-              hasSelection
-                ? 'components.celestiaAtlas.target.source_object'
-                : 'components.celestiaAtlas.target.source_view'
-            )
-          }}
-        </span>
-        <button
-          v-if="hasSelection"
-          class="atlas-target-chip-clear"
-          type="button"
-          :title="$t('components.celestiaAtlas.target.clear_selection')"
-          :aria-label="$t('components.celestiaAtlas.target.clear_selection')"
-          @click="emit('clear-selection')"
-        >
-          <XMarkIcon class="h-4 w-4" />
-        </button>
+    <!-- What the actions below refer to: the tapped object (named by the sheet's title), or the
+         view centre -->
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-2">
+      <div class="flex min-h-8 items-center gap-2 text-sm text-content-muted">
+        <template v-if="hasSelection">
+          <span class="min-w-0 flex-1">{{ subtitle }}</span>
+          <button
+            class="atlas-target-chip-clear"
+            type="button"
+            :title="$t('components.celestiaAtlas.target.clear_selection')"
+            :aria-label="$t('components.celestiaAtlas.target.clear_selection')"
+            @click="emit('clear-selection')"
+          >
+            <ViewfinderCircleIcon class="h-5 w-5" />
+          </button>
+        </template>
+        <span v-else>{{ $t('components.celestiaAtlas.target.source_view') }}</span>
       </div>
-      <template v-if="hasSelection">
-        <p class="text-base font-semibold leading-tight text-content">{{ selectionNames[0] }}</p>
-        <p v-if="selectionNames.length > 1" class="text-xs leading-snug text-content-muted">
-          {{ selectionNames.slice(1).join(' · ') }}
-        </p>
-      </template>
-      <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-sm tabular-nums">
-        <dt class="text-content-muted">{{ $t('components.celestiaAtlas.selected_object.ra') }}</dt>
-        <dd class="font-mono text-content">{{ raString || '—' }}</dd>
-        <dt class="text-content-muted">{{ $t('components.celestiaAtlas.selected_object.dec') }}</dt>
-        <dd class="font-mono text-content">{{ decString || '—' }}</dd>
-        <!-- Catalogue facts: only rows the catalogue actually knows -->
-        <template v-if="typeLabel">
-          <dt class="text-content-muted">
-            {{ $t('components.celestiaAtlas.selected_object.type') }}
-          </dt>
-          <dd class="text-content">{{ typeLabel }}</dd>
-        </template>
-        <template v-if="magnitudeLabel">
-          <dt class="text-content-muted">
-            {{ $t('components.celestiaAtlas.selected_object.magnitude') }}
-          </dt>
-          <dd class="text-content">{{ magnitudeLabel }}</dd>
-        </template>
-        <template v-if="sizeLabel">
-          <dt class="text-content-muted">
-            {{ $t('components.celestiaAtlas.selected_object.size') }}
-          </dt>
-          <dd class="text-content">{{ sizeLabel }}</dd>
-        </template>
-        <template v-if="constellationLabel">
-          <dt class="text-content-muted">
-            {{ $t('components.celestiaAtlas.selected_object.constellation') }}
-          </dt>
-          <dd class="text-content">{{ constellationLabel }}</dd>
-        </template>
-        <!-- Sky position at the atlas time; needs the site location -->
-        <template v-if="altAzLabel">
-          <dt class="text-content-muted">
-            {{ $t('components.celestiaAtlas.selected_object.alt_az') }}
-          </dt>
-          <dd class="font-mono text-content">{{ altAzLabel }}</dd>
-        </template>
-        <template v-if="riseTransitSet && riseTransitSet.status !== 'normal'">
-          <dt class="text-content-muted">
-            {{ $t('components.celestiaAtlas.selected_object.rise_set') }}
-          </dt>
-          <dd class="text-content">
-            {{
-              $t(
-                riseTransitSet.status === 'circumpolar'
-                  ? 'components.celestiaAtlas.selected_object.circumpolar'
-                  : 'components.celestiaAtlas.selected_object.never_rises'
-              )
-            }}
-          </dd>
-        </template>
-        <template v-if="riseTransitSet?.rise">
-          <dt class="text-content-muted">
-            {{ $t('components.celestiaAtlas.selected_object.rise') }}
-          </dt>
-          <dd class="font-mono text-content">{{ formatClock(riseTransitSet.rise) }}</dd>
-        </template>
-        <template v-if="riseTransitSet?.transit">
-          <dt class="text-content-muted">
-            {{ $t('components.celestiaAtlas.selected_object.transit') }}
-          </dt>
-          <dd class="font-mono text-content">{{ formatClock(riseTransitSet.transit) }}</dd>
-        </template>
-        <template v-if="riseTransitSet?.set">
-          <dt class="text-content-muted">
-            {{ $t('components.celestiaAtlas.selected_object.set') }}
-          </dt>
-          <dd class="font-mono text-content">{{ formatClock(riseTransitSet.set) }}</dd>
-        </template>
-      </dl>
+      <div v-if="altAzLabel || fieldLabel" class="flex gap-2">
+        <div v-if="altAzLabel" class="tns-stat-tile min-w-0 flex-1">
+          <span class="tns-stat-label">
+            {{ $t('components.celestiaAtlas.target.altitudeNow') }}
+          </span>
+          <span class="tns-stat-value" :class="{ 'text-status-warn': altitudeNow < 0 }">
+            {{ Math.round(altitudeNow) }}°
+          </span>
+        </div>
+        <div v-if="fieldLabel" class="tns-stat-tile min-w-0 flex-1">
+          <span class="tns-stat-label">{{ $t('components.celestiaAtlas.target.field') }}</span>
+          <span class="tns-stat-value whitespace-nowrap">{{ fieldLabel }}</span>
+        </div>
+      </div>
       <p v-if="hasValidCoordinates && !hasSiteLocation" class="text-xs text-content-muted">
         {{ $t('components.celestiaAtlas.selected_object.missing_location') }}
+      </p>
+      <p v-if="fit" class="text-sm text-content" data-testid="atlas-field-fit">
+        {{ $t(`components.celestiaAtlas.target.${fit}`) }}
       </p>
       <SkyChart
         v-if="chartTarget"
@@ -126,6 +57,9 @@
         :alt="selectionNames[0] || ''"
         @error="clearTargetPreview"
       />
+      <button class="tns-btn-secondary" type="button" @click="emit('edit')">
+        {{ $t('components.celestiaAtlas.editor.edit') }}
+      </button>
     </div>
 
     <!-- Camera field: rotation and mosaic, only while a FOV can be drawn -->
@@ -201,7 +135,7 @@
     <!-- Other ways to pick a target -->
     <section class="atlas-target-section">
       <h4 class="atlas-target-heading">{{ $t('components.celestiaAtlas.target.more') }}</h4>
-      <div class="grid grid-cols-2 gap-2 max-[359px]:[&_button]:px-2!">
+      <div class="grid grid-cols-2 gap-2 max-[359px]:[&_button]:px-2! short:[&_button]:px-2!">
         <FavTargets variant="button" :showFramning="true" :showSeqTarget="false" />
         <FitsPlateSolve
           v-if="fitsPlateSolveAvailable"
@@ -210,6 +144,102 @@
           :showSeqTarget="false"
         />
       </div>
+    </section>
+
+    <!-- Every fact of the catalogue, for those who look for it -->
+    <section class="atlas-target-section">
+      <button
+        type="button"
+        class="flex min-h-touch items-center justify-between gap-2 text-left text-sm font-semibold text-content"
+        :aria-expanded="showDetails"
+        data-testid="atlas-target-details"
+        @click="showDetails = !showDetails"
+      >
+        {{ $t('components.celestiaAtlas.target.details') }}
+        <ChevronDownIcon
+          class="h-5 w-5 shrink-0 text-content-muted transition-transform"
+          :class="{ 'rotate-180': showDetails }"
+        />
+      </button>
+      <template v-if="showDetails">
+        <p v-if="selectionNames.length > 1" class="text-xs leading-snug text-content-muted">
+          {{ selectionNames.slice(1).join(' · ') }}
+        </p>
+        <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-sm tabular-nums">
+          <dt class="text-content-muted">
+            {{ $t('components.celestiaAtlas.selected_object.ra') }}
+          </dt>
+          <dd class="font-mono text-content">{{ raString || '—' }}</dd>
+          <dt class="text-content-muted">
+            {{ $t('components.celestiaAtlas.selected_object.dec') }}
+          </dt>
+          <dd class="font-mono text-content">{{ decString || '—' }}</dd>
+          <!-- Catalogue facts: only rows the catalogue actually knows -->
+          <template v-if="typeLabel">
+            <dt class="text-content-muted">
+              {{ $t('components.celestiaAtlas.selected_object.type') }}
+            </dt>
+            <dd class="text-content">{{ typeLabel }}</dd>
+          </template>
+          <template v-if="magnitudeLabel">
+            <dt class="text-content-muted">
+              {{ $t('components.celestiaAtlas.selected_object.magnitude') }}
+            </dt>
+            <dd class="text-content">{{ magnitudeLabel }}</dd>
+          </template>
+          <template v-if="sizeLabel">
+            <dt class="text-content-muted">
+              {{ $t('components.celestiaAtlas.selected_object.size') }}
+            </dt>
+            <dd class="text-content">{{ sizeLabel }}</dd>
+          </template>
+          <template v-if="constellationLabel">
+            <dt class="text-content-muted">
+              {{ $t('components.celestiaAtlas.selected_object.constellation') }}
+            </dt>
+            <dd class="text-content">{{ constellationLabel }}</dd>
+          </template>
+          <!-- Sky position at the atlas time; needs the site location -->
+          <template v-if="altAzLabel">
+            <dt class="text-content-muted">
+              {{ $t('components.celestiaAtlas.selected_object.alt_az') }}
+            </dt>
+            <dd class="font-mono text-content">{{ altAzLabel }}</dd>
+          </template>
+          <template v-if="riseTransitSet && riseTransitSet.status !== 'normal'">
+            <dt class="text-content-muted">
+              {{ $t('components.celestiaAtlas.selected_object.rise_set') }}
+            </dt>
+            <dd class="text-content">
+              {{
+                $t(
+                  riseTransitSet.status === 'circumpolar'
+                    ? 'components.celestiaAtlas.selected_object.circumpolar'
+                    : 'components.celestiaAtlas.selected_object.never_rises'
+                )
+              }}
+            </dd>
+          </template>
+          <template v-if="riseTransitSet?.rise">
+            <dt class="text-content-muted">
+              {{ $t('components.celestiaAtlas.selected_object.rise') }}
+            </dt>
+            <dd class="font-mono text-content">{{ formatClock(riseTransitSet.rise) }}</dd>
+          </template>
+          <template v-if="riseTransitSet?.transit">
+            <dt class="text-content-muted">
+              {{ $t('components.celestiaAtlas.selected_object.transit') }}
+            </dt>
+            <dd class="font-mono text-content">{{ formatClock(riseTransitSet.transit) }}</dd>
+          </template>
+          <template v-if="riseTransitSet?.set">
+            <dt class="text-content-muted">
+              {{ $t('components.celestiaAtlas.selected_object.set') }}
+            </dt>
+            <dd class="font-mono text-content">{{ formatClock(riseTransitSet.set) }}</dd>
+          </template>
+        </dl>
+      </template>
     </section>
 
     <!-- What one picks a target for. It stays at the bottom edge of the sheet: below the facts,
@@ -253,14 +283,14 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Capacitor } from '@capacitor/core';
 import {
+  ChevronDownIcon,
   ExclamationTriangleIcon,
-  MapPinIcon,
   ViewfinderCircleIcon,
-  XMarkIcon,
 } from '@heroicons/vue/24/outline';
 import { apiStore } from '@/store/store';
 import { useFramingStore } from '@/store/framingStore';
 import apiService from '@/services/apiService';
+import { fieldFit } from '@/utils/fieldFit';
 import { imageHasContent } from '@/utils/imageContent';
 import { timeSync } from '@/utils/timeSync';
 import { degreesToHMS, degreesToDMS } from '@/utils/utils';
@@ -451,6 +481,17 @@ const sizeLabel = computed(() => {
   return size.minor ? `${major} × ${formatArcmin(size.minor)}′` : major;
 });
 
+const showDetails = ref(false);
+const subtitle = computed(() =>
+  [typeLabel.value, sizeLabel.value, constellationLabel.value].filter(Boolean).join(' · ')
+);
+const fieldLabel = computed(() => {
+  if (!props.cameraFov) return '';
+  const { widthDeg, heightDeg } = props.cameraFov;
+  return `${widthDeg.toFixed(1)}° × ${heightDeg.toFixed(1)}°`;
+});
+const fit = computed(() => fieldFit(selectionInfo.value?.sizeArcmin, props.cameraFov));
+
 // Stars carry their IAU abbreviation; everything else is looked up from the
 // J2000 position, so the view centre gets a constellation too.
 const constellationLabel = computed(() => {
@@ -474,15 +515,20 @@ const atlasTime = computed(() =>
   props.clockUtcMs !== null ? new Date(props.clockUtcMs) : new Date(timeSync.getServerTime())
 );
 
-const altAzLabel = computed(() => {
-  if (!hasSiteLocation.value || !hasValidCoordinates.value) return '';
-  const { altDeg, azDeg } = equatorialToAltAz(
+const altAzNow = computed(() => {
+  if (!hasSiteLocation.value || !hasValidCoordinates.value) return null;
+  return equatorialToAltAz(
     raDeg.value,
     decDeg.value,
     atlasTime.value,
     siteCoordinates.value.latitude,
     siteCoordinates.value.longitude
   );
+});
+const altitudeNow = computed(() => altAzNow.value?.altDeg ?? null);
+const altAzLabel = computed(() => {
+  if (!altAzNow.value) return '';
+  const { altDeg, azDeg } = altAzNow.value;
   const sign = altDeg >= 0 ? '+' : '−';
   return `${sign}${Math.abs(altDeg).toFixed(1)}° / ${azDeg.toFixed(1)}°`;
 });
@@ -641,24 +687,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.atlas-target-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.125rem 0.5rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-content-muted);
-  border: 1px solid var(--color-line-strong);
-  border-radius: 9999px;
-}
-.atlas-target-chip.is-object {
-  color: var(--color-accent);
-  border-color: rgb(34 211 238 / 45%);
-  background: rgb(34 211 238 / 10%);
-}
 .atlas-target-chip-clear {
   display: inline-grid;
   place-items: center;

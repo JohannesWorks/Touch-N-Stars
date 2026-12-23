@@ -275,7 +275,6 @@
           "Planet": "Planeta",
           "Comet": "Kometa",
           "StellariumObject": "Obiekt",
-          "Star": "Gwiazda",
           "Moon": "Księżyc"
         }
       },
@@ -2039,7 +2038,6 @@
     },
     "mount": {
       "title": "Montaż",
-      "slew": "Obrót",
       "skyChart": {
         "title": "Aktualna pozycja montażu",
         "parked": "Montaż jest zaparkowany, więc nie ma pozycji do wyświetlenia."
@@ -2065,7 +2063,6 @@
         "home": "Home",
         "set_as_park": "Ustaw jako pozycję parkowania",
         "trackingMode": "Tryb śledzenia",
-        "manuellControl": "Sterowanie ręczne",
         "slewRate": "Prędkość obrotu",
         "siderial": "Gwiezdny",
         "sync_coordinates_to_mount": "Synchronizuj współrzędne z montażem",
@@ -2078,7 +2075,6 @@
         "reverse_axis": "Kierunek osi",
         "slewRateDriverControlled": "Prędkość obrotu jest kontrolowana przez sterownik",
         "slewRateUnavailable": "Podłącz montaż, aby wyregulować prędkość obrotu",
-        "parkedNotice": "Montaż jest zaparkowany — odparkuj, aby zmienić tryb śledzenia",
         "parkedShort": "Montaż jest zaparkowany",
         "parkedHint": "Odparkuj montaż, aby poruszać nim ręcznie",
         "stopSlewAndSequence": "Zatrzymaj obrót i sekwencję",
@@ -5546,26 +5542,8 @@
       "warn_large_title": "Początkowy błąd ustawienia biegunowego jest duży"
     },
     "slewAndCenter": {
-      "title": "Obróć i wyśrodkuj",
-      "LastSelectedImageSource_wrong": "Proszę wybrać offline sky map jako źródło obrazu w @:{'general.backendName'} / Framing",
-      "ra": "RA:",
-      "dec": "Dec:",
-      "ra_placeholder": "RA 03:47:28.2",
-      "dec_placeholder": "Dec +24:06:19",
       "slew": "Obróć",
       "slew_and_center": "Obróć i wyśrodkuj",
-      "errors": {
-        "invalidRAInput": "Nieprawidłowe dane wejściowe RA.",
-        "invalidDECInput": "Nieprawidłowe dane wejściowe DEC.",
-        "apiResponseError": "Błąd w odpowiedzi API:",
-        "mountInfoError": "Błąd pobierania informacji o montażu:",
-        "invalidAltInput": "Nieprawidłowe dane wejściowe Alt.",
-        "invalidAzInput": "Nieprawidłowe dane wejściowe Az.",
-        "invalidInputTitle": "Nieprawidłowe dane"
-      },
-      "visibleStars": "Wyszukiwanie widocznych gwiazd",
-      "alt": "Wysokość:",
-      "az": "Az:",
       "slew_modal": {
         "deviation_target": "Odchylenie od celu:"
       },
@@ -5982,7 +5960,6 @@
       },
       "target": {
         "title": "Framing",
-        "source_object": "Wybrany obiekt",
         "source_view": "Środek widoku",
         "clear_selection": "Wróć do środka widoku",
         "camera_field": "Pole kamery",
@@ -5991,7 +5968,6 @@
       },
       "tonight": {
         "title": "Widoczne tej nocy",
-        "intro": "Najlepsze cele na tę noc w Twojej lokalizacji, najlepsze na początku. Stuknij jeden, aby wybrać go w SkyAtlas.",
         "noSite": "Najpierw ustaw swoją lokalizację w profilu, a tu pojawią się najlepsze cele na tę noc.",
         "noDarkNight": "Tej nocy w Twojej lokalizacji nie zrobi się wystarczająco ciemno.",
         "nothing": "Tej nocy żaden cel nie wznosi się dostatecznie wysoko na niebie.",

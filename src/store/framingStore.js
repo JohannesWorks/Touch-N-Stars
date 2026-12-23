@@ -59,8 +59,6 @@ export const useFramingStore = defineStore('FramingStore', {
     selectedItem: null,
     RAangle: START_RA,
     DECangle: START_DEC,
-    // RAangle/DECangle were typed in (or given as Alt/Az), see setManualPosition()
-    positionTyped: false,
     RAangleString: '',
     DECangleString: '',
     ALTangle: 0,
@@ -129,10 +127,10 @@ export const useFramingStore = defineStore('FramingStore', {
         : null,
 
     // Whether RAangle/DECangle are a position someone gave: a target, the centre of a moved
-    // frame or typed coordinates, not the values the store starts with.
-    hasPosition: ({ selectedItem, positionTyped, RAangle, DECangle }) =>
+    // frame, not the values the store starts with.
+    hasPosition: ({ selectedItem, RAangle, DECangle }) =>
       isSkyPosition(RAangle, DECangle) &&
-      (Boolean(selectedItem) || positionTyped || RAangle !== START_RA || DECangle !== START_DEC),
+      (Boolean(selectedItem) || RAangle !== START_RA || DECangle !== START_DEC),
   },
   actions: {
     // Makes an object ({ Name, RA, Dec } in J2000 degrees) the target. Without a usable position
@@ -143,42 +141,7 @@ export const useFramingStore = defineStore('FramingStore', {
         return;
       }
       this.selectedItem = item;
-      this.positionTyped = false;
       applyPosition(this, item.RA, item.Dec);
-    },
-
-    // Like chooseTarget(), for an object that was just looked up: rotation and mosaic belong to
-    // the target before it.
-    chooseNewTarget(item) {
-      this.rotationAngle = 0;
-      this.isMosaicMode = false;
-      this.chooseTarget(item);
-    },
-
-    // Coordinates given by hand (J2000 degrees). They are another place than the object chosen
-    // before, so that one is dropped together with its rotation and mosaic. There is no
-    // chosenTarget until they are opened in the atlas.
-    setManualPosition(raDeg, decDeg) {
-      this.clearTarget();
-      if (!isSkyPosition(raDeg, decDeg)) return;
-      this.positionTyped = true;
-      applyPosition(this, raDeg, decDeg);
-    },
-
-    // Back to no target and no position, e.g. while coordinates are only half typed in.
-    clearTarget() {
-      if (this.selectedItem) {
-        this.selectedItem = null;
-        this.rotationAngle = 0;
-        this.isMosaicMode = false;
-      }
-      this.positionTyped = false;
-      this.RAangle = START_RA;
-      this.DECangle = START_DEC;
-      this.RAangleString = '';
-      this.DECangleString = '';
-      this.ALTangleString = '';
-      this.AZangleString = '';
     },
 
     // "Last value wins": a new solve overwrites the target angle too, so the

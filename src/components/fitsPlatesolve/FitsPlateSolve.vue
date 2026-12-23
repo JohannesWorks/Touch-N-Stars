@@ -630,9 +630,8 @@ async function solve(blind) {
     if (positionAngle === null) {
       throw new Error(t('components.fitsPlatesolve.solveFailed'));
     }
-    // Write coordinates into framingStore exactly like selectTarget() in TargetSearch.vue.
-    // Use degreesToHMS/DMS so slewAndCenter.vue can parse the strings correctly —
-    // the API DecString uses "41° 16' 07\"" format which dmsToDegrees cannot handle.
+    // The strings are built here because the API's DecString comes as 41° 16' 07", a format
+    // dmsToDegrees() cannot read.
     framingStore.RAangle = result.value.ra;
     framingStore.DECangle = result.value.dec;
     framingStore.RAangleString = degreesToHMS(result.value.ra);

@@ -85,16 +85,29 @@
     <!-- Header: search and settings. Everything else lives in the toolbar below. -->
     <div v-if="!original && ready" class="celestia-atlas-header">
       <div class="celestia-atlas-search-column">
-        <div class="celestia-atlas-search">
-          <div class="relative min-w-0 flex-1">
+        <div class="celestia-atlas-search" :class="{ 'flex-1': searchOpen }">
+          <button
+            v-if="isShort && !searchOpen"
+            type="button"
+            class="celestia-atlas-header-button grid min-h-touch w-12 shrink-0 place-items-center"
+            :aria-label="t('components.framing.search.title')"
+            :title="t('components.framing.search.title')"
+            data-testid="atlas-search-open"
+            @click="openSearch"
+          >
+            <MagnifyingGlassIcon class="h-5 w-5" />
+          </button>
+          <div v-show="!isShort || searchOpen" class="relative min-w-0 flex-1">
             <MagnifyingGlassIcon class="celestia-atlas-search-icon" aria-hidden="true" />
             <input
               id="atlas-search"
+              ref="searchInput"
               v-model="searchQuery"
               class="tns-input celestia-atlas-search-input"
               type="search"
               :placeholder="t('components.framing.search.placeholder')"
               @focus="showCoordinates = false"
+              @blur="closeEmptySearch"
               @input="runSearch"
             />
           </div>
@@ -125,10 +138,16 @@
           id="atlas-coordinates"
           v-show="showCoordinates"
           class="mt-1"
+          :get-utc-ms="getAtlasUtcMs"
           @keydown.esc.stop.prevent="toggleCoordinates"
           @select="selectSearchResult"
         />
-        <AtlasTonightPicks v-show="!showCoordinates" @select="selectTonightPick" />
+        <AtlasTonightPicks
+          v-show="!showCoordinates && !(isShort && searchOpen)"
+          :compact="isShort"
+          :fit-of="tonightFit"
+          @select="selectTonightPick"
+        />
       </div>
       <CelestiaAtlasSettings
         :catalog-object-types="catalogFacets.objectTypes"
@@ -355,7 +374,9 @@ import {
 import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { useI18n } from 'vue-i18n';
+import { useMediaQuery } from '@vueuse/core';
 import { useOrientation } from '@/composables/useOrientation';
+import { fieldFit } from '@/utils/fieldFit';
 import { createOrientationSensorService } from '@/services/orientationSensorService';
 import { createSkyOrientationController } from '@/integrations/celestiaAtlas/skyOrientationController';
 import { createSkyObserverResolver } from '@/integrations/celestiaAtlas/skyOrientationLocation';
@@ -856,7 +877,9 @@ const showFovControls = computed(
 );
 const selectedObjectCommand = computed(() => atlasSelectionToCommandModel(selectedTarget.value));
 const sheetTitle = computed(() => {
-  if (activeSheet.value === 'target') return t('components.celestiaAtlas.target.title');
+  if (activeSheet.value === 'target') {
+    return selectedObjectCommand.value?.names[0] ?? t('components.celestiaAtlas.target.title');
+  }
   if (activeSheet.value === 'clock') return t('components.celestiaAtlas.datetime.title');
   if (activeSheet.value === 'layers') return t('components.celestiaAtlas.toolbar.layers');
   return '';
@@ -876,6 +899,10 @@ function toggleSheet(name) {
 function closeSheet() {
   if (activeSheet.value === 'target') selectedTarget.value = null;
   activeSheet.value = null;
+}
+
+function getAtlasUtcMs() {
+  return viewer?.getState().utcMs ?? timeSync.getServerTime();
 }
 
 function getAtlasViewCenter() {
@@ -1467,7 +1494,26 @@ function runSearch() {
   }, SEARCH_DEBOUNCE_MS);
 }
 
+// A phone held sideways has the search behind an icon, so the sky stays free
+const isShort = useMediaQuery('(min-width: 560px) and (max-height: 480px)');
+const searchOpen = ref(false);
+const searchInput = ref(null);
+async function openSearch() {
+  searchOpen.value = true;
+  await nextTick();
+  searchInput.value?.focus();
+}
+function closeEmptySearch() {
+  if (!searchQuery.value.trim()) searchOpen.value = false;
+}
+
+const tonightFit = (pick) => {
+  const hit = pick.catalog ? viewer?.search(pick.catalog)?.[0] : null;
+  return fieldFit(atlasSelectionToCommandModel(hit)?.info.sizeArcmin, cameraFov.value);
+};
+
 function selectSearchResult(result) {
+  searchOpen.value = false;
   showCoordinates.value = false;
   void skyOrientation.disable();
   if (searchTimer !== null) clearTimeout(searchTimer);
@@ -1802,9 +1848,8 @@ onBeforeUnmount(() => {
   z-index: 1;
   /* Shared geometry for header, sheet and toolbar; see AtlasSheet.vue / AtlasToolbar.vue. */
   --atlas-toolbar-height: 4rem;
-  --atlas-toolbar-clearance: calc(
-    var(--above-statusbar) + var(--status-panel-height) + var(--atlas-toolbar-height) + 0.5rem
-  );
+  --atlas-bar-bottom: calc(var(--above-statusbar) + var(--status-panel-height));
+  --atlas-toolbar-clearance: calc(var(--atlas-bar-bottom) + var(--atlas-toolbar-height) + 0.5rem);
   --atlas-header-clearance: calc(
     0.75rem + env(safe-area-inset-top, 0px) + var(--spacing-touch) + 0.5rem
   );
@@ -1812,11 +1857,42 @@ onBeforeUnmount(() => {
      toast stop at its left edge. Squeezed between header and toolbar instead, the
      sheet body would be ~70 px tall on a 360 px phone. */
   --atlas-sheet-width: min(22rem, 50%);
-  --atlas-side-inset: 0px;
+  --atlas-sheet-inset: 0px;
+  /* The toolbar as a rail beside the sheet, only on a phone held sideways */
+  --atlas-rail-width: 0px;
+  --atlas-side-inset: var(--atlas-sheet-inset);
   background: #03060d;
 }
 .celestia-atlas-landscape.celestia-atlas-has-sheet {
-  --atlas-side-inset: calc(var(--atlas-sheet-width) + 0.5rem);
+  --atlas-sheet-inset: calc(var(--atlas-sheet-width) + 0.5rem);
+}
+@media (min-width: 560px) and (max-height: 480px) {
+  .celestia-atlas-landscape {
+    --atlas-sheet-width: min(20rem, 46%);
+    --atlas-rail-width: 3.75rem;
+    --atlas-side-inset: calc(var(--atlas-sheet-inset) + var(--atlas-rail-width) + 0.25rem);
+    /* The canvas already ends 2rem above the safe area. */
+    --atlas-bar-bottom: calc(2rem + var(--status-panel-height));
+    --atlas-toolbar-clearance: var(--atlas-bar-bottom);
+  }
+  .celestia-atlas-landscape .celestia-atlas-search-column {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .celestia-atlas-landscape :deep(.atlas-tonight) {
+    margin-top: 0;
+  }
+  .celestia-atlas-landscape :deep(.atlas-tonight-panel) {
+    max-height: calc(100dvh - 12rem);
+  }
+  .celestia-atlas-landscape .celestia-atlas-compass {
+    bottom: calc(var(--atlas-toolbar-clearance) + 0.25rem);
+    padding: 0.25rem;
+  }
+  .celestia-atlas-landscape .celestia-atlas-compass-heading {
+    display: none;
+  }
 }
 .celestia-atlas-viewer,
 .celestia-atlas-secondary-fov,
@@ -2005,11 +2081,6 @@ onBeforeUnmount(() => {
   }
 }
 @media (max-height: 480px) {
-  .celestia-atlas-panels {
-    --atlas-toolbar-height: 3.75rem;
-    /* The landscape canvas already ends 2rem above the safe area. */
-    --above-statusbar: 2rem;
-  }
   .celestia-atlas-panels .celestia-atlas-search-column {
     pointer-events: none;
   }

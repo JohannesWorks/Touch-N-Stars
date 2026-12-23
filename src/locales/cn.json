@@ -275,7 +275,6 @@
           "Planet": "行星",
           "Comet": "彗星",
           "StellariumObject": "对象",
-          "Star": "恒星",
           "Moon": "月球"
         }
       },
@@ -2039,7 +2038,6 @@
     },
     "mount": {
       "title": "赤道仪",
-      "slew": "转动",
       "skyChart": {
         "title": "赤道仪当前位置",
         "parked": "赤道仪已停靠，没有可显示的位置。"
@@ -2065,7 +2063,6 @@
         "home": "归位",
         "set_as_park": "设为停靠位置",
         "trackingMode": "跟踪模式",
-        "manuellControl": "手动控制",
         "slewRate": "转动速率",
         "siderial": "恒星时",
         "sync_coordinates_to_mount": "与赤道仪同步坐标",
@@ -2078,7 +2075,6 @@
         "reverse_axis": "轴向方向",
         "slewRateDriverControlled": "转动速度由驱动控制",
         "slewRateUnavailable": "连接赤道仪后才能调整转动速度",
-        "parkedNotice": "赤道仪已停靠 — 解除停靠后才能更改跟踪模式",
         "parkedShort": "赤道仪已停靠",
         "parkedHint": "解除停靠后才能手动移动赤道仪",
         "stopSlewAndSequence": "停止转向和序列",
@@ -5546,26 +5542,8 @@
       "warn_large_title": "初始极轴误差较大"
     },
     "slewAndCenter": {
-      "title": "转动与居中",
-      "LastSelectedImageSource_wrong": "请在 @:{'general.backendName'} / Framing 中选择离线星图作为图像源",
-      "ra": "赤经：",
-      "dec": "赤纬：",
-      "ra_placeholder": "赤经 03:47:28.2",
-      "dec_placeholder": "赤纬 +24:06:19",
       "slew": "转动",
       "slew_and_center": "转动与居中",
-      "errors": {
-        "invalidRAInput": "无效的赤经输入。",
-        "invalidDECInput": "无效的赤纬输入。",
-        "apiResponseError": "API 响应错误：",
-        "mountInfoError": "获取赤道仪信息时出错：",
-        "invalidAltInput": "无效的高度输入。",
-        "invalidAzInput": "无效的方位角输入。",
-        "invalidInputTitle": "输入无效"
-      },
-      "visibleStars": "可见星搜索",
-      "alt": "高度：",
-      "az": "方位角：",
       "slew_modal": {
         "deviation_target": "与目标偏差："
       },
@@ -5982,7 +5960,6 @@
       },
       "target": {
         "title": "构图",
-        "source_object": "选中的天体",
         "source_view": "视图中心",
         "clear_selection": "返回视图中心",
         "camera_field": "相机视场",
@@ -5991,7 +5968,6 @@
       },
       "tonight": {
         "title": "今晚可见",
-        "intro": "你所在位置今晚最适合的目标，最佳的排在最前。点按一个即可在星图中选中它。",
         "noSite": "请先在配置文件中设置你的位置，这里就会显示今晚最适合的目标。",
         "noDarkNight": "今晚你所在的位置天不够黑。",
         "nothing": "今晚没有目标升到足够高。",

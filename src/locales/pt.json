@@ -275,7 +275,6 @@
           "Planet": "Planeta",
           "Comet": "Cometa",
           "StellariumObject": "Objeto",
-          "Star": "Estrela",
           "Moon": "Lua"
         }
       },
@@ -2039,7 +2038,6 @@
     },
     "mount": {
       "title": "Montagem",
-      "slew": "Mover",
       "skyChart": {
         "title": "Posição atual da montagem",
         "parked": "A montagem está estacionada, por isso não há posição para mostrar."
@@ -2065,7 +2063,6 @@
         "home": "Posição inicial",
         "set_as_park": "Definir Park",
         "trackingMode": "Modo de rastreamento",
-        "manuellControl": "Controle manual",
         "slewRate": "Taxa de movimento",
         "siderial": "Sideral",
         "sync_coordinates_to_mount": "Sincronizar coordenadas com montagem",
@@ -2078,7 +2075,6 @@
         "reverse_axis": "Direção dos eixos",
         "slewRateDriverControlled": "A velocidade de slew é controlada pelo driver",
         "slewRateUnavailable": "Conecte uma montagem para ajustar a velocidade de slew",
-        "parkedNotice": "A montagem está estacionada — desestacione para alterar o modo de rastreamento",
         "parkedShort": "Montagem estacionada",
         "parkedHint": "Desestacione a montagem para movê-la manualmente",
         "stopSlewAndSequence": "Parar movimento e sequência",
@@ -5546,26 +5542,8 @@
       "warn_large_title": "O erro inicial de alinhamento polar é grande"
     },
     "slewAndCenter": {
-      "title": "Mover e centralizar",
-      "LastSelectedImageSource_wrong": "Selecione o mapa estelar offline como fonte de imagem no @:{'general.backendName'} / Framing",
-      "ra": "AR:",
-      "dec": "Dec:",
-      "ra_placeholder": "AR 03:47:28.2",
-      "dec_placeholder": "Dec +24:06:19",
       "slew": "Mover",
       "slew_and_center": "Mover e centralizar",
-      "errors": {
-        "invalidRAInput": "Entrada AR inválida.",
-        "invalidDECInput": "Entrada DEC inválida.",
-        "apiResponseError": "Erro na resposta da API:",
-        "mountInfoError": "Erro ao recuperar informações da montagem:",
-        "invalidAltInput": "Entrada Alt inválida.",
-        "invalidAzInput": "Entrada Az inválida.",
-        "invalidInputTitle": "Entrada inválida"
-      },
-      "visibleStars": "Busca de estrelas visíveis",
-      "alt": "Alt:",
-      "az": "Az:",
       "slew_modal": {
         "deviation_target": "Desvio do alvo:"
       },
@@ -5982,7 +5960,6 @@
       },
       "target": {
         "title": "Framing",
-        "source_object": "Objeto selecionado",
         "source_view": "Centro da vista",
         "clear_selection": "Voltar ao centro da vista",
         "camera_field": "Campo da câmara",
@@ -5991,7 +5968,6 @@
       },
       "tonight": {
         "title": "Visível esta noite",
-        "intro": "Os melhores alvos desta noite na sua localização, os melhores primeiro. Toque num alvo para o selecionar no SkyAtlas.",
         "noSite": "Defina primeiro a sua localização no perfil; aqui aparecerão os melhores alvos desta noite.",
         "noDarkNight": "Esta noite não escurece o suficiente na sua localização.",
         "nothing": "Nenhum alvo sobe alto o suficiente no céu esta noite.",

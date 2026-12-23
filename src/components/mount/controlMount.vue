@@ -28,6 +28,16 @@
       </template>
     </div>
 
+    <button
+      type="button"
+      class="tns-btn-secondary short:col-span-2"
+      data-testid="mount-choose-target"
+      @click="openFramingTarget"
+    >
+      <MagnifyingGlassIcon class="h-5 w-5 shrink-0" />
+      {{ $t('components.simpleMode.steps.target.action') }}
+    </button>
+
     <section class="border-t border-line short:col-span-2">
       <button
         type="button"
@@ -73,7 +83,7 @@
 
 <script setup>
 import { ref, useId } from 'vue';
-import { ChevronDownIcon } from '@heroicons/vue/24/outline';
+import { ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/vue/24/outline';
 import moveAxis from '@/components/mount/moveAxis.vue';
 import ButtonSetAsPark from '@/components/mount/ButtonSetAsPark.vue';
 import ButtonHome from '@/components/mount/ButtonHome.vue';
@@ -83,9 +93,11 @@ import ButtonSlewStop from '@/components/mount/ButtonSlewStop.vue';
 import ButtonTrackingMode from '@/components/mount/ButtonTrackingMode.vue';
 import ButtonTrackingStop from '@/components/mount/ButtonTrackingStop.vue';
 import ProfileToggle from '@/components/helpers/settings/ProfileToggle.vue';
+import { useSkyAtlas } from '@/composables/useSkyAtlas';
 import { apiStore } from '@/store/store';
 
 const store = apiStore();
+const { openFramingTarget } = useSkyAtlas();
 const showMore = ref(false);
 const moreId = useId();
 </script>

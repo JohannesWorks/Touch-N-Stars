@@ -339,7 +339,6 @@
           "Planet": "Planeta",
           "Comet": "Cometa",
           "StellariumObject": "Objecte",
-          "Star": "Estrella",
           "Moon": "Lluna"
         }
       },
@@ -2080,7 +2079,6 @@
     },
     "mount": {
       "title": "Muntura",
-      "slew": "Desplaça",
       "skyChart": {
         "title": "Posició actual de la muntura",
         "parked": "La muntura està aparcada, així que no hi ha cap posició per mostrar."
@@ -2106,11 +2104,9 @@
         "home": "Posició inicial",
         "set_as_park": "Estableix com a posició d'aparcament",
         "trackingMode": "Mode de seguiment",
-        "manuellControl": "Control manual",
         "slewRate": "Velocitat de desplaçament",
         "slewRateDriverControlled": "La velocitat de desplaçament la controla el controlador",
         "slewRateUnavailable": "Connecta una muntura per ajustar la velocitat de desplaçament",
-        "parkedNotice": "La muntura està aparcada — desaparca-la per canviar el mode de seguiment",
         "parkedShort": "Muntura aparcada",
         "parkedHint": "Desaparca la muntura per moure-la manualment",
         "stopSlewAndSequence": "Atura el desplaçament i la seqüència",
@@ -5592,26 +5588,8 @@
       }
     },
     "slewAndCenter": {
-      "title": "Desplaça i centra",
-      "LastSelectedImageSource_wrong": "Selecciona el mapa del cel sense connexió com a font d'imatge a @:{'general.backendName'} / Enquadrament",
-      "ra": "AR:",
-      "dec": "Dec:",
-      "ra_placeholder": "AR 03:47:28.2",
-      "dec_placeholder": "Dec +24:06:19",
       "slew": "Desplaça",
       "slew_and_center": "Desplaça i centra",
-      "errors": {
-        "invalidRAInput": "Entrada d'AR no vàlida.",
-        "invalidDECInput": "Entrada de DEC no vàlida.",
-        "apiResponseError": "Error en la resposta de l'API:",
-        "mountInfoError": "Error en obtenir informació de la muntura:",
-        "invalidAltInput": "Entrada d'altitud no vàlida.",
-        "invalidAzInput": "Entrada d'azimut no vàlida.",
-        "invalidInputTitle": "Entrada no vàlida"
-      },
-      "visibleStars": "Cerca d'estrelles visibles",
-      "alt": "Alt:",
-      "az": "Az:",
       "slew_modal": {
         "deviation_target": "Desviació respecte a l'objectiu:"
       },
@@ -6028,7 +6006,6 @@
       },
       "target": {
         "title": "Framing",
-        "source_object": "Objecte seleccionat",
         "source_view": "Centre de la vista",
         "clear_selection": "Torna al centre de la vista",
         "camera_field": "Camp de la càmera",
@@ -6037,7 +6014,6 @@
       },
       "tonight": {
         "title": "Visible aquesta nit",
-        "intro": "Els millors objectius d'aquesta nit a la teva ubicació, els millors primer. Toca'n un per seleccionar-lo al SkyAtlas.",
         "noSite": "Defineix primer la teva ubicació al perfil i aquí apareixeran els millors objectius d'aquesta nit.",
         "noDarkNight": "Aquesta nit no es fa prou fosc a la teva ubicació.",
         "nothing": "Cap objectiu arriba prou amunt al cel aquesta nit.",

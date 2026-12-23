@@ -275,7 +275,6 @@
           "Planet": "Pianeta",
           "Comet": "Cometa",
           "StellariumObject": "Oggetto",
-          "Star": "Stella",
           "Moon": "Luna"
         }
       },
@@ -2039,7 +2038,6 @@
     },
     "mount": {
       "title": "Montatura",
-      "slew": "Spostamento",
       "skyChart": {
         "title": "Posizione attuale della montatura",
         "parked": "La montatura è parcheggiata, quindi non c'è alcuna posizione da mostrare."
@@ -2065,7 +2063,6 @@
         "home": "Posizione home",
         "set_as_park": "Imposta Park",
         "trackingMode": "Modalità inseguimento",
-        "manuellControl": "Controllo manuale",
         "slewRate": "Velocità spostamento",
         "siderial": "Siderale",
         "sync_coordinates_to_mount": "Sincronizza coordinate con montatura",
@@ -2078,7 +2075,6 @@
         "reverse_axis": "Direzione assi",
         "slewRateDriverControlled": "La velocità di slew è controllata dal driver",
         "slewRateUnavailable": "Collegare una montatura per regolare la velocità di rotazione",
-        "parkedNotice": "La montatura è parcheggiata — rimuovi il parcheggio per cambiare l'inseguimento",
         "parkedShort": "Montatura parcheggiata",
         "parkedHint": "Rimuovi il parcheggio per muovere la montatura manualmente",
         "stopSlewAndSequence": "Ferma spostamento e sequenza",
@@ -5546,26 +5542,8 @@
       "warn_large_title": "L'errore iniziale di allineamento polare è ampio"
     },
     "slewAndCenter": {
-      "title": "Sposta e centra",
-      "LastSelectedImageSource_wrong": "Seleziona la mappa stellare offline come sorgente immagine in @:{'general.backendName'} / Framing",
-      "ra": "AR:",
-      "dec": "Dec:",
-      "ra_placeholder": "AR 03:47:28.2",
-      "dec_placeholder": "Dec +24:06:19",
       "slew": "Sposta",
       "slew_and_center": "Sposta e centra",
-      "errors": {
-        "invalidRAInput": "Input AR non valido.",
-        "invalidDECInput": "Input DEC non valido.",
-        "apiResponseError": "Errore risposta API:",
-        "mountInfoError": "Errore recupero informazioni montatura:",
-        "invalidAltInput": "Input Alt non valido.",
-        "invalidAzInput": "Input Az non valido.",
-        "invalidInputTitle": "Input non valido"
-      },
-      "visibleStars": "Ricerca stelle visibili",
-      "alt": "Alt:",
-      "az": "Az:",
       "slew_modal": {
         "deviation_target": "Deviazione dal target:"
       },
@@ -5982,7 +5960,6 @@
       },
       "target": {
         "title": "Framing",
-        "source_object": "Oggetto selezionato",
         "source_view": "Centro della vista",
         "clear_selection": "Torna al centro della vista",
         "camera_field": "Campo della camera",
@@ -5991,7 +5968,6 @@
       },
       "tonight": {
         "title": "Visibile stanotte",
-        "intro": "I target migliori di stanotte nella tua posizione, i migliori per primi. Tocca un target per selezionarlo nello SkyAtlas.",
         "noSite": "Imposta prima la tua posizione nel profilo, poi qui compaiono i target migliori di stanotte.",
         "noDarkNight": "Stanotte nella tua posizione non fa abbastanza buio.",
         "nothing": "Stanotte nessun target sale abbastanza in alto nel cielo.",

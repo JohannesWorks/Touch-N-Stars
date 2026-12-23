@@ -339,7 +339,6 @@
           "Planet": "행성",
           "Comet": "혜성",
           "StellariumObject": "천체",
-          "Star": "별",
           "Moon": "달"
         }
       },
@@ -2080,7 +2079,6 @@
     },
     "mount": {
       "title": "마운트",
-      "slew": "슬루",
       "skyChart": {
         "title": "현재 마운트 위치",
         "parked": "마운트가 파킹되어 있어 표시할 위치가 없습니다."
@@ -2106,7 +2104,6 @@
         "home": "홈",
         "set_as_park": "파킹 위치로 설정",
         "trackingMode": "추적 모드",
-        "manuellControl": "수동 제어",
         "slewRate": "슬루 속도",
         "siderial": "항성시(Sidereal)",
         "sync_coordinates_to_mount": "마운트와 좌표 동기화",
@@ -2119,7 +2116,6 @@
         "reverse_axis": "축 방향",
         "slewRateDriverControlled": "슬루율은 드라이버에 의해 제어됩니다.",
         "slewRateUnavailable": "슬루율을 조정하려면 마운트를 연결하세요.",
-        "parkedNotice": "마운트가 파킹되어 있습니다 — 추적 모드를 변경하려면 파킹을 해제하세요",
         "parkedShort": "마운트 파킹됨",
         "parkedHint": "수동으로 움직이려면 파킹을 해제하세요",
         "stopSlewAndSequence": "슬루 및 시퀀스 정지",
@@ -5592,26 +5588,8 @@
       "warn_large_title": "초기 극축 정렬 오류가 큼"
     },
     "slewAndCenter": {
-      "title": "슬루 및 센터링",
-      "LastSelectedImageSource_wrong": "@:{'general.backendName'} / 프레이밍에서 이미지 소스로 오프라인 천체 지도를 선택하세요",
-      "ra": "RA:",
-      "dec": "Dec:",
-      "ra_placeholder": "RA 03:47:28.2",
-      "dec_placeholder": "Dec +24:06:19",
       "slew": "슬루",
       "slew_and_center": "슬루 및 센터링",
-      "errors": {
-        "invalidRAInput": "잘못된 RA 입력입니다.",
-        "invalidDECInput": "잘못된 DEC 입력입니다.",
-        "apiResponseError": "API 응답 오류:",
-        "mountInfoError": "마운트 정보를 가져오는 중 오류:",
-        "invalidAltInput": "잘못된 alt 입력입니다.",
-        "invalidAzInput": "잘못된 az 입력입니다.",
-        "invalidInputTitle": "잘못된 입력"
-      },
-      "visibleStars": "보이는 별 검색",
-      "alt": "Alt:",
-      "az": "Az:",
       "slew_modal": {
         "deviation_target": "목표와의 편차:"
       },
@@ -6028,7 +6006,6 @@
       },
       "target": {
         "title": "프레이밍",
-        "source_object": "선택한 천체",
         "source_view": "화면 중심",
         "clear_selection": "화면 중심으로 돌아가기",
         "camera_field": "카메라 시야",
@@ -6037,7 +6014,6 @@
       },
       "tonight": {
         "title": "오늘 밤 관측 가능",
-        "intro": "현재 위치에서 오늘 밤 가장 좋은 대상을 좋은 순서대로 보여 줍니다. 대상을 누르면 SkyAtlas에서 선택됩니다.",
         "noSite": "먼저 프로필에서 위치를 설정하면 오늘 밤 가장 좋은 대상이 여기에 표시됩니다.",
         "noDarkNight": "오늘 밤 현재 위치에서는 충분히 어두워지지 않습니다.",
         "nothing": "오늘 밤 충분히 높이 올라오는 대상이 없습니다.",
