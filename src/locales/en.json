@@ -5504,7 +5504,9 @@
         "start": "Take a picture",
         "startSeries": "Start the series",
         "stop": "Stop",
-        "otherGain": "Other value …"
+        "time": "Time",
+        "typeValue": "Type a value",
+        "locked": "Can be changed once the picture is done."
       },
       "tools": {
         "title": "More tools",

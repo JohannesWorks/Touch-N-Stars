@@ -1,10 +1,10 @@
 {
   "legacyColors": 3850,
-  "rawNumberInputs": 134,
+  "rawNumberInputs": 133,
   "pollingTimers": 25,
   "adHocSpinners": 97,
   "adHocOverlays": 30,
-  "rawOverlayZIndex": 62,
+  "rawOverlayZIndex": 58,
   "webkitSelectionBlocks": 17,
   "draggableWithoutFallbackOnBody": 2,
   "forceFallback": 4,

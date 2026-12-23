@@ -18,63 +18,187 @@
            the frame instead of painting over rails and corners. -->
       <div
         v-show="store.cameraInfo.Connected"
-        class="fixed z-10 flex flex-col rounded-[var(--stage-radius)] overflow-hidden bg-ground"
+        class="fixed z-10 flex rounded-[var(--stage-radius)] overflow-hidden bg-ground"
+        :class="isLandscape ? 'flex-row' : 'flex-col'"
         :style="stageWindowStyle"
       >
-        <!-- Image pane: takes whatever space the docked histogram leaves free -->
-        <div class="relative flex-1 min-w-0 min-h-0">
-          <ZoomableImage
-            :imageData="stretchedImageUrl"
-            :showControls="true"
-            :showDownload="false"
-            :showCrosshairButton="false"
-            :showFullscreen="false"
-            :showHistogram="true"
-            :showSolve="true"
-            :loading="imageStore.isImageFetching || stretchRendering"
-            height="100%"
-            controlsClass="top-2 right-2 portrait:left-20 landscape:left-40 short:right-56 *:min-w-touch *:min-h-touch"
-            altText="Captured Astrophoto"
-            placeholderText="No image captured yet"
-            @download="handleDownload"
-            @histogram-toggle="showHistogram = !showHistogram"
-            @loupe-change="loupeState = $event"
-            :loupeStats="regionStatsPanel"
-            class="bg-surface-1"
-          >
-            <!-- Custom placeholder -->
-            <template #placeholder>
-              <div class="flex flex-col items-center justify-center text-content-muted">
-                <img
-                  src="../assets/Logo_TouchNStars_600x600.png"
-                  alt="TouchNStars Logo"
-                  class="w-44 h-44 opacity-50 mb-4"
+        <div class="flex min-h-0 min-w-0 flex-1 flex-col">
+          <!-- Image pane: takes whatever space the panels below leave free -->
+          <div class="relative flex-1 min-w-0 min-h-0">
+            <ZoomableImage
+              :imageData="stretchedImageUrl"
+              :showControls="true"
+              :showDownload="false"
+              :showCrosshairButton="false"
+              :showFullscreen="false"
+              :showHistogram="true"
+              :showSolve="true"
+              :loading="imageStore.isImageFetching || stretchRendering"
+              height="100%"
+              controlsClass="top-2 right-2 portrait:left-20 landscape:left-40 *:min-w-touch *:min-h-touch"
+              altText="Captured Astrophoto"
+              placeholderText="No image captured yet"
+              @download="handleDownload"
+              @histogram-toggle="showHistogram = !showHistogram"
+              @loupe-change="loupeState = $event"
+              :loupeStats="regionStatsPanel"
+              class="bg-surface-1"
+            >
+              <!-- Custom placeholder -->
+              <template #placeholder>
+                <div class="flex flex-col items-center justify-center text-content-muted">
+                  <img
+                    src="../assets/Logo_TouchNStars_600x600.png"
+                    alt="TouchNStars Logo"
+                    class="w-44 h-44 opacity-50 mb-4"
+                  />
+                  <p class="text-lg">One touch to the stars</p>
+                </div>
+              </template>
+
+              <template #extra-buttons="{ download, crosshairActive, toggleCrosshair }">
+                <ImageToolsMenu
+                  :crosshairActive="crosshairActive"
+                  :statsActive="showCaptureStats"
+                  :canCenter="Boolean(cameraStore.plateSolveResult?.Coordinates)"
+                  @download="download"
+                  @toggle-crosshair="toggleCrosshair"
+                  @toggle-stats="toggleCaptureStats"
+                  @center="openSlewModal"
                 />
-                <p class="text-lg">One touch to the stars</p>
+              </template>
+            </ZoomableImage>
+
+            <!-- PINS: Capture Stats Overlay -->
+            <div
+              v-if="
+                store.isPINS && showCaptureStats && store.lastImageStats && imageStore.imageData
+              "
+              class="absolute left-0 top-0 right-0 z-20 flex flex-col p-2 text-xs text-content bg-black/50"
+            >
+              <div v-if="statsLoading" class="flex items-center gap-2 py-1 opacity-60">
+                <svg
+                  class="w-3 h-3 animate-spin text-accent"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                  />
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                </svg>
+                <span class="text-accent text-xs">updating…</span>
               </div>
-            </template>
+              <div
+                :class="isLandscape ? 'grid grid-cols-2 pt-14' : 'grid grid-cols-2 pt-14 pl-18'"
+                class="gap-x-2 gap-y-0.5"
+              >
+                <div v-if="store.lastImageStats.Stars !== undefined" class="flex gap-1 min-w-0">
+                  <span class="font-bold whitespace-nowrap"
+                    >{{ $t('components.helpers.histogram.stars') }}:</span
+                  >
+                  <span class="truncate">{{ store.lastImageStats.Stars }}</span>
+                </div>
+                <div v-if="isValidStat(store.lastImageStats.HFR)" class="flex gap-1 min-w-0">
+                  <span class="font-bold whitespace-nowrap"
+                    >{{ $t('components.sequence.hfr') }}:</span
+                  >
+                  <span class="truncate">{{ store.lastImageStats.HFR.toFixed(2) }}</span>
+                </div>
+                <div v-if="isValidStat(store.lastImageStats.HFRStDev)" class="flex gap-1 min-w-0">
+                  <span class="font-bold whitespace-nowrap"
+                    >{{ $t('components.sequence.HFRStDev') }}:</span
+                  >
+                  <span class="truncate">{{ store.lastImageStats.HFRStDev.toFixed(2) }}</span>
+                </div>
+                <div v-if="isValidStat(store.lastImageStats.Mean)" class="flex gap-1 min-w-0">
+                  <span class="font-bold whitespace-nowrap"
+                    >{{ $t('components.sequence.mean') }}:</span
+                  >
+                  <span class="truncate">{{ store.lastImageStats.Mean.toFixed(1) }}</span>
+                </div>
+                <div v-if="isValidStat(store.lastImageStats.Median)" class="flex gap-1 min-w-0">
+                  <span class="font-bold whitespace-nowrap"
+                    >{{ $t('components.sequence.median') }}:</span
+                  >
+                  <span class="truncate">{{ store.lastImageStats.Median.toFixed(0) }}</span>
+                </div>
+                <div
+                  v-if="isValidStat(store.lastImageStats.MedianAbsoluteDeviation)"
+                  class="flex gap-1 min-w-0"
+                >
+                  <span class="font-bold whitespace-nowrap">MAD:</span>
+                  <span class="truncate">{{
+                    store.lastImageStats.MedianAbsoluteDeviation.toFixed(1)
+                  }}</span>
+                </div>
+                <div v-if="isValidStat(store.lastImageStats.StDev)" class="flex gap-1 min-w-0">
+                  <span class="font-bold whitespace-nowrap"
+                    >{{ $t('components.sequence.stDev') }}:</span
+                  >
+                  <span class="truncate">{{ store.lastImageStats.StDev.toFixed(1) }}</span>
+                </div>
+                <div v-if="isValidStat(store.lastImageStats.Min)" class="flex gap-1 min-w-0">
+                  <span class="font-bold whitespace-nowrap"
+                    >{{ $t('components.sequence.Min') }}:</span
+                  >
+                  <span class="truncate"
+                    >{{ store.lastImageStats.Min.toFixed(0)
+                    }}<span
+                      v-if="isValidStat(store.lastImageStats.MinOccurrences)"
+                      class="text-content-muted"
+                      >({{ store.lastImageStats.MinOccurrences }}x)</span
+                    ></span
+                  >
+                </div>
+                <div v-if="isValidStat(store.lastImageStats.Max)" class="flex gap-1 min-w-0">
+                  <span class="font-bold whitespace-nowrap"
+                    >{{ $t('components.sequence.Max') }}:</span
+                  >
+                  <span class="truncate"
+                    >{{ store.lastImageStats.Max.toFixed(0)
+                    }}<span
+                      v-if="isValidStat(store.lastImageStats.MaxOccurrences)"
+                      class="text-content-muted"
+                      >({{ store.lastImageStats.MaxOccurrences }}x)</span
+                    ></span
+                  >
+                </div>
+                <div v-if="isValidStat(store.lastImageStats.Gain)" class="flex gap-1 min-w-0">
+                  <span class="font-bold whitespace-nowrap"
+                    >{{ $t('components.sequence.items.takeExposure.gain') }}:</span
+                  >
+                  <span class="truncate">{{ store.lastImageStats.Gain }}</span>
+                </div>
+                <div v-if="effectiveOffset !== null" class="flex gap-1 min-w-0">
+                  <span class="font-bold whitespace-nowrap"
+                    >{{ $t('components.sequence.items.takeExposure.offset') }}:</span
+                  >
+                  <span class="truncate">{{ effectiveOffset }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-            <template #extra-buttons="{ download, crosshairActive, toggleCrosshair }">
-              <ImageToolsMenu
-                :crosshairActive="crosshairActive"
-                :statsActive="showCaptureStats"
-                :canCenter="Boolean(cameraStore.plateSolveResult?.Coordinates)"
-                @download="download"
-                @toggle-crosshair="toggleCrosshair"
-                @toggle-stats="toggleCaptureStats"
-                @center="openSlewModal"
-              />
-            </template>
-          </ZoomableImage>
-
-          <!-- PINS: Capture Stats Overlay -->
+          <!-- Histogram: docked below the image so it never covers the picture
+             being stretched. -->
           <div
-            v-if="store.isPINS && showCaptureStats && store.lastImageStats && imageStore.imageData"
-            class="absolute left-0 top-0 right-0 z-20 flex flex-col p-2 text-xs text-content bg-black/50"
+            v-if="showHistogram && imageStore.imageData && !(activeSetting && isShort)"
+            class="relative shrink-0 overflow-y-auto scrollbar-thin border-line"
+            :class="histogramClasses"
           >
-            <div v-if="statsLoading" class="flex items-center gap-2 py-1 opacity-60">
+            <div
+              v-if="statsLoading && store.isPINS && showHistogram"
+              class="absolute inset-0 z-10 flex items-center justify-center bg-black/40"
+            >
               <svg
-                class="w-3 h-3 animate-spin text-accent"
+                class="w-5 h-5 animate-spin text-accent"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -89,148 +213,24 @@
                 />
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
               </svg>
-              <span class="text-accent text-xs">updating…</span>
             </div>
-            <div
-              :class="isLandscape ? 'grid grid-cols-2 pt-14' : 'grid grid-cols-2 pt-14 pl-18'"
-              class="gap-x-2 gap-y-0.5"
-            >
-              <div v-if="store.lastImageStats.Stars !== undefined" class="flex gap-1 min-w-0">
-                <span class="font-bold whitespace-nowrap"
-                  >{{ $t('components.helpers.histogram.stars') }}:</span
-                >
-                <span class="truncate">{{ store.lastImageStats.Stars }}</span>
-              </div>
-              <div v-if="isValidStat(store.lastImageStats.HFR)" class="flex gap-1 min-w-0">
-                <span class="font-bold whitespace-nowrap"
-                  >{{ $t('components.sequence.hfr') }}:</span
-                >
-                <span class="truncate">{{ store.lastImageStats.HFR.toFixed(2) }}</span>
-              </div>
-              <div v-if="isValidStat(store.lastImageStats.HFRStDev)" class="flex gap-1 min-w-0">
-                <span class="font-bold whitespace-nowrap"
-                  >{{ $t('components.sequence.HFRStDev') }}:</span
-                >
-                <span class="truncate">{{ store.lastImageStats.HFRStDev.toFixed(2) }}</span>
-              </div>
-              <div v-if="isValidStat(store.lastImageStats.Mean)" class="flex gap-1 min-w-0">
-                <span class="font-bold whitespace-nowrap"
-                  >{{ $t('components.sequence.mean') }}:</span
-                >
-                <span class="truncate">{{ store.lastImageStats.Mean.toFixed(1) }}</span>
-              </div>
-              <div v-if="isValidStat(store.lastImageStats.Median)" class="flex gap-1 min-w-0">
-                <span class="font-bold whitespace-nowrap"
-                  >{{ $t('components.sequence.median') }}:</span
-                >
-                <span class="truncate">{{ store.lastImageStats.Median.toFixed(0) }}</span>
-              </div>
-              <div
-                v-if="isValidStat(store.lastImageStats.MedianAbsoluteDeviation)"
-                class="flex gap-1 min-w-0"
-              >
-                <span class="font-bold whitespace-nowrap">MAD:</span>
-                <span class="truncate">{{
-                  store.lastImageStats.MedianAbsoluteDeviation.toFixed(1)
-                }}</span>
-              </div>
-              <div v-if="isValidStat(store.lastImageStats.StDev)" class="flex gap-1 min-w-0">
-                <span class="font-bold whitespace-nowrap"
-                  >{{ $t('components.sequence.stDev') }}:</span
-                >
-                <span class="truncate">{{ store.lastImageStats.StDev.toFixed(1) }}</span>
-              </div>
-              <div v-if="isValidStat(store.lastImageStats.Min)" class="flex gap-1 min-w-0">
-                <span class="font-bold whitespace-nowrap"
-                  >{{ $t('components.sequence.Min') }}:</span
-                >
-                <span class="truncate"
-                  >{{ store.lastImageStats.Min.toFixed(0)
-                  }}<span
-                    v-if="isValidStat(store.lastImageStats.MinOccurrences)"
-                    class="text-content-muted"
-                    >({{ store.lastImageStats.MinOccurrences }}x)</span
-                  ></span
-                >
-              </div>
-              <div v-if="isValidStat(store.lastImageStats.Max)" class="flex gap-1 min-w-0">
-                <span class="font-bold whitespace-nowrap"
-                  >{{ $t('components.sequence.Max') }}:</span
-                >
-                <span class="truncate"
-                  >{{ store.lastImageStats.Max.toFixed(0)
-                  }}<span
-                    v-if="isValidStat(store.lastImageStats.MaxOccurrences)"
-                    class="text-content-muted"
-                    >({{ store.lastImageStats.MaxOccurrences }}x)</span
-                  ></span
-                >
-              </div>
-              <div v-if="isValidStat(store.lastImageStats.Gain)" class="flex gap-1 min-w-0">
-                <span class="font-bold whitespace-nowrap"
-                  >{{ $t('components.sequence.items.takeExposure.gain') }}:</span
-                >
-                <span class="truncate">{{ store.lastImageStats.Gain }}</span>
-              </div>
-              <div v-if="effectiveOffset !== null" class="flex gap-1 min-w-0">
-                <span class="font-bold whitespace-nowrap"
-                  >{{ $t('components.sequence.items.takeExposure.offset') }}:</span
-                >
-                <span class="truncate">{{ effectiveOffset }}</span>
-              </div>
-            </div>
+            <HistogramChart
+              :imageUrl="imageStore.imageData"
+              :height="isLandscape || isShort ? '96px' : '170px'"
+              collapsibleStats
+              toolbarInChart
+              class="rounded-none! border-0!"
+              :regionStats="regionStatsPanel"
+              :extraStats="isSaveEnabled || store.isPINS ? captureStats : null"
+              :saveEnabled="isSaveEnabled || store.isPINS"
+              @toggle-save="onToggleSave"
+            />
           </div>
+
+          <CaptureSettingPanel v-if="activeSetting" :capture="capture" :setting="activeSetting" />
         </div>
 
-        <!-- Histogram: docked below the image so it never covers the picture
-             being stretched. -->
-        <div
-          v-if="showHistogram && imageStore.imageData"
-          ref="histogramPanel"
-          class="relative shrink-0 overflow-y-auto scrollbar-thin border-line"
-          :class="histogramClasses"
-          :style="histogramStyle"
-        >
-          <div
-            v-if="statsLoading && store.isPINS && showHistogram"
-            class="absolute inset-0 z-10 flex items-center justify-center bg-black/40"
-          >
-            <svg
-              class="w-5 h-5 animate-spin text-accent"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"
-              />
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-            </svg>
-          </div>
-          <HistogramChart
-            :imageUrl="imageStore.imageData"
-            :height="isLandscape ? '96px' : '170px'"
-            collapsibleStats
-            toolbarInChart
-            class="rounded-none! border-0!"
-            :regionStats="regionStatsPanel"
-            :extraStats="isSaveEnabled || store.isPINS ? captureStats : null"
-            :saveEnabled="isSaveEnabled || store.isPINS"
-            @toggle-save="onToggleSave"
-          />
-        </div>
-
-        <!-- Capture Button Overlay -->
-        <div class="absolute inset-0 pointer-events-none z-60">
-          <div class="pointer-events-auto">
-            <CaptureButton ref="captureButton" :dockOffset="histogramDockOffset" />
-          </div>
-        </div>
+        <CaptureControls v-model:active="activeSetting" :capture="capture" />
       </div>
 
       <!-- Slew Modal -->
@@ -270,8 +270,9 @@
       </div>
     </div>
 
-    <!-- Quick Access Buttons -->
+    <!-- Quick Access Buttons; on the smallest phones they would lie on the histogram -->
     <QuickAccessButtons
+      v-show="!(showHistogram && !isLandscape && windowHeight < 640)"
       :showMount="showMount"
       :showFocuser="showFocuser"
       :showFilter="showFilter"
@@ -408,7 +409,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue';
 import { useModalEscape } from '@/composables/useModalEscape';
-import { useElementSize } from '@vueuse/core';
+import { useWindowSize } from '@vueuse/core';
 import { useOrientation } from '@/composables/useOrientation';
 import { useStageWindow } from '@/composables/useStageWindow';
 import { apiStore } from '@/store/store';
@@ -419,7 +420,9 @@ import ZoomableImage from '@/components/helpers/ZoomableImage.vue';
 import HistogramChart from '@/components/helpers/HistogramChart.vue';
 import CenterHere from '@/components/camera/CenterHere.vue';
 import ImageToolsMenu from '@/components/camera/ImageToolsMenu.vue';
-import CaptureButton from '@/components/camera/CaptureButton.vue';
+import CaptureControls from '@/components/camera/CaptureControls.vue';
+import CaptureSettingPanel from '@/components/camera/CaptureSettingPanel.vue';
+import { useCaptureSettings } from '@/composables/useCaptureSettings';
 import QuickAccessButtons from '@/components/camera/QuickAccessButtons.vue';
 import ModalTransparent from '@/components/helpers/ModalTransparent.vue';
 import moveAxis from '@/components/mount/moveAxis.vue';
@@ -497,28 +500,15 @@ const { stageWindowStyle } = useStageWindow();
 // Docked histogram panel: always below the image. Portrait has the height to show
 // it in full (stats included); the cap only guards against tiny screens.
 const histogramClasses = computed(() =>
-  isLandscape.value ? 'h-[45%] border-t border-r rounded-tr-card' : 'max-h-[75%] border-t'
+  isLandscape.value ? 'max-h-[45%] border-t' : 'max-h-[60%] border-t'
 );
 
-// The capture button is position:fixed and sits over the stage edge, so the two have
-// to be kept apart by hand: in portrait the button moves up above the panel, in
-// landscape the panel ends left of the button (which stays vertically centred).
-const histogramPanel = ref(null);
-const { height: histogramPanelHeight } = useElementSize(histogramPanel, undefined, {
-  box: 'border-box',
-});
-const histogramDockOffset = computed(() => (histogramPanel.value ? histogramPanelHeight.value : 0));
-
-const captureButton = ref(null);
-const { width: captureButtonWidth } = useElementSize(captureButton, undefined, {
-  box: 'border-box',
-});
-// Button sits 0.5rem from the viewport edge; leave another 0.5rem gap before it.
-const histogramStyle = computed(() =>
-  isLandscape.value && captureButtonWidth.value > 0
-    ? { marginRight: `calc(${captureButtonWidth.value}px + 1rem - var(--stage-inset))` }
-    : {}
-);
+// What the next picture is taken with, and which of the values is open below the image
+const capture = useCaptureSettings();
+const activeSetting = ref('');
+// Where ruler and histogram do not both fit, the ruler takes its place while it is open
+const { height: windowHeight } = useWindowSize();
+const isShort = computed(() => windowHeight.value < 760);
 
 // Modal Management - togglet das Modal oder schließt andere
 const openModal = (modalType) => {
