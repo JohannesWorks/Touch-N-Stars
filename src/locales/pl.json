@@ -2100,6 +2100,7 @@
         "reverse_axis": "Kierunek osi",
         "slewRateDriverControlled": "Prędkość obrotu jest kontrolowana przez sterownik",
         "slewRateUnavailable": "Podłącz montaż, aby wyregulować prędkość obrotu",
+        "slewRateNotReported": "Nie udało się odczytać prędkości obrotu montażu",
         "parkedShort": "Montaż jest zaparkowany",
         "parkedHint": "Odparkuj montaż, aby poruszać nim ręcznie",
         "stopSlewAndSequence": "Zatrzymaj obrót i sekwencję",

@@ -2100,6 +2100,7 @@
         "reverse_axis": "Direction des axes",
         "slewRateDriverControlled": "La vitesse de déplacement est contrôlée par le pilote",
         "slewRateUnavailable": "Connectez une monture pour ajuster la vitesse de déplacement",
+        "slewRateNotReported": "Impossible de lire les vitesses de déplacement de la monture",
         "parkedShort": "Monture parquée",
         "parkedHint": "Déparquez la monture pour la déplacer manuellement",
         "stopSlewAndSequence": "Arrêter le déplacement et la séquence",

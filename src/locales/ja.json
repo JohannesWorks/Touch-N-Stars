@@ -2109,6 +2109,7 @@
         "reverse_axis": "軸方向",
         "slewRateDriverControlled": "導入速度はドライバーによって制御されます",
         "slewRateUnavailable": "赤道儀を接続して導入速度を調整する",
+        "slewRateNotReported": "赤道儀の導入速度を読み取れませんでした",
         "parkedShort": "赤道儀はパーク中です",
         "parkedHint": "手動で動かすにはアンパークしてください",
         "stopSlewAndSequence": "導入とシーケンスを停止",

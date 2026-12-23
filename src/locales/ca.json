@@ -2132,6 +2132,7 @@
         "slewRate": "Velocitat de desplaçament",
         "slewRateDriverControlled": "La velocitat de desplaçament la controla el controlador",
         "slewRateUnavailable": "Connecta una muntura per ajustar la velocitat de desplaçament",
+        "slewRateNotReported": "No s'han pogut llegir les velocitats de desplaçament de la muntura",
         "parkedShort": "Muntura aparcada",
         "parkedHint": "Desaparca la muntura per moure-la manualment",
         "stopSlewAndSequence": "Atura el desplaçament i la seqüència",

@@ -2100,6 +2100,7 @@
         "reverse_axis": "Direzione assi",
         "slewRateDriverControlled": "La velocità di slew è controllata dal driver",
         "slewRateUnavailable": "Collegare una montatura per regolare la velocità di rotazione",
+        "slewRateNotReported": "Impossibile leggere le velocità di slew della montatura",
         "parkedShort": "Montatura parcheggiata",
         "parkedHint": "Rimuovi il parcheggio per muovere la montatura manualmente",
         "stopSlewAndSequence": "Ferma spostamento e sequenza",

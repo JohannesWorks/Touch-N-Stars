@@ -2100,6 +2100,7 @@
         "reverse_axis": "Direção dos eixos",
         "slewRateDriverControlled": "A velocidade de slew é controlada pelo driver",
         "slewRateUnavailable": "Conecte uma montagem para ajustar a velocidade de slew",
+        "slewRateNotReported": "Não foi possível ler as velocidades de slew da montagem",
         "parkedShort": "Montagem estacionada",
         "parkedHint": "Desestacione a montagem para movê-la manualmente",
         "stopSlewAndSequence": "Parar movimento e sequência",

@@ -2100,6 +2100,7 @@
         "reverse_axis": "Směr os",
         "slewRateDriverControlled": "Rychlost přejezdu řídí ovladač",
         "slewRateUnavailable": "Pro nastavení rychlosti přejezdu připoj montáž",
+        "slewRateNotReported": "Rychlosti přejezdu montáže se nepodařilo načíst",
         "parkedShort": "Montáž je zaparkovaná",
         "parkedHint": "Pro ruční pohyb montáž odparkujte",
         "stopSlewAndSequence": "Zastavit přejezd i sekvenci",

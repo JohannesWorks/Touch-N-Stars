@@ -2141,6 +2141,7 @@
         "reverse_axis": "Achsenrichtung",
         "slewRateDriverControlled": "Die Schwenkgeschwindigkeit wird vom Treiber gesteuert",
         "slewRateUnavailable": "Verbinden Sie eine Montierung, um die Schwenkgeschwindigkeit anzupassen",
+        "slewRateNotReported": "Die Schwenkgeschwindigkeiten der Montierung konnten nicht gelesen werden",
         "parkedShort": "Montierung ist geparkt",
         "parkedHint": "Zum manuellen Bewegen die Montierung ausparken",
         "stopSlewAndSequence": "Schwenken und Sequenz stoppen",

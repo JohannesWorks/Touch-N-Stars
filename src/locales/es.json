@@ -2100,6 +2100,7 @@
         "reverse_axis": "Dirección de ejes",
         "slewRateDriverControlled": "La velocidad de giro la controla el controlador",
         "slewRateUnavailable": "Conecte una montura para ajustar la velocidad de giro",
+        "slewRateNotReported": "No se pudieron leer las velocidades de giro de la montura",
         "parkedShort": "Montura aparcada",
         "parkedHint": "Desaparca la montura para moverla manualmente",
         "stopSlewAndSequence": "Detener desplazamiento y secuencia",

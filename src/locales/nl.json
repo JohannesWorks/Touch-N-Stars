@@ -2100,6 +2100,7 @@
         "reverse_axis": "Asrichting",
         "slewRateDriverControlled": "De slew-snelheid wordt geregeld door het stuurprogramma",
         "slewRateUnavailable": "Sluit een montering aan om de slew-snelheid aan te passen",
+        "slewRateNotReported": "De slew-snelheden van de montering konden niet worden gelezen",
         "parkedShort": "Montering is geparkeerd",
         "parkedHint": "Parkeer de montering uit om handmatig te bewegen",
         "stopSlewAndSequence": "Slew en sequentie stoppen",

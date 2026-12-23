@@ -2100,6 +2100,7 @@
         "reverse_axis": "轴向方向",
         "slewRateDriverControlled": "转动速度由驱动控制",
         "slewRateUnavailable": "连接赤道仪后才能调整转动速度",
+        "slewRateNotReported": "无法读取赤道仪的转动速度",
         "parkedShort": "赤道仪已停靠",
         "parkedHint": "解除停靠后才能手动移动赤道仪",
         "stopSlewAndSequence": "停止转向和序列",
