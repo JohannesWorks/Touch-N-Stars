@@ -6,6 +6,9 @@ import { toastBackendError } from '@/utils/backendErrors';
 import { DSO_CONTAINER_TYPE } from '@/utils/sequenceTargets';
 import { useSequenceV2Store } from './sequenceV2Store';
 
+// Order of the areas in the answer of NINA, see generatePaths()
+const TARGET_AREA_INDEX = 2;
+
 export const useSequenceStore = defineStore('sequenceStore', {
   state: () => ({
     firstLoad: true,
@@ -36,6 +39,15 @@ export const useSequenceStore = defineStore('sequenceStore', {
     selectedImageIndex: null,
     lastSequenceFilePath: '',
   }),
+  getters: {
+    // The target area runs, not the start or the end of the sequence. By area instead of by
+    // running DSO container, so containers of plugins (Target Scheduler) count as well.
+    targetsRunning: (state) =>
+      state.sequenceRunning &&
+      Boolean(
+        state.sequenceInfo?.[TARGET_AREA_INDEX]?.Items?.some(({ Status }) => Status === 'RUNNING')
+      ),
+  },
   actions: {
     setSelectedImageIndex(index) {
       if (index === null || (Number.isInteger(index) && index >= 0)) {

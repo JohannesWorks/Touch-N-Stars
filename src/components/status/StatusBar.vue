@@ -346,6 +346,7 @@ import { useSettingsStore } from '@/store/settingsStore';
 import { useManualFocusStore } from '@/store/manualFocusStore';
 import { useCameraStore } from '@/store/cameraStore';
 import { useStatusBarStore } from '@/store/statusBarStore';
+import { useSequenceStore } from '@/store/sequenceStore';
 import { useOrientation } from '@/composables/useOrientation';
 import { useSlewStop } from '@/composables/useSlewStop';
 import infoCamera from '../camera/infoCamera.vue';
@@ -376,6 +377,7 @@ const settingsStore = useSettingsStore();
 const cameraStore = useCameraStore();
 const manualFocus = useManualFocusStore();
 const statusBarStore = useStatusBarStore();
+const sequenceStore = useSequenceStore();
 const pluginStore = usePluginStore();
 const isScreenLockPluginEnabled = computed(
   () => pluginStore.plugins.find((plugin) => plugin.id === 'screen-lock')?.enabled === true
@@ -510,7 +512,7 @@ function isStatusItemHidden(id) {
 
 // Simple mode rates guiding, focus and cooling the same way as the imaging cockpit. A rating
 // only colours the segment's dot (green, yellow, red); the value stays the number and the
-// docked panel explains the rating. The top edge is left to real alarms (star lost, parked).
+// docked panel explains the rating. The top edge is left to real alarms (star lost, parked mid-target).
 const { coolingQuality, focusQuality, guideRms, guidingQuality, hfr } = useImagingQuality();
 const ratedDot = computed(() =>
   simpleModeActive.value
@@ -582,8 +584,10 @@ const guiderValue = computed(() => {
 // Park and slew share the same precedence as mountValue below, otherwise a
 // driver that latches Slewing while parked paints a red chip labelled "Slewing".
 // A running slew is an active, healthy state - green, not the tracking-off warn.
+// Parked is where a mount belongs before and after the night, so it is an alarm only while targets
+// are imaged. The end of a sequence parks first and warms the camera up afterwards: not an alarm.
 const mountState = computed(() => {
-  if (store.mountInfo.AtPark) return 'danger';
+  if (store.mountInfo.AtPark) return sequenceStore.targetsRunning ? 'danger' : 'idle';
   if (store.mountIsSlewing) return 'ok';
   if (!store.mountInfo.TrackingEnabled) return 'warn';
   return 'ok';
