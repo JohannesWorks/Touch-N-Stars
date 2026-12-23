@@ -99,7 +99,7 @@
 </template>
 
 <script setup>
-import { computed, reactive } from 'vue';
+import { computed, reactive, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import {
@@ -111,12 +111,14 @@ import {
 import { apiStore } from '@/store/store';
 import { useCameraStore } from '@/store/cameraStore';
 import { useDeviceSheetStore } from '@/store/deviceSheetStore';
+import { useNativeGuiderStore } from '@/store/nativeGuiderStore';
 import { useSequenceV2Store } from '@/store/sequenceV2Store';
 import Spinner from '@/components/helpers/Spinner.vue';
 import SimpleActionButton from '@/components/simpleMode/SimpleActionButton.vue';
 import SimpleRigCard from '@/components/simpleMode/SimpleRigCard.vue';
 import { useConnectAction } from '@/composables/useConnectAction';
 import { useEquipmentConnection } from '@/composables/useEquipmentConnection';
+import { useImagingQuality } from '@/composables/useImagingQuality';
 import { useLastAutofocus } from '@/composables/useLastAutofocus';
 import { isBackendRefusal, toastBackendError } from '@/utils/backendErrors';
 import { slotForApiName, slotNameKey } from '@/utils/deviceSlots';
@@ -128,6 +130,7 @@ import {
   formatDuration,
   summarizeTargets,
 } from '@/utils/sequenceSimple';
+import { sequenceImagesUnguided } from '@/utils/sequenceProgress';
 import { dsoContainerName } from '@/utils/sequenceTargets';
 import { isInNight, nightKey } from '@/utils/simpleMode';
 
@@ -158,6 +161,8 @@ const cameraStore = useCameraStore();
 const deviceSheet = useDeviceSheetStore();
 const sequenceV2Store = useSequenceV2Store();
 const { equipmentToConnect, isDeviceConnected, problemDevices } = useEquipmentConnection();
+const nativeGuiderStore = useNativeGuiderStore();
+const { guideRms, guiderState, guiding, usesNativeGuider } = useImagingQuality();
 const connectAction = useConnectAction();
 const { timestamp: lastAf, failed: lastAfFailed } = useLastAutofocus();
 
@@ -298,6 +303,54 @@ const polarStep = computed(() =>
     : null
 );
 
+// The built-in guider reports changes over its feed; where it stands now has to be asked once
+watch(
+  () => usesNativeGuider.value && store.guiderInfo.Connected,
+  (connected) => {
+    if (connected) nativeGuiderStore.refreshStatus();
+  },
+  { immediate: true }
+);
+const guidingStep = computed(() => {
+  if (!store.guiderInfo.Connected) return null;
+  const step = {
+    id: 'guiding',
+    title: t('components.overview.steps.guider'),
+    open: () => deviceSheet.open('guider'),
+  };
+  const stateText = (state) => t(`components.simpleMode.guiderState.${state}`);
+  if (guiding.value) {
+    const rms = guideRms.value?.total;
+    const text = stateText('Guiding') + (rms ? ` · RMS ${localDecimal(rms, 2)}″` : '');
+    return { ...step, state: 'done', text };
+  }
+  if (guiderState.value === 'Calibrating') {
+    return { ...step, state: 'busy', text: stateText('Calibrating') };
+  }
+  if (guiderState.value === 'LostLock') {
+    return { ...step, state: 'warn', text: stateText('LostLock') };
+  }
+  if (store.sequenceEditorAvailable && sequenceImagesUnguided(sequenceV2Store.data)) {
+    return {
+      ...step,
+      state: 'warn',
+      text: t('components.overview.steps.noGuiding'),
+      open: () => router.push('/sequence'),
+    };
+  }
+  // Only the built-in guider tells whether it is calibrated
+  if (!usesNativeGuider.value) {
+    return { ...step, state: 'done', text: t('components.simpleMode.rig.connected') };
+  }
+  return nativeGuiderStore.isCalibrated
+    ? { ...step, state: 'done', text: t('components.simpleMode.steps.guide.calibratedSummary') }
+    : {
+        ...step,
+        state: 'open',
+        text: t('components.guider.native.alerts.NotCalibrated.title'),
+      };
+});
+
 // Warnings without a step of their own. Missing devices are told by the first step.
 const OTHERS = {
   noExposures: 'components.sequence.title',
@@ -331,6 +384,7 @@ const steps = computed(() =>
     cameraStep.value,
     focusStep.value,
     polarStep.value,
+    guidingStep.value,
   ].filter(Boolean)
 );
 const ready = computed(() => steps.value.every(({ state }) => state !== 'warn'));

@@ -211,6 +211,7 @@
         "mount": "Mount",
         "safety": "Safety monitor",
         "guider": "Guiding",
+        "noGuiding": "The sequence does not start guiding.",
         "unparksItself": "Parked. The sequence unparks it.",
         "coolsItself": "The sequence cools the camera.",
         "focusLater": "As soon as stars are visible",

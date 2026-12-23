@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   runningProgress,
   sequenceHasSteps,
+  sequenceImagesUnguided,
   sequenceRanThrough,
   sequenceTimeLeft,
 } from '../sequenceProgress.js';
@@ -140,4 +141,20 @@ test('tells a sequence that ran through from one that is fresh or empty', () => 
     Items: [step('Camera.CoolCamera')],
   };
   assert.equal(sequenceHasSteps([globals, start, { ...area, Items: [] }]), false);
+});
+
+test('unguided: only when light frames are sure and nothing could start guiding', () => {
+  const light = step('Imaging.TakeExposure', { ExposureTime: 60, ImageType: 'LIGHT' });
+  const guide = step('Guider.StartGuiding');
+  const unguided = (...items) => sequenceImagesUnguided([{ GlobalTriggers: [] }, box(items)]);
+
+  assert.equal(unguided(light), true);
+  assert.equal(unguided({ ...guide, Status: 'DISABLED' }, light), true);
+  assert.equal(unguided(guide, box([light])), false);
+  assert.equal(unguided({ ...light, ImageType: 'FLAT' }), false);
+  assert.equal(unguided({ ...light, Status: 'DISABLED' }), false);
+  assert.equal(unguided(light, { FullTypeName: 'Some.Plugin.StartSomething' }), false);
+  assert.equal(unguided(light, step('Utility.ExternalScript')), false);
+  assert.equal(sequenceImagesUnguided([]), false);
+  assert.equal(sequenceImagesUnguided(undefined), false);
 });

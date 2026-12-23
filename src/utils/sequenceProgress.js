@@ -284,6 +284,28 @@ export function guidingWasStarted(tree) {
   return ran(START_GUIDING_TYPE) && !ran(STOP_GUIDING_TYPE);
 }
 
+/**
+ * Whether the sequence certainly takes light frames without ever starting to guide. Plugins, scripts
+ * and expressions may start it out of sight, so one of them is enough to say nothing.
+ */
+export function sequenceImagesUnguided(tree) {
+  const has = (matches) => collect(tree, matches).length > 0;
+  const lights = collect(tree, (type) => EXPOSURE_TYPES.has(type)).some(
+    ({ ImageType }) => ImageType === 'LIGHT'
+  );
+  return (
+    lights &&
+    !has((type) => type === START_GUIDING_TYPE) &&
+    !has(
+      (type) =>
+        type &&
+        (!type.startsWith(`${SEQ}.`) ||
+          EXPRESSION_STEPS.test(type) ||
+          type === `${SEQ}.SequenceItem.Utility.ExternalScript`)
+    )
+  );
+}
+
 /** Clock time in so many seconds, to the nearest minute, so a poll does not make it flicker. */
 export function clockIn(seconds) {
   return formatClock(Date.now() + seconds * 1000 + 30000);

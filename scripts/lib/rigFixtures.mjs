@@ -197,7 +197,8 @@ export function targetText(raDeg, decDeg, rotation) {
 }
 
 /**
- * One target with one exposure row; `exposures: false` is a target without any, `flip: false` a
+ * One target with one exposure row; `exposures: false` is a target without any,
+ * `guiding: false` one that is not guided, `flip: false` a
  * plan without the meridian flip trigger.
  */
 export function planTree({
@@ -205,6 +206,7 @@ export function planTree({
   iterations = 20,
   running = false,
   exposures = true,
+  guiding = true,
   flip = true,
 }) {
   const done = completed >= iterations;
@@ -245,7 +247,7 @@ export function planTree({
         Inherited: true,
         Coordinates: coordinates,
       }),
-      item('m31-guiding', 'SequenceItem.Guider.StartGuiding', reached),
+      ...(guiding ? [item('m31-guiding', 'SequenceItem.Guider.StartGuiding', reached)] : []),
       ...(exposures ? [exposure] : []),
     ],
     Triggers: [item('m31-af', 'Trigger.Autofocus.AutofocusAfterFilterChange', 'CREATED')],
