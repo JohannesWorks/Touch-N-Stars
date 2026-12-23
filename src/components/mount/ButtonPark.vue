@@ -1,5 +1,10 @@
 <template>
-  <button v-if="store.mountInfo.CanPark" @click="run" :class="['tns-btn-danger', statusClass]">
+  <button
+    v-if="store.mountInfo.CanPark"
+    @click="run"
+    data-haptic="medium"
+    :class="['tns-btn-secondary', statusClass]"
+  >
     {{ $t('components.mount.control.park') }}
   </button>
 </template>

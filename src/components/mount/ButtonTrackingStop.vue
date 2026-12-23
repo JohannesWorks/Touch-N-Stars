@@ -3,7 +3,7 @@
     v-if="store.mountInfo.CanSetTrackingEnabled"
     @click="stopTracking"
     :disabled="store.mountIsParked"
-    class="tns-btn-danger"
+    class="tns-btn-secondary"
     :class="{ 'border-accent': store.mountInfo.TrackingMode === 'Stopped' }"
   >
     <StopCircleIcon class="w-5 h-5 shrink-0" />
