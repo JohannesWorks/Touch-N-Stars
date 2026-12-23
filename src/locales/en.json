@@ -6026,8 +6026,8 @@
         "mount_center": "Centre on mount",
         "mount_follow": "Follow mount",
         "layers": "Layers",
-        "mount_center_short": "Show mount",
-        "mount_follow_short": "Follow mount",
+        "mount_center_short": "Mount",
+        "mount_follow_short": "Follow",
         "framing": "Framing"
       },
       "target": {
@@ -6864,6 +6864,7 @@
       "endNightFirst": "End the night first",
       "shutdownAnyway": "Shut down anyway",
       "restartAnyway": "Restart anyway",
+      "noExposures": "The sequence takes no pictures: it contains no exposures.",
       "unsafe": "The safety monitor reports unsafe.",
       "mountNotConnected": "The mount is not connected.",
       "mountParked": "The mount is parked and the sequence does not unpark it.",

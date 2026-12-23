@@ -263,16 +263,19 @@ export function planTree({
         : [],
     },
     item('start', 'Container.StartAreaContainer', reached, {
+      Name: 'Start',
       Items: [item('unpark', 'SequenceItem.Telescope.UnparkScope', reached)],
       Triggers: [],
       Conditions: [],
     }),
     item('targets', 'Container.TargetAreaContainer', status, {
+      Name: 'Targets',
       Items: [target],
       Triggers: [],
       Conditions: [],
     }),
     item('end', 'Container.EndAreaContainer', 'CREATED', {
+      Name: 'End',
       Items: [
         item('park', 'SequenceItem.Telescope.ParkScope', done ? 'FINISHED' : 'CREATED'),
         item('warm', 'SequenceItem.Camera.WarmCamera', 'CREATED', { Duration: 10 }),

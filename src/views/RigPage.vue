@@ -28,6 +28,22 @@
             <ChevronRightIcon class="h-5 w-5 shrink-0 text-content-faint" />
           </button>
         </li>
+        <!-- In the count above, but without a page of their own -->
+        <li v-for="device in otherDevices" :key="device.apiName">
+          <router-link to="/equipment" class="rig-row" :data-testid="`rig-${device.apiName}`">
+            <NavIcon
+              :id="device.apiName"
+              :pluginIcon="device.icon"
+              :disconnected="!device.connected"
+              class="shrink-0"
+            />
+            <span class="flex-1 font-semibold text-content">{{ $t(device.labelKey) }}</span>
+            <span class="min-w-0 max-w-[50%] truncate text-sm text-content-muted">
+              {{ device.connected ? device.name : $t('components.rigPage.notConnected') }}
+            </span>
+            <ChevronRightIcon class="h-5 w-5 shrink-0 text-content-faint" />
+          </router-link>
+        </li>
         <li>
           <router-link to="/equipment" class="rig-row" data-testid="rig-equipment">
             <NavIcon id="equipment" class="shrink-0" />
@@ -70,7 +86,12 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterLink, useRouter } from 'vue-router';
-import { ChevronRightIcon } from '@heroicons/vue/24/outline';
+import {
+  ChevronRightIcon,
+  CloudIcon,
+  ShieldCheckIcon,
+  VideoCameraIcon,
+} from '@heroicons/vue/24/outline';
 import NavIcon from '@/components/navigation/NavIcon.vue';
 import SimpleRigCard from '@/components/simpleMode/SimpleRigCard.vue';
 import AboutModal from '@/components/status/AboutModal.vue';
@@ -79,6 +100,7 @@ import { useAllNavItems } from '@/composables/useNavItems';
 import { useDeviceSheetStore } from '@/store/deviceSheetStore';
 import { apiStore } from '@/store/store';
 import { DEVICES } from '@/utils/deviceSheets';
+import { slotForApiName } from '@/utils/deviceSlots';
 import { rigEntries } from '@/utils/navAreas';
 import version from '@/version';
 
@@ -102,6 +124,22 @@ const devices = computed(() =>
       store.profileStatus !== 'ready' ||
       equipmentToConnect.value.some((entry) => entry.apiName === apiName)
   )
+);
+const OTHER_ICONS = { guidecamera: VideoCameraIcon, safety: ShieldCheckIcon, weather: CloudIcon };
+const otherDevices = computed(() =>
+  Object.entries(OTHER_ICONS)
+    .filter(([apiName]) => equipmentToConnect.value.some((entry) => entry.apiName === apiName))
+    .map(([apiName, icon]) => {
+      const { infoKey, nameKey } = slotForApiName(apiName);
+      const { Connected, Name, DisplayName } = store[infoKey];
+      return {
+        apiName,
+        icon,
+        labelKey: `components.connectEquipment.${nameKey}.name`,
+        connected: Boolean(Connected),
+        name: Name || DisplayName || '',
+      };
+    })
 );
 const summary = computed(() => {
   const total = equipmentToConnect.value.length;

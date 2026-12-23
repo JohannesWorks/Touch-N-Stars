@@ -296,10 +296,16 @@ const polarStep = computed(() =>
 );
 
 // Warnings without a step of their own. Missing devices are told by the first step.
-const OTHERS = ['unsafe', 'guiderNotConnected'];
+const OTHERS = {
+  noExposures: 'components.sequence.title',
+  unsafe: 'components.overview.steps.safety',
+  guiderNotConnected: 'components.overview.steps.guider',
+};
 const otherSteps = computed(() =>
   warnings.value
-    .filter(({ key }) => OTHERS.includes(key))
+    .filter(({ key }) => OTHERS[key])
+    // An empty sequence is told by its own card
+    .filter(({ key }) => key !== 'noExposures' || props.hasSequence)
     .filter(
       ({ key }) =>
         key !== 'guiderNotConnected' ||
@@ -307,9 +313,10 @@ const otherSteps = computed(() =>
     )
     .map(({ key, params }) => ({
       id: key,
-      title: t(`components.overview.steps.${key === 'unsafe' ? 'safety' : 'guider'}`),
+      title: t(OTHERS[key]),
       state: 'warn',
       text: t(`components.rigChecks.${key}`, params),
+      open: key === 'noExposures' ? () => router.push('/sequence') : undefined,
     }))
 );
 

@@ -233,6 +233,30 @@ export function sequenceHasSteps(tree) {
   );
 }
 
+// Beyond the containers: steps known not to take a picture. Expressions may hide steps of their own.
+const PICTURELESS_STEPS = /^NINA\.Sequencer\.SequenceItem\.Utility\.WaitFor\w+$/;
+const EXPRESSION_STEPS = /^NINA\.Sequencer\.SequenceItem\.Expressions\./;
+
+/**
+ * Whether the sequence certainly takes no picture. False as soon as one step is unknown: a
+ * plugin's instruction, a script or a flat routine may expose on its own.
+ */
+export function sequenceTakesNoPictures(tree) {
+  const pictureless = (item) => {
+    if (isOff(item)) return true;
+    const type = typeOf(item);
+    if (type === SMART_EXPOSURE_TYPE || type === TAKE_MANY_EXPOSURES_TYPE) return false;
+    if (PLAIN_CONTAINERS.has(type) || type === `${SEQ}.Container.SequenceRootContainer`) {
+      return (item.Items ?? []).every(pictureless);
+    }
+    if (EXPRESSION_STEPS.test(type)) return false;
+    return RAMP_TYPES.has(type) || SHORT_STEPS.test(type) || PICTURELESS_STEPS.test(type);
+  };
+  // The entry with the global triggers is no step
+  const areas = (Array.isArray(tree) ? tree : []).filter((entry) => !entry?.GlobalTriggers);
+  return areas.length > 0 && areas.every(pictureless);
+}
+
 function collect(tree, matches) {
   const found = [];
   const walk = (items) => {

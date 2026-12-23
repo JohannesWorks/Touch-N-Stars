@@ -262,6 +262,67 @@ async function checkDoubleTap(options) {
   return failures.map((failure) => `double tap: ${failure}`);
 }
 
+// A plan that slews and guides but never exposes is not ready, and starts only after a question.
+async function checkNoExposures({ screenshotDir, ...options }) {
+  const failures = [];
+  const expect = (ok, text) => {
+    console.log(`${ok ? 'ok  ' : 'FAIL'} no exposures: ${text}`);
+    if (!ok) failures.push(`no exposures: ${text}`);
+  };
+  const tap = (page, label) =>
+    page.evaluate(
+      `[...document.querySelectorAll('button')]
+        .find((button) => button.innerText.trim() === ${JSON.stringify(label)}).click()`
+    );
+  const dialog = `document.querySelector('[data-testid="preflight-warnings"]')`;
+  const sent = `performance.getEntriesByType('resource')
+    .filter(({ name }) => name.includes('/sequence/start')).length`;
+
+  for (const route of ['/overview', '/sequence']) {
+    const page = await openRigPage(options, {
+      scenario: 'plan-incomplete',
+      route,
+      simpleMode: false,
+    });
+    if (route === '/overview') {
+      expect(
+        (await page.evaluate(
+          `document.querySelector('[data-testid="overview-step-noExposures"]')?.dataset.state`
+        )) === 'warn',
+        'the overview says so before the start'
+      );
+    }
+    // A turn of the phone rebuilds the page and answers "no", so one size after the other
+    for (const size of ['844x390', '320x568', '390x844']) {
+      await page.setViewport(ACTION_VIEWPORTS[size]);
+      await page.evaluate(WAIT(300));
+      if (!(await page.evaluate(`!!${dialog}`))) await tap(page, 'Start sequence');
+      await page.waitFor(`!!${dialog}`, `the question on ${route}`);
+      await page.evaluate(WAIT(400));
+      const reachable = await page.evaluate(`[...${dialog}.querySelectorAll('button')]
+        .every((button) => {
+          const { left, top, width, height } = button.getBoundingClientRect();
+          return button.contains(
+            document.elementFromPoint(left + width / 2, top + height / 2)
+          );
+        })`);
+      expect(reachable, `${route} both answers can be tapped at ${size}`);
+      expect((await page.evaluate(sent)) === 0, `${route} asks before it starts at ${size}`);
+      await page.screenshot(path.join(screenshotDir, size, `no-exposures-${route.slice(1)}.png`));
+    }
+    if (route === '/overview') {
+      await page.evaluate(`document.querySelector('[data-testid="preflight-edit"]').click()`);
+      await page.waitFor(`location.pathname === '/sequence' && !${dialog}`, 'the sequence page');
+      expect((await page.evaluate(sent)) === 0, 'opening the sequence starts nothing');
+    } else {
+      await tap(page, 'Start anyway');
+      await page.waitFor(`${sent} === 1`, 'the start after the question');
+    }
+    await page.close();
+  }
+  return failures;
+}
+
 /**
  * @param {object} options
  * @param {{ devTools: object }} options.chrome
@@ -292,6 +353,9 @@ export async function checkMainActions({ screenshotDir, only = null, ...options 
   }
 
   if (wanted('double-tap')) failures.push(...(await checkDoubleTap(options)));
+  if (wanted('no-exposures')) {
+    failures.push(...(await checkNoExposures({ screenshotDir, ...options })));
+  }
 
   for (const { name, prepare, simpleMode = false, ...target } of PAGE_ACTIONS) {
     if (!wanted(name)) continue;
