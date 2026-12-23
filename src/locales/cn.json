@@ -812,7 +812,8 @@
       },
       "keepAwake": {
         "title": "保持屏幕唤醒",
-        "description": "防止应用程序打开时设备变暗或锁定。"
+        "description": "防止应用程序打开时设备变暗或锁定。",
+        "auto": "极轴校准和对焦期间屏幕始终保持常亮，手动移动赤道仪后也会保持 5 分钟。"
       },
       "backupRestore": {
         "title": "备份与恢复",
@@ -6681,6 +6682,7 @@
         "check": "检查",
         "hfr": "HFR",
         "noFrame": "还没有照片",
+        "noStars": "无星点",
         "hfrChange": "较之前 {change} %",
         "guidingLevel": {
           "good": "优秀",
@@ -6694,7 +6696,8 @@
           "notGuiding": "计划正在不导星的情况下运行。",
           "guidingPoor": "导星误差（{rms}″）大于一个图像像素（{scale}″），星点会变软。常见原因是风、配重平衡或线缆松动。",
           "hfrRising": "星点比之前的照片大 {change} %。可能是焦点漂移，或有露水或云层靠近。",
-          "cooling": "传感器温度为 {temp} °C，目标为 {target} °C。"
+          "cooling": "传感器温度为 {temp} °C，目标为 {target} °C。",
+          "starless": "最近 {count} 张图像中没有星点。常见原因是云、结露或失焦。"
         },
         "hfrNoBaseline": "最初几张照片",
         "lastPicture": "最新照片",
@@ -6729,6 +6732,7 @@
             "now": "当前：星点大小 (HFR) {hfr}，较之前（{baseline}）{change} %。",
             "nowFirst": "同一滤镜拍满 {count} 张照片后开始评估。",
             "nowNone": "还没有照片。",
+            "nowStarless": "最新图像中未找到星点。常见原因是云、结露或失焦。",
             "limits": "变大最多 {good} % 为绿色，最多 {ok} % 为黄色，更多为红色。",
             "fix": "如果变红：重新对焦（自动对焦）。如果没有帮助，请检查望远镜前端是否有露水。"
           },

@@ -882,7 +882,8 @@
       },
       "keepAwake": {
         "title": "Bildschirm aktiv halten",
-        "description": "Verhindert, dass das Gerät den Bildschirm dimmt oder sperrt, während die App geöffnet ist. "
+        "description": "Verhindert, dass das Gerät den Bildschirm dimmt oder sperrt, während die App geöffnet ist. ",
+        "auto": "Bei der Polausrichtung und beim Fokussieren bleibt er immer an, ebenso 5 Minuten lang, nachdem du die Montierung von Hand bewegt hast."
       },
       "backupRestore": {
         "title": "Sichern & Wiederherstellen",
@@ -6681,6 +6682,7 @@
         "check": "Prüfen",
         "hfr": "HFR",
         "noFrame": "noch kein Bild",
+        "noStars": "keine Sterne",
         "hfrChange": "{change} % ggü. vorher",
         "guidingLevel": {
           "good": "ausgezeichnet",
@@ -6694,7 +6696,8 @@
           "notGuiding": "Der Plan läuft ohne Guiding.",
           "guidingPoor": "Das Guiding ({rms}″) ist größer als ein Bildpixel ({scale}″) – Sterne werden weich. Häufige Ursachen sind Wind, Balance oder ein loses Kabel.",
           "hfrRising": "Sterne sind {change} % größer als in den früheren Bildern. Der Fokus kann gewandert sein, oder Tau oder Wolken ziehen auf.",
-          "cooling": "Sensor hat {temp} °C statt {target} °C."
+          "cooling": "Sensor hat {temp} °C statt {target} °C.",
+          "starless": "Die letzten {count} Bilder zeigen keine Sterne. Häufige Ursachen sind Wolken, Tau oder ein verlorener Fokus."
         },
         "hfrNoBaseline": "erste Bilder",
         "lastPicture": "letztes Bild",
@@ -6729,6 +6732,7 @@
             "now": "Jetzt: Sterngröße (HFR) {hfr}, {change} % im Vergleich zu vorher ({baseline}).",
             "nowFirst": "Wird bewertet, sobald {count} Bilder eines Filters vorliegen.",
             "nowNone": "Noch kein Bild.",
+            "nowStarless": "Im neuesten Bild wurden keine Sterne gefunden. Häufige Ursachen sind Wolken, Tau oder ein verlorener Fokus.",
             "limits": "Grün bis {good} % größer, gelb bis {ok} %, darüber rot.",
             "fix": "Wenn es rot wird: fokussiere neu (Autofokus). Hilft das nicht, prüfe die Vorderseite des Teleskops auf Tau."
           },

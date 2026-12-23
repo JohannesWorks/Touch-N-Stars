@@ -409,6 +409,7 @@ import { buildTppaStartMessage, slewToTppaStart, unparkMountForTppa } from '@/ut
 import apiService from '@/services/apiService';
 import { useLogStore } from '@/store/logStore';
 import { useAstapDatabases } from '@/composables/useAstapDatabases';
+import { useKeepAwakeWhile } from '@/composables/useKeepAwake';
 import { useSimpleMode } from '@/composables/useSimpleMode';
 import { hasProfileLocation } from '@/utils/location';
 import { newestLogTime } from '@/utils/plateSolveLog';
@@ -418,6 +419,8 @@ import { useSettingsStore } from '@/store/settingsStore';
 import { nightKey } from '@/utils/simpleMode';
 
 const tppaStore = useTppaStore();
+// Both hands are at the mount's adjustment screws while the error is read off the screen
+useKeepAwakeWhile(() => tppaStore.isRunning);
 const store = apiStore();
 const imageStore = useImagetStore();
 const logStore = useLogStore();

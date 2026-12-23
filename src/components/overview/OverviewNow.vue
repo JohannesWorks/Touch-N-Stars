@@ -29,11 +29,7 @@
 
         <OverviewPicture v-if="!isWide" :nowMs="nowMs" />
         <OverviewTiles v-if="running" :triggers="flipTriggers" />
-        <OverviewHfr
-          v-if="running || hfrPoints.length >= 2"
-          :points="hfrPoints"
-          :starless="starless"
-        />
+        <OverviewHfr v-if="running || hfrPoints.length >= 2" :points="hfrPoints" />
 
         <div
           v-if="tonight.count > 0"
@@ -119,7 +115,7 @@ import { useEquipmentConnection } from '@/composables/useEquipmentConnection';
 import { usePolling } from '@/composables/usePolling';
 import { useSequenceStart } from '@/composables/useSequenceStart';
 import { historyEntryKey, isHistoryEntryDeleted } from '@/utils/imageHistoryUtils';
-import { hfrOfNight, isInNight, latestPicture, nightKey } from '@/utils/simpleMode';
+import { hfrOfNight, isInNight, nightKey } from '@/utils/simpleMode';
 import { formatDuration } from '@/utils/sequenceSimple';
 import { runningTarget } from '@/utils/sequenceFlow';
 import { collectDsoContainers, dsoContainerName } from '@/utils/sequenceTargets';
@@ -198,11 +194,6 @@ const isDeleted = (entry, index) =>
 const hfrPoints = computed(() =>
   hfrOfNight(store.imageHistoryInfo, nightKey(new Date(nowMs.value)), isDeleted)
 );
-// Clouds: the newest light frame has no HFR
-const starless = computed(() => {
-  const entry = latestPicture({ preview: null, history: store.imageHistoryInfo, isDeleted })?.entry;
-  return entry?.ImageType === 'LIGHT' && !(entry.HFR > 0);
-});
 
 // Same ownership as the sequence editor: the page polls the tree while it is open and starts
 // again when the backend is back (a connection loss stops the poll).

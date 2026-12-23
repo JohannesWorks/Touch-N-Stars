@@ -376,6 +376,25 @@ export function hfrOfNight(history, night, isDeleted = () => false) {
     }));
 }
 
+/** So many pictures in a row without stars are no chance any more: clouds, dew, lost focus. */
+export const STARLESS_ALERT_FRAMES = 3;
+
+/**
+ * How many of the newest light frames in a row have no stars, 0 when the newest one has some.
+ * Only one night counts: the clouds of yesterday say nothing about the pictures of today.
+ */
+export function starlessFrames(history, night, isDeleted = () => false) {
+  const list = Array.isArray(history) ? history : [];
+  let count = 0;
+  for (let i = list.length - 1; i >= 0; i--) {
+    const entry = list[i];
+    if (entry?.ImageType !== 'LIGHT' || isDeleted(entry, i)) continue;
+    if (finiteOrNull(entry.HFR) > 0 || !isInNight(entry.Date, night)) break;
+    count += 1;
+  }
+  return count;
+}
+
 /**
  * Range and round tick values of an HFR axis. It spans at least 0.5, so the noise of a steady
  * night does not fill the whole height and read as a change.

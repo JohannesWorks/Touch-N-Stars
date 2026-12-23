@@ -812,7 +812,8 @@
       },
       "keepAwake": {
         "title": "Scherm actief",
-        "description": "Voorkom dat het scherm dimt of vergrendeld terwijl de App actief is."
+        "description": "Voorkom dat het scherm dimt of vergrendeld terwijl de App actief is.",
+        "auto": "Het blijft altijd aan tijdens de pooluitlijning en het scherpstellen, en nog 5 minuten nadat je de montering met de hand hebt bewogen."
       },
       "backupRestore": {
         "title": "Back-up & herstellen",
@@ -6681,6 +6682,7 @@
         "check": "Controle",
         "hfr": "HFR",
         "noFrame": "nog geen foto",
+        "noStars": "geen sterren",
         "hfrChange": "{change} % t.o.v. eerder",
         "guidingLevel": {
           "good": "uitstekend",
@@ -6694,7 +6696,8 @@
           "notGuiding": "Het plan loopt zonder guiding.",
           "guidingPoor": "Guiding ({rms}″) is groter dan één beeldpixel ({scale}″) – sterren worden zacht. Wind, balans of een losse kabel zijn veelvoorkomende oorzaken.",
           "hfrRising": "Sterren zijn {change} % groter dan in de eerdere foto's. De focus kan zijn gedreven, of er komen dauw of wolken aan.",
-          "cooling": "Sensor staat op {temp} °C in plaats van {target} °C."
+          "cooling": "Sensor staat op {temp} °C in plaats van {target} °C.",
+          "starless": "De laatste {count} opnamen tonen geen sterren. Gebruikelijke oorzaken zijn wolken, dauw of een verloren focus."
         },
         "hfrNoBaseline": "eerste foto's",
         "lastPicture": "laatste foto",
@@ -6729,6 +6732,7 @@
             "now": "Nu: sterrengrootte (HFR) {hfr}, {change} % vergeleken met eerder ({baseline}).",
             "nowFirst": "Wordt beoordeeld zodra er {count} foto's van één filter zijn.",
             "nowNone": "Nog geen foto.",
+            "nowStarless": "Er zijn geen sterren gevonden in de nieuwste opname. Gebruikelijke oorzaken zijn wolken, dauw of een verloren focus.",
             "limits": "Groen tot {good} % groter, geel tot {ok} %, rood erboven.",
             "fix": "Wordt het rood: focus opnieuw (autofocus). Helpt dat niet, controleer dan de voorkant van de telescoop op dauw."
           },

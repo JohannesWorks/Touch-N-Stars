@@ -222,7 +222,7 @@ const store = apiStore();
 const cameraStore = useCameraStore();
 const { available: logCollectorAvailable, openLogCollector } = useLogCollector();
 const quality = useImagingQuality();
-const { activity, guideRms, guiding, guidingPaused, guidingRating, hfr } = quality;
+const { activity, guideRms, guiding, guidingPaused, guidingRating, hfr, starless } = quality;
 
 const detailsOpen = ref(false);
 
@@ -322,7 +322,7 @@ const tiles = computed(() => {
       value: h ? fmt(h.hfr) : '–',
       level: h?.level ?? null,
       note: !h
-        ? t('components.simpleMode.cockpit.noFrame')
+        ? t(`components.simpleMode.cockpit.${starless.value ? 'noStars' : 'noFrame'}`)
         : h.change === null
           ? t('components.simpleMode.cockpit.hfrNoBaseline')
           : t('components.simpleMode.cockpit.hfrChange', {

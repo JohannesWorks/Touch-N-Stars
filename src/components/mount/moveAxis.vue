@@ -171,6 +171,7 @@ import { useI18n } from 'vue-i18n';
 import websocketMountControl from '@/services/websocketMountControl';
 import { useMountStore } from '@/store/mountStore';
 import { useSettingsStore } from '@/store/settingsStore';
+import { useKeepAwakeAfter } from '@/composables/useKeepAwake';
 import SetSlewRate from './settings/setSlewRate.vue';
 import setSlewRatePins from './setSlewRatePins.vue';
 import ButtonUnpark from '@/components/mount/ButtonUnpark.vue';
@@ -201,6 +202,8 @@ const commandError = ref('');
 const mountStore = useMountStore();
 const store = apiStore();
 const settingsStore = useSettingsStore();
+// Between two moves the user looks through the eyepiece or at the telescope
+const keepAwake = useKeepAwakeAfter(5 * 60 * 1000);
 let commandInterval = null; // Speichert das Intervall
 let failsafeTimeout = null; // Sicherheits-Timeout
 
@@ -228,6 +231,7 @@ const sendCommand = (direction) => {
   }
 
   commandError.value = '';
+  keepAwake();
   mountStore.lastDirection = direction;
 
   const sendMoveMessage = () => {

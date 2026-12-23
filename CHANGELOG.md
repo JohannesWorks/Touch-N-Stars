@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Screen: It now stays on by itself during polar alignment and focusing, and for a while after moving the mount by hand.
+- Overview: Three pictures in a row without stars now show a warning instead of "Everything is running well".
 - Monitor: The page is now part of the overview. "History" has the timeline, the chart, the exposure times and the last autofocus, "Pictures" has all images.
 - Navigation: The bar no longer scrolls. It shows the entries you use most, the rest is under "More", and an entry stays in place when its device disconnects.
 - Mount, sequence and equipment: Home, Set as park, Skip to end and Disconnect All now ask before they start.
@@ -27,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Settings: "Keep Screen Awake" now works from the start of the app, even before the rig answers.
+- Simple mode: The status bar no longer says "no picture yet" when the newest picture has no stars.
 - Sequence: A second tap on "Start sequence" no longer sends a second start, and leaving the page during the check before it cancels the start.
 - The navigation no longer jumps to the side when the on-screen keyboard opens on a phone held upright.
 - Mount: The app now says so when parking, unparking, homing, setting the park position or stopping the mount fails.

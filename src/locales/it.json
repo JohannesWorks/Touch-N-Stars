@@ -812,7 +812,8 @@
       },
       "keepAwake": {
         "title": "Mantieni schermo acceso",
-        "description": "Impedisce al dispositivo di spegnersi o bloccarsi mentre l'app è aperta."
+        "description": "Impedisce al dispositivo di spegnersi o bloccarsi mentre l'app è aperta.",
+        "auto": "Resta sempre acceso durante l'allineamento polare e la messa a fuoco, e per 5 minuti dopo aver mosso la montatura a mano."
       },
       "backupRestore": {
         "title": "Backup e ripristino",
@@ -6681,6 +6682,7 @@
         "check": "Controllo",
         "hfr": "HFR",
         "noFrame": "ancora nessuna immagine",
+        "noStars": "nessuna stella",
         "hfrChange": "{change} % rispetto a prima",
         "guidingLevel": {
           "good": "eccellente",
@@ -6694,7 +6696,8 @@
           "notGuiding": "Il piano è in esecuzione senza guida.",
           "guidingPoor": "La guida ({rms}″) è maggiore di un pixel dell'immagine ({scale}″): le stelle diventano molli. Cause comuni sono vento, bilanciamento o un cavo lento.",
           "hfrRising": "Le stelle sono più grandi del {change} % rispetto alle immagini precedenti. Il fuoco potrebbe essere derivato oppure stanno arrivando rugiada o nuvole.",
-          "cooling": "Il sensore è a {temp} °C invece di {target} °C."
+          "cooling": "Il sensore è a {temp} °C invece di {target} °C.",
+          "starless": "Le ultime {count} immagini non mostrano stelle. Le cause più comuni sono nuvole, condensa o fuoco perso."
         },
         "hfrNoBaseline": "prime immagini",
         "lastPicture": "ultima immagine",
@@ -6729,6 +6732,7 @@
             "now": "Ora: dimensione stella (HFR) {hfr}, {change} % rispetto a prima ({baseline}).",
             "nowFirst": "Valutato non appena ci sono {count} immagini di un filtro.",
             "nowNone": "Ancora nessuna immagine.",
+            "nowStarless": "Nessuna stella trovata nell'immagine più recente. Le cause più comuni sono nuvole, condensa o fuoco perso.",
             "limits": "Verde fino al {good} % più grande, giallo fino al {ok} %, rosso oltre.",
             "fix": "Se diventa rosso: rimetti a fuoco (autofocus). Se non basta, controlla se la parte anteriore del telescopio ha rugiada."
           },

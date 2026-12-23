@@ -14,7 +14,7 @@
         {{ [$t('components.simpleMode.cockpit.hfr'), current].filter(Boolean).join(' · ') }}
       </span>
       <span class="text-lg font-bold text-content tabular-nums">
-        {{ hfr && !starless ? fmt(hfr.hfr) : '–' }}
+        {{ hfr ? fmt(hfr.hfr) : '–' }}
       </span>
       <span class="text-xs leading-tight text-content-muted">
         {{ starless ? $t('components.overview.noStars') : focusQuality.word }}
@@ -120,12 +120,10 @@ import { hfrAxis } from '@/utils/simpleMode';
 const props = defineProps({
   /** From hfrOfNight(), oldest first */
   points: { type: Array, required: true },
-  /** The newest light frame has no stars: an earlier value must not pass for it */
-  starless: { type: Boolean, default: false },
 });
 
-const { focusQuality, hfr } = useImagingQuality();
-const poor = computed(() => !props.starless && focusQuality.value.level === 'poor');
+const { focusQuality, hfr, starless } = useImagingQuality();
+const poor = computed(() => focusQuality.value.level === 'poor');
 
 const current = computed(() => props.points.at(-1)?.filter ?? '');
 const line = computed(() => props.points.filter(({ filter }) => filter === current.value));

@@ -812,7 +812,8 @@
       },
       "keepAwake": {
         "title": "Utrzymuj ekran aktywnym",
-        "description": "Zapobiega przyciemnieniu lub blokowaniu urządzenia podczas otwartej aplikacji."
+        "description": "Zapobiega przyciemnieniu lub blokowaniu urządzenia podczas otwartej aplikacji.",
+        "auto": "Zawsze pozostaje włączony podczas ustawiania na biegun i ustawiania ostrości oraz przez 5 minut po ręcznym ruchu montażu."
       },
       "backupRestore": {
         "title": "Kopia zapasowa i przywracanie",
@@ -6681,6 +6682,7 @@
         "check": "Sprawdź",
         "hfr": "HFR",
         "noFrame": "jeszcze brak zdjęcia",
+        "noStars": "brak gwiazd",
         "hfrChange": "{change} % wobec poprzednich",
         "guidingLevel": {
           "good": "doskonały",
@@ -6694,7 +6696,8 @@
           "notGuiding": "Plan działa bez guidingu.",
           "guidingPoor": "Guiding ({rms}″) jest większy niż jeden piksel obrazu ({scale}″) – gwiazdy się rozmywają. Częste przyczyny to wiatr, wyważenie lub luźny kabel.",
           "hfrRising": "Gwiazdy są o {change} % większe niż na wcześniejszych zdjęciach. Ostrość mogła uciec albo nadciąga rosa lub chmury.",
-          "cooling": "Matryca ma {temp} °C zamiast {target} °C."
+          "cooling": "Matryca ma {temp} °C zamiast {target} °C.",
+          "starless": "Brak gwiazd na ostatnich zdjęciach ({count}). Częste przyczyny to chmury, rosa lub utrata ostrości."
         },
         "hfrNoBaseline": "pierwsze zdjęcia",
         "lastPicture": "ostatnie zdjęcie",
@@ -6729,6 +6732,7 @@
             "now": "Teraz: rozmiar gwiazdy (HFR) {hfr}, {change} % wobec poprzednich ({baseline}).",
             "nowFirst": "Ocena pojawi się, gdy będzie {count} zdjęć jednym filtrem.",
             "nowNone": "Jeszcze brak zdjęcia.",
+            "nowStarless": "Na najnowszym zdjęciu nie znaleziono gwiazd. Częste przyczyny to chmury, rosa lub utrata ostrości.",
             "limits": "Zielony do {good} % większe, żółty do {ok} %, powyżej czerwony.",
             "fix": "Jeśli zrobi się czerwony: ustaw ostrość ponownie (autofocus). Jeśli to nie pomoże, sprawdź przód teleskopu pod kątem rosy."
           },

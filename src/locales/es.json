@@ -812,7 +812,8 @@
       },
       "keepAwake": {
         "title": "Mantenga la pantalla despierta",
-        "description": "Evite que el dispositivo se atenúe o se bloquee mientras la aplicación está abierta."
+        "description": "Evite que el dispositivo se atenúe o se bloquee mientras la aplicación está abierta.",
+        "auto": "Siempre permanece encendida durante la alineación polar y el enfoque, y durante 5 minutos después de mover la montura a mano."
       },
       "backupRestore": {
         "title": "Copia de seguridad y restauración",
@@ -6681,6 +6682,7 @@
         "check": "Comprobar",
         "hfr": "HFR",
         "noFrame": "aún sin imagen",
+        "noStars": "sin estrellas",
         "hfrChange": "{change} % respecto a antes",
         "guidingLevel": {
           "good": "excelente",
@@ -6694,7 +6696,8 @@
           "notGuiding": "El plan se ejecuta sin guiado.",
           "guidingPoor": "El guiado ({rms}″) es mayor que un píxel de imagen ({scale}″): las estrellas se ven blandas. Viento, balance o un cable suelto son causas habituales.",
           "hfrRising": "Las estrellas son un {change} % más grandes que en las imágenes anteriores. El foco puede haberse desplazado, o llegan rocío o nubes.",
-          "cooling": "El sensor está a {temp} °C en lugar de {target} °C."
+          "cooling": "El sensor está a {temp} °C en lugar de {target} °C.",
+          "starless": "Las últimas {count} imágenes no muestran estrellas. Las causas habituales son nubes, rocío o un enfoque perdido."
         },
         "hfrNoBaseline": "primeras imágenes",
         "lastPicture": "última imagen",
@@ -6729,6 +6732,7 @@
             "now": "Ahora: tamaño de estrella (HFR) {hfr}, {change} % respecto a antes ({baseline}).",
             "nowFirst": "Se valora en cuanto haya {count} imágenes de un filtro.",
             "nowNone": "Aún sin imagen.",
+            "nowStarless": "No se encontraron estrellas en la imagen más reciente. Las causas habituales son nubes, rocío o un enfoque perdido.",
             "limits": "Verde hasta un {good} % más grandes, amarillo hasta {ok} %, rojo por encima.",
             "fix": "Si se pone en rojo: enfoca de nuevo (autoenfoque). Si no ayuda, revisa si hay rocío en la parte delantera del telescopio."
           },

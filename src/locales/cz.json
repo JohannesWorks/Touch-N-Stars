@@ -812,7 +812,8 @@
       },
       "keepAwake": {
         "title": "Udržet Obrazovku Aktivní",
-        "description": "Zabraňte usnutí nebo uzamčení zařízení, když je aplikace otevřená."
+        "description": "Zabraňte usnutí nebo uzamčení zařízení, když je aplikace otevřená.",
+        "auto": "Vždy zůstává zapnutá během polárního ustavení a ostření a ještě 5 minut po ručním pohybu montáže."
       },
       "backupRestore": {
         "title": "Zálohování a obnovení",
@@ -6681,6 +6682,7 @@
         "check": "Kontrola",
         "hfr": "HFR",
         "noFrame": "zatím žádný snímek",
+        "noStars": "žádné hvězdy",
         "hfrChange": "{change} % oproti dřívějšku",
         "guidingLevel": {
           "good": "výborná",
@@ -6694,7 +6696,8 @@
           "notGuiding": "Plán běží bez pointace.",
           "guidingPoor": "Pointace ({rms}″) je větší než jeden pixel snímku ({scale}″) – hvězdy měknou. Častou příčinou je vítr, vyvážení nebo uvolněný kabel.",
           "hfrRising": "Hvězdy jsou o {change} % větší než na dřívějších snímcích. Mohlo ujet ostření, nebo přicházejí rosa či mraky.",
-          "cooling": "Senzor má {temp} °C místo {target} °C."
+          "cooling": "Senzor má {temp} °C místo {target} °C.",
+          "starless": "Na posledních snímcích ({count}) nejsou žádné hvězdy. Obvyklou příčinou jsou mraky, rosa nebo ztracené zaostření."
         },
         "hfrNoBaseline": "první snímky",
         "lastPicture": "poslední snímek",
@@ -6729,6 +6732,7 @@
             "now": "Nyní: velikost hvězd (HFR) {hfr}, {change} % oproti dřívějšku ({baseline}).",
             "nowFirst": "Ohodnoceno, jakmile je k dispozici {count} snímků jednoho filtru.",
             "nowNone": "Zatím žádný snímek.",
+            "nowStarless": "Na nejnovějším snímku nebyly nalezeny žádné hvězdy. Obvyklou příčinou jsou mraky, rosa nebo ztracené zaostření.",
             "limits": "Zelená do {good} % větší, žlutá do {ok} %, nad tím červená.",
             "fix": "Když zčervená: zaostřete znovu (autofokus). Pokud to nepomůže, zkontrolujte přední část dalekohledu, zda není orosená."
           },

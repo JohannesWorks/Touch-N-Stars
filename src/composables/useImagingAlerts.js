@@ -3,7 +3,7 @@
 import { computed, toValue } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { fmt } from '@/composables/useImagingQuality';
-import { imagingVerdict } from '@/utils/simpleMode';
+import { imagingVerdict, STARLESS_ALERT_FRAMES } from '@/utils/simpleMode';
 
 /** Color of the dot next to a verdict. */
 export const VERDICT_DOT = {
@@ -45,6 +45,10 @@ export function useImagingAlerts(quality, { lostDevices, notGuidingText, unsafeT
         scale: fmt(quality.imageScale.value),
       };
       add('rms', 'warn', t(`${A}.guidingPoor`, values), '/guider');
+    }
+    if (quality.starless.value >= STARLESS_ALERT_FRAMES) {
+      const count = quality.starless.value;
+      add('starless', 'warn', t(`${A}.starless`, { count }), '/overview?tab=images');
     }
     if (quality.hfr.value?.level === 'poor') {
       const change = Math.round(quality.hfr.value.change * 100);

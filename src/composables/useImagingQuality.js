@@ -16,10 +16,12 @@ import { historyEntryKey, isHistoryEntryDeleted } from '@/utils/imageHistoryUtil
 import {
   hfrHealth,
   imagingActivity,
+  nightKey,
   QUALITY_SCALES,
   rateCooling,
   rateGuiding,
   scalePercent,
+  starlessFrames,
 } from '@/utils/simpleMode';
 import { localDecimal } from '@/utils/localeNumber';
 
@@ -123,7 +125,11 @@ export function useImagingQuality() {
   // --- Focus ----------------------------------------------------------------------------------
   const isDeleted = (entry, index) =>
     isHistoryEntryDeleted(entry, historyEntryKey(index, entry), imageStore.deletedHistoryKeys);
-  const hfr = computed(() => hfrHealth(store.imageHistoryInfo, isDeleted));
+  const starless = computed(() => starlessFrames(store.imageHistoryInfo, nightKey(), isDeleted));
+  // Without stars in the newest picture the value of an earlier one must not pass for it
+  const hfr = computed(() =>
+    starless.value ? null : hfrHealth(store.imageHistoryInfo, isDeleted)
+  );
 
   // --- Cooling --------------------------------------------------------------------------------
   // Only while the cooler is meant to hold a temperature: a camera that cannot cool, or one
@@ -180,7 +186,8 @@ export function useImagingQuality() {
     const h = hfr.value;
     const F = QUALITY_SCALES.sharpness;
     let now;
-    if (!h) now = t(`${E}.focus.nowNone`);
+    if (starless.value) now = t(`${E}.focus.nowStarless`);
+    else if (!h) now = t(`${E}.focus.nowNone`);
     else if (h.change === null) now = t(`${E}.focus.nowFirst`, { count: F.minPictures });
     else {
       now = t(`${E}.focus.now`, {
@@ -193,7 +200,7 @@ export function useImagingQuality() {
       key: 'focus',
       level: h?.level ?? null,
       word: !h
-        ? t('components.simpleMode.cockpit.noFrame')
+        ? t(`components.simpleMode.cockpit.${starless.value ? 'noStars' : 'noFrame'}`)
         : h.level
           ? t(`components.simpleMode.cockpit.focusLevel.${h.level}`)
           : t('components.simpleMode.cockpit.hfrNoBaseline'),
@@ -239,6 +246,7 @@ export function useImagingQuality() {
     imageScale,
     liveSteps,
     sensorTemp,
+    starless,
     usesNativeGuider,
   };
 }

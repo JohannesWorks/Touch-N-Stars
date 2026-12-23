@@ -812,7 +812,8 @@
       },
       "keepAwake": {
         "title": "Garder l'écran éveillé",
-        "description": "Empêche l'appareil de s'assombrir ou de se verrouiller pendant que l'application est ouverte."
+        "description": "Empêche l'appareil de s'assombrir ou de se verrouiller pendant que l'application est ouverte.",
+        "auto": "Il reste toujours allumé pendant l'alignement polaire et la mise au point, ainsi que 5 minutes après un déplacement manuel de la monture."
       },
       "backupRestore": {
         "title": "Sauvegarde et restauration",
@@ -6681,6 +6682,7 @@
         "check": "Contrôle",
         "hfr": "HFR",
         "noFrame": "pas encore d'image",
+        "noStars": "aucune étoile",
         "hfrChange": "{change} % par rapport à avant",
         "guidingLevel": {
           "good": "excellent",
@@ -6694,7 +6696,8 @@
           "notGuiding": "Le plan s'exécute sans guidage.",
           "guidingPoor": "Le guidage ({rms}″) est supérieur à un pixel d'image ({scale}″) – les étoiles deviennent floues. Vent, équilibrage ou câble lâche sont des causes fréquentes.",
           "hfrRising": "Les étoiles sont {change} % plus grandes que dans les images précédentes. La mise au point a peut-être dérivé, ou de la buée ou des nuages arrivent.",
-          "cooling": "Le capteur est à {temp} °C au lieu de {target} °C."
+          "cooling": "Le capteur est à {temp} °C au lieu de {target} °C.",
+          "starless": "Les {count} dernières images ne montrent aucune étoile. Causes fréquentes : nuages, buée ou mise au point perdue."
         },
         "hfrNoBaseline": "premières images",
         "lastPicture": "dernière image",
@@ -6729,6 +6732,7 @@
             "now": "Actuellement : taille des étoiles (HFR) {hfr}, {change} % par rapport à avant ({baseline}).",
             "nowFirst": "Évalué dès que {count} images d'un même filtre sont disponibles.",
             "nowNone": "Pas encore d'image.",
+            "nowStarless": "Aucune étoile trouvée dans la dernière image. Causes fréquentes : nuages, buée ou mise au point perdue.",
             "limits": "Vert jusqu'à {good} % plus grand, jaune jusqu'à {ok} %, rouge au-delà.",
             "fix": "Si c'est rouge : refaites la mise au point (autofocus). Si cela n'aide pas, vérifiez la buée à l'avant du télescope."
           },

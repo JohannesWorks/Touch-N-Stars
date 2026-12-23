@@ -902,3 +902,27 @@ test('the HFR axis holds all values, stays calm on a steady night and has few ti
     assert.ok(ticks.every((tick) => tick >= min - 1e-9 && tick <= max + 1e-9));
   }
 });
+
+const { starlessFrames } = await import('@/utils/simpleMode');
+
+test('starlessFrames counts the newest light frames without stars in a row', () => {
+  const light = (HFR, Date = '2026-12-10T23:00:00', ImageType = 'LIGHT') => ({
+    HFR,
+    Date,
+    ImageType,
+  });
+  const night = nightKey(new Date('2026-12-10T23:00:00'));
+  const count = (...list) => starlessFrames(list, night);
+
+  assert.equal(starlessFrames(null, night), 0);
+  assert.equal(count(light(0), light(2.1)), 0, 'the newest one has stars');
+  assert.equal(count(light(2.1), light(0), light('NaN'), light(null)), 3);
+  assert.equal(count(light(0), light(2.1), light(0)), 1, 'only since the last stars');
+  assert.equal(count(light(0), light(0, undefined, 'FLAT')), 1, 'flats have no stars anyway');
+  assert.equal(count(light(0, '2026-12-09T23:00:00'), light(0)), 1, 'not the night before');
+  assert.equal(
+    starlessFrames([light(2.1), light(0)], night, (_, index) => index === 1),
+    0,
+    'deleted ones do not count'
+  );
+});

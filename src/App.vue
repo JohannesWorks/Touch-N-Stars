@@ -338,7 +338,7 @@ import { useHead } from '@unhead/vue';
 import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
-import { KeepAwake } from '@capacitor-community/keep-awake';
+import { useKeepAwake, useKeepAwakeWhile } from '@/composables/useKeepAwake';
 import NavigationComp from '@/components/NavigationComp.vue';
 import { useLogStore } from '@/store/logStore';
 import { useSequenceStore } from './store/sequenceStore';
@@ -577,6 +577,9 @@ watch(
   }
 );
 const cameraStore = useCameraStore();
+useKeepAwake();
+// Focusing: the app takes picture after picture, and the loop ends with the screen
+useKeepAwakeWhile(() => cameraStore.isLooping);
 const dialogStore = useDialogStore();
 const messageboxStore = useMessageboxStore();
 const imageStore = useImagetStore();
@@ -1360,26 +1363,6 @@ onMounted(async () => {
   // Show tutorial on first visit
   if (!settingsStore.tutorial.completed) {
     showTutorial.value = true;
-  }
-
-  // Initialize Keep Screen Awake for mobile platforms
-  if (['android', 'ios'].includes(Capacitor.getPlatform())) {
-    try {
-      const res = await KeepAwake.isSupported();
-      if (res?.isSupported && settingsStore.keepAwakeEnabled) {
-        setTimeout(async () => {
-          if (!settingsStore.keepAwakeEnabled) return;
-          try {
-            await KeepAwake.keepAwake();
-            console.log('Keep Awake activated on app start');
-          } catch (e) {
-            console.warn('KeepAwake activation error:', e);
-          }
-        }, 1000);
-      }
-    } catch (e) {
-      console.warn('KeepAwake support check failed:', e);
-    }
   }
 
   // Load What's New content generated at build-time

@@ -895,7 +895,8 @@
       },
       "keepAwake": {
         "title": "Keep Screen Awake",
-        "description": "Prevent the device from dimming or locking while the app is open."
+        "description": "Prevent the device from dimming or locking while the app is open.",
+        "auto": "It always stays on during polar alignment and focusing, and for 5 minutes after you move the mount by hand."
       },
       "backupRestore": {
         "title": "Backup & Restore",
@@ -6681,6 +6682,7 @@
         "check": "Check",
         "hfr": "HFR",
         "noFrame": "no picture yet",
+        "noStars": "no stars",
         "hfrChange": "{change} % vs. before",
         "guidingLevel": {
           "good": "excellent",
@@ -6694,7 +6696,8 @@
           "notGuiding": "The plan is running without guiding.",
           "guidingPoor": "Guiding ({rms}″) is larger than one image pixel ({scale}″) – stars get soft. Wind, balance or a loose cable are common causes.",
           "hfrRising": "Stars are {change} % larger than in the earlier pictures. Focus may have drifted, or dew or clouds are coming in.",
-          "cooling": "Sensor is at {temp} °C instead of {target} °C."
+          "cooling": "Sensor is at {temp} °C instead of {target} °C.",
+          "starless": "The last {count} pictures show no stars. Usual causes are clouds, dew or a lost focus."
         },
         "hfrNoBaseline": "first pictures",
         "lastPicture": "last picture",
@@ -6729,6 +6732,7 @@
             "now": "Now: star size (HFR) {hfr}, {change} % compared with before ({baseline}).",
             "nowFirst": "Rated as soon as {count} pictures of one filter are there.",
             "nowNone": "No picture yet.",
+            "nowStarless": "No stars were found in the newest picture. Usual causes are clouds, dew or a lost focus.",
             "limits": "Green up to {good} % larger, yellow up to {ok} %, red above.",
             "fix": "If it turns red: focus again (autofocus). If that does not help, check the front of the telescope for dew."
           },

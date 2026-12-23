@@ -812,7 +812,8 @@
       },
       "keepAwake": {
         "title": "Manter tela ligada",
-        "description": "Impede que o dispositivo escureça ou trave enquanto o aplicativo está aberto."
+        "description": "Impede que o dispositivo escureça ou trave enquanto o aplicativo está aberto.",
+        "auto": "Fica sempre ligado durante o alinhamento polar e a focagem, e durante 5 minutos depois de mover a montagem manualmente."
       },
       "backupRestore": {
         "title": "Backup e restauração",
@@ -6681,6 +6682,7 @@
         "check": "Verificar",
         "hfr": "HFR",
         "noFrame": "nenhuma imagem ainda",
+        "noStars": "sem estrelas",
         "hfrChange": "{change} % em relação a antes",
         "guidingLevel": {
           "good": "excelente",
@@ -6694,7 +6696,8 @@
           "notGuiding": "O plano está rodando sem guiagem.",
           "guidingPoor": "A guiagem ({rms}″) é maior que um pixel da imagem ({scale}″) – as estrelas ficam borradas. Vento, balanceamento ou um cabo solto são causas comuns.",
           "hfrRising": "As estrelas estão {change} % maiores que nas imagens anteriores. O foco pode ter derivado, ou orvalho ou nuvens estão chegando.",
-          "cooling": "O sensor está a {temp} °C em vez de {target} °C."
+          "cooling": "O sensor está a {temp} °C em vez de {target} °C.",
+          "starless": "As últimas {count} imagens não mostram estrelas. As causas habituais são nuvens, orvalho ou foco perdido."
         },
         "hfrNoBaseline": "primeiras imagens",
         "lastPicture": "última imagem",
@@ -6729,6 +6732,7 @@
             "now": "Agora: tamanho da estrela (HFR) {hfr}, {change} % em comparação com antes ({baseline}).",
             "nowFirst": "Avaliado assim que houver {count} imagens de um filtro.",
             "nowNone": "Nenhuma imagem ainda.",
+            "nowStarless": "Não foram encontradas estrelas na imagem mais recente. As causas habituais são nuvens, orvalho ou foco perdido.",
             "limits": "Verde até {good} % maior, amarelo até {ok} %, vermelho acima.",
             "fix": "Se ficar vermelho: foque novamente (autofocus). Se isso não ajudar, verifique se há orvalho na frente do telescópio."
           },

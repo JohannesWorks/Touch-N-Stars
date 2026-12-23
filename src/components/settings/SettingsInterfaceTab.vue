@@ -35,11 +35,8 @@
       </p>
     </div>
 
-    <!-- Keep Screen Awake (mobile only) -->
-    <div
-      class="tns-card flex flex-col gap-2 sm:gap-3"
-      v-if="['android', 'ios'].includes(Capacitor.getPlatform()) && keepAwakeSupported"
-    >
+    <!-- Keep Screen Awake -->
+    <div v-if="keepAwakeSupported" class="tns-card flex flex-col gap-2 sm:gap-3">
       <h3 class="tns-section-title">
         {{ $t('components.settings.keepAwake.title') }}
       </h3>
@@ -49,9 +46,10 @@
         </p>
         <ToggleButton
           :statusValue="settingsStore.keepAwakeEnabled"
-          @update:statusValue="onToggleKeepAwake"
+          @update:statusValue="settingsStore.setKeepAwakeEnabled"
         />
       </div>
+      <p class="text-xs text-content-muted">{{ $t('components.settings.keepAwake.auto') }}</p>
     </div>
 
     <!-- Local Wi-Fi Binding (Android only) -->
@@ -134,7 +132,7 @@ import { useSettingsStore } from '@/store/settingsStore';
 import { apiStore } from '@/store/store';
 import { Capacitor } from '@capacitor/core';
 import { useRouter } from 'vue-router';
-import { KeepAwake } from '@capacitor-community/keep-awake';
+import { isKeepAwakeSupported } from '@/composables/useKeepAwake';
 import ToggleButton from '@/components/helpers/toggleButton.vue';
 import NavbarCustomizationSettings from '@/components/settings/general/NavbarCustomizationSettings.vue';
 import StatusBarCustomizationSettings from '@/components/settings/general/StatusBarCustomizationSettings.vue';
@@ -155,19 +153,8 @@ const currentLanguage = ref(settingsStore.getLanguage());
 const languages = getAvailableLanguages();
 const keepAwakeSupported = ref(false);
 
-// Keep Awake support check
-const checkKeepAwakeSupport = async () => {
-  try {
-    const res = await KeepAwake.isSupported();
-    keepAwakeSupported.value = !!res?.isSupported;
-  } catch (error) {
-    console.error('Error checking keep-awake support:', error);
-    keepAwakeSupported.value = false;
-  }
-};
-
-onMounted(() => {
-  checkKeepAwakeSupport();
+onMounted(async () => {
+  keepAwakeSupported.value = await isKeepAwakeSupported();
 });
 
 watchEffect(() => {
@@ -182,21 +169,6 @@ const changeLanguage = async (newLanguage) => {
     const backendCode = getBackendLanguageCode(activeLanguage);
     if (backendCode && store.isBackendReachable) {
       await apiService.setLanguage(backendCode);
-    }
-  }
-};
-
-const onToggleKeepAwake = async (value) => {
-  settingsStore.setKeepAwakeEnabled(value);
-  if (keepAwakeSupported.value && ['android', 'ios'].includes(Capacitor.getPlatform())) {
-    try {
-      if (value) {
-        await KeepAwake.keepAwake();
-      } else {
-        await KeepAwake.allowSleep();
-      }
-    } catch (error) {
-      console.error('Error toggling keep awake:', error);
     }
   }
 };

@@ -895,7 +895,8 @@
       },
       "keepAwake": {
         "title": "Mantén la pantalla activa",
-        "description": "Evita que el dispositiu s'enfosqueixi o es bloquegi mentre l'aplicació és oberta."
+        "description": "Evita que el dispositiu s'enfosqueixi o es bloquegi mentre l'aplicació és oberta.",
+        "auto": "Sempre es manté encesa durant l'alineació polar i l'enfocament, i durant 5 minuts després de moure la muntura a mà."
       },
       "backupRestore": {
         "title": "Còpia de seguretat i restauració",
@@ -6681,6 +6682,7 @@
         "check": "Comprova",
         "hfr": "HFR",
         "noFrame": "encara cap imatge",
+        "noStars": "sense estrelles",
         "hfrChange": "{change} % respecte a abans",
         "guidingLevel": {
           "good": "excel·lent",
@@ -6694,7 +6696,8 @@
           "notGuiding": "El pla s'executa sense guiatge.",
           "guidingPoor": "El guiatge ({rms}″) és més gran que un píxel d'imatge ({scale}″): els estels es tornen borrosos. El vent, el balanç o un cable fluix en són causes habituals.",
           "hfrRising": "Els estels són un {change} % més grans que a les imatges anteriors. Potser l'enfocament s'ha desviat, o arriben rosada o núvols.",
-          "cooling": "El sensor és a {temp} °C en lloc de {target} °C."
+          "cooling": "El sensor és a {temp} °C en lloc de {target} °C.",
+          "starless": "Les últimes {count} imatges no mostren estrelles. Les causes habituals són núvols, rosada o un enfocament perdut."
         },
         "hfrNoBaseline": "primeres imatges",
         "lastPicture": "última imatge",
@@ -6729,6 +6732,7 @@
             "now": "Ara: mida de l'estel (HFR) {hfr}, {change} % comparat amb abans ({baseline}).",
             "nowFirst": "Es valora tan bon punt hi ha {count} imatges d'un filtre.",
             "nowNone": "Encara cap imatge.",
+            "nowStarless": "No s'han trobat estrelles a la imatge més recent. Les causes habituals són núvols, rosada o un enfocament perdut.",
             "limits": "Verd fins a un {good} % més grans, groc fins a un {ok} %, vermell per sobre.",
             "fix": "Si es posa vermell: torna a enfocar (autofocus). Si no ajuda, revisa si hi ha rosada a la part davantera del telescopi."
           },
