@@ -1,6 +1,20 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import apiService from '@/services/apiService';
+import { useAutofocusStore } from '@/store/autofocusStore';
 import { apiStore } from '@/store/store';
+
+/**
+ * Whether the last run found no focus. The plugin's autofocus info knows how a run ended, but it
+ * keeps the error of a run through a later good one of the sequence. AUTOFOCUS-FINISHED only comes
+ * after a good run. A run the user cancelled counts as an error there: the focus before still holds.
+ */
+export function useAutofocusFailed() {
+  const store = apiStore();
+  const autofocusStore = useAutofocusStore();
+  return computed(
+    () => store.focuserAfInfo?.afError === true && !store.afCancelled && !autofocusStore.isFinished
+  );
+}
 
 /**
  * The last autofocus run, read from the backend, so one from the focus page or by the sequence
@@ -25,9 +39,7 @@ export function useLastAutofocus() {
   onMounted(refresh);
 
   // The last-af report carries no outcome: a failed run is written too (seen with Hocus Focus).
-  // The plugin's autofocus info knows how the last run ended. A run the user cancelled counts as
-  // an error there, but it writes no report: the last report and its focus still hold.
-  const failed = computed(() => store.focuserAfInfo?.afError === true && !store.afCancelled);
+  const failed = useAutofocusFailed();
 
   return { timestamp, failed };
 }

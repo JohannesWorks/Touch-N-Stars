@@ -19,7 +19,18 @@
         <template v-if="running">
           <div class="flex flex-col gap-2">
             <p class="font-semibold text-content">{{ stepText }}</p>
-            <div class="flex gap-1" aria-hidden="true">
+            <!-- One bar for many points: their single pieces would be too thin on a phone -->
+            <div
+              v-if="run.total > MAX_PIECES"
+              class="h-1.5 overflow-hidden rounded-full bg-surface-3"
+              aria-hidden="true"
+            >
+              <div
+                class="h-full bg-accent"
+                :style="{ width: `${(run.points.length / run.total) * 100}%` }"
+              ></div>
+            </div>
+            <div v-else class="flex gap-1" aria-hidden="true">
               <span
                 v-for="index in run.total"
                 :key="index"
@@ -64,6 +75,13 @@
             </div>
           </dl>
         </template>
+
+        <p
+          v-else-if="cancelled"
+          class="rounded-card border border-line bg-surface-2 px-3 py-2 text-sm text-content"
+        >
+          {{ t('components.simpleMode.steps.focus.cancelled') }}
+        </p>
 
         <div v-else class="rounded-card bg-status-warn/10 px-3 py-2 text-status-warn">
           <p class="font-semibold">{{ t(`${K}.notFound`) }}</p>
@@ -112,12 +130,14 @@ import { apiStore } from '@/store/store';
 const emit = defineEmits(['phase']);
 
 const K = 'components.focuser.run';
+const MAX_PIECES = 25;
 const { t } = useI18n();
 const store = apiStore();
 
 const hfRun = ref(null);
 const showLog = ref(false);
-const { run, result, restoredTo, reason, lastHfr, lastLogEntry } = useAutofocusRun(hfRun);
+const { run, result, cancelled, restoredTo, reason, lastHfr, lastLogEntry } =
+  useAutofocusRun(hfRun);
 const activity = useCurrentActivity();
 
 const running = computed(() => run.value.phase === 'running');

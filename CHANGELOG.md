@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Autofocus: After a cancelled or failed autofocus, a later good one of the sequence is no longer shown as failed, and a cancelled one is called cancelled.
 - Camera: "Center here" went twice as far as marked when the picture was taken with 2x2 binning, and to the wrong place in mirrored pictures and near the pole.
 - Camera: "Center here" now fits on a phone held sideways, a tap sets the target, and the marked star stays visible. The binning is kept afterwards.
 - Focuser: After a small step the arrow buttons no longer stay locked for five seconds, and the app says so when a move fails.

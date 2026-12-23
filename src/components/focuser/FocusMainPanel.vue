@@ -67,7 +67,7 @@
           <AutofocusRun />
         </div>
       </div>
-      <div v-else-if="!store.focuserAfInfo.afError">
+      <div v-else-if="!afFailed">
         <p class="mb-4 text-center">{{ $t('components.focuser.last_autofocus') }}</p>
         <div class="grow h-screen">
           <AfFnishGraph />
@@ -95,8 +95,13 @@ import apiService from '@/services/apiService';
 import { useSequenceStore } from '@/store/sequenceStore';
 import { useImagetStore } from '@/store/imageStore';
 import AfFnishGraph from '@/components/focuser/AfFnishGraph.vue';
+import { useAutofocusFailed } from '@/composables/useLastAutofocus';
 import { apiStore } from '@/store/store';
-import { autofocusStartRefusal, toastBackendError } from '@/utils/backendErrors';
+import {
+  autofocusStartRefusal,
+  autofocusStopRefusal,
+  toastBackendError,
+} from '@/utils/backendErrors';
 import AutofocusRun from '@/components/focuser/AutofocusRun.vue';
 import ButtonsFastChangePositon from '@/components/focuser/ButtonsFastChangePositon.vue';
 import MoveFocuser from '@/components/focuser/MoveFocuser.vue';
@@ -105,6 +110,7 @@ import { PhotoIcon } from '@heroicons/vue/24/outline';
 import setFocuserReverse from './settings/setFocuserReverse.vue';
 
 const store = apiStore();
+const afFailed = useAutofocusFailed();
 const imageStore = useImagetStore();
 const sequenceStore = useSequenceStore();
 const position = ref(0);
@@ -128,7 +134,13 @@ async function startAutofocus() {
 
 async function stoppAutofocus() {
   try {
-    await apiService.focuserAfAction('stopp');
+    const response = await apiService.focuserAfAction('stopp');
+    const refusal = autofocusStopRefusal(response);
+    if (refusal !== null) {
+      toastBackendError({ Error: refusal }, 'components.backendErrors.autofocusStop');
+      return;
+    }
+    store.afCancelled = true;
   } catch (error) {
     console.error('Error during autofocus', error);
   }

@@ -3,8 +3,8 @@ import apiService from '@/services/apiService';
 import { useAutofocusStore } from '@/store/autofocusStore';
 import { useLogStore } from '@/store/logStore';
 import { apiStore } from '@/store/store';
-import { selectAfStatusEntries } from '@/utils/afStatusLog';
-import { autofocusResult, describeAutofocusRun } from '@/utils/autofocusRun';
+import { lastAfFinishTime, selectAfStatusEntries, wasAfCancelled } from '@/utils/afStatusLog';
+import { autofocusResult, describeAutofocusRun, endOfLastRun } from '@/utils/autofocusRun';
 
 const RESTORED = /restoring the focuser position to (\d+)/;
 
@@ -17,23 +17,47 @@ export function useAutofocusRun(hfRun) {
   const logStore = useLogStore();
   const autofocusStore = useAutofocusStore();
 
-  const lastLogEntry = computed(() => selectAfStatusEntries(logStore.LogsInfo.logs, 1)[0] ?? null);
-  const finishEntry = computed(() =>
-    ['complete', 'failed'].includes(lastLogEntry.value?.kind) ? lastLogEntry.value : null
+  const logEntries = computed(() => selectAfStatusEntries(logStore.LogsInfo.logs, Infinity));
+  const lastLogEntry = computed(() => logEntries.value.slice(-1)[0] ?? null);
+  // Not always the last line: after a failure the focuser moves back
+  const finishEntry = computed(
+    () =>
+      logEntries.value
+        .filter(({ kind }) => kind === 'complete' || kind === 'failed')
+        .slice(-1)[0] ?? null
   );
 
   // When the view opens, log and events may still end with the previous run: its end says nothing
   // about this one. Unless it has just ended: N.I.N.A. leaves its window open for ten seconds, in
   // which a minimized one may be opened again.
-  const sinceFinish = Date.now() - new Date(autofocusStore.lastFinishTime).getTime();
-  const justFinished = autofocusStore.isFinished && sinceFinish >= 0 && sinceFinish < 12000;
+  const lastEnd = endOfLastRun({
+    startTime: autofocusStore.lastStartTime,
+    finishTime: autofocusStore.lastFinishTime,
+    finishLogTime: lastAfFinishTime(logStore.LogsInfo.logs),
+  });
+  const sinceEnd = Date.now() - lastEnd;
+  const justFinished =
+    lastEnd !== null &&
+    sinceEnd >= 0 &&
+    sinceEnd < 12000 &&
+    !store.focuserAfInfo?.autofocus_running;
   const oldFinish = justFinished ? null : (finishEntry.value?.timestamp ?? null);
-  const oldRun = autofocusStore.isFinished && !justFinished ? autofocusStore.lastStartTime : null;
+  // The log is not loaded yet when the window opens by itself. A run that is known for a while but
+  // not going on has ended too.
+  const isOver =
+    lastEnd !== null ||
+    (!store.focuserAfInfo?.autofocus_running && Date.now() - autofocusStore.startSeenAt > 5000);
+  const oldRun = isOver && !justFinished ? autofocusStore.lastStartTime : null;
   const seenRunning = ref(false);
+  // The plugin clears its error only when a run is started through it. During one of a sequence it
+  // still reports the failure before.
+  const errorIsOld = ref(false);
   watch(
     () => store.focuserAfInfo?.autofocus_running,
     (running) => {
-      if (running) seenRunning.value = true;
+      if (!running) return;
+      seenRunning.value = true;
+      errorIsOld.value = !!store.focuserAfInfo.afError;
     },
     { immediate: true }
   );
@@ -44,13 +68,18 @@ export function useAutofocusRun(hfRun) {
   const finish = computed(() => {
     const info = store.focuserAfInfo;
     if (info?.autofocus_running) return null;
-    if (seenRunning.value && info?.afError) return 'failed';
     if (finishEntry.value && finishEntry.value.timestamp !== oldFinish) {
       return finishEntry.value.kind;
     }
+    if (seenRunning.value && info?.afError && !errorIsOld.value) return 'failed';
     if (eventsAreCurrent.value && autofocusStore.isFinished) return 'complete';
     return null;
   });
+
+  // From the events, newest first: Hocus Focus sorts the points of its run by position
+  const lastHfr = computed(() =>
+    eventsAreCurrent.value ? (autofocusStore.points[0]?.HFR ?? null) : null
+  );
 
   const run = computed(() =>
     describeAutofocusRun({
@@ -58,12 +87,9 @@ export function useAutofocusRun(hfRun) {
       events: eventsAreCurrent.value ? autofocusStore.points : [],
       finish: finish.value,
       offsetSteps: store.profileInfo?.FocuserSettings?.AutoFocusInitialOffsetSteps,
+      position: store.focuserInfo?.Position,
+      lastHfr: lastHfr.value,
     })
-  );
-
-  // From the events, newest first: Hocus Focus sorts the points of its run by position
-  const lastHfr = computed(() =>
-    eventsAreCurrent.value ? (autofocusStore.points[0]?.HFR ?? null) : null
   );
 
   // Without Hocus Focus the result stands in the report N.I.N.A. writes at the end
@@ -82,7 +108,14 @@ export function useAutofocusRun(hfRun) {
 
   // N.I.N.A.'s last line after a failure: "... so restoring the focuser position to 25000". The
   // plugin hands out the same line as error text, unless it knows a real reason.
-  const errorText = computed(() => store.focuserAfInfo?.afErrorText || '');
+  const errorText = computed(() =>
+    errorIsOld.value ? '' : store.focuserAfInfo?.afErrorText || ''
+  );
+  const cancelled = computed(
+    () =>
+      run.value.phase === 'failed' &&
+      (store.afCancelled || wasAfCancelled(logStore.LogsInfo.logs, finishEntry.value))
+  );
   const restoredTo = computed(() => {
     if (run.value.phase !== 'failed') return null;
     const match = RESTORED.exec(errorText.value) ?? RESTORED.exec(finishEntry.value?.message ?? '');
@@ -90,5 +123,5 @@ export function useAutofocusRun(hfRun) {
   });
   const reason = computed(() => (RESTORED.test(errorText.value) ? '' : errorText.value));
 
-  return { run, result, restoredTo, reason, lastHfr, lastLogEntry };
+  return { run, result, cancelled, restoredTo, reason, lastHfr, lastLogEntry };
 }

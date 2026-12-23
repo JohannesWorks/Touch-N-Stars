@@ -5,12 +5,15 @@ export const useAutofocusStore = defineStore('autofocus', {
     isRunning: false,
     points: [],
     lastStartTime: null,
+    // When the app heard of that start, by its own clock: the one of the rig may be off
+    startSeenAt: 0,
     lastFinishTime: null,
     isFinished: false,
   }),
 
   actions: {
     processAutofocusEvents(events) {
+      const knownStart = this.lastStartTime;
       // Reset state before processing
       this.isRunning = false;
       this.points = [];
@@ -40,6 +43,7 @@ export const useAutofocusStore = defineStore('autofocus', {
 
       const startEvent = events[latestStartingIndex];
       this.lastStartTime = startEvent.Time;
+      if (startEvent.Time !== knownStart) this.startSeenAt = Date.now();
       this.isRunning = true;
       //console.log('[Autofocus] Found AUTOFOCUS-STARTING at', startEvent.Time);
 
