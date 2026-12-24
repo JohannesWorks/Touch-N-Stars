@@ -5616,6 +5616,8 @@
         "noLocation": "The rig does not know its location. Set latitude and longitude first, the calculation depends on them.",
         "noDatabase": "No star map is installed, so no picture can be plate solved. Install one and start again.",
         "notSent": "The start did not reach the rig. Check the connection and tap Start again.",
+        "notStoppedTitle": "The alignment may still be running",
+        "notStopped": "The stop did not reach the rig. Check the connection and tap Stop again.",
         "startSlewFailed": "The telescope could not move to the start position. Check the mount and tap Start again."
       },
       "trackingOffAfterStop": "Polar alignment switched tracking off when it stopped.",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "Autofocus could not be started",
       "autofocusStop": "Autofocus could not be cancelled",
       "binning": "Binning could not be changed",
+      "binningNotTaken": "The camera did not take {mode} and is now at {actual}.",
       "readout": "Readout mode could not be changed",
       "switchSet": "Switch could not be set"
     },

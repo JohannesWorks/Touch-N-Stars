@@ -26,10 +26,10 @@
         @click="active = active === id ? '' : id"
       >
         <Spinner
-          v-if="id === 'filter' && capture.filterMoving"
+          v-if="changing[id]"
           size="sm"
           class="text-accent"
-          data-testid="capture-filter-moving"
+          :data-testid="`capture-${id}-moving`"
         />
         <span
           v-else
@@ -205,6 +205,12 @@ const values = computed(() => {
   return list;
 });
 
+// Not there yet: the shutter waits for these
+const changing = computed(() => ({
+  filter: props.capture.filterMoving,
+  binning: props.capture.binningChanging,
+}));
+
 const toggleClass = (on) =>
   on ? 'border-accent bg-accent-action text-white' : 'border-line-strong bg-surface-2 text-content';
 
@@ -216,6 +222,7 @@ const shutterDisabled = computed(
     sequenceStore.sequenceRunning ||
     (!canStop.value &&
       (props.capture.filterMoving ||
+        props.capture.binningChanging ||
         cameraStore.loading ||
         !(settingsStore.camera.exposureTime > 0)))
 );

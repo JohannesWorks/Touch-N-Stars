@@ -54,6 +54,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Camera: The shutter waits until a binning change is through, and the app says so when the camera did not take the binning instead of saving it.
+- Polar alignment: When the stop does not reach the rig, the page says so and keeps the stop button.
+- Settings: The centering tolerance can no longer be set to 0, which N.I.N.A. refuses.
 - Polar alignment (PINS): Distance between the points, direction, search radius, move rate and the limit to finish at now apply to the next alignment instead of only after a restart.
 - Polar alignment: Stopping while the mount is turned by hand now really ends the alignment instead of leaving it running unseen.
 - Autofocus: After a cancelled or failed autofocus, a later good one of the sequence is no longer shown as failed, and a cancelled one is called cancelled.

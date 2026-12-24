@@ -6,6 +6,7 @@ import {
   sequenceImagesUnguided,
   sequenceRanThrough,
   sequenceTimeLeft,
+  guidingWasStarted,
 } from '../sequenceProgress.js';
 
 const SEQ = 'NINA.Sequencer';
@@ -157,4 +158,18 @@ test('unguided: only when light frames are sure and nothing could start guiding'
   assert.equal(unguided(light, step('Utility.ExternalScript')), false);
   assert.equal(sequenceImagesUnguided([]), false);
   assert.equal(sequenceImagesUnguided(undefined), false);
+});
+
+test('guiding counts as started after the last guiding step that is through', () => {
+  const step = (name, Status) => ({
+    FullTypeName: `NINA.Sequencer.SequenceItem.Guider.${name}, NINA.Sequencer`,
+    Status,
+  });
+  const tree = (...Items) => [{ Items }];
+  const A = [step('StartGuiding', 'FINISHED'), step('StopGuiding', 'FINISHED')];
+  assert.equal(guidingWasStarted(tree()), false);
+  assert.equal(guidingWasStarted(tree(A[0], step('StopGuiding', 'CREATED'))), true);
+  assert.equal(guidingWasStarted(tree(...A)), false);
+  assert.equal(guidingWasStarted(tree(...A, step('StartGuiding', 'CREATED'))), false);
+  assert.equal(guidingWasStarted(tree(...A, step('StartGuiding', 'FINISHED'))), true);
 });

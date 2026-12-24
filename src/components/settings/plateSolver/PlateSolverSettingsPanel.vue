@@ -61,12 +61,13 @@
         :modelValue="store.profileInfo.PlateSolveSettings.SearchRadius"
         :max="360"
       />
+      <!-- N.I.N.A. refuses to center with a tolerance of 0 -->
       <SettingInput
         labelKey="components.settings.plate_solver.Threshold"
         helpKey="components.settings.plate_solver.help.Threshold"
         settingKey="PlateSolveSettings-Threshold"
         :modelValue="store.profileInfo.PlateSolveSettings.Threshold"
-        :min="0"
+        :min="0.01"
         :max="999"
         step="0.01"
       />

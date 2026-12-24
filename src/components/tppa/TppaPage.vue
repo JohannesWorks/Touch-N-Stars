@@ -379,6 +379,12 @@ const problemText = computed(() => {
       body: t('components.tppa.problem.startSlewFailed'),
     };
   }
+  if (problem?.key === 'notStopped') {
+    return {
+      title: t('components.tppa.problem.notStoppedTitle'),
+      body: t('components.tppa.problem.notStopped'),
+    };
+  }
   if (problem?.key === 'notSent') {
     return {
       title: t('components.tppa.problem.cannotStart'),
@@ -419,6 +425,19 @@ async function resumeTracking() {
   } finally {
     trackingBusy.value = false;
   }
+}
+
+// A message sent into a closed socket is lost without a word (seen right after a stop: the page
+// showed "running" and NINA never heard of the start). Dial first, and say whether it went out.
+async function sendToTppa(message) {
+  if (!websocketService.isOpen()) {
+    try {
+      await websocketService.connect();
+    } catch (error) {
+      console.warn('TPPA socket could not be opened:', error);
+    }
+  }
+  return websocketService.sendMessage(JSON.stringify(message));
 }
 
 async function startAlignment() {
@@ -462,22 +481,11 @@ async function startAlignment() {
   }
   if (startCancelled) return;
 
-  // A start sent into a closed socket was lost without a word (seen right after a stop: the
-  // page showed "running" and NINA never heard of it). Dial first, and only report "running"
-  // when the message actually went out.
-  if (!websocketService.isOpen()) {
-    try {
-      await websocketService.connect();
-    } catch (error) {
-      console.warn('TPPA socket could not be opened:', error);
-    }
-  }
-
   const options = store.isPINS ? await loadTppaOptions() : null;
   const message = buildTppaStartMessage(startSettings, store, options);
   console.log('Sending TPPA start message:', message);
   startLogTime = newestLogTime(logStore.LogsInfo.logs);
-  if (!websocketService.sendMessage(JSON.stringify(message))) {
+  if (!(await sendToTppa(message))) {
     tppaStore.problem = { key: 'notSent' };
     return;
   }
@@ -496,6 +504,14 @@ function markPolarDone() {
   polarMarkedDone.value = true;
 }
 
+// The stop did not get through, but now it is over
+watch(
+  () => tppaStore.isRunning,
+  (isRunning) => {
+    if (!isRunning && tppaStore.problem?.key === 'notStopped') clearProblems();
+  }
+);
+
 // TPPA ended by itself, maybe while the page was closed
 watch(
   () => tppaStore.result?.finishedBelow,
@@ -505,19 +521,25 @@ watch(
   { immediate: true }
 );
 
-function stopAlignment() {
-  if (movingToStart.value) {
+async function stopAlignment() {
+  const running = !movingToStart.value;
+  if (!running) {
     // TPPA has not been told anything yet: stop the app's own slew and do not start.
     startCancelled = true;
     apiService.slewStop().catch((error) => console.error('Stopping the slew failed:', error));
   }
   console.log("Sending 'stop-alignment' to the server");
+  const sent = await sendToTppa({ Action: 'stop-alignment' });
+  // It goes on at the rig, so the page and its stop button stay as well
+  if (!sent && running) {
+    if (tppaStore.isRunning) tppaStore.problem = { key: 'notStopped' };
+    return;
+  }
   // Stopping under the tolerance is how the alignment ends: the simple mode's step is done.
   if (simpleModeActive.value && tppaStore.isRunning && isGood.value) {
     markPolarDone();
   }
   clearProblems();
-  websocketService.sendMessage(JSON.stringify({ Action: 'stop-alignment' }));
   // While TPPA waits for the axis to be turned by hand it only looks at the stop when paused.
   // Without this it goes on unseen until the axis has been turned.
   if (manual.value && phase.value === 'measuring') {

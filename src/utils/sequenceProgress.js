@@ -277,11 +277,13 @@ export function meridianFlipTriggers(tree) {
   return collect(tree, (type) => type === MERIDIAN_FLIP_TRIGGER_TYPE);
 }
 
-/** Whether the sequence has started guiding, and has no step behind it that stopped it. */
+/** Whether the last step that dealt with guiding, of those that are through, started it. */
 export function guidingWasStarted(tree) {
-  const ran = (wanted) =>
-    collect(tree, (type) => type === wanted).some(({ Status }) => Status === 'FINISHED');
-  return ran(START_GUIDING_TYPE) && !ran(STOP_GUIDING_TYPE);
+  const through = collect(
+    tree,
+    (type) => type === START_GUIDING_TYPE || type === STOP_GUIDING_TYPE
+  ).filter(({ Status }) => Status === 'FINISHED');
+  return through.length > 0 && typeOf(through[through.length - 1]) === START_GUIDING_TYPE;
 }
 
 /**

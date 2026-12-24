@@ -9,6 +9,7 @@ import { useSequenceStore } from '@/store/sequenceStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { apiStore } from '@/store/store';
 import { reportBackendRefusal } from '@/utils/backendErrors';
+import { binningChanging } from '@/utils/cameraBinning';
 import { exposureStops, gainStops } from '@/utils/captureStops';
 
 const SAVE_DELAY_MS = 500;
@@ -152,6 +153,7 @@ export function useCaptureSettings() {
     gainIsList: computed(() => store.cameraInfo.Gains?.length > 0),
     binnings,
     binning: camera.binningValue,
+    binningChanging,
     setBinning: (name) => camera.saveBinning({ value: name }),
     filters,
     filterId: computed(() => store.filterNr),

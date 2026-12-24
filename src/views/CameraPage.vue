@@ -258,7 +258,7 @@
           :aria-label="$t('components.sequence.simple.approachMode.center')"
           class="bg-surface-1 rounded-card p-4 overflow-y-auto max-h-[95vh] border border-line scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-800/50"
         >
-          <CenterHere />
+          <CenterHere :readForCapture="capture.readForCapture" />
           <button
             @click="cameraStore.slewModal = false"
             :aria-label="$t('common.close')"

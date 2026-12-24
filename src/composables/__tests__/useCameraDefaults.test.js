@@ -10,9 +10,10 @@ const { default: i18n } = await import('@/i18n');
 const { apiStore } = await import('@/store/store');
 const { useToastStore } = await import('@/store/toastStore');
 const { useCameraDefaults } = await import('@/composables/useCameraDefaults');
+const { binningChanging } = await import('@/utils/cameraBinning');
 const { default: apiService } = await import('@/services/apiService');
 
-function setup(t, { settings = {}, answer = { Success: true } } = {}) {
+function setup(t, { settings = {}, answer = { Success: true }, axesAfter = 2 } = {}) {
   freshPinia();
   const store = apiStore();
   store.isPINS = false;
@@ -26,7 +27,7 @@ function setup(t, { settings = {}, answer = { Success: true } } = {}) {
   // Like INDI cameras on PINS: the first call changes one axis, the second completes it
   t.mock.method(apiService, 'cameraAction', async () => ({
     Success: true,
-    Response: { BinX: binning.mock.callCount() < 2 ? 1 : 2, BinY: 2 },
+    Response: { BinX: binning.mock.callCount() < axesAfter ? 1 : 2, BinY: 2 },
   }));
   const { result, unmount } = mountComposable(() => useCameraDefaults(), { plugins: [i18n] });
   t.after(unmount);
@@ -74,4 +75,17 @@ test('binning is set on the camera, in the profile and shown at once', async (t)
     ['CameraSettings-BinningX', 2],
     ['CameraSettings-BinningY', 2],
   ]);
+});
+
+test('a binning the camera never takes is an error and stays out of the profile', async (t) => {
+  const { saveBinning, written, binning } = setup(t, { axesAfter: Infinity });
+  const bin = { value: '2x2' };
+  const change = saveBinning(bin);
+  assert.equal(binningChanging.value, true, 'the shutter waits');
+  await change;
+  assert.equal(binning.mock.callCount(), 3);
+  assert.equal(bin.value, '1x1');
+  assert.deepEqual(written(), []);
+  assert.equal(useToastStore().showToast.mock.callCount(), 1);
+  assert.equal(binningChanging.value, false);
 });

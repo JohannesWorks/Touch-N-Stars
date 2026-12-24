@@ -50,16 +50,21 @@ import { useCameraStore } from '@/store/cameraStore';
 import { useImagetStore } from '@/store/imageStore';
 import { apiStore } from '@/store/store';
 import { useFramingStore } from '@/store/framingStore';
-import { useSettingsStore } from '@/store/settingsStore';
-import { wait, degreesToHMS, degreesToDMS } from '@/utils/utils.js';
+import { degreesToHMS, degreesToDMS } from '@/utils/utils.js';
 import { solvedImagePoint } from '@/utils/solvedImage';
+import { reportBackendRefusal } from '@/utils/backendErrors';
+import { setCameraBinning } from '@/utils/cameraBinning';
 import apiService from '@/services/apiService';
 import ButtonSlewCenterRotate from '../mount/ButtonSlewCenterRotate.vue';
+
+const props = defineProps({
+  // From useCaptureSettings(): what the pictures of the page are taken with
+  readForCapture: { type: Function, required: true },
+});
 
 const cameraStore = useCameraStore();
 const framingStore = useFramingStore();
 const store = apiStore();
-const settingsStore = useSettingsStore();
 
 // The picture and its solution as they were on opening: centering takes pictures of its own.
 const picture = useImagetStore().imageData;
@@ -125,26 +130,28 @@ function onPointerUp(event) {
 // N.I.N.A. centers with the binning of its plate solving settings and leaves the camera at that.
 // Put the user's choice back, also after a failed or cancelled centering.
 let chosenBinning = '';
-let binningRestored = Promise.resolve();
+let binningRestored = Promise.resolve(true);
 const binningOf = ({ BinX, BinY } = {}) => (BinX && BinY ? `${BinX}x${BinY}` : '');
 watch(
   () => framingStore.isSlewingAndCentering,
   (centering) => {
     if (centering) chosenBinning = binningOf(store.cameraInfo);
-    else if (chosenBinning) binningRestored = apiService.setBinningMode(chosenBinning);
+    else if (chosenBinning) binningRestored = restoreBinning();
   },
   { flush: 'sync' }
 );
 
+async function restoreBinning() {
+  const response = await setCameraBinning(chosenBinning);
+  return !reportBackendRefusal(response, 'components.backendErrors.binning');
+}
+
 async function slewAndCenterFinished() {
-  await binningRestored;
-  await wait(500);
-  cameraStore.capturePhoto(
-    apiService,
-    settingsStore.camera.exposureTime,
-    settingsStore.camera.gain,
-    settingsStore.camera.useSolve
-  );
+  // A picture with another binning than chosen would be a surprise, the toast says why there is none
+  if (await binningRestored) {
+    const { exposureTime, gain, solve } = props.readForCapture();
+    cameraStore.capturePhoto(apiService, exposureTime, gain, solve);
+  }
   cameraStore.slewModal = false;
   framingStore.showCenterModal = false;
 }
