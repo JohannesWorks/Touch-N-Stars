@@ -5576,6 +5576,10 @@
         "fromHere": "Start where the telescope points",
         "fromHereHint": "Otherwise it slews close to the celestial pole",
         "DirectionEast": "Direction East",
+        "finish": "Finish",
+        "autoFinish": "Finish by itself",
+        "autoFinishHint": "Ends at the first reading below the limit. Measure again after tightening the screws.",
+        "finishBelow": "Total error below (′)",
         "measurement": "Measurement",
         "advanced": "Advanced"
       },
@@ -5587,7 +5591,6 @@
         "default_search_radius": "Search radius (°)",
         "default_azimuth_offset": "Azimuth Offset (°)",
         "default_altitude_offset": "Altitude Offset (°)",
-        "alignment_tolerance": "Finish by itself below (′)",
         "refraction_adjustment": "Refraction Adjustment",
         "stop_tracking_when_done": "Stop Tracking When Done",
         "settle_time": "Settle Time (s)",
@@ -5601,7 +5604,6 @@
         "help_default_search_radius": "The search radius in degrees for your plate solver during TPPA. Should be larger than your initial polar alignment error, but not too large to ensure quick solves.",
         "help_default_azimuth_offset": "The azimuth offset in degrees from the pole position to start from for the first measurement point.",
         "help_default_altitude_offset": "The altitude offset in degrees from the pole position to start from for the first measurement point.",
-        "help_alignment_tolerance": "When set to a non-zero value, the polar alignment routine automatically completes when the error is below this tolerance (in arcminutes).",
         "help_refraction_adjustment": "When enabled, the application will factor in atmospheric refraction based on your location, elevation and current weather conditions. Uses standard atmospheric parameters if no weather source is connected.",
         "help_stop_tracking_when_done": "When enabled, the mount will stop tracking after polar alignment is finished. Disable if you want your mount to continue tracking.",
         "help_settle_time": "When using automated adjustments, specifies the amount of time in seconds to wait after each movement.",
@@ -5682,6 +5684,7 @@
         "notGood": "Not good enough yet",
         "notGoodHint": "Below 1′ is good. Measure again and turn the knobs further.",
         "before": "Before",
+        "finishedBelow": "Finished by itself: total error below {limit}′",
         "again": "Measure again"
       }
     },

@@ -104,3 +104,38 @@ test('a start after the app slewed asks TPPA to stay where it is', () => {
   );
   assert.equal(message.StartFromCurrentPosition, true);
 });
+
+const pinsOptions = {
+  DefaultMoveRate: 3,
+  DefaultEastDirection: true,
+  DefaultTargetDistance: 12,
+  DefaultSearchRadius: 5.5,
+  AlignmentTolerance: 1,
+};
+
+test('on PINS the options of the plugin come with the start', () => {
+  const message = buildTppaStartMessage(settings(), api({ isPINS: true }), pinsOptions);
+  assert.equal(message.MoveRate, 3);
+  assert.equal(message.EastDirection, true);
+  assert.equal(message.TargetDistance, 12);
+  assert.equal(message.SearchRadius, 5.5);
+  assert.equal(message.AlignmentTolerance, 1);
+});
+
+test('a tolerance switched off is sent, a fractional move rate is not', () => {
+  const message = buildTppaStartMessage(settings(), api({ isPINS: true }), {
+    ...pinsOptions,
+    DefaultMoveRate: 2.5,
+    AlignmentTolerance: 0,
+  });
+  assert.equal(message.AlignmentTolerance, 0);
+  assert.equal('MoveRate' in message, false);
+});
+
+test("on NINA the tolerance is the app's, and left out until it was set", () => {
+  const tolerance = (value) =>
+    buildTppaStartMessage(settings({ AlignmentTolerance: value }), api()).AlignmentTolerance;
+  assert.equal(tolerance(null), undefined);
+  assert.equal(tolerance(0), 0);
+  assert.equal(tolerance(1.5), 1.5);
+});

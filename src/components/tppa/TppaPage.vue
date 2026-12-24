@@ -268,7 +268,12 @@ import ModalTransparent from '@/components/helpers/ModalTransparent.vue';
 import ImageModal from '@/components/helpers/imageModal.vue';
 import moveAxis from '@/components/mount/moveAxis.vue';
 import { timeSync } from '@/utils/timeSync';
-import { buildTppaStartMessage, slewToTppaStart, unparkMountForTppa } from '@/utils/tppaStart';
+import {
+  buildTppaStartMessage,
+  loadTppaOptions,
+  slewToTppaStart,
+  unparkMountForTppa,
+} from '@/utils/tppaStart';
 import apiService from '@/services/apiService';
 import { useLogStore } from '@/store/logStore';
 import { useAstapDatabases } from '@/composables/useAstapDatabases';
@@ -468,7 +473,8 @@ async function startAlignment() {
     }
   }
 
-  const message = buildTppaStartMessage(startSettings, store);
+  const options = store.isPINS ? await loadTppaOptions() : null;
+  const message = buildTppaStartMessage(startSettings, store, options);
   console.log('Sending TPPA start message:', message);
   startLogTime = newestLogTime(logStore.LogsInfo.logs);
   if (!websocketService.sendMessage(JSON.stringify(message))) {
@@ -476,7 +482,7 @@ async function startAlignment() {
     return;
   }
 
-  tppaStore.beginRun();
+  tppaStore.beginRun(message.AlignmentTolerance);
 }
 
 function closeResult() {
@@ -484,6 +490,20 @@ function closeResult() {
   polarMarkedDone.value = false;
   emit('close');
 }
+
+function markPolarDone() {
+  settingsStore.setSimpleModeStepMark(nightKey(), 'polar', 'done');
+  polarMarkedDone.value = true;
+}
+
+// TPPA ended by itself, maybe while the page was closed
+watch(
+  () => tppaStore.result?.finishedBelow,
+  (finishedBelow) => {
+    if (finishedBelow && isGood.value && simpleModeActive.value) markPolarDone();
+  },
+  { immediate: true }
+);
 
 function stopAlignment() {
   if (movingToStart.value) {
@@ -494,8 +514,7 @@ function stopAlignment() {
   console.log("Sending 'stop-alignment' to the server");
   // Stopping under the tolerance is how the alignment ends: the simple mode's step is done.
   if (simpleModeActive.value && tppaStore.isRunning && isGood.value) {
-    settingsStore.setSimpleModeStepMark(nightKey(), 'polar', 'done');
-    polarMarkedDone.value = true;
+    markPolarDone();
   }
   clearProblems();
   websocketService.sendMessage(JSON.stringify({ Action: 'stop-alignment' }));

@@ -30,8 +30,11 @@ const STARTING_MS = 5000;
 const SILENCE_MS = 8000;
 // Plugins without the info endpoint: this long without a word means stopped
 const GIVE_UP_MS = 30000;
+// TPPA ends right after a measurement below the tolerance
+const FINISHED_CHECK_MS = 1500;
 
 let silenceTimer = null;
+let finishedTimer = null;
 let lastMessageAt = 0;
 let startedAt = 0;
 let endedAt = 0;
@@ -55,6 +58,9 @@ const defaultSettings = () => ({
   Gain: null,
   Filter: null,
   Binning: null,
+  // TPPA ends by itself below this total error in arcminutes, 0 = never. On PINS it is an
+  // option of the plugin instead. null = never set here, NINA's own value counts.
+  AlignmentTolerance: null,
 });
 
 export const useTppaStore = defineStore('tppaStore', {
@@ -67,9 +73,12 @@ export const useTppaStore = defineStore('tppaStore', {
     measurement: null,
     startDeg: null,
     trail: [],
+    // Below this total error in arcminutes TPPA ends this run by itself, 0 = not or unknown
+    tolerance: 0,
     // What the plugin says about the measurement itself
     warnings: {},
-    // The run that just ended, until it is closed or a new one starts
+    // The run that just ended, until it is closed or a new one starts. finishedBelow is the
+    // tolerance when TPPA ended it by itself.
     result: null,
     // The one before, kept with the rig: { totalDeg, azimuthDeg, altitudeDeg, startDeg, at }
     lastResult: null,
@@ -98,8 +107,9 @@ export const useTppaStore = defineStore('tppaStore', {
 
   actions: {
     /** The start message went out, here or at another client. */
-    beginRun() {
+    beginRun(tolerance = 0) {
       this.clearRun();
+      this.tolerance = tolerance;
       this.rig = rigKey();
       this.run = newTppaRun();
       this.stoppedAfterRun = false;
@@ -111,18 +121,22 @@ export const useTppaStore = defineStore('tppaStore', {
 
     clearRun() {
       clearTimeout(silenceTimer);
+      clearTimeout(finishedTimer);
       this.isRunning = false;
       this.isPause = false;
       this.run = null;
       this.measurement = null;
       this.startDeg = null;
       this.trail = [];
+      this.tolerance = 0;
       this.warnings = {};
       this.result = null;
     },
 
-    endRun() {
+    /** @param {boolean} byItself - nobody stopped it, TPPA is just not running any more */
+    endRun(byItself = false) {
       clearTimeout(silenceTimer);
+      clearTimeout(finishedTimer);
       endedAt = Date.now();
       if (!this.isRunning) return;
       this.isRunning = false;
@@ -130,10 +144,15 @@ export const useTppaStore = defineStore('tppaStore', {
       this.stoppedAfterRun = true;
       if (!this.measurement) return;
       this.result = { ...this.measurement, startDeg: this.startDeg };
+      if (byItself && this.isBelowTolerance()) this.result.finishedBelow = this.tolerance;
       this.lastResult = this.result;
       writeSetting(LAST_RESULT_KEY, this.result).catch((error) =>
         console.error('Error saving the TPPA result:', error)
       );
+    },
+
+    isBelowTolerance() {
+      return this.tolerance > 0 && this.measurement?.totalDeg * 60 <= this.tolerance;
     },
 
     /** A message of the TPPA socket. */
@@ -181,6 +200,10 @@ export const useTppaStore = defineStore('tppaStore', {
       };
       this.startDeg ??= response.TotalError;
       this.trail = extendTrail(this.trail, this.measurement);
+      if (this.isBelowTolerance()) {
+        clearTimeout(finishedTimer);
+        finishedTimer = setTimeout(() => this.fetchInfo(), FINISHED_CHECK_MS);
+      }
       this.warnings = {
         errorHuge: response.InitialErrorHuge ?? false,
         errorLarge: response.InitialErrorLarge ?? false,
@@ -197,7 +220,7 @@ export const useTppaStore = defineStore('tppaStore', {
         const known = await this.fetchInfo();
         if (!this.isRunning) return;
         const silent = Date.now() - lastMessageAt > GIVE_UP_MS;
-        if (known === false && silent && !this.isPause) this.endRun();
+        if (known === false && silent && !this.isPause) this.endRun(true);
         else this.watchSilence();
       }, SILENCE_MS);
     },
@@ -223,7 +246,7 @@ export const useTppaStore = defineStore('tppaStore', {
         const response = await apiService.getTppaInfo();
         if (response?.Success) {
           if (response.IsRunning) this.isRunning = true;
-          else if (this.isRunning && Date.now() - startedAt > STARTING_MS) this.endRun();
+          else if (this.isRunning && Date.now() - startedAt > STARTING_MS) this.endRun(true);
           return true;
         }
         return response?.StatusCode === 404 ? false : null;

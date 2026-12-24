@@ -38,18 +38,39 @@ export function tppaSlewsToStart(settings, api) {
   );
 }
 
+/**
+ * The options of the TPPA plugin, which PINS lets one change, as { name: value }.
+ * @returns {Promise<object | null>} null when they cannot be read
+ */
+export async function loadTppaOptions() {
+  const options = (await apiService.getTppaOptions())?.Options;
+  if (!options) return null;
+  return Object.fromEntries(Object.entries(options).map(([name, { Value }]) => [name, Value]));
+}
+
 async function loadTppaOffsets() {
-  try {
-    const options = (await apiService.getTppaOptions())?.Options;
-    const azimuth = Number(options?.DefaultAzimuthOffset?.Value);
-    const altitude = Number(options?.DefaultAltitudeOffset?.Value);
-    if (Number.isFinite(azimuth) && Number.isFinite(altitude)) {
-      return { azimuthOffsetDeg: azimuth, altitudeOffsetDeg: altitude };
-    }
-  } catch {
-    // TNS plugins older than the TPPA controller: fall back to TPPA's defaults.
+  // TNS plugins older than the TPPA controller have none: fall back to TPPA's defaults.
+  const options = await loadTppaOptions();
+  const azimuth = Number(options?.DefaultAzimuthOffset);
+  const altitude = Number(options?.DefaultAltitudeOffset);
+  if (Number.isFinite(azimuth) && Number.isFinite(altitude)) {
+    return { azimuthOffsetDeg: azimuth, altitudeOffsetDeg: altitude };
   }
   return TPPA_DEFAULT_OFFSETS;
+}
+
+// TPPA takes its options over only once, when NINA loads the plugin. A value changed since then
+// has to come with the start, and it stays in the plugin until another one is sent.
+function optionsForStart(options) {
+  const fields = {
+    EastDirection: options.DefaultEastDirection,
+    TargetDistance: options.DefaultTargetDistance,
+    SearchRadius: options.DefaultSearchRadius,
+    AlignmentTolerance: options.AlignmentTolerance,
+  };
+  // The socket reads the rate as a whole number and drops the complete start over a fraction
+  if (Number.isInteger(options.DefaultMoveRate)) fields.MoveRate = options.DefaultMoveRate;
+  return Object.fromEntries(Object.entries(fields).filter(([, value]) => value != null));
 }
 
 /**
@@ -97,17 +118,23 @@ export async function slewToTppaStart(settings, api) {
  *
  * @param {object} settings - tppaStore.settings
  * @param {object} api - apiStore(): isPINS, mountInfo, currentApiVersion, checkVersionNewerOrEqual
+ * @param {object | null} options - loadTppaOptions(), only used on PINS
  */
-export function buildTppaStartMessage(settings, api) {
+export function buildTppaStartMessage(settings, api, options = null) {
   const message = { Action: 'start-alignment' };
 
   if (api.isPINS) {
-    // PINS manages its own alignment settings via the PINS API – only send ManualMode and StartFromCurrentPosition
+    // The other settings are the plugin's own options there
     message.StartFromCurrentPosition = settings.StartFromCurrentPosition || false;
+    if (options) Object.assign(message, optionsForStart(options));
   } else {
     // NINA: direction for the second and third point (moving the mount east or west along RA)
     message.EastDirection = settings.EastDirection;
     message.StartFromCurrentPosition = settings.StartFromCurrentPosition || 'false';
+    // Never touched in the app: what is set in NINA's own window stays
+    if (settings.AlignmentTolerance != null) {
+      message.AlignmentTolerance = settings.AlignmentTolerance;
+    }
   }
 
   if (

@@ -81,6 +81,36 @@
       </div>
     </section>
 
+    <section>
+      <h3 class="tns-section-title mb-2">{{ t(`${S}.finish`) }}</h3>
+      <div class="tns-card flex flex-col gap-3 p-3">
+        <div class="tns-field-row">
+          <div>
+            <p class="text-sm text-content">{{ t(`${S}.autoFinish`) }}</p>
+            <p class="tns-label">{{ t(`${S}.autoFinishHint`) }}</p>
+          </div>
+          <toggleButton
+            :statusValue="tolerance > 0"
+            :label="t(`${S}.autoFinish`)"
+            data-testid="tppa-auto-finish"
+            @click="saveTolerance(tolerance > 0 ? 0 : DEFAULT_TOLERANCE)"
+          />
+        </div>
+        <NumberInputPicker
+          v-if="tolerance > 0"
+          v-model="tolerance"
+          :label="t(`${S}.finishBelow`)"
+          :labelKey="`${S}.finishBelow`"
+          :min="0.1"
+          :max="60"
+          :step="0.1"
+          :decimalPlaces="1"
+          inputId="tppa-finish-below"
+          @change="saveTolerance($event ?? tolerance)"
+        />
+      </div>
+    </section>
+
     <template v-if="store.isPINS">
       <section>
         <h3 class="tns-section-title mb-2">{{ t(`${S}.measurement`) }}</h3>
@@ -143,7 +173,6 @@ const S = 'components.tppa.settings';
 const MEASUREMENT = [
   { name: 'DefaultTargetDistance', textKey: 'default_target_distance', range: [1, 360, 1] },
   { name: 'DefaultEastDirection', textKey: 'default_east_direction' },
-  { name: 'AlignmentTolerance', textKey: 'alignment_tolerance', range: [0, 360, 0.1] },
 ];
 const ADVANCED = [
   { name: 'DefaultMoveRate', textKey: 'default_move_rate', range: [0.1, 100, 0.1] },
@@ -157,6 +186,9 @@ const ADVANCED = [
   { name: 'AutoPause', textKey: 'auto_pause' },
   { name: 'LogError', textKey: 'log_error' },
 ];
+
+// In arcminutes, what the page calls good
+const DEFAULT_TOLERANCE = 1;
 
 const { t } = useI18n();
 const store = apiStore();
@@ -183,6 +215,18 @@ const options = ref({
   AutoPause: false,
   LogError: false,
 });
+
+// PINS keeps it with the plugin's options, for NINA it is one of the app's settings
+const tolerance = computed({
+  get: () => (store.isPINS ? options.value : own.value).AlignmentTolerance ?? 0,
+  set: (value) => {
+    (store.isPINS ? options.value : own.value).AlignmentTolerance = value;
+  },
+});
+function saveTolerance(value) {
+  tolerance.value = value;
+  if (store.isPINS) save('AlignmentTolerance', value);
+}
 
 async function load() {
   const data = await apiService.getTppaOptions();

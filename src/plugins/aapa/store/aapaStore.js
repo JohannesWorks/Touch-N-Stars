@@ -6,7 +6,12 @@ import { apiStore } from '@/store/store';
 import { useTppaStore } from '@/store/tppaStore';
 import apiService from '@/services/apiService';
 import websocketTppa from '@/services/websocketTppa';
-import { buildTppaStartMessage, slewToTppaStart, unparkMountForTppa } from '@/utils/tppaStart';
+import {
+  buildTppaStartMessage,
+  loadTppaOptions,
+  slewToTppaStart,
+  unparkMountForTppa,
+} from '@/utils/tppaStart';
 import {
   DEFAULT_WS_PORT,
   LOG_LIMIT,
@@ -206,8 +211,9 @@ export const useAapaStore = defineStore('aapaStore', {
         if (this.assist === 'startingTppa') this.abortAssist('tppaStartSlewFailed');
         return;
       }
+      const options = api.isPINS ? await loadTppaOptions() : null;
       if (this.assist !== 'startingTppa') return;
-      const message = buildTppaStartMessage(startSettings, api);
+      const message = buildTppaStartMessage(startSettings, api, options);
       websocketTppa.sendMessage(JSON.stringify(message));
       this.tppaStartedByUs = true;
       clearTimeout(assistTimer);

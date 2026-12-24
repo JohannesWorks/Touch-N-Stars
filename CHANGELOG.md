@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Polar alignment: The page now has a view for each step: what is going to happen, the three points, a target with the way to its center, and the result. When you turn the mount by hand it shows how far to turn and when to stop.
+- Polar alignment: It can now finish by itself once the total error is below a limit you choose, also with N.I.N.A. Off by default.
 - Slew and center: The window now shows the step, how far off the target the mount is with a bar for every test picture, and says at the end whether the target is centered. Closing it while it runs only minimizes it; to cancel there is now a button of its own.
 - Autofocus: The window shows how far the run is, the last and the best HFR, and says at the end whether the focus was found. Closing it while it measures only minimizes it; to stop there is now a button of its own.
 - Status bar (PINS): The current action, such as an exposure with its progress, now stands at the left of the bar. A tap shows everything that is running.
@@ -53,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Polar alignment (PINS): Distance between the points, direction, search radius, move rate and the limit to finish at now apply to the next alignment instead of only after a restart.
 - Polar alignment: Stopping while the mount is turned by hand now really ends the alignment instead of leaving it running unseen.
 - Autofocus: After a cancelled or failed autofocus, a later good one of the sequence is no longer shown as failed, and a cancelled one is called cancelled.
 - Camera: "Center here" went twice as far as marked when the picture was taken with 2x2 binning, and to the wrong place in mirrored pictures and near the pole.

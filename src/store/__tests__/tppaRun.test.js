@@ -98,3 +98,31 @@ test('the backend tells when an alignment ended by itself', async (t) => {
   await store.fetchInfo();
   assert.equal(store.phase, 'result');
 });
+
+test('an alignment that ended by itself below the tolerance says so', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1_000_000 });
+  const { store } = setup(t);
+  let IsRunning = true;
+  apiService.getTppaInfo = async () => ({ Success: true, IsRunning });
+  store.beginRun(1);
+  t.mock.timers.tick(6000);
+  store.handleMessage(errors(0.3, 0.2, 0.36));
+  t.mock.timers.tick(2000);
+  assert.equal(store.phase, 'adjusting');
+
+  IsRunning = false;
+  store.handleMessage(errors(0.01, 0.005, 0.011));
+  t.mock.timers.tick(1500);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(store.phase, 'result');
+  assert.equal(store.result.finishedBelow, 1);
+});
+
+test('stopped by hand below the tolerance is not called finished by itself', (t) => {
+  const { store } = setup(t);
+  store.beginRun(1);
+  store.handleMessage(errors(0.01, 0.005, 0.011));
+  store.endRun();
+  assert.equal(store.phase, 'result');
+  assert.equal(store.result.finishedBelow, undefined);
+});

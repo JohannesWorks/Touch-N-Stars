@@ -19,6 +19,13 @@
       >
         {{ readoutValue(result.totalDeg) }}
       </p>
+      <p
+        v-if="result.finishedBelow"
+        class="text-sm text-content-muted"
+        data-testid="tppa-finished-below"
+      >
+        {{ t('components.tppa.result.finishedBelow', { limit: result.finishedBelow }) }}
+      </p>
       <p v-if="!good" class="text-sm text-content-muted">
         {{ t('components.tppa.result.notGoodHint') }}
       </p>
