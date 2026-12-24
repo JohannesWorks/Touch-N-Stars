@@ -48,9 +48,9 @@
     </div>
 
     <button
-      v-if="view === 'turn' && !blind"
+      v-if="canMove"
       type="button"
-      class="tns-btn-secondary min-h-touch"
+      class="tns-btn-secondary min-h-touch short:hidden"
       @click="$emit('mount')"
     >
       {{ t('components.tppa.manual.moveMount') }}
@@ -70,6 +70,8 @@ const props = defineProps({
   manual: { type: Boolean, default: false },
   // The app slews to the start before TPPA knows anything
   movingToStart: { type: Boolean, default: false },
+  // Offer the direction buttons of the mount
+  canMove: { type: Boolean, default: false },
 });
 defineEmits(['mount']);
 

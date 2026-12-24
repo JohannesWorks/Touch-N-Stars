@@ -702,6 +702,20 @@ async function checkTppa(page, viewportName, backend) {
         await page.evaluate(`!!${TPPA_ACTIONS}?.querySelector('button')`),
         `${prefix}${label}, with its buttons`
       );
+      expect(
+        await page.evaluate(`(() => {
+          const part = document.querySelector('[data-testid="tppa-${part}"]');
+          const frame = part.closest('[role="dialog"]') ?? document.querySelector('.stage-frame');
+          const { left, right } = part.getBoundingClientRect();
+          const outer = frame.getBoundingClientRect();
+          const inside = [...part.querySelectorAll('*')].every(
+            (element) => element.getBoundingClientRect().right <= outer.right
+          );
+          const centered = Math.abs(left - outer.left - (outer.right - right)) < 60;
+          return inside && (part.dataset.testid === 'tppa-readout' || centered);
+        })()`),
+        `${prefix}${label}, inside its frame`
+      );
       const name = `tppa-${prefix}${part}.png`.replaceAll(' ', '-');
       await page.screenshot(path.join(SCREENSHOT_DIR, viewportName, name));
     };

@@ -35,12 +35,24 @@
               : $t('components.tppa.age', { seconds: age })
           }}
         </p>
+        <!-- A phone held sideways has no room for it below -->
+        <button
+          v-else-if="canMove"
+          type="button"
+          class="tns-btn-secondary hidden w-auto! short:inline-flex"
+          @click="showMount = true"
+        >
+          {{ $t('components.tppa.manual.moveMount') }}
+        </button>
       </div>
 
       <!-- The target is as large as it can be without pushing the numbers off the screen -->
       <div
         v-if="phase === 'adjusting'"
-        class="w-full self-center @xl:col-start-1 @xl:row-span-2 @xl:row-start-1 @xl:self-start justify-self-center max-w-[min(100%,calc(100dvh-33rem))] min-w-32 @xl:max-w-[min(100%,calc(100dvh-10rem))] short:max-w-[min(100%,calc(100dvh-6rem))]!"
+        class="w-full self-center @xl:col-start-1 @xl:row-span-2 @xl:row-start-1 @xl:self-start justify-self-center min-w-32 @xl:max-w-[min(100%,calc(100dvh-10rem))] short:max-w-[min(100%,calc(100dvh-6rem))]!"
+        :class="
+          inDialog ? 'max-w-[min(100%,calc(100dvh-42rem))]' : 'max-w-[min(100%,calc(100dvh-33rem))]'
+        "
       >
         <TppaTarget
           :measurement="tppaStore.measurement"
@@ -83,6 +95,7 @@
             v-if="phase === 'measuring'"
             :manual="manual"
             :movingToStart="movingToStart"
+            :canMove="canMove"
             @mount="showMount = true"
           />
           <TppaReadout v-else-if="phase === 'adjusting'" />
@@ -303,6 +316,11 @@ const isGood = computed(() => {
   const errors = tppaStore.measurement ?? tppaStore.result;
   return Boolean(errors) && isGoodError(errors.totalDeg);
 });
+// By hand with a mount connected: its motor may do the turning
+const canMove = computed(
+  () =>
+    phase.value === 'measuring' && store.mountInfo.Connected && tppaStore.run?.step === 'turnAxis'
+);
 const stopText = computed(() => {
   if (phase.value === 'measuring') return t('common.cancel');
   return t(isGood.value ? 'components.tppa.finish' : 'components.tppa.end');

@@ -26,7 +26,11 @@
       </div>
     </template>
     <template #body>
-      <div v-show="!isMinimized" class="space-y-4" :class="{ 'w-full': isRunDialog }">
+      <div
+        v-show="!isMinimized"
+        class="space-y-4"
+        :class="{ 'w-full': isRunDialog || isTPPADialog }"
+      >
         <!-- This window covers the stop button above the status bar. On top, so it is in view
              without scrolling. The centering has its own in place of its cancel button. -->
         <SlewStopBar
