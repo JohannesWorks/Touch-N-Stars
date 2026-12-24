@@ -59,10 +59,10 @@
 
       <button
         type="button"
-        class="h-12 gap-2 px-2!"
+        class="h-12 px-2!"
         :class="[
           isRunning ? 'tns-btn-danger' : 'tns-btn-primary',
-          isLandscape ? 'order-1 col-span-2' : 'mx-auto max-w-xs',
+          isLandscape ? 'order-1 col-span-2 flex-col gap-0.5!' : 'mx-auto max-w-xs gap-2',
         ]"
         :disabled="store.status === 'waiting'"
         data-testid="livestack-toggle"
@@ -70,7 +70,7 @@
       >
         <Spinner v-if="store.status === 'waiting'" size="sm" />
         <component :is="isRunning ? StopIcon : PlayIcon" v-else class="h-5 w-5 shrink-0" />
-        <span class="truncate">
+        <span class="max-w-full truncate" :class="{ 'text-xs leading-tight': isLandscape }">
           {{ isRunning ? t('plugins.livestack.stop') : t('plugins.livestack.start') }}
         </span>
       </button>
