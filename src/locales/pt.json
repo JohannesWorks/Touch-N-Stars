@@ -5570,6 +5570,8 @@
         "noLocation": "O equipamento não conhece sua localização. Defina primeiro latitude e longitude, pois o cálculo depende delas.",
         "noDatabase": "Nenhum mapa estelar está instalado, então nenhuma imagem pode passar por plate solving. Instale um e comece novamente.",
         "notSent": "O comando de início não chegou ao equipamento. Verifique a conexão e toque em Iniciar novamente.",
+        "notStoppedTitle": "O alinhamento pode ainda estar em curso",
+        "notStopped": "A parada não chegou ao equipamento. Verifique a conexão e toque novamente no botão de parar.",
         "startSlewFailed": "O telescópio não conseguiu se mover para a posição inicial. Verifique a montagem e toque em Iniciar novamente."
       },
       "trackingOffAfterStop": "O alinhamento polar desligou o rastreamento ao parar.",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "Não foi possível iniciar o autofoco",
       "autofocusStop": "Não foi possível cancelar o autofoco",
       "binning": "Não foi possível alterar o binning",
+      "binningNotTaken": "A câmera não aceitou {mode} e está agora em {actual}.",
       "readout": "Não foi possível alterar o modo de leitura",
       "switchSet": "Não foi possível definir o interruptor"
     },

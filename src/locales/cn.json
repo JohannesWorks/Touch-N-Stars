@@ -5570,6 +5570,8 @@
         "noLocation": "设备不知道其位置。请先设置纬度和经度，计算依赖于它们。",
         "noDatabase": "未安装星图，无法对任何图像进行板解算。请安装后重新开始。",
         "notSent": "开始指令未到达设备。请检查连接后再次点击开始。",
+        "notStoppedTitle": "极轴校准可能仍在进行",
+        "notStopped": "停止指令未送达设备。请检查连接，然后再次点按停止按钮。",
         "startSlewFailed": "望远镜无法移动到起始位置。请检查赤道仪后再次点击开始。"
       },
       "trackingOffAfterStop": "极轴校准停止时关闭了跟踪。",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "无法启动自动对焦",
       "autofocusStop": "无法取消自动对焦",
       "binning": "无法更改像素合并",
+      "binningNotTaken": "相机未接受 {mode}，当前为 {actual}。",
       "readout": "无法更改读出模式",
       "switchSet": "无法设置开关"
     },

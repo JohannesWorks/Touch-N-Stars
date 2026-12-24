@@ -5570,6 +5570,8 @@
         "noLocation": "El equipo no conoce su ubicación. Define primero latitud y longitud, el cálculo depende de ellas.",
         "noDatabase": "No hay ningún mapa estelar instalado, así que no se puede resolver ninguna imagen. Instala uno y empieza de nuevo.",
         "notSent": "El inicio no llegó al equipo. Revisa la conexión y pulsa Iniciar de nuevo.",
+        "notStoppedTitle": "Puede que la alineación siga en marcha",
+        "notStopped": "La parada no llegó al equipo. Comprueba la conexión y vuelve a tocar el botón de detener.",
         "startSlewFailed": "El telescopio no pudo moverse a la posición inicial. Revisa la montura y pulsa Iniciar de nuevo."
       },
       "trackingOffAfterStop": "La alineación polar desactivó el seguimiento al detenerse.",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "No se pudo iniciar el autoenfoque",
       "autofocusStop": "No se pudo cancelar el autoenfoque",
       "binning": "No se pudo cambiar el binning",
+      "binningNotTaken": "La cámara no aceptó {mode} y ahora está en {actual}.",
       "readout": "No se pudo cambiar el modo de lectura",
       "switchSet": "No se pudo ajustar el interruptor"
     },

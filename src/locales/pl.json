@@ -5570,6 +5570,8 @@
         "noLocation": "Zestaw nie zna swojej lokalizacji. Najpierw ustaw szerokość i długość geograficzną, bo obliczenia od nich zależą.",
         "noDatabase": "Nie zainstalowano mapy gwiazd, więc żadne zdjęcie nie może zostać rozwiązane (plate solved). Zainstaluj ją i zacznij od nowa.",
         "notSent": "Polecenie startu nie dotarło do zestawu. Sprawdź połączenie i naciśnij Start ponownie.",
+        "notStoppedTitle": "Ustawianie może nadal trwać",
+        "notStopped": "Polecenie zatrzymania nie dotarło do zestawu. Sprawdź połączenie i ponownie dotknij przycisku zatrzymania.",
         "startSlewFailed": "Teleskop nie mógł przemieścić się do pozycji startowej. Sprawdź montaż i naciśnij Start ponownie."
       },
       "trackingOffAfterStop": "Ustawianie na biegun wyłączyło śledzenie po zatrzymaniu.",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "Nie udało się uruchomić autofokusu",
       "autofocusStop": "Nie udało się anulować autofokusu",
       "binning": "Nie udało się zmienić binningu",
+      "binningNotTaken": "Kamera nie przyjęła {mode} i ma teraz {actual}.",
       "readout": "Nie udało się zmienić trybu odczytu",
       "switchSet": "Nie udało się ustawić przełącznika"
     },

@@ -5570,6 +5570,8 @@
         "noLocation": "Sestava nezná svou polohu. Nejdřív nastavte zeměpisnou šířku a délku, výpočet na nich závisí.",
         "noDatabase": "Není nainstalována žádná hvězdná mapa, takže nelze plate solvovat snímky. Nainstalujte ji a spusťte znovu.",
         "notSent": "Start nedorazil do sestavy. Zkontrolujte připojení a klepněte znovu na Start.",
+        "notStoppedTitle": "Zarovnání možná stále běží",
+        "notStopped": "Příkaz k zastavení nedorazil. Zkontrolujte připojení a znovu klepněte na tlačítko zastavení.",
         "startSlewFailed": "Dalekohled nemohl přejet do výchozí polohy. Zkontrolujte montáž a klepněte znovu na Start."
       },
       "trackingOffAfterStop": "Polární zarovnání při zastavení vypnulo sledování.",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "Autofokus nelze spustit",
       "autofocusStop": "Autofokus nelze zrušit",
       "binning": "Binning nelze změnit",
+      "binningNotTaken": "Kamera nepřevzala {mode} a nyní má {actual}.",
       "readout": "Režim vyčítání nelze změnit",
       "switchSet": "Spínač nelze nastavit"
     },

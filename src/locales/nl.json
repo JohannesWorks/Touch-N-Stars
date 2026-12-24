@@ -5570,6 +5570,8 @@
         "noLocation": "De setup kent zijn locatie niet. Stel eerst breedte- en lengtegraad in, de berekening hangt ervan af.",
         "noDatabase": "Er is geen sterrenkaart geïnstalleerd, dus er kan geen opname worden geplate-solved. Installeer er een en start opnieuw.",
         "notSent": "De start bereikte de setup niet. Controleer de verbinding en tik opnieuw op Start.",
+        "notStoppedTitle": "De uitlijning loopt misschien nog",
+        "notStopped": "De stop is niet aangekomen. Controleer de verbinding en tik nogmaals op de stopknop.",
         "startSlewFailed": "De telescoop kon niet naar de startpositie bewegen. Controleer de mount en tik opnieuw op Start."
       },
       "trackingOffAfterStop": "Pooluitlijning heeft tracking uitgezet toen hij stopte.",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "Autofocus kon niet worden gestart",
       "autofocusStop": "Autofocus kon niet worden geannuleerd",
       "binning": "Binning kon niet worden gewijzigd",
+      "binningNotTaken": "De camera heeft {mode} niet overgenomen en staat nu op {actual}.",
       "readout": "Uitleesmodus kon niet worden gewijzigd",
       "switchSet": "Schakelaar kon niet worden ingesteld"
     },

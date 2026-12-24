@@ -5611,6 +5611,8 @@
         "noLocation": "Das Setup kennt seinen Standort nicht. Setze zuerst Breiten- und Längengrad, die Berechnung hängt davon ab.",
         "noDatabase": "Es ist keine Sternkarte installiert, daher kann kein Bild gelöst werden (Plate Solving). Installiere eine und starte erneut.",
         "notSent": "Der Start hat das Setup nicht erreicht. Prüfe die Verbindung und tippe erneut auf Start.",
+        "notStoppedTitle": "Die Ausrichtung läuft vielleicht noch",
+        "notStopped": "Der Stopp ist nicht angekommen. Prüfe die Verbindung und tippe noch einmal auf den Stoppknopf.",
         "startSlewFailed": "Das Teleskop konnte nicht zur Startposition fahren. Prüfe die Montierung und tippe erneut auf Start."
       },
       "trackingOffAfterStop": "Die Polausrichtung hat die Nachführung beim Beenden ausgeschaltet.",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "Autofokus konnte nicht gestartet werden",
       "autofocusStop": "Autofokus konnte nicht abgebrochen werden",
       "binning": "Binning konnte nicht geändert werden",
+      "binningNotTaken": "Die Kamera hat {mode} nicht übernommen und steht jetzt auf {actual}.",
       "readout": "Auslesemodus konnte nicht geändert werden",
       "switchSet": "Schalter konnte nicht gesetzt werden"
     },

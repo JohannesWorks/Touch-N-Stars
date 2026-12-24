@@ -5616,6 +5616,8 @@
         "noLocation": "L'equip no coneix la seva ubicació. Defineix primer la latitud i la longitud, el càlcul en depèn.",
         "noDatabase": "No hi ha cap mapa estel·lar instal·lat, així que no es pot fer plate solving de cap imatge. Instal·la'n un i comença de nou.",
         "notSent": "L'inici no ha arribat a l'equip. Revisa la connexió i toca Inicia de nou.",
+        "notStoppedTitle": "Potser l'alineació encara està en marxa",
+        "notStopped": "L'aturada no ha arribat a l'equip. Comprova la connexió i torna a tocar el botó d'aturar.",
         "startSlewFailed": "El telescopi no ha pogut moure's a la posició d'inici. Revisa la muntura i toca Inicia de nou."
       },
       "trackingOffAfterStop": "L'alineació polar ha desactivat el seguiment en aturar-se.",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "No s'ha pogut iniciar l'autoenfocament",
       "autofocusStop": "No s'ha pogut cancel·lar l'autoenfocament",
       "binning": "No s'ha pogut canviar el binning",
+      "binningNotTaken": "La càmera no ha acceptat {mode} i ara està a {actual}.",
       "readout": "No s'ha pogut canviar el mode de lectura",
       "switchSet": "No s'ha pogut ajustar l'interruptor"
     },

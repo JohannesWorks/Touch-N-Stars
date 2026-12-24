@@ -5570,6 +5570,8 @@
         "noLocation": "L'attrezzatura non conosce la sua posizione. Imposta prima latitudine e longitudine, il calcolo dipende da esse.",
         "noDatabase": "Nessuna mappa stellare installata, quindi nessuna immagine può essere risolta. Installane una e riavvia.",
         "notSent": "Il comando di avvio non ha raggiunto l'attrezzatura. Controlla la connessione e tocca di nuovo Avvia.",
+        "notStoppedTitle": "L'allineamento potrebbe essere ancora in corso",
+        "notStopped": "L'arresto non è arrivato al setup. Controlla la connessione e tocca di nuovo il pulsante di arresto.",
         "startSlewFailed": "Il telescopio non è riuscito a spostarsi alla posizione di partenza. Controlla la montatura e tocca di nuovo Avvia."
       },
       "trackingOffAfterStop": "L'allineamento polare ha disattivato l'inseguimento quando si è fermato.",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "Impossibile avviare l'autofocus",
       "autofocusStop": "Impossibile annullare l'autofocus",
       "binning": "Impossibile modificare il binning",
+      "binningNotTaken": "La camera non ha accettato {mode} e ora è a {actual}.",
       "readout": "Impossibile modificare la modalità di lettura",
       "switchSet": "Impossibile impostare l'interruttore"
     },

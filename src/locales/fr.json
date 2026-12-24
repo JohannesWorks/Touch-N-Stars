@@ -5570,6 +5570,8 @@
         "noLocation": "Le montage ne connaît pas sa position. Définissez d'abord la latitude et la longitude, le calcul en dépend.",
         "noDatabase": "Aucune carte du ciel n'est installée, aucune image ne peut donc être résolue. Installez-en une et recommencez.",
         "notSent": "Le démarrage n'est pas parvenu au montage. Vérifiez la connexion et appuyez à nouveau sur Démarrer.",
+        "notStoppedTitle": "L'alignement est peut-être encore en cours",
+        "notStopped": "L'arrêt n'est pas parvenu à l'équipement. Vérifiez la connexion et appuyez à nouveau sur le bouton d'arrêt.",
         "startSlewFailed": "Le télescope n'a pas pu se déplacer vers la position de départ. Vérifiez la monture et appuyez à nouveau sur Démarrer."
       },
       "trackingOffAfterStop": "L'alignement polaire a désactivé le suivi à son arrêt.",
@@ -6416,6 +6418,7 @@
       "autofocusStart": "Impossible de démarrer l'autofocus",
       "autofocusStop": "Impossible d’annuler l’autofocus",
       "binning": "Impossible de modifier le binning",
+      "binningNotTaken": "La caméra n'a pas pris {mode} et est maintenant en {actual}.",
       "readout": "Impossible de modifier le mode de lecture",
       "switchSet": "Impossible de régler l'interrupteur"
     },
