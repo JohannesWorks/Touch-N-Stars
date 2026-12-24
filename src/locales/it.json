@@ -8366,30 +8366,18 @@
       }
     },
     "livestack": {
-      "beta_note": "Questo plugin è ancora in fase di sviluppo e può contenere alcuni errori!",
       "target": "Target",
       "available_filters": "Filtri disponibili",
-      "no_image_available": "Nessuna immagine disponibile",
-      "start_and_select_filter": "Avvia il livestack e seleziona un filtro per vedere le immagini",
-      "no_filter": "Nessun filtro",
-      "no_filters_available": "Nessun filtro disponibile per questo target",
       "no_target": "Nessun target",
       "configuration_title": "Impostazioni Livestack",
-      "drag_hint": "Trascina",
       "show_rgb_only": "Mostra solo la composizione RGB",
       "track_stack_updates": "Mostra sempre l'ultimo stack",
-      "empty_option": "Vuoto",
       "image_alt": "Immagine dello stack live - {filter}",
-      "loading_image": "Caricamento immagine livestack...",
       "errors": {
         "start_failed": "Impossibile avviare il livestack",
-        "start_exception": "Errore durante l'avvio dello stack: {message}",
         "stop_failed": "Impossibile arrestare il livestack",
-        "stop_exception": "Errore durante l'arresto dello stack: {message}",
-        "loading_image": "Errore durante il caricamento dell'immagine: {message}",
         "failed_to_load": "Impossibile caricare l'immagine di Livestack",
         "api_version_required": "È richiesta la versione API {version} o successiva",
-        "reset_exception": "Errore durante la reimpostazione dello stack: {message}",
         "reset_failed": "Impossibile reimpostare Livestack"
       },
       "reset": "Reimposta stack",
@@ -8406,7 +8394,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Visualizzazione",
           "defaults": "Predefiniti"
         },
         "loading": "Caricamento delle impostazioni Livestack...",

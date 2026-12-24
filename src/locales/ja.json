@@ -8477,30 +8477,18 @@
       }
     },
     "livestack": {
-      "beta_note": "このプラグインはまだ開発中であり、エラーが含まれている可能性があります！",
       "target": "ターゲット",
       "available_filters": "利用可能なフィルター",
-      "no_image_available": "利用可能な画像なし",
-      "start_and_select_filter": "Livestackを開始してフィルターを選択すると画像が表示されます",
-      "no_filter": "フィルターなし",
-      "no_filters_available": "このターゲットには利用可能なフィルターがありません",
       "no_target": "ターゲットなし",
       "configuration_title": "Livestack設定",
-      "drag_hint": "ドラッグ",
       "show_rgb_only": "RGBコンポジットのみ表示",
       "track_stack_updates": "常に最新のスタックを表示",
-      "empty_option": "空",
       "image_alt": "Livestack画像 - {filter}",
-      "loading_image": "Livestack画像を読み込み中...",
       "errors": {
         "start_failed": "Livestackの開始に失敗しました",
-        "start_exception": "Livestackの開始エラー：{message}",
         "stop_failed": "Livestackの停止に失敗しました",
-        "stop_exception": "Livestackの停止エラー：{message}",
-        "loading_image": "画像の読み込みエラー：{message}",
         "failed_to_load": "Livestack画像の読み込みに失敗しました",
         "api_version_required": "APIバージョン{version}以上が必要です",
-        "reset_exception": "ライブスタックのリセット中にエラーが発生しました: {message}",
         "reset_failed": "ライブスタックのリセットに失敗しました"
       },
       "reset": "スタックをリセット",
@@ -8517,7 +8505,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "表示",
           "defaults": "デフォルト"
         },
         "loading": "Livestackの設定を読み込み中...",

@@ -8477,30 +8477,18 @@
       }
     },
     "livestack": {
-      "beta_note": "이 플러그인은 아직 개발 중이며 일부 오류가 있을 수 있습니다!",
       "target": "대상",
       "available_filters": "사용 가능한 필터",
-      "no_image_available": "사용 가능한 이미지 없음",
-      "start_and_select_filter": "라이브스택을 시작하고 필터를 선택하면 이미지가 표시됩니다",
-      "no_filter": "필터 없음",
-      "no_filters_available": "이 대상에 사용 가능한 필터가 없습니다",
       "no_target": "대상 없음",
       "configuration_title": "라이브스택 설정",
-      "drag_hint": "드래그",
       "show_rgb_only": "RGB 합성만 표시",
       "track_stack_updates": "항상 최신 스택 표시",
-      "empty_option": "비어 있음",
       "image_alt": "라이브스택 이미지 - {filter}",
-      "loading_image": "라이브스택 이미지 불러오는 중...",
       "reset": "스택 리셋",
       "errors": {
         "start_failed": "라이브스택 시작 실패",
-        "start_exception": "라이브스택 시작 오류: {message}",
         "stop_failed": "라이브스택 중지 실패",
-        "stop_exception": "라이브스택 중지 중 오류: {message}",
         "reset_failed": "라이브스택 초기화 실패",
-        "reset_exception": "라이브스택 초기화 중 오류: {message}",
-        "loading_image": "이미지 로드 중 오류: {message}",
         "failed_to_load": "라이브스택 이미지 로드 실패",
         "api_version_required": "API 버전 {version} 이상이 필요합니다"
       },
@@ -8517,7 +8505,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "표시",
           "defaults": "기본값"
         },
         "loading": "라이브스택 설정을 불러오는 중...",

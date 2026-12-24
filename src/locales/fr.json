@@ -8366,30 +8366,18 @@
       }
     },
     "livestack": {
-      "beta_note": "Ce plugin est toujours en cours de développement et peut contenir des erreurs!",
       "target": "Cible",
       "available_filters": "Filtres disponibles",
-      "no_image_available": "Aucune image disponible",
-      "start_and_select_filter": "Démarrez Livestack et sélectionnez un filtre pour voir les images",
-      "no_filter": "Aucun filtre",
-      "no_filters_available": "Aucun filtre disponible pour cette cible",
       "no_target": "Pas de cible",
       "configuration_title": "Paramètres de la pile en direct",
-      "drag_hint": "Glisser",
       "show_rgb_only": "Afficher uniquement la composition RVB",
       "track_stack_updates": "Afficher toujours la dernière pile",
-      "empty_option": "Vide",
       "image_alt": "Image Livestack – {filter}",
-      "loading_image": "Chargement de l'image Livestack...",
       "errors": {
         "start_failed": "Échec du démarrage du livestack",
-        "start_exception": "Erreur lors du démarrage du livestack : {message}",
         "stop_failed": "Échec de l'arrêt du livestack",
-        "stop_exception": "Erreur lors de l'arrêt du livestack : {message}",
-        "loading_image": "Erreur de chargement de l'image : {message}",
         "failed_to_load": "Échec du chargement de l'image Livestack",
         "api_version_required": "Version de l'API {version} ou supérieure requise",
-        "reset_exception": "Erreur lors de la réinitialisation du livestack : {message}",
         "reset_failed": "Échec de la réinitialisation de Livestack"
       },
       "reset": "Réinitialiser la pile",
@@ -8406,7 +8394,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Affichage",
           "defaults": "Valeurs par défaut"
         },
         "loading": "Chargement des paramètres Livestack...",

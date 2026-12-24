@@ -36,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Camera: The camera page now works like a camera app. A tap on exposure time, gain, binning or filter opens a ruler or the choices below the picture instead of over it. The shutter becomes a stop button during a series. It waits until the filter wheel has arrived and shows when it will start a series.
 - Camera: Mount and focus have named buttons and open beside or below the picture instead of in a window over it. The focus buttons say how far they move, and the rotator is in the tools menu.
 - Camera: Only histogram, loupe and plate solve stay on the picture. The other tools are in a menu with names.
+- Livestack: The page now looks like the camera page. Target, state and number of frames stand above the picture, the filters are one tap away below it, and start and stop have a name.
+- Livestack: Deleting the stack is now in the menu and asks first. When nothing is stacked yet, the page says what to do next.
 - SkyAtlas: The altitude of the target stays in view while its card scrolls.
 - Status bar: A parked mount is only shown as an alarm while targets are being imaged.
 - Screen: It now stays on by itself during polar alignment and focusing, and for a while after moving the mount by hand.
@@ -74,6 +76,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settings: "Keep Screen Awake" now works from the start of the app, even before the rig answers.
 - Simple mode: The status bar no longer says "no picture yet" when the newest picture has no stars.
 - Sequence: A second tap on "Start sequence" no longer sends a second start, and leaving the page during the check before it cancels the start.
+- Livestack: A picture that cannot be loaded or a refused start no longer empties the whole page, and a refused start is no longer shown as running.
+- Livestack: The page now catches up by itself when an update of the stack was missed, and no longer loads pictures several times after a few visits.
 - Livestack, VNC: The controls of the page no longer cover the "More" menu.
 - The navigation no longer jumps to the side when the on-screen keyboard opens on a phone held upright.
 - Mount: The app now says so when parking, unparking, homing, setting the park position or stopping the mount fails.

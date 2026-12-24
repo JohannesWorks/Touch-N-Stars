@@ -169,6 +169,26 @@ test('channel subscriptions are replayed on every reopen', async (t) => {
   ]);
 });
 
+test('a message listener survives a new callback and a reconnect, and can be taken away', async (t) => {
+  setup(t);
+  const heard = [];
+  const remove = channelService.addMessageListener((message) => heard.push(message.n));
+  const p = channelService.connect();
+  lastSocket().emitOpen();
+  await p;
+  channelService.setMessageCallback(() => {});
+  lastSocket().emitMessage(JSON.stringify({ n: 1 }));
+
+  channelService.forceReconnect();
+  lastSocket().emitOpen();
+  lastSocket().emitMessage(JSON.stringify({ n: 2 }));
+  assert.deepEqual(heard, [1, 2]);
+
+  remove();
+  lastSocket().emitMessage(JSON.stringify({ n: 3 }));
+  assert.deepEqual(heard, [1, 2]);
+});
+
 // --- zombie (half-open) socket watchdog --------------------------------------
 
 test('checkStaleness reconnects after three silent probes', async (t) => {

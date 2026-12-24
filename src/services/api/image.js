@@ -339,20 +339,27 @@ export default {
     }
   },
 
-  async getLivestackImage(target, filter, quality = 80, scale = 100) {
+  // An object URL, or null when there is no picture
+  async getLivestackImage(target, filter, quality = 80, scale = 1) {
     try {
       const { BASE_URL } = getUrls();
       const encodedTarget = encodeURIComponent(target);
-      const response = await axios.get(`${BASE_URL}/livestack/image/${encodedTarget}/${filter}`, {
-        params: {
-          stream: true,
-          quality: quality,
-          scale: scale,
-          resize: true,
-        },
-        responseType: 'blob',
-      });
-      return URL.createObjectURL(response.data);
+      const response = await axios.get(
+        `${BASE_URL}/livestack/image/${encodedTarget}/${encodeURIComponent(filter)}`,
+        {
+          params: {
+            stream: true,
+            quality: quality,
+            scale: scale,
+            resize: true,
+          },
+          responseType: 'blob',
+        }
+      );
+      // A failed request resolves with an error object, and the API reports some errors as JSON
+      const picture = response.data;
+      if (!(picture instanceof Blob) || picture.type.includes('json')) return null;
+      return URL.createObjectURL(picture);
     } catch (error) {
       console.error('Error fetching livestack image:', error);
       throw error;
@@ -364,7 +371,7 @@ export default {
       const { BASE_URL } = getUrls();
       const encodedTarget = encodeURIComponent(target);
       const response = await axios.get(
-        `${BASE_URL}/livestack/image/${encodedTarget}/${filter}/info`
+        `${BASE_URL}/livestack/image/${encodedTarget}/${encodeURIComponent(filter)}/info`
       );
       return response.data;
     } catch (error) {

@@ -8366,30 +8366,18 @@
       }
     },
     "livestack": {
-      "beta_note": "Este plugin ainda está em desenvolvimento e pode conter alguns erros!",
       "target": "Alvo",
       "available_filters": "Filtros disponíveis",
-      "no_image_available": "Nenhuma imagem disponível",
-      "start_and_select_filter": "Inicie o livestack e selecione um filtro para ver as imagens",
-      "no_filter": "Sem filtro",
-      "no_filters_available": "Não há filtros disponíveis para este alvo",
       "no_target": "Sem alvo",
       "configuration_title": "Configurações do Livestack",
-      "drag_hint": "Arrastar",
       "show_rgb_only": "Mostrar apenas composição RGB",
       "track_stack_updates": "Sempre mostre a pilha mais recente",
-      "empty_option": "Vazio",
       "image_alt": "Imagem de pilha ao vivo - {filter}",
-      "loading_image": "Carregando imagem da pilha ao vivo...",
       "errors": {
         "start_failed": "Falha ao iniciar o livestack",
-        "start_exception": "Erro ao iniciar o livestack: {message}",
         "stop_failed": "Falha ao parar o livestack",
-        "stop_exception": "Erro ao parar o livestack: {message}",
-        "loading_image": "Erro ao carregar imagem: {message}",
         "failed_to_load": "Falha ao carregar a imagem do livestack",
         "api_version_required": "É necessária a versão da API {version} ou superior",
-        "reset_exception": "Erro ao redefinir o livestack: {message}",
         "reset_failed": "Falha ao redefinir o livestack"
       },
       "reset": "Redefinir pilha",
@@ -8406,7 +8394,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Exibição",
           "defaults": "Predefinições"
         },
         "loading": "Carregando as configurações do Livestack...",

@@ -8121,30 +8121,18 @@
       }
     },
     "livestack": {
-      "beta_note": "Цей плагін ще в розробці і може містити помилки!",
       "target": "Ціль",
       "available_filters": "Доступні фільтри",
-      "no_image_available": "Зображення недоступне",
-      "start_and_select_filter": "Запустіть livestack та оберіть фільтр для перегляду зображень",
-      "no_filter": "Без фільтра",
-      "no_filters_available": "Для цієї цілі немає доступних фільтрів",
       "no_target": "Немає цілі",
       "configuration_title": "Налаштування Livestack",
-      "drag_hint": "Перетягніть",
       "show_rgb_only": "Показувати лише RGB-композицію",
       "track_stack_updates": "Завжди показувати останній стек",
-      "empty_option": "Порожньо",
       "image_alt": "Зображення Livestack - {filter}",
-      "loading_image": "Завантаження зображення livestack...",
       "errors": {
         "start_failed": "Не вдалося запустити livestack",
-        "start_exception": "Помилка запуску livestack: {message}",
         "stop_failed": "Не вдалося зупинити livestack",
-        "stop_exception": "Помилка зупинки livestack: {message}",
-        "loading_image": "Помилка завантаження зображення: {message}",
         "failed_to_load": "Не вдалося завантажити зображення livestack",
         "api_version_required": "Потрібна версія API {version} або новіша",
-        "reset_exception": "Помилка скидання livestack: {message}",
         "reset_failed": "Не вдалось скинути стос"
       },
       "reset": "Скинути стек",
@@ -8161,7 +8149,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Відображення",
           "defaults": "Типові значення"
         },
         "loading": "Завантаження налаштувань Livestack...",

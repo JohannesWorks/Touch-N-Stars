@@ -8366,30 +8366,18 @@
       }
     },
     "livestack": {
-      "beta_note": "Deze plugin is nog in ontwikkeling en kan fouten geven!",
       "target": "Doelobject",
       "available_filters": "Beschikbare Filters",
-      "no_image_available": "Geen beeld aanwezig",
-      "start_and_select_filter": "Start livestack en selecteer filter om beeld te zien",
-      "no_filter": "Geen filter",
-      "no_filters_available": "Geen filters aanwezig voor dit doel",
       "no_target": "Geen doelobject",
       "configuration_title": "Livestack Instellingen",
-      "drag_hint": "Sleep",
       "show_rgb_only": "Toon alleen RGB compositie",
       "track_stack_updates": "Altijd de laatste stack tonen",
-      "empty_option": "Leeg",
       "image_alt": "Livestack beeld - {filter}",
-      "loading_image": "Laden livestack beeld...",
       "errors": {
         "start_failed": "livestack start niet",
-        "start_exception": "Fout bij starten starting livestack: {message}",
         "stop_failed": "Fout bij stoppen livestack",
-        "stop_exception": "Fout bij stoppen livestack: {message}",
-        "loading_image": "Fout bij laden beeld: {message}",
         "failed_to_load": "Livestack fout bij beeld laden",
         "api_version_required": "API versie {version} of hoger vereist",
-        "reset_exception": "Fout bij het opnieuw instellen van livestack: {message}",
         "reset_failed": "Kan de livestack niet resetten"
       },
       "reset": "Stapel opnieuw instellen",
@@ -8406,7 +8394,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Weergave",
           "defaults": "Standaardwaarden"
         },
         "loading": "Livestack-instellingen laden...",

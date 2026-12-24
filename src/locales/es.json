@@ -8366,30 +8366,18 @@
       }
     },
     "livestack": {
-      "beta_note": "¡Este complemento todavía está en desarrollo y puede contener algunos errores!",
       "target": "Objeto",
       "available_filters": "Filtros disponibles",
-      "no_image_available": "No hay imagen disponible",
-      "start_and_select_filter": "Arranca Livestack y selecciona objeto y filtro para ver imagenes.",
-      "no_filter": "Sin filtro",
-      "no_filters_available": "No hay filtros disponibles para este objetivo",
       "no_target": "Sin objeto",
       "configuration_title": "Configuración Livestack",
-      "drag_hint": "Arrastrar",
       "show_rgb_only": "Mostrar solo composición RGB",
       "track_stack_updates": "Mostrar siempre el apilado más reciente",
-      "empty_option": "Vacío",
       "image_alt": "Imagen de Livestack - {filter}",
-      "loading_image": "Cargando imagen de Livestack...",
       "errors": {
         "start_failed": "No se pudo iniciar Livestack",
-        "start_exception": "Error al iniciar Livestack: {message}",
         "stop_failed": "No se pudo detener Livestack",
-        "stop_exception": "Error al detener Livestack: {message}",
-        "loading_image": "Error al cargar la imagen: {message}",
         "failed_to_load": "No se pudo cargar la imagen de Livestack",
         "api_version_required": "Se requiere la versión de la API {version} o superior",
-        "reset_exception": "Error al restablecer Livestack: {message}",
         "reset_failed": "No se pudo restablecer Livestack"
       },
       "reset": "Restablecer pila",
@@ -8406,7 +8394,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Visualización",
           "defaults": "Valores predeterminados"
         },
         "loading": "Cargando la configuración de Livestack...",

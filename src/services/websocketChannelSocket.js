@@ -32,9 +32,11 @@ const MAX_INCONCLUSIVE_PROBES = 3;
  */
 class WebSocketChannelService {
   constructor() {
-    // Public fields: LiveStack chains by reading these directly.
     this.statusCallback = null;
+    // Belongs to store.js, which sets it again before every connect
     this.messageCallback = null;
+    // Everybody else who wants the messages, see addMessageListener()
+    this._messageListeners = new Set();
 
     this._subscriptions = new Set();
     this._probeSentAt = null;
@@ -80,6 +82,7 @@ class WebSocketChannelService {
         // Any inbound traffic proves the socket is alive.
         this._clearProbe();
         if (this.messageCallback) this.messageCallback(message);
+        for (const listener of [...this._messageListeners]) listener(message);
       },
     });
   }
@@ -90,6 +93,15 @@ class WebSocketChannelService {
 
   setMessageCallback(callback) {
     this.messageCallback = callback;
+  }
+
+  /**
+   * Hears every message, also after a reconnect.
+   * @returns {() => void} takes the listener away again
+   */
+  addMessageListener(listener) {
+    this._messageListeners.add(listener);
+    return () => this._messageListeners.delete(listener);
   }
 
   get shouldReconnect() {

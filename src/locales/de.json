@@ -8482,30 +8482,18 @@
       }
     },
     "livestack": {
-      "beta_note": "Dieses Plugin befindet sich noch in der Entwicklung und kann einige Fehler enthalten!",
       "target": "Ziel",
       "available_filters": "Verfügbare Filter",
-      "no_image_available": "Kein Bild verfügbar",
-      "start_and_select_filter": "Starten Sie das livestack und wählen Sie einen Filter aus, um Bilder anzuzeigen",
-      "no_filter": "Kein Filter",
-      "no_filters_available": "Für dieses Ziel sind keine Filter verfügbar",
       "no_target": "No target",
       "configuration_title": "Livestack Settings",
-      "drag_hint": "Drag",
       "show_rgb_only": "Show RGB composition only",
       "track_stack_updates": "Immer den neuesten Stack anzeigen",
-      "empty_option": "Empty",
       "image_alt": "Livestack image - {filter}",
-      "loading_image": "Loading livestack image...",
       "errors": {
         "start_failed": "Failed to start livestack",
-        "start_exception": "Error starting livestack: {message}",
         "stop_failed": "Failed to stop livestack",
-        "stop_exception": "Error stopping livestack: {message}",
-        "loading_image": "Error loading image: {message}",
         "failed_to_load": "Failed to load livestack image",
         "api_version_required": "API version {version} or higher required",
-        "reset_exception": "Fehler beim Zurücksetzen des Livestacks: {message}",
         "reset_failed": "Livestack konnte nicht zurückgesetzt werden"
       },
       "reset": "Stapel zurücksetzen",
@@ -8522,7 +8510,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Anzeige",
           "defaults": "Standardwerte"
         },
         "loading": "Livestack-Einstellungen werden geladen...",

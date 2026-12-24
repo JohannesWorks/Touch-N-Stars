@@ -8366,30 +8366,18 @@
       }
     },
     "livestack": {
-      "beta_note": "该插件仍在开发中，可能包含一些错误！",
       "target": "目标",
       "available_filters": "可用滤镜",
-      "no_image_available": "暂无图像",
-      "start_and_select_filter": "启动 Livestack 并选择滤镜以查看图像",
-      "no_filter": "无滤镜",
-      "no_filters_available": "此目标没有可用滤镜",
       "no_target": "没有目标",
       "configuration_title": "Livestack 设置",
-      "drag_hint": "拖拽",
       "show_rgb_only": "仅显示 RGB 合成",
       "track_stack_updates": "始终显示最新堆栈",
-      "empty_option": "空",
       "image_alt": "Livestack 图像 - {filter}",
-      "loading_image": "加载 Livestack 图像...",
       "errors": {
         "start_failed": "无法启动 Livestack",
-        "start_exception": "启动 Livestack 时出错：{message}",
         "stop_failed": "无法停止 Livestack",
-        "stop_exception": "停止 Livestack 时出错：{message}",
-        "loading_image": "加载图像出错：{message}",
         "failed_to_load": "无法加载 Livestack 图像",
         "api_version_required": "需要 API 版本 {version} 或更高",
-        "reset_exception": "Error resetting livestack: {message}",
         "reset_failed": "Failed to reset livestack"
       },
       "reset": "Reset stack",
@@ -8406,7 +8394,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "显示",
           "defaults": "默认值"
         },
         "loading": "正在加载 Livestack 设置...",

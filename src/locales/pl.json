@@ -8366,30 +8366,18 @@
       }
     },
     "livestack": {
-      "beta_note": "Ta wtyczka jest nadal w fazie rozwoju i może zawierać błędy!",
       "target": "Cel",
       "available_filters": "Dostępne filtry",
-      "no_image_available": "Brak dostępnego obrazu",
-      "start_and_select_filter": "Uruchom livestack i wybierz filtr, aby zobaczyć obrazy",
-      "no_filter": "Brak filtra",
-      "no_filters_available": "Brak dostępnych filtrów dla tego celu",
       "no_target": "Brak celu",
       "configuration_title": "Ustawienia Livestack",
-      "drag_hint": "Przeciągnij",
       "show_rgb_only": "Pokaż tylko kompozycję RGB",
       "track_stack_updates": "Zawsze pokazuj najnowszy stos",
-      "empty_option": "Pusty",
       "image_alt": "Obraz na żywo - {filter}",
-      "loading_image": "Ładowanie obrazu livestack...",
       "errors": {
         "start_failed": "Nie udało się uruchomić livestacka",
-        "start_exception": "Błąd podczas uruchamiania livestacka: {message}",
         "stop_failed": "Nie udało się zatrzymać livestacka",
-        "stop_exception": "Błąd podczas zatrzymywania livestacka: {message}",
-        "loading_image": "Błąd podczas ładowania obrazu: {message}",
         "failed_to_load": "Nie udało się załadować obrazu livestack",
         "api_version_required": "Wymagana wersja API {version} lub wyższa",
-        "reset_exception": "Błąd podczas resetowania livestacku: {message}",
         "reset_failed": "Nie udało się zresetować livestacka"
       },
       "reset": "Zresetuj stos",
@@ -8406,7 +8394,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Wyświetlanie",
           "defaults": "Domyślne"
         },
         "loading": "Wczytywanie ustawień Livestack...",

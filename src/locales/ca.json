@@ -8568,30 +8568,18 @@
       }
     },
     "livestack": {
-      "beta_note": "Aquest connector encara està en desenvolupament i pot contenir alguns errors!",
       "target": "Objectiu",
       "available_filters": "Filtres disponibles",
-      "no_image_available": "No hi ha cap imatge disponible",
-      "start_and_select_filter": "Inicia el livestack i selecciona un filtre per veure les imatges",
-      "no_filter": "Sense filtre",
-      "no_filters_available": "No hi ha filtres disponibles per a aquest objectiu",
       "no_target": "Sense objectiu",
       "configuration_title": "Configuració del Livestack",
-      "drag_hint": "Arrossega",
       "show_rgb_only": "Mostra només la composició RGB",
       "track_stack_updates": "Mostra sempre l'última acumulació",
-      "empty_option": "Buit",
       "image_alt": "Imatge de livestack - {filter}",
-      "loading_image": "Carregant la imatge del livestack...",
       "reset": "Restableix l'acumulació",
       "errors": {
         "start_failed": "No s'ha pogut iniciar el livestack",
-        "start_exception": "Error en iniciar el livestack: {message}",
         "stop_failed": "No s'ha pogut aturar el livestack",
-        "stop_exception": "Error en aturar el livestack: {message}",
         "reset_failed": "No s'ha pogut restablir el livestack",
-        "reset_exception": "Error en restablir el livestack: {message}",
-        "loading_image": "Error en carregar la imatge: {message}",
         "failed_to_load": "No s'ha pogut carregar la imatge del livestack",
         "api_version_required": "Es requereix la versió {version} o superior de l'API"
       },
@@ -8608,7 +8596,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Visualització",
           "defaults": "Valors per defecte"
         },
         "loading": "Carregant la configuració del Livestack...",

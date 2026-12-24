@@ -8366,30 +8366,18 @@
       }
     },
     "livestack": {
-      "beta_note": "Tento plugin je stále ve vývoji a může obsahovat některé chyby!",
       "target": "Cíl",
       "available_filters": "Dostupné Filtry",
-      "no_image_available": "Žádný snímek není k dispozici.",
-      "start_and_select_filter": "Spusťte livestack a vyberte filtr pro zobrazení snímků",
-      "no_filter": "Bez filtru",
-      "no_filters_available": "Pro tento cíl nejsou k dispozici žádné filtry.",
       "no_target": "Bez cíle",
       "configuration_title": "Nastavení Livestack",
-      "drag_hint": "Přetáhnout",
       "show_rgb_only": "Zobrazit pouze složení RGB",
       "track_stack_updates": "Vždy zobrazovat nejnovější stack",
-      "empty_option": "Prázdné",
       "image_alt": "Snímek Livestack – {filter}",
-      "loading_image": "Načítání živého snímku...",
       "errors": {
         "start_failed": "Nepodařilo se spustit livestack",
-        "start_exception": "Chyba při spuštění livestack: {message}",
         "stop_failed": "Nepodařilo se zastavit livestack",
-        "stop_exception": "Chyba při zastavení livestacku: {message}",
-        "loading_image": "Chyba při načítání snímku: {message}",
         "failed_to_load": "Nepodařilo se načíst obrázek livestack",
         "api_version_required": "Vyžadována verze API {version} nebo vyšší",
-        "reset_exception": "Error resetting livestack: {message}",
         "reset_failed": "Failed to reset livestack"
       },
       "reset": "Reset stack",
@@ -8406,7 +8394,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Zobrazení",
           "defaults": "Výchozí"
         },
         "loading": "Načítání nastavení Livestack...",

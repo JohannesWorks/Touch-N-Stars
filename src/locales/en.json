@@ -8779,32 +8779,47 @@
       }
     },
     "livestack": {
-      "beta_note": "This plugin is still under development and may contain some errors!",
       "target": "Target",
       "available_filters": "Available Filters",
-      "no_image_available": "No image available",
-      "start_and_select_filter": "Start livestack and select a filter to see images",
-      "no_filter": "No filter",
-      "no_filters_available": "No filters available for this target",
       "no_target": "No target",
       "configuration_title": "Livestack Settings",
-      "drag_hint": "Drag",
       "show_rgb_only": "Show RGB composition only",
       "track_stack_updates": "Always show the latest stack",
-      "empty_option": "Empty",
       "image_alt": "Livestack image - {filter}",
-      "loading_image": "Loading livestack image...",
-      "reset": "Reset stack",
+      "reset": "Delete stack…",
+      "status": {
+        "running": "Running",
+        "stopped": "Stopped",
+        "waiting": "One moment…"
+      },
+      "frames": "{count} frame | {count} frames",
+      "start": "Start livestack",
+      "stop": "Stop",
+      "latest": "Latest",
+      "menu": {
+        "title": "More"
+      },
+      "empty": {
+        "stopped": "No stack yet",
+        "stopped_hint": "Livestack adds up the frames while they are being taken. Start it here, then start your sequence.",
+        "waiting": "Waiting for the first frame",
+        "waiting_hint": "The stack appears as soon as the sequence has saved its first light frame.",
+        "to_sequence": "To the sequence",
+        "no_rgb": "No RGB stack yet",
+        "no_rgb_hint": "Only the RGB composition is shown at the moment. The single filters have stacks already.",
+        "show_all": "Show all filters"
+      },
+      "reset_confirm": {
+        "title": "Delete the stack?",
+        "message": "All stacks collected so far are discarded, for every target and filter. Your saved images stay."
+      },
       "errors": {
-        "start_failed": "Failed to start livestack",
-        "start_exception": "Error starting livestack: {message}",
-        "stop_failed": "Failed to stop livestack",
-        "stop_exception": "Error stopping livestack: {message}",
-        "reset_failed": "Failed to reset livestack",
-        "reset_exception": "Error resetting livestack: {message}",
-        "loading_image": "Error loading image: {message}",
-        "failed_to_load": "Failed to load livestack image",
-        "api_version_required": "API version {version} or higher required"
+        "start_failed": "Livestack could not be started",
+        "stop_failed": "Livestack could not be stopped",
+        "reset_failed": "The stack could not be deleted",
+        "failed_to_load": "The {filter} picture could not be loaded",
+        "api_version_required": "API version {version} or higher required",
+        "reset_unsupported": "The installed Advanced API cannot delete the stack"
       },
       "rgb": {
         "title": "RGB combination",
@@ -8819,7 +8834,6 @@
       },
       "settings": {
         "tabs": {
-          "display": "Display",
           "defaults": "Defaults"
         },
         "loading": "Loading Livestack settings...",
