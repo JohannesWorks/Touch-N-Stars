@@ -4502,13 +4502,9 @@
       "move": "Bewegen",
       "start_autofocus": "Autofokus starten",
       "cancel_autofocus": "Autofokus abbrechen",
-      "autofocus_graph": "Autofokus-Diagramm",
-      "autofocus_error": "Autofokus-Fehler",
       "please_connect_focuser": "Bitte Fokussierer verbinden",
       "current_position": "Aktuelle Position:",
-      "temperature": "Temperatur:",
       "moving": "In Bewegung",
-      "stopped": "Gestoppt",
       "autofocus_active": "Autofokus aktiv",
       "autofocus": "Autofokus",
       "last_autofocus": "Letzter Autofokus",
@@ -4531,15 +4527,6 @@
         "goesBackTo": "Der Fokussierer fährt zurück auf {position}.",
         "log": "Meldungen",
         "bySequence": "Die Sequenz führt diesen Autofokus aus. Stoppe die Sequenz, um ihn zu beenden."
-      },
-      "graph": {
-        "measurePoints": "Messpunkte",
-        "quadraticTrendline": "Quadratische Trendlinie",
-        "hyperbolicTrendline": "Hyperbolische Trendlinie",
-        "quadraticMin": "Quadratisches Minimum",
-        "hyperbolicMin": "Hyperbolisches Minimum",
-        "value": "Value",
-        "invalidDate": "Ungültiges Datum"
       },
       "settings": {
         "AutoFocusInitialOffsetSteps": "Anfängliche Versatzschritte",

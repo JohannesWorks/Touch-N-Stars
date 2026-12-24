@@ -4441,13 +4441,9 @@
       "move": "Перемістити",
       "start_autofocus": "Запустити автофокус",
       "cancel_autofocus": "Скасувати автофокус",
-      "autofocus_graph": "Графік автофокусу",
-      "autofocus_error": "Помилка автофокусу",
       "please_connect_focuser": "Будь ласка, підключіть фокусер",
       "current_position": "Поточна позиція:",
-      "temperature": "Температура:",
       "moving": "Переміщення",
-      "stopped": "Зупинено",
       "autofocus_active": "Автофокус активний",
       "autofocus": "Автофокус",
       "last_autofocus": "Останній автофокус",
@@ -4470,15 +4466,6 @@
         "goesBackTo": "Фокусер повертається на {position}.",
         "log": "Повідомлення",
         "bySequence": "Цей автофокус виконує послідовність. Зупиніть послідовність, щоб завершити його."
-      },
-      "graph": {
-        "measurePoints": "Точки вимірювання",
-        "quadraticTrendline": "Квадратична лінія тренду",
-        "hyperbolicTrendline": "Гіперболічна лінія тренду",
-        "quadraticMin": "Квадратичний мінімум",
-        "hyperbolicMin": "Гіперболічний мінімум",
-        "value": "Значення",
-        "invalidDate": "Недійсна дата"
       },
       "settings": {
         "AutoFocusInitialOffsetSteps": "Початкові кроки зміщення",

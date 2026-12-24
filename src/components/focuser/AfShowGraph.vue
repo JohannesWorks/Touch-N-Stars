@@ -1,5 +1,5 @@
 <template>
-  <HfAfChart v-if="hfRun" :run="hfRun" :position="position" />
+  <HfAfChart v-if="hfRun" :run="hfRun" :position="position" :compact="compact" />
   <AfLiveGraph
     :position="position"
     v-else-if="store.checkVersionNewerOrEqual(store.currentApiVersion, '2.2.11.0')"
@@ -22,6 +22,7 @@ import { apiStore } from '@/store/store';
 defineProps({
   // Where the focuser stands, drawn as a line
   position: { type: Number, default: null },
+  compact: { type: Boolean, default: false },
 });
 // Hocus Focus' run with every new state of it
 const emit = defineEmits(['run']);

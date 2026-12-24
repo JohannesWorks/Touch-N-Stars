@@ -26,7 +26,7 @@
           {{ store.focuserInfo.Position }}
         </span>
       </p>
-      <ButtonsFastChangePositon showSteps class="min-w-0 flex-1" />
+      <ButtonsFastChangePositon class="min-w-0 flex-1" />
     </div>
   </div>
 </template>

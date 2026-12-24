@@ -1,84 +1,42 @@
 <template>
-  <div class="flex gap-1 focuser-buttons">
-    <button
-      class="tns-btn-secondary"
-      @click="moveBy('changeBigMinus', -bigStep)"
-      :disabled="isMoving"
-    >
-      <Spinner v-if="loadingButton === 'changeBigMinus'" size="sm" class="text-accent" />
-      <span v-else-if="showSteps" class="text-base font-semibold tabular-nums">
-        {{ stepLabel(-bigStep) }}
-      </span>
-      <label v-else
-        ><ChevronDoubleLeftIcon class="w-5 h-5 sm:w-7 sm:h-7 landscape:w-4 landscape:h-4"
-      /></label>
-    </button>
-    <button
-      class="tns-btn-secondary"
-      @click="moveBy('changeSmallMinus', -smallStep)"
-      :disabled="isMoving"
-    >
-      <Spinner v-if="loadingButton === 'changeSmallMinus'" size="sm" class="text-accent" />
-      <span v-else-if="showSteps" class="text-base font-semibold tabular-nums">
-        {{ stepLabel(-smallStep) }}
-      </span>
-      <label v-else
-        ><ChevronLeftIcon class="w-5 h-5 sm:w-7 sm:h-7 landscape:w-4 landscape:h-4"
-      /></label>
-    </button>
-    <button
-      class="tns-btn-secondary"
-      @click="moveBy('changeSmallPlus', smallStep)"
-      :disabled="isMoving"
-    >
-      <Spinner v-if="loadingButton === 'changeSmallPlus'" size="sm" class="text-accent" />
-      <span v-else-if="showSteps" class="text-base font-semibold tabular-nums">
-        {{ stepLabel(smallStep) }}
-      </span>
-      <label v-else
-        ><ChevronRightIcon class="w-5 h-5 sm:w-7 sm:h-7 landscape:w-4 landscape:h-4"
-      /></label>
-    </button>
-    <button
-      class="tns-btn-secondary"
-      @click="moveBy('changeBigPlus', bigStep)"
-      :disabled="isMoving"
-    >
-      <Spinner v-if="loadingButton === 'changeBigPlus'" size="sm" class="text-accent" />
-      <span v-else-if="showSteps" class="text-base font-semibold tabular-nums">
-        {{ stepLabel(bigStep) }}
-      </span>
-      <label v-else
-        ><ChevronDoubleRightIcon class="w-5 h-5 sm:w-7 sm:h-7 landscape:w-4 landscape:h-4"
-      /></label>
-    </button>
+  <!-- The buttons say how far they move. What the slot brings stands between out and in. -->
+  <div class="flex gap-1">
+    <template v-for="(step, index) in steps" :key="index">
+      <slot v-if="index === 2" />
+      <button
+        type="button"
+        class="tns-btn-secondary min-w-0 flex-1 px-1!"
+        :disabled="blocked"
+        :data-testid="`focuser-step-${index}`"
+        @click="moveBy(index, step)"
+      >
+        <Spinner v-if="loadingButton === index" size="sm" class="text-accent" />
+        <span v-else class="text-base font-semibold tabular-nums">
+          {{ step < 0 ? '−' : '+' }}{{ Math.abs(step) }}
+        </span>
+      </button>
+    </template>
   </div>
 </template>
+
 <script setup>
-import { apiStore } from '@/store/store';
-import apiService from '@/services/apiService';
-import { reportBackendRefusal } from '@/utils/backendErrors';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import Spinner from '@/components/helpers/Spinner.vue';
-import {
-  ChevronRightIcon,
-  ChevronLeftIcon,
-  ChevronDoubleLeftIcon,
-  ChevronDoubleRightIcon,
-} from '@heroicons/vue/24/outline';
-
-defineProps({
-  // Says on the buttons how far they move instead of showing arrows
-  showSteps: { type: Boolean, default: false },
-});
+import apiService from '@/services/apiService';
+import { apiStore } from '@/store/store';
+import { reportBackendRefusal } from '@/utils/backendErrors';
 
 const store = apiStore();
 // Follows the profile so a newly applied AF step size takes effect without reopening the view.
-const afStepsize = computed(() => store.profileInfo.FocuserSettings.AutoFocusStepSize);
-const bigStep = computed(() => afStepsize.value * 5);
-const smallStep = computed(() => afStepsize.value / 2);
-const stepLabel = (step) => `${step < 0 ? '−' : '+'}${Math.round(Math.abs(step))}`;
+const steps = computed(() => {
+  const size = store.profileInfo.FocuserSettings.AutoFocusStepSize;
+  const big = Math.max(1, Math.round(size * 5));
+  const small = Math.max(1, Math.round(size / 2));
+  return [-big, -small, small, big];
+});
 const isMoving = ref(false);
+// The backend carries out a move during an autofocus too, which spoils its curve
+const blocked = computed(() => isMoving.value || !!store.focuserAfInfo?.autofocus_running);
 const loadingButton = ref(null);
 let target = null;
 let releaseTimer = null;
@@ -93,7 +51,8 @@ function release() {
 async function moveBy(button, step) {
   loadingButton.value = button;
   isMoving.value = true;
-  target = Math.max(0, Math.round(store.focuserInfo.Position + step));
+  const max = store.focuserInfo.MaxStep > 0 ? store.focuserInfo.MaxStep : Infinity;
+  target = Math.min(max, Math.max(0, Math.round(store.focuserInfo.Position + step)));
   clearTimeout(releaseTimer);
   releaseTimer = setTimeout(release, 5000);
   const result = await apiService.moveFocuser(target);
@@ -120,18 +79,3 @@ onBeforeUnmount(() => {
   clearTimeout(refreshTimer);
 });
 </script>
-
-<style scoped>
-/* Landscape Anpassungen */
-@media screen and (orientation: landscape) {
-  .focuser-buttons {
-    gap: 0.25rem;
-  }
-
-  .focuser-buttons button {
-    min-width: 2rem;
-    min-height: 2rem;
-    padding: 0.25rem;
-  }
-}
-</style>

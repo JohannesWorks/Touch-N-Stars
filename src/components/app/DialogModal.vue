@@ -88,7 +88,8 @@
 </template>
 
 <script setup>
-import { computed, reactive, ref } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
+import { useAutofocusStore } from '@/store/autofocusStore';
 import { useDialogStore } from '@/store/dialogStore';
 import { apiStore } from '@/store/store';
 import Modal from '@/components/helpers/Modal.vue';
@@ -106,6 +107,7 @@ import { useCenteringRun } from '@/composables/useCenteringRun';
 import { useSimpleMode } from '@/composables/useSimpleMode';
 import { useSlewStop } from '@/composables/useSlewStop';
 
+const autofocusStore = useAutofocusStore();
 const dialogStore = useDialogStore();
 const store = apiStore();
 
@@ -124,14 +126,17 @@ const {
 
 // Which of NINA's open windows the app mirrors. Docked tool windows and notifications are not
 // dialogs. In the simple mode NINA's autofocus window stays hidden: the start page and the
-// cockpit show the curve themselves. Closing this window cancels an autofocus the app started,
+// cockpit show the curve themselves, and so does the focus page. Closing this window cancels an autofocus the app started,
 // but not the plan's refocus - there the app would only show it as ended while it goes on.
 function isMirroredDialog(dialog) {
   return (
     !dialog.ContentType?.includes('AvalonDock') &&
     !dialog.ContentType?.includes('FloatingWindowContentHost') &&
     dialog.WindowType !== 'NINA.Core.Utility.Notification.NotificationHostWindow' &&
-    !(simpleModeActive.value && AUTOFOCUS_DIALOG_TYPES.includes(dialog.ContentType))
+    !(
+      (simpleModeActive.value || autofocusStore.inlineViews > 0) &&
+      AUTOFOCUS_DIALOG_TYPES.includes(dialog.ContentType)
+    )
   );
 }
 
@@ -185,6 +190,18 @@ const isSignalRRotatorDialog = computed(() => {
 // AutoFocus Dialog Detection
 const isAutoFocusDialog = computed(() => {
   return AUTOFOCUS_DIALOG_TYPES.includes(currentDialog.value?.ContentType);
+});
+
+// Whoever leaves the focus page during a run has seen it: only the small button follows. The next
+// run opens its window again.
+watch(
+  () => autofocusStore.inlineViews > 0,
+  (inline) => {
+    if (!inline && isAutoFocusDialog.value) dialogStore.minimizeDialog(dialogId.value);
+  }
+);
+watch(isAutoFocusDialog, (open) => {
+  if (!open) AUTOFOCUS_DIALOG_TYPES.forEach((type) => dialogStore.restoreDialog(type));
 });
 
 const autofocusPhase = ref('running');

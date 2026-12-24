@@ -9,6 +9,8 @@ export const useAutofocusStore = defineStore('autofocus', {
     startSeenAt: 0,
     lastFinishTime: null,
     isFinished: false,
+    // Views on the page that show the run themselves, so its window stays away
+    inlineViews: 0,
   }),
 
   actions: {

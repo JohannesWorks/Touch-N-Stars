@@ -1,6 +1,6 @@
 <template>
   <!-- Chart -->
-  <div class="h-72 w-full">
+  <div class="h-[var(--af-chart-height,18rem)] w-full">
     <canvas ref="chartRef"></canvas>
   </div>
 </template>

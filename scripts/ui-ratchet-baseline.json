@@ -10,5 +10,5 @@
   "forceFallback": 4,
   "deviceHintsWithoutDevice": 1,
   "backButtonListeners": 0,
-  "orientationMediaQueries": 5
+  "orientationMediaQueries": 4
 }

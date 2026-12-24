@@ -1,6 +1,8 @@
 // State of an autofocus run for the display, put together from what the backend offers:
 // Hocus Focus' live run (PINS only) or N.I.N.A.'s events, the plugin's info and the log.
 
+import { secondsOf } from './autofocusReport';
+
 const isNumber = (value) => typeof value === 'number' && Number.isFinite(value);
 
 /**
@@ -79,6 +81,14 @@ export function endOfLastRun({ startTime, finishTime, finishLogTime }) {
   return end >= new Date(startTime).getTime() ? end : null;
 }
 
+const RESTORED = /restoring the focuser position to (\d+)/;
+
+/** N.I.N.A.'s last line after a failure: "... so restoring the focuser position to 25000". */
+export function restoredPosition(text) {
+  const match = RESTORED.exec(text ?? '');
+  return match ? Number(match[1]) : null;
+}
+
 /** The result of a finished run from Hocus Focus' run or N.I.N.A.'s last report. */
 export function autofocusResult(hfRun, report) {
   const result = hfRun
@@ -104,10 +114,4 @@ export function autofocusResult(hfRun, report) {
     change: before === null ? null : position - before,
     seconds: isNumber(result.seconds) ? result.seconds : null,
   };
-}
-
-// "00:01:27.4712114"
-function secondsOf(duration) {
-  const match = /^(\d+):(\d+):(\d+)/.exec(duration ?? '');
-  return match ? Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]) : null;
 }

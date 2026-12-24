@@ -4,9 +4,12 @@ import { useAutofocusStore } from '@/store/autofocusStore';
 import { useLogStore } from '@/store/logStore';
 import { apiStore } from '@/store/store';
 import { lastAfFinishTime, selectAfStatusEntries, wasAfCancelled } from '@/utils/afStatusLog';
-import { autofocusResult, describeAutofocusRun, endOfLastRun } from '@/utils/autofocusRun';
-
-const RESTORED = /restoring the focuser position to (\d+)/;
+import {
+  autofocusResult,
+  describeAutofocusRun,
+  endOfLastRun,
+  restoredPosition,
+} from '@/utils/autofocusRun';
 
 /**
  * The autofocus run on display.
@@ -106,8 +109,7 @@ export function useAutofocusRun(hfRun) {
     run.value.phase === 'done' ? autofocusResult(hfRun.value, report.value) : null
   );
 
-  // N.I.N.A.'s last line after a failure: "... so restoring the focuser position to 25000". The
-  // plugin hands out the same line as error text, unless it knows a real reason.
+  // The plugin hands out N.I.N.A.'s last line as error text, unless it knows a real reason.
   const errorText = computed(() =>
     errorIsOld.value ? '' : store.focuserAfInfo?.afErrorText || ''
   );
@@ -118,10 +120,11 @@ export function useAutofocusRun(hfRun) {
   );
   const restoredTo = computed(() => {
     if (run.value.phase !== 'failed') return null;
-    const match = RESTORED.exec(errorText.value) ?? RESTORED.exec(finishEntry.value?.message ?? '');
-    return match ? Number(match[1]) : null;
+    return restoredPosition(errorText.value) ?? restoredPosition(finishEntry.value?.message);
   });
-  const reason = computed(() => (RESTORED.test(errorText.value) ? '' : errorText.value));
+  const reason = computed(() =>
+    restoredPosition(errorText.value) === null ? errorText.value : ''
+  );
 
   return { run, result, cancelled, restoredTo, reason, lastHfr, lastLogEntry };
 }

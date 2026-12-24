@@ -4461,13 +4461,9 @@
       "move": "Pohyb",
       "start_autofocus": "Spustit AutoOstření",
       "cancel_autofocus": "Zrušit AutoOstření",
-      "autofocus_graph": "AutoOstření graf",
-      "autofocus_error": "AutoOstření chyba",
       "please_connect_focuser": "Připojte ostření",
       "current_position": "Současná pozice:",
-      "temperature": "Teploty:",
       "moving": "V pohybu",
-      "stopped": "Zastaveno",
       "autofocus_active": "AutoOstření aktivní",
       "autofocus": "AutoOstření",
       "last_autofocus": "Poslední AutoOstření",
@@ -4490,15 +4486,6 @@
         "goesBackTo": "Fokusér se vrací na {position}.",
         "log": "Zprávy",
         "bySequence": "Toto AutoOstření provádí sekvence. Ukončíte ho zastavením sekvence."
-      },
-      "graph": {
-        "measurePoints": "Měřicí body",
-        "quadraticTrendline": "Kvadratická spojnice trendu",
-        "hyperbolicTrendline": "Hyperbolická spojnice trendu",
-        "quadraticMin": "Kvadratické minimum",
-        "hyperbolicMin": "Hyperbolické minimum",
-        "value": "Hodnota",
-        "invalidDate": "Neplatné datum"
       },
       "settings": {
         "AutoFocusInitialOffsetSteps": "Kroky počátečního posunu",

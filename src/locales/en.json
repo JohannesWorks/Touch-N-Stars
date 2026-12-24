@@ -4502,16 +4502,21 @@
       "move": "Move",
       "start_autofocus": "Start autofocus",
       "cancel_autofocus": "Cancel autofocus",
-      "autofocus_graph": "Autofocus graph",
-      "autofocus_error": "Autofocus error",
       "please_connect_focuser": "Please connect focuser",
       "current_position": "Current position:",
-      "temperature": "Temperature:",
       "moving": "Moving",
-      "stopped": "Stopped",
       "autofocus_active": "Autofocus active",
       "autofocus": "Autofocus",
       "last_autofocus": "Last autofocus",
+      "ready": "Ready",
+      "stop": "Stop",
+      "goTo": "Go to…",
+      "moveLocked": "The focuser cannot be moved by hand during the autofocus.",
+      "last": {
+        "none": "No autofocus has been run yet",
+        "since": "Since then",
+        "details": "Details"
+      },
       "run": {
         "firstPoint": "The first point appears after the first exposures",
         "noPoints": "No points were measured",
@@ -4531,15 +4536,6 @@
         "goesBackTo": "The focuser returns to {position}.",
         "log": "Messages",
         "bySequence": "The sequence runs this autofocus. Stop the sequence to end it."
-      },
-      "graph": {
-        "measurePoints": "Measure Points",
-        "quadraticTrendline": "Quadratic Trendline",
-        "hyperbolicTrendline": "Hyperbolic Trendline",
-        "quadraticMin": "Quadratic Min",
-        "hyperbolicMin": "Hyperbolic Min",
-        "value": "Value",
-        "invalidDate": "Invalid Date"
       },
       "IsStalled": "Stalled",
       "HeatingPower": "Heating Power:",

@@ -4461,13 +4461,9 @@
       "move": "移动",
       "start_autofocus": "启动自动对焦",
       "cancel_autofocus": "取消自动对焦",
-      "autofocus_graph": "自动对焦图表",
-      "autofocus_error": "自动对焦错误",
       "please_connect_focuser": "请连接调焦器",
       "current_position": "当前位置：",
-      "temperature": "温度：",
       "moving": "移动中",
-      "stopped": "已停止",
       "autofocus_active": "自动对焦激活中",
       "autofocus": "自动对焦",
       "last_autofocus": "上次自动对焦",
@@ -4490,15 +4486,6 @@
         "goesBackTo": "调焦器将返回 {position}。",
         "log": "消息",
         "bySequence": "此自动对焦由序列执行。停止序列即可结束。"
-      },
-      "graph": {
-        "measurePoints": "测量点",
-        "quadraticTrendline": "二次趋势线",
-        "hyperbolicTrendline": "双曲趋势线",
-        "quadraticMin": "二次最小值",
-        "hyperbolicMin": "双曲最小值",
-        "value": "值",
-        "invalidDate": "无效日期"
       },
       "settings": {
         "AutoFocusInitialOffsetSteps": "初始偏移步骤",

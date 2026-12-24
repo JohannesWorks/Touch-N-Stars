@@ -4461,13 +4461,9 @@
       "move": "Beweeg",
       "start_autofocus": "Autofocus starten",
       "cancel_autofocus": "Annuleer autofocus",
-      "autofocus_graph": "Autofocus grafiek",
-      "autofocus_error": "Autofocus fout",
       "please_connect_focuser": "Maak verbinding met focuser",
       "current_position": "Huidige positie:",
-      "temperature": "Temperatuur:",
       "moving": "Beweeg",
-      "stopped": "Gestopt",
       "autofocus_active": "Autofocus actief",
       "autofocus": "Autofocus",
       "last_autofocus": "Laatste autofocus",
@@ -4490,15 +4486,6 @@
         "goesBackTo": "De focusser gaat terug naar {position}.",
         "log": "Meldingen",
         "bySequence": "De sequentie voert deze autofocus uit. Stop de sequentie om hem te beëindigen."
-      },
-      "graph": {
-        "measurePoints": "Meetpunten",
-        "quadraticTrendline": "Kwadratische trendlijn",
-        "hyperbolicTrendline": "Hyperbolische trendlijn",
-        "quadraticMin": "Kwadratisch minimum",
-        "hyperbolicMin": "Hyperbolisch minimum",
-        "value": "Waarde",
-        "invalidDate": "Ongeldige datum"
       },
       "settings": {
         "AutoFocusInitialOffsetSteps": "Initiële offset stappen",

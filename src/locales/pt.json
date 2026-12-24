@@ -4461,13 +4461,9 @@
       "move": "Mover",
       "start_autofocus": "Iniciar autofoco",
       "cancel_autofocus": "Cancelar autofoco",
-      "autofocus_graph": "Gráfico de autofoco",
-      "autofocus_error": "Erro de autofoco",
       "please_connect_focuser": "Conecte o focalizador",
       "current_position": "Posição atual:",
-      "temperature": "Temperatura:",
       "moving": "Movendo",
-      "stopped": "Parado",
       "autofocus_active": "Autofoco ativo",
       "autofocus": "Autofoco",
       "last_autofocus": "Último autofoco",
@@ -4490,15 +4486,6 @@
         "goesBackTo": "O focalizador volta para {position}.",
         "log": "Mensagens",
         "bySequence": "A sequência executa este autofoco. Pare a sequência para encerrá-lo."
-      },
-      "graph": {
-        "measurePoints": "Pontos de medição",
-        "quadraticTrendline": "Linha de tendência quadrática",
-        "hyperbolicTrendline": "Linha de tendência hiperbólica",
-        "quadraticMin": "Mínimo quadrático",
-        "hyperbolicMin": "Mínimo hiperbólico",
-        "value": "Valor",
-        "invalidDate": "Data inválida"
       },
       "settings": {
         "AutoFocusInitialOffsetSteps": "Etapas iniciais de compensação",

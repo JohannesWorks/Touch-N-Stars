@@ -1,5 +1,5 @@
 <template>
-  <div class="h-72 md:h-96">
+  <div class="h-[var(--af-chart-height,18rem)] md:h-[var(--af-chart-height,24rem)]">
     <canvas ref="canvas"></canvas>
   </div>
 </template>
@@ -18,6 +18,9 @@ const props = defineProps({
   run: { type: Object, required: true },
   // Where the focuser stands during the run, drawn as a line
   position: { type: Number, default: null },
+  // Without the texts around it, for where the chart shares the screen with controls. The legend
+  // stays while points are marked as left out.
+  compact: { type: Boolean, default: false },
 });
 
 const { t } = useI18n();
@@ -233,9 +236,9 @@ const errorBars = {
   },
 };
 
-function axis(title) {
+function axis(title, display = true) {
   return {
-    title: { display: true, text: title, color: '#9ca3af' },
+    title: { display, text: title, color: '#9ca3af' },
     ticks: { color: '#9ca3af' },
     grid: { color: 'rgba(107, 114, 128, 0.15)' },
   };
@@ -260,6 +263,10 @@ function yTitle() {
   return props.run.Method === 'CONTRASTDETECTION' ? L('chart.contrast') : L('chart.hfr');
 }
 
+function showLegend() {
+  return !props.compact || (props.run.Points || []).some((p) => p.Rejected || p.Excluded);
+}
+
 function render() {
   if (!canvas.value) return;
   if (chart) {
@@ -272,6 +279,7 @@ function render() {
     chart.options.scales.y.min = y.min;
     chart.options.scales.y.max = y.max;
     chart.options.scales.y.title.text = yTitle();
+    chart.options.plugins.legend.display = showLegend();
     chart.update('none');
     return;
   }
@@ -285,6 +293,7 @@ function render() {
       animation: { duration: 0 },
       plugins: {
         legend: {
+          display: showLegend(),
           labels: {
             color: '#e5e7eb',
             usePointStyle: true,
@@ -298,7 +307,7 @@ function render() {
         },
       },
       scales: {
-        x: { type: 'linear', ...axis(L('chart.focuserPosition')), ...xRange() },
+        x: { type: 'linear', ...axis(L('chart.focuserPosition'), !props.compact), ...xRange() },
         y: { ...axis(yTitle()), ...yRange() },
       },
     },

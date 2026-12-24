@@ -36,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Camera: The camera page now works like a camera app. A tap on exposure time, gain, binning or filter opens a ruler or the choices below the picture instead of over it. The shutter becomes a stop button during a series. It waits until the filter wheel has arrived and shows when it will start a series.
 - Camera: Mount and focus have named buttons and open beside or below the picture instead of in a window over it. The focus buttons say how far they move, and the rotator is in the tools menu.
 - Camera: Only histogram, loupe and plate solve stay on the picture. The other tools are in a menu with names.
+- Focuser: The curve of the last autofocus now stands first, with its values and how much the temperature has changed since. An autofocus runs right on the page instead of in a window over it. Held sideways, the controls stand beside the curve.
+- Focuser: The buttons now say how many steps they move, and a tap on the position between them lets you enter one.
 - Livestack: The page now looks like the camera page. Target, state and number of frames stand above the picture, the filters are one tap away below it, and start and stop have a name.
 - Livestack: Deleting the stack is now in the menu and asks first. When nothing is stacked yet, the page says what to do next.
 - SkyAtlas: The altitude of the target stays in view while its card scrolls.
@@ -56,6 +58,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Focuser: It can no longer be moved by hand during an autofocus, which spoiled the measurement.
+- Focuser: The last autofocus is shown again after a restart, and a cancelled one no longer takes its place.
+- Focuser: A position beyond the end of the focuser can no longer be entered, and a refused move is reported.
 - Camera: The shutter waits until a binning change is through, and the app says so when the camera did not take the binning instead of saving it.
 - Polar alignment: When the stop does not reach the rig, the page says so and keeps the stop button.
 - Settings: The centering tolerance can no longer be set to 0, which N.I.N.A. refuses.

@@ -231,7 +231,6 @@ export const apiStore = defineStore('store', {
     isTnsPluginVersionNewerOrEqual: false,
     filterName: 'unbekannt',
     filterNr: null,
-    showAfGraph: true,
     imageData: null,
     imageSavePath: null,
     isLoadingImage: false,

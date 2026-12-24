@@ -1,5 +1,10 @@
 <template>
-  <AutofocusRun v-slot="{ running }" @phase="$emit('phase', $event)">
+  <!-- The window shares a phone screen with the values below the chart -->
+  <AutofocusRun
+    v-slot="{ running }"
+    class="[--af-chart-height:12rem]"
+    @phase="$emit('phase', $event)"
+  >
     <template v-if="running">
       <!-- The plan holds the token of its own autofocus, the app cannot cancel that one -->
       <p v-if="sequenceStore.sequenceRunning" class="text-sm text-content-muted">
@@ -39,10 +44,3 @@ async function cancel() {
   busy.value = false;
 }
 </script>
-
-<style scoped>
-/* The window shares a phone screen with the values below the chart */
-:deep(.h-72) {
-  height: 12rem !important;
-}
-</style>

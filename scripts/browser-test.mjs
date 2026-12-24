@@ -1159,7 +1159,10 @@ async function checkFocuser(page, viewportName) {
   });
   ${STORES}.store.profileInfo.FocuserSettings = ${JSON.stringify(FOCUSER_PROFILE_SETTINGS)}`);
   await openRoute(page, '/autofocus');
-  await page.waitFor(`!!document.querySelector('#focuser-position')`, 'the focuser controls');
+  await page.waitFor(
+    `!!document.querySelector('[data-testid="focuser-manual"]')`,
+    'the focuser controls'
+  );
   await page.evaluate(WAIT_FOR_QUIET_DOM);
   await check('/autofocus focuser', 'focuser');
   await openTab('Settings');

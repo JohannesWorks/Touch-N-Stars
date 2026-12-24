@@ -1,19 +1,26 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import apiService from '@/services/apiService';
 import { useAutofocusStore } from '@/store/autofocusStore';
+import { useLogStore } from '@/store/logStore';
 import { apiStore } from '@/store/store';
+import { lastAfFinishTime, wasAfCancelled } from '@/utils/afStatusLog';
 
 /**
  * Whether the last run found no focus. The plugin's autofocus info knows how a run ended, but it
  * keeps the error of a run through a later good one of the sequence. AUTOFOCUS-FINISHED only comes
  * after a good run. A run the user cancelled counts as an error there: the focus before still holds.
+ * After a reload only the log knows about that.
  */
 export function useAutofocusFailed() {
   const store = apiStore();
   const autofocusStore = useAutofocusStore();
-  return computed(
-    () => store.focuserAfInfo?.afError === true && !store.afCancelled && !autofocusStore.isFinished
-  );
+  const logStore = useLogStore();
+  return computed(() => {
+    if (store.focuserAfInfo?.afError !== true) return false;
+    if (store.afCancelled || autofocusStore.isFinished) return false;
+    const { logs } = logStore.LogsInfo;
+    return !wasAfCancelled(logs, { kind: 'failed', timestamp: lastAfFinishTime(logs) });
+  });
 }
 
 /**

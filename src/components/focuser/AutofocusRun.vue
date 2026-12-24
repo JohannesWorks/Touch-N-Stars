@@ -1,11 +1,15 @@
 <template>
   <!-- Follows its own width: beside each other on a phone held sideways, also inside the window -->
   <div class="@container w-full" data-testid="autofocus-run">
-    <div class="grid gap-3 @lg:grid-cols-2 @lg:items-start @lg:gap-5">
+    <div class="grid grid-cols-1 gap-3 @lg:grid-cols-2 @lg:items-start @lg:gap-5">
       <!-- Mounted from the start: it fetches the run. Its empty axes say nothing before the first point. -->
       <div class="relative">
         <div :class="{ invisible: !run.points.length }">
-          <AfShowGraph :position="running ? focuserPosition : null" @run="hfRun = $event" />
+          <AfShowGraph
+            :position="running ? focuserPosition : null"
+            :compact="compact"
+            @run="hfRun = $event"
+          />
         </div>
         <p
           v-if="!run.points.length"
@@ -47,14 +51,19 @@
             <!-- min-h: the action is missing for moments, the rows below must not move -->
             <p
               class="min-h-5 text-sm tabular-nums text-content-muted"
+              :class="{ truncate: compact }"
               data-testid="autofocus-action"
             >
               {{ actionText }}
             </p>
           </div>
-          <dl class="grid grid-cols-3 gap-2">
-            <div v-for="{ label, value } in liveValues" :key="label">
-              <dt class="tns-label">{{ label }}</dt>
+          <dl :class="compact ? 'flex flex-wrap gap-x-4 text-sm' : 'grid grid-cols-3 gap-2'">
+            <div
+              v-for="{ label, value } in liveValues"
+              :key="label"
+              :class="{ 'flex gap-1.5': compact }"
+            >
+              <dt :class="compact ? 'text-content-muted' : 'tns-label'">{{ label }}</dt>
               <dd class="font-semibold tabular-nums text-content">{{ value }}</dd>
             </div>
           </dl>
@@ -95,23 +104,30 @@
           </p>
         </div>
 
-        <button
-          type="button"
-          class="flex min-h-touch items-center gap-1 self-start text-sm text-content-muted"
-          :aria-expanded="showLog"
-          @click="showLog = !showLog"
-        >
-          {{ t(`${K}.log`) }}
-          <ChevronDownIcon
-            class="h-4 w-4 transition-transform"
-            :class="{ 'rotate-180': showLog }"
-          />
-        </button>
-        <div v-if="showLog" class="rounded-card border border-line bg-surface-2 p-3 text-sm">
-          <AfStatus />
-        </div>
+        <!-- Compact: the messages and the way to end the run share a line -->
+        <div class="flex gap-3" :class="compact ? 'flex-wrap items-center' : 'flex-col'">
+          <button
+            type="button"
+            class="flex min-h-touch items-center gap-1 self-start text-sm text-content-muted"
+            :aria-expanded="showLog"
+            @click="showLog = !showLog"
+          >
+            {{ t(`${K}.log`) }}
+            <ChevronDownIcon
+              class="h-4 w-4 transition-transform"
+              :class="{ 'rotate-180': showLog }"
+            />
+          </button>
+          <div
+            v-if="showLog"
+            class="w-full rounded-card border border-line bg-surface-2 p-3 text-sm"
+            :class="{ 'order-last': compact }"
+          >
+            <AfStatus />
+          </div>
 
-        <slot :running="running" />
+          <slot :running="running" />
+        </div>
       </div>
     </div>
   </div>
@@ -127,6 +143,10 @@ import { useCurrentActivity } from '@/composables/useActivity';
 import { useAutofocusRun } from '@/composables/useAutofocusRun';
 import { apiStore } from '@/store/store';
 
+const { compact } = defineProps({
+  // For the page, where the run shares the screen with navigation and status bar
+  compact: { type: Boolean, default: false },
+});
 const emit = defineEmits(['phase']);
 
 const K = 'components.focuser.run';
@@ -164,7 +184,8 @@ const actionText = computed(() => {
 
 const hfrText = (value) => (value ? value.toFixed(2) : '–');
 const liveValues = computed(() => [
-  { label: t(`${K}.position`), value: focuserPosition.value ?? '–' },
+  // The page has the position in its header
+  ...(compact ? [] : [{ label: t(`${K}.position`), value: focuserPosition.value ?? '–' }]),
   { label: t(`${K}.lastHfr`), value: hfrText(lastHfr.value) },
   { label: t(`${K}.bestHfr`), value: hfrText(run.value.best) },
 ]);

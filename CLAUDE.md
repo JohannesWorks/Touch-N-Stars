@@ -171,6 +171,9 @@ one. Anything fixed takes its offsets from `--nav-top`, `--nav-bar-top` and
 `/` is the way to the start page only when the app loads; within the app the router stays where it is,
 because the SkyAtlas entry links there.
 
+The focus page (`FocusMainPanel`, also the focuser's sheet) shows an autofocus itself. While it is open it counts in
+`autofocusStore.inlineViews`, which keeps the NINA window of the run away; leaving it during a run minimizes that window.
+
 Polar alignment (TPPA) is the page `/polar-alignment`, not a tab of the mount. `TppaPage` also opens inside
 the NINA dialog, so its layout follows its own width (`@container`), not the screen. TPPA never sends which of the
 three points it is at: `src/utils/tppaRun.js` counts them from the status lines, `tppaStore.handleMessage()` holds
