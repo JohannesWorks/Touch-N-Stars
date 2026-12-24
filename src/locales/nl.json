@@ -5651,7 +5651,29 @@
       "failed": "Slew of centreren mislukt",
       "centeredTitle": "Doel gecentreerd",
       "centered": "Het doel staat in het midden van de opname.",
-      "centeredNamed": "{name} staat in het midden van de opname."
+      "centeredNamed": "{name} staat in het midden van de opname.",
+      "run": {
+        "steps": {
+          "slew": "De montering zwenkt naar het doel",
+          "check": "Testopname {number} wordt gecontroleerd",
+          "correct": "De montering corrigeert de positie",
+          "rotate": "De camera wordt gedraaid"
+        },
+        "distance": "Afwijking",
+        "allowed": "Toegestaan",
+        "angle": "Camerahoek",
+        "firstAttempt": "De afwijking verschijnt na de eerste testopname",
+        "noAttempts": "Er is geen testopname gecontroleerd",
+        "notSolved": "Positie niet herkend",
+        "positionKnown": "Positie herkend",
+        "solved": "Positie herkend",
+        "cancelled": "Geannuleerd voordat het doel gecentreerd was.",
+        "failed": "Doel niet gecentreerd",
+        "notSolvedHint": "De positie kon in de opname niet worden herkend. Meestal komt dat door wolken, een boom, slechte focus of een verkeerde brandpuntsafstand.",
+        "endedEarly": "Het zwenken of centreren stopte voordat het doel in het midden stond.",
+        "cancel": "Centreren annuleren",
+        "bySequence": "De sequentie centreert dit doel. Stop de sequentie om dit te beëindigen."
+      }
     },
     "filterwheel": {
       "title": "Filter Wiel",

@@ -5680,7 +5680,11 @@
           "hint": "Dreht zusätzlich den Rotator auf den gewählten Winkel."
         }
       },
-      "steps": { "slewing": "Schwenkt …", "centering": "Zentriert …", "rotating": "Rotiert …" },
+      "steps": {
+        "slewing": "Schwenkt …",
+        "centering": "Zentriert …",
+        "rotating": "Rotiert …"
+      },
       "slew": "Schwenken",
       "slew_modal": {
         "deviation_target": "Abweichung zum Ziel:"
@@ -5688,7 +5692,29 @@
       "failed": "Schwenken oder Zentrieren fehlgeschlagen",
       "centeredTitle": "Ziel zentriert",
       "centered": "Das Ziel liegt in der Bildmitte.",
-      "centeredNamed": "{name} liegt in der Bildmitte."
+      "centeredNamed": "{name} liegt in der Bildmitte.",
+      "run": {
+        "steps": {
+          "slew": "Montierung schwenkt zum Ziel",
+          "check": "Testbild {number} wird geprüft",
+          "correct": "Montierung korrigiert die Position",
+          "rotate": "Kamera wird gedreht"
+        },
+        "distance": "Abweichung",
+        "allowed": "Erlaubt",
+        "angle": "Kamerawinkel",
+        "firstAttempt": "Die Abweichung erscheint nach dem ersten Testbild",
+        "noAttempts": "Es wurde kein Testbild geprüft",
+        "notSolved": "Position nicht erkannt",
+        "positionKnown": "Position erkannt",
+        "solved": "Position erkannt",
+        "cancelled": "Abgebrochen, bevor das Ziel zentriert war.",
+        "failed": "Ziel nicht zentriert",
+        "notSolvedHint": "Die Position war im Bild nicht zu erkennen. Meist liegt es an Wolken, einem Baum, schlechtem Fokus oder einer falschen Brennweite.",
+        "endedEarly": "Schwenk oder Zentrierung endete, bevor das Ziel in der Mitte war.",
+        "cancel": "Zentrieren abbrechen",
+        "bySequence": "Die Sequenz zentriert dieses Ziel. Stoppe die Sequenz, um es zu beenden."
+      }
     },
     "filterwheel": {
       "title": "Filterrad",

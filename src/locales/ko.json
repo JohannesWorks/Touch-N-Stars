@@ -5697,7 +5697,29 @@
       "failed": "이동 또는 센터링 실패",
       "centeredTitle": "대상 센터링 완료",
       "centered": "대상이 이미지 중앙에 있습니다.",
-      "centeredNamed": "{name}이(가) 이미지 중앙에 있습니다."
+      "centeredNamed": "{name}이(가) 이미지 중앙에 있습니다.",
+      "run": {
+        "steps": {
+          "slew": "마운트가 대상으로 이동 중",
+          "check": "테스트 이미지 {number} 확인 중",
+          "correct": "마운트가 위치를 보정 중",
+          "rotate": "카메라 회전 중"
+        },
+        "distance": "편차",
+        "allowed": "허용",
+        "angle": "카메라 각도",
+        "firstAttempt": "편차는 첫 테스트 이미지 후에 표시됩니다",
+        "noAttempts": "확인한 테스트 이미지가 없습니다",
+        "notSolved": "위치 인식 실패",
+        "positionKnown": "위치 인식됨",
+        "solved": "위치 인식됨",
+        "cancelled": "대상이 중앙에 오기 전에 취소되었습니다.",
+        "failed": "대상이 센터링되지 않음",
+        "notSolvedHint": "이미지에서 위치를 인식하지 못했습니다. 주로 구름, 나무, 맞지 않는 초점 또는 잘못된 초점 거리가 원인입니다.",
+        "endedEarly": "대상이 중앙에 오기 전에 이동 또는 센터링이 끝났습니다.",
+        "cancel": "센터링 취소",
+        "bySequence": "시퀀스가 이 대상을 센터링하고 있습니다. 끝내려면 시퀀스를 중지하세요."
+      }
     },
     "filterwheel": {
       "title": "필터휠",

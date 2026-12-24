@@ -5697,7 +5697,29 @@
       "failed": "Gir o centrat fallit",
       "centeredTitle": "Objectiu centrat",
       "centered": "L'objectiu és al mig de la imatge.",
-      "centeredNamed": "{name} és al mig de la imatge."
+      "centeredNamed": "{name} és al mig de la imatge.",
+      "run": {
+        "steps": {
+          "slew": "La muntura es desplaça cap a l'objectiu",
+          "check": "Comprovant la imatge de prova {number}",
+          "correct": "La muntura corregeix la posició",
+          "rotate": "Girant la càmera"
+        },
+        "distance": "Desviació",
+        "allowed": "Permesa",
+        "angle": "Angle càmera",
+        "firstAttempt": "La desviació apareix després de la primera imatge de prova",
+        "noAttempts": "No s'ha comprovat cap imatge de prova",
+        "notSolved": "Posició no reconeguda",
+        "positionKnown": "Posició reconeguda",
+        "solved": "Posició reconeguda",
+        "cancelled": "Cancel·lat abans de centrar l'objectiu.",
+        "failed": "Objectiu no centrat",
+        "notSolvedHint": "No s'ha pogut reconèixer la posició a la imatge. Les causes habituals són núvols, un arbre, un mal enfocament o una distància focal incorrecta.",
+        "endedEarly": "El desplaçament o el centratge ha acabat abans que l'objectiu fos al mig.",
+        "cancel": "Cancel·la el centratge",
+        "bySequence": "La seqüència centra aquest objectiu. Atura la seqüència per acabar-ho."
+      }
     },
     "filterwheel": {
       "title": "Roda de filtres",

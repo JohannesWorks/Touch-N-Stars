@@ -5651,7 +5651,29 @@
       "failed": "Przemieszczanie lub centrowanie nie powiodło się",
       "centeredTitle": "Cel wycentrowany",
       "centered": "Cel jest na środku zdjęcia.",
-      "centeredNamed": "{name} jest na środku zdjęcia."
+      "centeredNamed": "{name} jest na środku zdjęcia.",
+      "run": {
+        "steps": {
+          "slew": "Montaż przejeżdża do celu",
+          "check": "Sprawdzanie zdjęcia testowego {number}",
+          "correct": "Montaż koryguje pozycję",
+          "rotate": "Obracanie kamery"
+        },
+        "distance": "Odchyłka",
+        "allowed": "Dozwolona",
+        "angle": "Kąt kamery",
+        "firstAttempt": "Odchyłka pojawi się po pierwszym zdjęciu testowym",
+        "noAttempts": "Nie sprawdzono żadnego zdjęcia testowego",
+        "notSolved": "Pozycja nierozpoznana",
+        "positionKnown": "Pozycja rozpoznana",
+        "solved": "Pozycja rozpoznana",
+        "cancelled": "Anulowano, zanim cel został wycentrowany.",
+        "failed": "Cel niewycentrowany",
+        "notSolvedHint": "Nie udało się rozpoznać pozycji na zdjęciu. Najczęstsze przyczyny to chmury, drzewo, słaba ostrość lub błędna ogniskowa.",
+        "endedEarly": "Przejazd lub centrowanie zakończyło się, zanim cel znalazł się na środku.",
+        "cancel": "Anuluj centrowanie",
+        "bySequence": "Sekwencja centruje ten cel. Zatrzymaj sekwencję, aby to zakończyć."
+      }
     },
     "filterwheel": {
       "title": "Koło filtrów",

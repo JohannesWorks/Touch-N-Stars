@@ -5651,7 +5651,29 @@
       "failed": "Falló el slew o el centrado",
       "centeredTitle": "Objetivo centrado",
       "centered": "El objetivo está en el centro de la imagen.",
-      "centeredNamed": "{name} está en el centro de la imagen."
+      "centeredNamed": "{name} está en el centro de la imagen.",
+      "run": {
+        "steps": {
+          "slew": "La montura se desplaza al objetivo",
+          "check": "Comprobando la imagen de prueba {number}",
+          "correct": "La montura corrige la posición",
+          "rotate": "Girando la cámara"
+        },
+        "distance": "Desviación",
+        "allowed": "Permitida",
+        "angle": "Rotación",
+        "firstAttempt": "La desviación aparece tras la primera imagen de prueba",
+        "noAttempts": "No se comprobó ninguna imagen de prueba",
+        "notSolved": "Posición no reconocida",
+        "positionKnown": "Posición reconocida",
+        "solved": "Posición reconocida",
+        "cancelled": "Cancelado antes de centrar el objetivo.",
+        "failed": "Objetivo no centrado",
+        "notSolvedHint": "No se pudo reconocer la posición en la imagen. Las causas habituales son nubes, un árbol, un mal enfoque o una distancia focal incorrecta.",
+        "endedEarly": "El desplazamiento o el centrado terminó antes de que el objetivo estuviera en el centro.",
+        "cancel": "Cancelar centrado",
+        "bySequence": "La secuencia centra este objetivo. Detén la secuencia para terminarlo."
+      }
     },
     "filterwheel": {
       "title": "Rueda portafiltros",

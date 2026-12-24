@@ -5651,7 +5651,29 @@
       "failed": "Přejezd nebo centrování selhalo",
       "centeredTitle": "Cíl vycentrován",
       "centered": "Cíl je uprostřed snímku.",
-      "centeredNamed": "{name} je uprostřed snímku."
+      "centeredNamed": "{name} je uprostřed snímku.",
+      "run": {
+        "steps": {
+          "slew": "Montáž přejíždí k cíli",
+          "check": "Kontrola zkušebního snímku {number}",
+          "correct": "Montáž opravuje polohu",
+          "rotate": "Kamera se otáčí"
+        },
+        "distance": "Odchylka",
+        "allowed": "Povolená",
+        "angle": "Úhel kamery",
+        "firstAttempt": "Odchylka se objeví po prvním zkušebním snímku",
+        "noAttempts": "Nebyl zkontrolován žádný zkušební snímek",
+        "notSolved": "Poloha nerozpoznána",
+        "positionKnown": "Poloha rozpoznána",
+        "solved": "Poloha rozpoznána",
+        "cancelled": "Zrušeno dříve, než byl cíl vycentrován.",
+        "failed": "Cíl není vycentrován",
+        "notSolvedHint": "Polohu se na snímku nepodařilo rozpoznat. Obvyklou příčinou jsou mraky, strom, špatné zaostření nebo chybná ohnisková vzdálenost.",
+        "endedEarly": "Přejezd nebo centrování skončilo dříve, než byl cíl uprostřed.",
+        "cancel": "Zrušit centrování",
+        "bySequence": "Tento cíl centruje sekvence. Ukončíte to zastavením sekvence."
+      }
     },
     "filterwheel": {
       "title": "Filtrační Kolo",

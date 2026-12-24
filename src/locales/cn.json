@@ -5651,7 +5651,29 @@
       "failed": "转动或居中失败",
       "centeredTitle": "目标已居中",
       "centered": "目标位于画面中央。",
-      "centeredNamed": "{name} 位于画面中央。"
+      "centeredNamed": "{name} 位于画面中央。",
+      "run": {
+        "steps": {
+          "slew": "赤道仪正在转向目标",
+          "check": "正在检查测试图像 {number}",
+          "correct": "赤道仪正在修正位置",
+          "rotate": "相机正在旋转"
+        },
+        "distance": "偏差",
+        "allowed": "允许",
+        "angle": "相机角度",
+        "firstAttempt": "拍摄第一张测试图像后将显示偏差",
+        "noAttempts": "未检查任何测试图像",
+        "notSolved": "未识别位置",
+        "positionKnown": "已识别位置",
+        "solved": "已识别位置",
+        "cancelled": "在目标居中之前已取消。",
+        "failed": "目标未居中",
+        "notSolvedHint": "无法从图像中识别位置。常见原因是云、树木遮挡、对焦不良或焦距设置错误。",
+        "endedEarly": "转动或居中在目标到达中央之前已结束。",
+        "cancel": "取消居中",
+        "bySequence": "此目标由序列居中。停止序列即可结束。"
+      }
     },
     "filterwheel": {
       "title": "滤镜轮",

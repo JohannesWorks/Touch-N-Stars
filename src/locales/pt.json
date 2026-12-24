@@ -5651,7 +5651,29 @@
       "failed": "Falha ao mover ou centralizar",
       "centeredTitle": "Alvo centralizado",
       "centered": "O alvo está no centro da imagem.",
-      "centeredNamed": "{name} está no centro da imagem."
+      "centeredNamed": "{name} está no centro da imagem.",
+      "run": {
+        "steps": {
+          "slew": "A montagem está a mover-se para o alvo",
+          "check": "A verificar a imagem de teste {number}",
+          "correct": "A montagem está a corrigir a posição",
+          "rotate": "A girar a câmara"
+        },
+        "distance": "Desvio",
+        "allowed": "Permitido",
+        "angle": "Rotação",
+        "firstAttempt": "O desvio aparece após a primeira imagem de teste",
+        "noAttempts": "Nenhuma imagem de teste foi verificada",
+        "notSolved": "Posição não reconhecida",
+        "positionKnown": "Posição reconhecida",
+        "solved": "Posição reconhecida",
+        "cancelled": "Cancelado antes de o alvo ficar centralizado.",
+        "failed": "Alvo não centralizado",
+        "notSolvedHint": "Não foi possível reconhecer a posição na imagem. As causas habituais são nuvens, uma árvore, foco fraco ou uma distância focal errada.",
+        "endedEarly": "O movimento ou a centralização terminou antes de o alvo ficar no centro.",
+        "cancel": "Cancelar centralização",
+        "bySequence": "A sequência centraliza este alvo. Pare a sequência para encerrar."
+      }
     },
     "filterwheel": {
       "title": "Roda de filtro",

@@ -5651,7 +5651,29 @@
       "failed": "Spostamento o centratura non riusciti",
       "centeredTitle": "Target centrato",
       "centered": "Il target è al centro dell'immagine.",
-      "centeredNamed": "{name} è al centro dell'immagine."
+      "centeredNamed": "{name} è al centro dell'immagine.",
+      "run": {
+        "steps": {
+          "slew": "La montatura si sposta verso il target",
+          "check": "Verifica dell'immagine di prova {number}",
+          "correct": "La montatura corregge la posizione",
+          "rotate": "Rotazione della camera"
+        },
+        "distance": "Scarto",
+        "allowed": "Consentito",
+        "angle": "Rotazione",
+        "firstAttempt": "Lo scarto appare dopo la prima immagine di prova",
+        "noAttempts": "Nessuna immagine di prova verificata",
+        "notSolved": "Posizione non riconosciuta",
+        "positionKnown": "Posizione riconosciuta",
+        "solved": "Posizione riconosciuta",
+        "cancelled": "Annullato prima che il target fosse centrato.",
+        "failed": "Target non centrato",
+        "notSolvedHint": "Non è stato possibile riconoscere la posizione nell'immagine. Le cause più comuni sono nuvole, un albero, un fuoco impreciso o una lunghezza focale errata.",
+        "endedEarly": "Lo spostamento o la centratura è terminato prima che il target fosse al centro.",
+        "cancel": "Annulla centratura",
+        "bySequence": "La sequenza centra questo target. Ferma la sequenza per terminare."
+      }
     },
     "filterwheel": {
       "title": "Ruota Filtri",

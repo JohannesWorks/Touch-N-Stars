@@ -5651,7 +5651,29 @@
       "failed": "Pointage ou centrage échoué",
       "centeredTitle": "Cible centrée",
       "centered": "La cible est au centre de l'image.",
-      "centeredNamed": "{name} est au centre de l'image."
+      "centeredNamed": "{name} est au centre de l'image.",
+      "run": {
+        "steps": {
+          "slew": "La monture se déplace vers la cible",
+          "check": "Vérification de l'image test {number}",
+          "correct": "La monture corrige la position",
+          "rotate": "Rotation de la caméra"
+        },
+        "distance": "Écart",
+        "allowed": "Autorisé",
+        "angle": "Angle caméra",
+        "firstAttempt": "L'écart s'affiche après la première image test",
+        "noAttempts": "Aucune image test n'a été vérifiée",
+        "notSolved": "Position non reconnue",
+        "positionKnown": "Position reconnue",
+        "solved": "Position reconnue",
+        "cancelled": "Annulé avant que la cible soit centrée.",
+        "failed": "Cible non centrée",
+        "notSolvedHint": "La position n'a pas pu être reconnue sur l'image. Les causes habituelles sont des nuages, un arbre, une mauvaise mise au point ou une focale incorrecte.",
+        "endedEarly": "Le déplacement ou le centrage s'est terminé avant que la cible soit au centre.",
+        "cancel": "Annuler le centrage",
+        "bySequence": "La séquence centre cette cible. Arrêtez la séquence pour y mettre fin."
+      }
     },
     "filterwheel": {
       "title": "Roue à Filtres",
