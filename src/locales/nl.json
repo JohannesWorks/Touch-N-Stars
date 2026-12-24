@@ -10699,12 +10699,6 @@
     }
   },
   "dialogs": {
-    "plateSolving": {
-      "time": "Tijd",
-      "status": "Status",
-      "error": "Foutafstand",
-      "rotation": "Rotatie"
-    },
     "manualRotator": {
       "currentPosition": "Huidige positie",
       "targetPosition": "Doelpositie"

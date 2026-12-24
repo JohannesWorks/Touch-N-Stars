@@ -879,7 +879,6 @@ export const apiStore = defineStore('store', {
         dialogs: [],
         dialogCount: 0,
         meridianFlipData: null,
-        slewAndCenterData: null,
       });
 
       // Clear log data from the previous instance

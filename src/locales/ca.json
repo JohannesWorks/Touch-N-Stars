@@ -10626,12 +10626,6 @@
   },
   "loading": "carregant",
   "dialogs": {
-    "plateSolving": {
-      "time": "Temps",
-      "status": "Estat",
-      "error": "Distància d'error",
-      "rotation": "Rotació"
-    },
     "manualRotator": {
       "currentPosition": "Posició actual",
       "targetPosition": "Posició objectiu"

@@ -10699,12 +10699,6 @@
     }
   },
   "dialogs": {
-    "plateSolving": {
-      "time": "时间",
-      "status": "状态",
-      "error": "误差距离",
-      "rotation": "旋转"
-    },
     "manualRotator": {
       "currentPosition": "当前位置",
       "targetPosition": "目标位置"

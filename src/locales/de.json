@@ -10700,12 +10700,6 @@
     }
   },
   "dialogs": {
-    "plateSolving": {
-      "time": "Zeit",
-      "status": "Status",
-      "error": "Fehlerdistanz",
-      "rotation": "Rotation"
-    },
     "manualRotator": {
       "currentPosition": "Aktuelle Position",
       "targetPosition": "Zielposition"

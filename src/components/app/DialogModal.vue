@@ -6,8 +6,8 @@
     @restore="toggleMinimize"
     :closeOnBackdropClick="false"
     :isMinimized="isMinimized"
-    :bodyMaxHeight="isAutoFocusDialog ? 'max-h-[70vh] short:max-h-full' : undefined"
-    :disableClose="isMinimized && autofocusRunning"
+    :bodyMaxHeight="isRunDialog ? 'max-h-[70vh] short:max-h-full' : undefined"
+    :disableClose="isMinimized && runGoesOn"
     :title="currentDialog?.Title || 'Dialog'"
   >
     <template #header>
@@ -26,30 +26,22 @@
       </div>
     </template>
     <template #body>
-      <div v-show="!isMinimized" class="space-y-4" :class="{ 'w-full': isAutoFocusDialog }">
+      <div v-show="!isMinimized" class="space-y-4" :class="{ 'w-full': isRunDialog }">
         <!-- This window covers the stop button above the status bar. On top, so it is in view
-             without scrolling. -->
+             without scrolling. The centering has its own in place of its cancel button. -->
         <SlewStopBar
-          v-if="slewStopVisible"
+          v-if="slewStopVisible && !isPlateSolvingDialog"
           class="sticky top-0 z-10 bg-surface-1"
           :stopsSequence="slewStopEndsSequence"
           :stopping="slewStopping"
-          @stop="stopSlewAndDismiss"
+          @stop="stopSlew"
         />
 
         <!-- TPPA (Polar Alignment) Dialog -->
         <TppaPage v-if="isTPPADialog" @close="handleClose" />
 
-        <!-- PlateSolving Status Dialog -->
-        <PlateSolvingSignalRDialog
-          v-else-if="isSignalRPlateSolvingDialog"
-          :dialog="currentDialog"
-        />
-        <PlateSolvingDialog
-          v-else-if="isPlateSolvingDialog"
-          :dialog="currentDialog"
-          :slewAndCenterData="dialogStore.slewAndCenterData"
-        />
+        <!-- Slew with centering, or a plate solve of the sequence -->
+        <CenteringDialog v-else-if="isPlateSolvingDialog" :run="centering" @close="handleClose" />
 
         <!-- Manual Rotator Dialog -->
         <ManualRotatorDialog v-else-if="isManualRotatorDialog" :dialog="currentDialog" />
@@ -76,7 +68,7 @@
         <DefaultDialog v-else :dialog="currentDialog" />
 
         <!-- Buttons (responsiv: untereinander auf schmalen Bildschirmen, nebeneinander sonst) -->
-        <div v-if="!isAutoFocusDialog" class="flex flex-col sm:flex-row gap-2 mt-6">
+        <div v-if="!isRunDialog" class="flex flex-col sm:flex-row gap-2 mt-6">
           <button
             v-for="(button, index) in visibleCommands"
             :key="index"
@@ -92,13 +84,12 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 import { useDialogStore } from '@/store/dialogStore';
 import { apiStore } from '@/store/store';
 import Modal from '@/components/helpers/Modal.vue';
 import TppaPage from '@/components/tppa/TppaPage.vue';
-import PlateSolvingDialog from '@/components/dialogs/PlateSolvingDialog.vue';
-import PlateSolvingSignalRDialog from '@/components/dialogs/PlateSolvingSignalRDialog.vue';
+import CenteringDialog from '@/components/dialogs/CenteringDialog.vue';
 import ManualRotatorDialog from '@/components/dialogs/ManualRotatorDialog.vue';
 import { isWpfRotatorContent } from '@/utils/manualRotatorContent';
 import AutoFocusDialog from '@/components/dialogs/AutoFocusDialog.vue';
@@ -107,6 +98,7 @@ import MeridianFlipSignalRDialog from '@/components/dialogs/MeridianFlipSignalRD
 import DefaultDialog from '@/components/dialogs/DefaultDialog.vue';
 import { MinusIcon, Square2StackIcon } from '@heroicons/vue/24/outline';
 import SlewStopBar from '@/components/mount/SlewStopBar.vue';
+import { useCenteringRun } from '@/composables/useCenteringRun';
 import { useSimpleMode } from '@/composables/useSimpleMode';
 import { useSlewStop } from '@/composables/useSlewStop';
 
@@ -125,13 +117,6 @@ const {
   stopping: slewStopping,
   stop: stopSlew,
 } = useSlewStop();
-
-// NINA takes several seconds to close its plate solving window after the stop.
-async function stopSlewAndDismiss() {
-  if ((await stopSlew()) && isPlateSolvingDialog.value) {
-    await dialogStore.dismissPlateSolvingDialog();
-  }
-}
 
 // Which of NINA's open windows the app mirrors. Docked tool windows and notifications are not
 // dialogs. In the simple mode NINA's autofocus window stays hidden: the start page and the
@@ -176,11 +161,10 @@ const isPlateSolvingDialog = computed(() => {
   return currentDialog.value?.ContentType === 'NINA.WPF.Base.ViewModel.PlateSolvingStatusVM';
 });
 
-// Check if using SignalR (for choosing correct plate solving component)
-const isSignalRPlateSolvingDialog = computed(() => {
-  if (!isPlateSolvingDialog.value) return false;
-  return store.isPINS;
-});
+// Here and not in the window's content, which is gone while the window is minimized
+const centering = reactive(
+  useCenteringRun(computed(() => (isPlateSolvingDialog.value ? currentDialog.value : null)))
+);
 
 // Manual Rotator Dialog Detection
 const isManualRotatorDialog = computed(() => {
@@ -200,8 +184,12 @@ const isAutoFocusDialog = computed(() => {
 });
 
 const autofocusPhase = ref('running');
-const autofocusRunning = computed(
-  () => isAutoFocusDialog.value && autofocusPhase.value === 'running'
+// Windows that show a run with its progress and bring their own buttons
+const isRunDialog = computed(() => isAutoFocusDialog.value || isPlateSolvingDialog.value);
+const runGoesOn = computed(
+  () =>
+    (isAutoFocusDialog.value && autofocusPhase.value === 'running') ||
+    (isPlateSolvingDialog.value && centering.phase === 'running')
 );
 
 // Meridian Flip Dialog Detection
@@ -220,7 +208,6 @@ const visibleCommands = computed(() => {
   if (!currentDialog.value?.AvailableCommands) return [];
 
   return currentDialog.value.AvailableCommands.map((cmd, index) => {
-    // Map display text: show "ok" for "cancel" on SignalR Plate Solving dialogs
     let displayText = cmd;
     if (isSignalRRotatorDialog.value && cmd.toLowerCase() === 'cancel') {
       displayText = 'ok';
@@ -253,28 +240,25 @@ async function handleButtonClick(buttonName) {
   const windowTitle = currentDialog.value?.Title;
   console.log('Clicking button:', buttonName, 'Window Title:', windowTitle);
 
-  // If clicking Cancel on Plate Solving dialog, use centralized cleanup
-  if (isPlateSolvingDialog.value && buttonName.toLowerCase().includes('cancel')) {
-    console.log('Cancel button clicked on Plate Solving dialog - triggering cleanup');
-    await dialogStore.closePlateSolvingDialog();
-    return;
-  }
-
   await dialogStore.clickButton(buttonName, windowTitle);
 }
 
 async function handleClose() {
-  // Handle Plate Solving Dialog - centralized cleanup
+  // Closing the window must not end a run by accident, the window has a button for that
+  if (runGoesOn.value) {
+    toggleMinimize();
+    return;
+  }
+
+  // The run is over, only N.I.N.A.'s window is left
   if (isPlateSolvingDialog.value) {
-    await dialogStore.closePlateSolvingDialog();
+    await dialogStore.dismissPlateSolvingDialog();
     return;
   }
 
   // Handle AutoFocus Dialog - centralized cleanup
   if (isAutoFocusDialog.value) {
-    // Closing the window must not end a measurement by accident, the window has a button for that
-    if (autofocusRunning.value) toggleMinimize();
-    else await dialogStore.closeAutoFocusDialog({ stop: false });
+    await dialogStore.closeAutoFocusDialog({ stop: false });
     return;
   }
 

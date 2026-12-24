@@ -184,7 +184,8 @@ the page listens and asks to close the app otherwise; Android 16 skips that meth
 Overlays pick a layer from the `zIndex` scale in `tailwind.config.cjs` (`z-modal`, `z-dialog`, ...),
 not a raw number. `Modal` closes on Escape exactly when a backdrop tap would, so
 `closeOnBackdropClick="false"` also guards the keyboard. Keep that on any dialog whose close does
-more than hide it: closing the plate solving `DialogModal` cancels the solve and stops the slew.
+more than hide it. In `DialogModal` the windows with a run (autofocus, slew and center) only minimize
+while it goes on; ending it has a button of its own.
 
 Numeric fields use the helper **`NumberInputPicker`** (`src/components/helpers/`), never a raw
 `<input type="number">`: it brings the −/+ steppers, clamps to `min`/`max` and opens the touch

@@ -5697,7 +5697,29 @@
       "failed": "Slew or centering failed",
       "centeredTitle": "Target centered",
       "centered": "The target is in the middle of the picture.",
-      "centeredNamed": "{name} is in the middle of the picture."
+      "centeredNamed": "{name} is in the middle of the picture.",
+      "run": {
+        "steps": {
+          "slew": "The mount is slewing to the target",
+          "check": "Checking test picture {number}",
+          "correct": "The mount is correcting the position",
+          "rotate": "The camera is being rotated"
+        },
+        "distance": "Off target by",
+        "allowed": "Allowed",
+        "angle": "Camera angle",
+        "firstAttempt": "How far off the target is shows after the first test picture",
+        "noAttempts": "No test picture was checked",
+        "notSolved": "Position not recognized",
+        "positionKnown": "Position recognized",
+        "solved": "Position recognized",
+        "cancelled": "Cancelled before the target was centered.",
+        "failed": "Target not centered",
+        "notSolvedHint": "The position could not be recognized in the picture. Clouds, a tree, poor focus or a wrong focal length are the usual reasons.",
+        "endedEarly": "Slewing or centering ended before the target was in the middle.",
+        "cancel": "Cancel centering",
+        "bySequence": "The sequence centers this target. Stop the sequence to end it."
+      }
     },
     "filterwheel": {
       "title": "Filter Wheel",
@@ -10699,12 +10721,6 @@
     }
   },
   "dialogs": {
-    "plateSolving": {
-      "time": "Time",
-      "status": "Status",
-      "error": "Error Distance",
-      "rotation": "Rotation"
-    },
     "manualRotator": {
       "currentPosition": "Current position",
       "targetPosition": "Target position"

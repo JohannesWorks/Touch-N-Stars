@@ -10699,12 +10699,6 @@
     }
   },
   "dialogs": {
-    "plateSolving": {
-      "time": "Čas",
-      "status": "Stav",
-      "error": "Chyba Vzdálenosti",
-      "rotation": "Rotace"
-    },
     "manualRotator": {
       "currentPosition": "Současná pozice",
       "targetPosition": "Cílová pozice"

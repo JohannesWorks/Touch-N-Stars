@@ -10625,12 +10625,6 @@
     }
   },
   "dialogs": {
-    "plateSolving": {
-      "time": "Час",
-      "status": "Статус",
-      "error": "Відстань помилки",
-      "rotation": "Поворот"
-    },
     "manualRotator": {
       "currentPosition": "Поточна позиція",
       "targetPosition": "Цільова позиція"

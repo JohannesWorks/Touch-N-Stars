@@ -3,6 +3,7 @@ import apiService from '@/services/apiService';
 import { apiStore } from '@/store/store';
 import signalRDialogService from '@/services/signalRDialogService';
 import { useFramingStore } from '@/store/framingStore';
+import { useSequenceStore } from '@/store/sequenceStore';
 import { createPoller } from '@/utils/poller';
 
 export const useDialogStore = defineStore('dialogStore', {
@@ -10,7 +11,6 @@ export const useDialogStore = defineStore('dialogStore', {
     dialogs: [],
     dialogCount: 0,
     meridianFlipData: null,
-    slewAndCenterData: null,
     isPolling: false,
     isConnectedToSignalR: false,
     minimizedDialogs: {}, // Track minimized state per dialog ID
@@ -33,10 +33,6 @@ export const useDialogStore = defineStore('dialogStore', {
           // Store MeridianFlip data if available
           if (response.Response.MeridianFlip) {
             this.meridianFlipData = response.Response.MeridianFlip;
-          }
-          // Store SlewAndCenter data if available
-          if (response.Response.SlewAndCenter) {
-            this.slewAndCenterData = response.Response.SlewAndCenter;
           }
           //console.log('Dialog count:', this.dialogCount);
         }
@@ -179,16 +175,6 @@ export const useDialogStore = defineStore('dialogStore', {
           this.handleDialogUpdate(dialogData);
         });
 
-        signalRDialogService.setMeasurementCallback((measurement) => {
-          console.log('[dialogStore] Measurement callback triggered:', measurement);
-          this.handleMeasurementUpdate(measurement);
-        });
-
-        signalRDialogService.setDialogStatusCallback((status) => {
-          console.log('[dialogStore] Status callback triggered:', status);
-          this.handleStatusUpdate(status);
-        });
-
         signalRDialogService.setClearDialogCallback((contentType) => {
           console.log('[dialogStore] Clear dialog callback triggered:', contentType);
           this.handleClearDialog(contentType);
@@ -221,7 +207,6 @@ export const useDialogStore = defineStore('dialogStore', {
      */
     dropDialogsBeforeReplay() {
       this.dialogs = [];
-      this.slewAndCenterData = null;
       this.meridianFlipData = null;
     } /**
      * Handle dialog update from SignalR
@@ -263,45 +248,6 @@ export const useDialogStore = defineStore('dialogStore', {
     },
 
     /**
-     * Handle measurement update from SignalR
-     */
-    handleMeasurementUpdate(measurement) {
-      if (!this.slewAndCenterData) {
-        this.slewAndCenterData = {
-          Active: true,
-          Status: '',
-          CurrentMeasurement: null,
-          Measurements: [],
-        };
-      }
-
-      // Update current measurement
-      this.slewAndCenterData.CurrentMeasurement = measurement;
-
-      // Add to measurements history
-      if (!this.slewAndCenterData.Measurements) {
-        this.slewAndCenterData.Measurements = [];
-      }
-      this.slewAndCenterData.Measurements.push(measurement);
-    },
-
-    /**
-     * Handle status update from SignalR
-     */
-    handleStatusUpdate(status) {
-      if (!this.slewAndCenterData) {
-        this.slewAndCenterData = {
-          Active: true,
-          Status: status,
-          CurrentMeasurement: null,
-          Measurements: [],
-        };
-      } else {
-        this.slewAndCenterData.Status = status;
-      }
-    },
-
-    /**
      * Handle clear dialog from SignalR
      */
     handleClearDialog(contentType) {
@@ -317,11 +263,9 @@ export const useDialogStore = defineStore('dialogStore', {
       console.log('[dialogStore] Current dialogs after clear:', this.dialogs);
 
       // Clear related data based on dialog type
-      if (contentType === 'NINA.WPF.Base.ViewModel.PlateSolvingStatusVM') {
-        // NINA also clears this dialog when centering ends normally, so nothing is cancelled
-        // here - the waiting slew request returns on its own.
-        this.slewAndCenterData = null;
-      } else if (contentType === 'NINA.WPF.Base.ViewModel.MeridianFlipVM') {
+      // NINA also clears the plate solving dialog when centering ends normally, so nothing is
+      // cancelled for it - the waiting slew request returns on its own.
+      if (contentType === 'NINA.WPF.Base.ViewModel.MeridianFlipVM') {
         this.meridianFlipData = null;
       }
     },
@@ -335,7 +279,6 @@ export const useDialogStore = defineStore('dialogStore', {
       const dialog = this.dialogs.find((d) => d.ContentType === contentType);
       if (!dialog) return false;
 
-      this.slewAndCenterData = null;
       await this.clickButton(apiStore().isPINS ? 'Cancel' : 'PART_CloseButton', dialog.Title);
       // In case the server doesn't send the ClearDialog event
       this.dialogs = this.dialogs.filter((d) => d.ContentType !== contentType);
@@ -354,16 +297,15 @@ export const useDialogStore = defineStore('dialogStore', {
         }
         console.log('[dialogStore] Plate Solving dialog closed and removed');
 
-        // A slew-and-center from the app keeps running when NINA's window closes; only
-        // slew/stop cancels it, and the framing store brings tracking back afterwards.
-        const framingStore = useFramingStore();
-        if (framingStore.isSlewingAndCentering || framingStore.isSlewing) {
-          await framingStore.cancelSlewAndCenter();
+        // A slew-and-center keeps running when NINA's window closes; only slew/stop cancels it,
+        // also when another device has started it. The framing store brings tracking back.
+        if (!useSequenceStore().sequenceRunning) {
+          await useFramingStore().cancelSlewAndCenter();
           return;
         }
 
-        // Otherwise only while slewing: an INDI abort also ends tracking, so closing the
-        // dialog during a solve of a sequence would stop the mount for good.
+        // During a sequence only while slewing: an INDI abort also ends tracking, so closing the
+        // dialog during a solve would stop the mount for good.
         if (!store.mountIsSlewing) return;
         try {
           await apiService.slewStop();

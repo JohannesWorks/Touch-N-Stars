@@ -7,8 +7,6 @@ class SignalRDialogService {
   constructor() {
     this.statusCallback = null;
     this.dialogCallback = null;
-    this.measurementCallback = null;
-    this.dialogStatusCallback = null;
     this.clearDialogCallback = null;
 
     this._service = createSignalRService({
@@ -21,12 +19,6 @@ class SignalRDialogService {
         const guard = () => ctx.getConnectionId() === ctx.currentConnectionId();
         connection.on('ReceiveDialog', (data) => {
           if (guard() && this.dialogCallback) this.dialogCallback(data);
-        });
-        connection.on('ReceiveMeasurement', (data) => {
-          if (guard() && this.measurementCallback) this.measurementCallback(data);
-        });
-        connection.on('ReceiveDialogStatus', (data) => {
-          if (guard() && this.dialogStatusCallback) this.dialogStatusCallback(data);
         });
         connection.on('ClearDialog', (contentType) => {
           if (guard() && this.clearDialogCallback) this.clearDialogCallback(contentType);
@@ -41,14 +33,6 @@ class SignalRDialogService {
 
   setDialogCallback(callback) {
     this.dialogCallback = callback;
-  }
-
-  setMeasurementCallback(callback) {
-    this.measurementCallback = callback;
-  }
-
-  setDialogStatusCallback(callback) {
-    this.dialogStatusCallback = callback;
   }
 
   setClearDialogCallback(callback) {

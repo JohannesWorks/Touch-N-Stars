@@ -10699,12 +10699,6 @@
     }
   },
   "dialogs": {
-    "plateSolving": {
-      "time": "시간",
-      "status": "상태",
-      "error": "오차 거리",
-      "rotation": "회전"
-    },
     "manualRotator": {
       "currentPosition": "현재 위치",
       "targetPosition": "목표 위치"

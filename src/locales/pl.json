@@ -10699,12 +10699,6 @@
     }
   },
   "dialogs": {
-    "plateSolving": {
-      "time": "Czas",
-      "status": "Stan",
-      "error": "Odległość Błędu",
-      "rotation": "Rotacja"
-    },
     "manualRotator": {
       "currentPosition": "Aktualna pozycja",
       "targetPosition": "Pozycja docelowa"

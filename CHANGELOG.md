@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Slew and center: The window now shows the step, how far off the target the mount is with a bar for every test picture, and says at the end whether the target is centered. Closing it while it runs only minimizes it; to cancel there is now a button of its own.
 - Autofocus: The window shows how far the run is, the last and the best HFR, and says at the end whether the focus was found. Closing it while it measures only minimizes it; to stop there is now a button of its own.
 - Status bar (PINS): The current action, such as an exposure with its progress, now stands at the left of the bar. A tap shows everything that is running.
 - Sequence: A sequence without a single exposure is no longer shown as ready, and the app asks before it starts.
