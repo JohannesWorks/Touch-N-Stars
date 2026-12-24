@@ -101,13 +101,12 @@ test('tppa socket dials /v2/tppa on the selected instance', async (t) => {
   assert.equal(tppaService.isOpen(), true);
 });
 
-test('tppa socket feeds extra listeners next to the page callback', async (t) => {
+test('tppa socket feeds every listener until it unsubscribes', async (t) => {
   setup(t);
   const fromPage = [];
   const fromListener = [];
-  tppaService.setMessageCallback((m) => fromPage.push(m));
+  t.after(tppaService.addMessageListener((m) => fromPage.push(m)));
   const unsubscribe = tppaService.addMessageListener((m) => fromListener.push(m));
-  t.after(() => tppaService.setMessageCallback(null));
 
   const p = tppaService.connect();
   lastSocket().emitOpen();

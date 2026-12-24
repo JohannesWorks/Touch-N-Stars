@@ -1,6 +1,9 @@
 import { defineStore } from 'pinia';
 import apiService from '@/services/apiService';
 import { useSettingsStore } from '@/store/settingsStore';
+import { apiStore } from '@/store/store';
+import { timeSync } from '@/utils/timeSync';
+import { extendTrail, newTppaRun, nextTppaRun } from '@/utils/tppaRun';
 
 // Older versions persisted the complete store state for ALL instances under
 // this one global key; kept only as a read-once migration fallback.
@@ -17,6 +20,32 @@ function legacyInstanceKey() {
 }
 
 const BACKEND_SETTINGS_KEY = 'tppa_settings';
+const LAST_RESULT_KEY = 'tppa_last_result';
+
+// The plugin still sends what it was at when it was stopped
+const AFTERMATH_MS = 3000;
+// Between the start message and the first sign of the run
+const STARTING_MS = 5000;
+// Nothing is sent when the alignment ends by itself, so silence is looked into
+const SILENCE_MS = 8000;
+// Plugins without the info endpoint: this long without a word means stopped
+const GIVE_UP_MS = 30000;
+
+let silenceTimer = null;
+let lastMessageAt = 0;
+let startedAt = 0;
+let endedAt = 0;
+
+const rigKey = () => {
+  const connection = useSettingsStore().connection;
+  return `${connection?.ip ?? ''}:${connection?.port ?? ''}`;
+};
+
+async function writeSetting(key, value) {
+  const Value = JSON.stringify(value);
+  const res = await apiService.createSetting({ Key: key, Value });
+  if (res?.StatusCode === 409) await apiService.updateSetting(key, Value);
+}
 
 const defaultSettings = () => ({
   StartFromCurrentPosition: false,
@@ -30,28 +59,22 @@ const defaultSettings = () => ({
 
 export const useTppaStore = defineStore('tppaStore', {
   state: () => ({
-    lastMessage: null,
-    status: 'nicht verbunden',
-    isConnected: false,
-    currentMessage: null,
     isRunning: false,
-    isSouthernHemisphere: false,
-    showAzimuthError: '',
-    showAltitudeError: '',
-    showTotalError: '',
-    totalErrorDeg: 0,
-    AzimuthErrorDeg: 0,
-    AltitudeErrorDEG: 0,
-    azimuthCorDirectionLeft: false,
-    altitudeCorDirectionTop: false,
-    isWithinTolerance: false,
     isPause: false,
-    initialErrorLarge: false,
-    initialErrorHuge: false,
-    declinationSpreadLarge: false,
-    declinationSpreadArcsec: 0,
-    nearEastWest: false,
-    distanceToEastWest: null,
+    // Where the run is, see utils/tppaRun.js
+    run: null,
+    // The newest errors in degrees, with their sign: { azimuthDeg, altitudeDeg, totalDeg, at }
+    measurement: null,
+    startDeg: null,
+    trail: [],
+    // What the plugin says about the measurement itself
+    warnings: {},
+    // The run that just ended, until it is closed or a new one starts
+    result: null,
+    // The one before, kept with the rig: { totalDeg, azimuthDeg, altitudeDeg, startDeg, at }
+    lastResult: null,
+    // The rig the values above came from
+    rig: null,
     settings: defaultSettings(),
     // Why the alignment does not get anywhere ({ key, detail }), shown on the TPPA page. The
     // socket itself never reports an error, see utils/tppaProblems.js.
@@ -64,19 +87,149 @@ export const useTppaStore = defineStore('tppaStore', {
     settingsReady: false,
   }),
 
+  getters: {
+    /** @returns {'idle' | 'measuring' | 'adjusting' | 'result'} */
+    phase(state) {
+      if (state.isRunning) return state.measurement ? 'adjusting' : 'measuring';
+      return state.result ? 'result' : 'idle';
+    },
+    isSouthernHemisphere: () => apiStore().profileInfo?.AstrometrySettings?.Latitude < 0,
+  },
+
   actions: {
+    /** The start message went out, here or at another client. */
+    beginRun() {
+      this.clearRun();
+      this.rig = rigKey();
+      this.run = newTppaRun();
+      this.stoppedAfterRun = false;
+      this.isRunning = true;
+      startedAt = lastMessageAt = Date.now();
+      endedAt = 0;
+      this.watchSilence();
+    },
+
+    clearRun() {
+      clearTimeout(silenceTimer);
+      this.isRunning = false;
+      this.isPause = false;
+      this.run = null;
+      this.measurement = null;
+      this.startDeg = null;
+      this.trail = [];
+      this.warnings = {};
+      this.result = null;
+    },
+
+    endRun() {
+      clearTimeout(silenceTimer);
+      endedAt = Date.now();
+      if (!this.isRunning) return;
+      this.isRunning = false;
+      this.isPause = false;
+      this.stoppedAfterRun = true;
+      if (!this.measurement) return;
+      this.result = { ...this.measurement, startDeg: this.startDeg };
+      this.lastResult = this.result;
+      writeSetting(LAST_RESULT_KEY, this.result).catch((error) =>
+        console.error('Error saving the TPPA result:', error)
+      );
+    },
+
+    /** A message of the TPPA socket. */
+    handleMessage(message) {
+      const response = message?.Response;
+      if (!response) return;
+      if (response === 'stopped procedure') return this.endRun();
+      if (response === 'started procedure') {
+        // The answer to a start from here comes after the first signs of the run
+        if (!this.isRunning || Date.now() - startedAt > STARTING_MS) this.beginRun();
+        return;
+      }
+      if (response === 'paused procedure') this.isPause = this.isRunning;
+      if (response === 'resumed procedure') this.isPause = false;
+      if (typeof response !== 'object') return;
+      if (Date.now() - endedAt < AFTERMATH_MS) return;
+
+      lastMessageAt = Date.now();
+      if (!this.isRunning) {
+        // A run that began before the app listened
+        this.clearRun();
+        this.rig = rigKey();
+        this.isRunning = true;
+      }
+      this.watchSilence();
+      if (response.TotalError !== undefined) this.takeMeasurement(response);
+      else this.takeStatus(response);
+    },
+
+    takeStatus(response) {
+      if (response.Status === 'Paused') {
+        this.isPause = true;
+        return;
+      }
+      const blind = !apiStore().mountInfo?.Connected;
+      this.run = nextTppaRun(this.run ?? newTppaRun(false), response, blind);
+    },
+
+    takeMeasurement(response) {
+      this.measurement = {
+        azimuthDeg: response.AzimuthError,
+        altitudeDeg: response.AltitudeError,
+        totalDeg: response.TotalError,
+        at: timeSync.getServerTime(),
+      };
+      this.startDeg ??= response.TotalError;
+      this.trail = extendTrail(this.trail, this.measurement);
+      this.warnings = {
+        errorHuge: response.InitialErrorHuge ?? false,
+        errorLarge: response.InitialErrorLarge ?? false,
+        declinationSpread: response.DeclinationSpreadLarge
+          ? (response.DeclinationSpreadArcsec ?? 0)
+          : null,
+        eastWestDistance: response.NearEastWest ? (response.DistanceToEastWest ?? '?') : null,
+      };
+    },
+
+    watchSilence() {
+      clearTimeout(silenceTimer);
+      silenceTimer = setTimeout(async () => {
+        const known = await this.fetchInfo();
+        if (!this.isRunning) return;
+        const silent = Date.now() - lastMessageAt > GIVE_UP_MS;
+        if (known === false && silent && !this.isPause) this.endRun();
+        else this.watchSilence();
+      }, SILENCE_MS);
+    },
+
+    async loadLastResult() {
+      try {
+        const value = (await apiService.getSetting(LAST_RESULT_KEY))?.Response?.Value;
+        this.lastResult = value ? JSON.parse(value) : null;
+      } catch (error) {
+        console.error('Error loading the last TPPA result:', error);
+      }
+    },
+
     setRunning(isRunning) {
       this.isRunning = isRunning;
     },
-    // Fetch the current TPPA status (running or not) from the backend.
+    /**
+     * Ask the backend whether an alignment runs.
+     * @returns {Promise<boolean | null>} false when the plugin cannot tell, null without an answer
+     */
     async fetchInfo() {
       try {
         const response = await apiService.getTppaInfo();
         if (response?.Success) {
-          this.setRunning(!!response.IsRunning);
+          if (response.IsRunning) this.isRunning = true;
+          else if (this.isRunning && Date.now() - startedAt > STARTING_MS) this.endRun();
+          return true;
         }
+        return response?.StatusCode === 404 ? false : null;
       } catch (error) {
         console.error('Error fetching TPPA info:', error);
+        return null;
       }
     },
 
@@ -106,13 +259,7 @@ export const useTppaStore = defineStore('tppaStore', {
     // change, and an unreachable rig would spam the user.
     async saveSettings() {
       try {
-        const res = await apiService.createSetting({
-          Key: BACKEND_SETTINGS_KEY,
-          Value: JSON.stringify(this.settings),
-        });
-        if (res?.StatusCode === 409) {
-          await apiService.updateSetting(BACKEND_SETTINGS_KEY, JSON.stringify(this.settings));
-        }
+        await writeSetting(BACKEND_SETTINGS_KEY, this.settings);
       } catch (error) {
         console.error('Error saving TPPA settings:', error);
       }
@@ -122,6 +269,8 @@ export const useTppaStore = defineStore('tppaStore', {
     // connection from settingsStore.loadAllBackendSettings(), which runs
     // unawaited, so this must never reject.
     async loadTppaSettings() {
+      // Another rig: its alignment is another one
+      if (this.rig && this.rig !== rigKey()) this.clearRun();
       try {
         const legacy = this._readLegacySettings();
         const response = await apiService.getSetting(BACKEND_SETTINGS_KEY);

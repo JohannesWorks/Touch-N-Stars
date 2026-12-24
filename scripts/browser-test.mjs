@@ -407,32 +407,33 @@ const CONNECT_CAMERA = (connected) => `Object.assign(${STORES}.store, {
   cameraInfo: { Connected: ${connected}, BinningModes: [], ReadoutModes: [] },
 })`;
 const TPPA_ACTIONS = `document.querySelector('[data-testid="tppa-actions"]')`;
-const TPPA_READOUT = `document.querySelector('[data-testid="tppa-readout"]')`;
-const TPPA_BUTTON = (index) => `${TPPA_ACTIONS}.querySelectorAll('button')[${index}]`;
-const SET_TPPA_RUNNING = (running) => `Object.assign(${STORES}.tppaStore, {
-  isRunning: ${running},
-  showAltitudeError: "00° 12' 34''",
-  showAzimuthError: "-00° 09' 21''",
-  showTotalError: "00° 15' 42''",
-  totalErrorDeg: 0.26,
-  AzimuthErrorDeg: 0.21,
-  AltitudeErrorDEG: 0.156,
-  initialErrorLarge: true,
-  declinationSpreadLarge: true,
-  declinationSpreadArcsec: 12.5,
-  currentMessage: { message: { Response: { Status: 'Capturing image', Progress: 0.4 } } },
+const TPPA_SETTINGS = `document.querySelector('[data-testid="tppa-settings"]')`;
+const TPPA_TEXT = (part) =>
+  `document.querySelector('[data-testid="tppa-${part}"]')?.innerText ?? ''`;
+const TPPA_IDLE = `Object.assign(${STORES}.tppaStore, {
+  isRunning: false,
+  run: null,
+  measurement: null,
+  trail: [],
+  warnings: {},
+  result: null,
 })`;
-const SET_TPPA_WAITING = `Object.assign(${STORES}.tppaStore, {
+const TPPA_TURN = `Object.assign(${STORES}.tppaStore, {
   isRunning: true,
-  showAltitudeError: '',
-  showAzimuthError: '',
-  showTotalError: '',
-  totalErrorDeg: 0,
-  AzimuthErrorDeg: 0,
-  AltitudeErrorDEG: 0,
-  initialErrorLarge: false,
-  declinationSpreadLarge: false,
-  currentMessage: null,
+  measurement: null,
+  run: { point: 2, step: 'turnAxis', turned: 4.5, turnTarget: 10, progress: 0.45 },
+})`;
+const TPPA_ADJUST = `Object.assign(${STORES}.tppaStore, {
+  isRunning: true,
+  run: { point: 3, step: 'capturing', turned: null },
+  startDeg: 0.42,
+  trail: [{ azimuthDeg: 0.35, altitudeDeg: 0.23 }],
+  measurement: { azimuthDeg: -0.2094, altitudeDeg: 0.1558, totalDeg: 0.261, at: Date.now() },
+  warnings: { errorLarge: true, declinationSpread: 12.5 },
+})`;
+const TPPA_RESULT = `Object.assign(${STORES}.tppaStore, {
+  isRunning: false,
+  result: { azimuthDeg: 0.008, altitudeDeg: 0.006, totalDeg: 0.01, startDeg: 0.42, at: Date.now() },
 })`;
 // TppaPage also runs inside the NINA dialog, so its own dialogs can open over another one.
 const DIALOGS = `document.querySelectorAll('[role="dialog"]')`;
@@ -688,67 +689,47 @@ async function checkTppa(page, viewportName, backend) {
     await page.evaluate(SETTLE);
     expect((await page.evaluate(`${DIALOGS}.length`)) === count, `${label} closes on Escape`);
   };
-  const checkWaiting = async (button, count, label) => {
-    await openDialog(button, count, label);
-    const dialog = await page.evaluate(`(() => {
-      const dialog = ${LAST_DIALOG};
-      return {
-        waits: dialog.innerText.includes('Waiting for the first measurement'),
-        unknownValues: dialog.innerText.split('?').length === 4,
-        noCircle: !dialog.querySelector('circle'),
-        noEmptyFrame: !dialog.querySelector('.border-line-strong.rounded-card'),
-      };
-    })()`);
-    expect(dialog.waits, `${label} says it is waiting`);
-    expect(dialog.unknownValues, `${label} marks all three values as unknown`);
-    expect(dialog.noCircle, `${label} draws no error circle`);
-    expect(dialog.noEmptyFrame, `${label} shows no empty status frame`);
-  };
-  const checkDialogs = async (openCount, prefix) => {
-    const count = openCount + 1;
-    await page.evaluate(SET_TPPA_WAITING);
-    await page.waitFor(`!!${TPPA_READOUT}`, 'the readout');
-    expect(
-      await page.evaluate(
-        `${TPPA_READOUT}.innerText.includes('Waiting for the first measurement')`
-      ),
-      `${prefix}readout says it is waiting`
+  const checkPhases = async (openCount, prefix) => {
+    const show = async (state, part, texts, label) => {
+      await page.evaluate(`void ${state}`);
+      await page.evaluate(SETTLE);
+      const text = await page.evaluate(TPPA_TEXT(part));
+      expect(
+        texts.every((expected) => text.includes(expected)),
+        `${prefix}${label}`
+      );
+      expect(
+        await page.evaluate(`!!${TPPA_ACTIONS}?.querySelector('button')`),
+        `${prefix}${label}, with its buttons`
+      );
+      const name = `tppa-${prefix}${part}.png`.replaceAll(' ', '-');
+      await page.screenshot(path.join(SCREENSHOT_DIR, viewportName, name));
+    };
+    await show(TPPA_TURN, 'measuring', ['Point 2 of 3', '4.5°'], 'says how far to turn');
+    await show(
+      TPPA_ADJUST,
+      'readout',
+      ['15′ 40″', '12′ 34″', '9′ 21″', 'down', 'east'],
+      'shows the errors and which way to turn'
     );
-    await checkWaiting(TPPA_BUTTON(0), count, `${prefix}waiting circle`);
-    await closeDialog(openCount, `${prefix}waiting circle`);
-
-    await page.evaluate(SET_TPPA_RUNNING(true));
-    await page.evaluate(SETTLE);
-    const readout = await page.evaluate(`${TPPA_READOUT}.innerText`);
-    expect(
-      ['15′ 42″', '12′ 34″', '9′ 21″', 'Down', 'East'].every((text) => readout.includes(text)),
-      `${prefix}readout shows the errors and which way to turn`
-    );
-    await openDialog(TPPA_BUTTON(0), count, `${prefix}error circle`);
-    expect(
-      await page.evaluate(`${LAST_DIALOG}.innerText.includes('Capturing image')`),
-      `${prefix}error circle shows the status`
-    );
-    await closeDialog(openCount, `${prefix}error circle`);
-
-    await page.evaluate(SET_TPPA_RUNNING(false));
-    await page.evaluate(SETTLE);
-    await openDialog(TPPA_BUTTON(0), count, `${prefix}settings`);
+    await show(TPPA_RESULT, 'result', ['36″', '25′ 12″'], 'shows the result');
+    await show(TPPA_IDLE, 'intro', ['Measure', 'Adjust'], 'says what is going to happen');
+    await openDialog(TPPA_SETTINGS, openCount + 1, `${prefix}settings`);
     await closeDialog(openCount, `${prefix}settings`);
   };
 
   await openRoute(page, '/polar-alignment');
   await page.evaluate(CONNECT_CAMERA(true));
   await page.waitFor(`!!${TPPA_ACTIONS}`, 'the TPPA page');
-  await page.evaluate(SET_TPPA_RUNNING(true));
+  await page.evaluate(`void ${TPPA_ADJUST}`);
   await page.evaluate(WAIT_FOR_QUIET_DOM);
   failures.push(
     ...(await checkPage(page, viewportName, '/polar-alignment running', 'polar-alignment-running'))
   );
-  await checkDialogs(0, '');
+  await checkPhases(0, '');
 
   await page.evaluate(`${STORES}.store.isPINS = true`);
-  await openDialog(TPPA_BUTTON(0), 1, 'PINS settings');
+  await openDialog(TPPA_SETTINGS, 1, 'PINS settings');
   await closeDialog(0, 'PINS settings');
   await page.evaluate(`${STORES}.store.isPINS = false`);
 
@@ -756,7 +737,7 @@ async function checkTppa(page, viewportName, backend) {
   await openRoute(page, '/equipment');
   ninaDialogs = [TPPA_DIALOG];
   await page.waitFor(`!!${TPPA_ACTIONS}`, 'the NINA dialog with the TPPA page');
-  await checkDialogs(1, 'nested ');
+  await checkPhases(1, 'nested ');
   expect(ninaActions(backend).length === 0, 'sends nothing to NINA from the nested dialogs');
 
   ninaDialogs = [];

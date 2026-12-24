@@ -1,52 +1,41 @@
 <template>
-  <!-- Read from the tripod with both hands at the knobs: large, and each axis with its arrow -->
-  <section
-    class="flex flex-col gap-3"
-    :class="{ 'opacity-70': !tppaStore.isRunning }"
-    data-testid="tppa-readout"
-  >
-    <p v-if="!tppaStore.isRunning" class="text-sm text-content-muted">
-      {{ $t('components.tppa.lastMeasurement') }}
-    </p>
-    <!-- The level colors the frame, not the number: the red light mode turns the alarm color dark -->
-    <div class="tns-card border-2 p-4 text-center short:p-2" :class="levelBorder">
-      <template v-if="tppaStore.showTotalError">
-        <p class="text-sm font-semibold text-content-muted">
-          {{ withoutColon($t('components.tppa.total_error')) }}
-        </p>
-        <p
-          class="whitespace-nowrap text-6xl font-bold tabular-nums @3xl:text-8xl"
-          :class="level === 'ok' ? 'text-status-ok' : 'text-content'"
-        >
-          {{ readoutValue(tppaStore.showTotalError) }}
-        </p>
-        <p
-          v-if="level === 'ok'"
-          class="mt-1 flex items-center justify-center gap-2 text-lg font-semibold text-status-ok"
-        >
-          <CheckCircleIcon class="size-7 shrink-0" />
-          {{ $t('components.tppa.goodEnough') }}
-        </p>
-      </template>
-      <TppaWaitingForValues v-else class="pt-3" />
-      <TppaLastStatus class="mt-2 text-sm text-content-muted" />
+  <!-- Read from the tripod with both hands at the knobs -->
+  <section class="flex flex-col gap-3 short:gap-1.5" data-testid="tppa-readout">
+    <div class="text-center">
+      <p
+        class="whitespace-nowrap text-6xl font-bold tabular-nums @max-[22rem]:text-5xl short:text-5xl short:leading-none @3xl:text-8xl"
+        :class="good ? 'text-status-ok' : 'text-content'"
+      >
+        {{ readoutValue(measurement.totalDeg) }}
+      </p>
+      <p
+        class="min-h-6 font-medium"
+        :class="trouble ? 'text-status-warn' : good ? 'text-status-ok' : 'text-content-muted'"
+      >
+        {{ underTotal }}
+      </p>
     </div>
 
-    <div v-if="tppaStore.showTotalError" class="grid grid-cols-2 gap-3">
+    <div class="grid grid-cols-2 gap-3">
       <div
         v-for="axis in axes"
         :key="axis.id"
-        class="tns-card p-3 text-center short:grid short:grid-cols-[auto_1fr] short:items-center short:gap-x-2 short:p-2"
+        class="tns-card flex items-center gap-2 p-3 @max-[24rem]:px-2 short:px-2 short:py-1.5 @3xl:flex-col @3xl:p-5 @3xl:text-center"
       >
-        <p class="text-sm font-semibold text-content-muted short:col-span-2">{{ axis.label }}</p>
         <component
           :is="axis.icon"
-          class="mx-auto size-24 text-accent short:size-16 @3xl:size-36"
+          class="size-9 shrink-0 @3xl:size-24"
+          :class="axis.good ? 'text-status-ok' : 'text-accent'"
           aria-hidden="true"
         />
-        <div class="text-2xl font-bold text-content short:text-xl @3xl:text-4xl">
-          <p>{{ axis.direction }}</p>
-          <p class="whitespace-nowrap tabular-nums">{{ axis.value }}</p>
+        <div class="min-w-0">
+          <p class="tns-label">{{ axis.label }}</p>
+          <p
+            class="whitespace-nowrap text-2xl font-bold tabular-nums text-content @max-[22rem]:text-xl @3xl:text-4xl"
+          >
+            {{ axis.value }}
+          </p>
+          <p class="text-content @max-[24rem]:text-sm @3xl:text-2xl">{{ axis.direction }}</p>
         </div>
       </div>
     </div>
@@ -61,12 +50,11 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ArrowUpIcon,
-  CheckCircleIcon,
+  CheckIcon,
 } from '@heroicons/vue/24/solid';
-import TppaLastStatus from '@/components/tppa/TppaLastStatus.vue';
-import TppaWaitingForValues from '@/components/tppa/TppaWaitingForValues.vue';
 import { useTppaStore } from '@/store/tppaStore';
-import { correction, errorLevel, readoutValue } from '@/utils/tppaReadout';
+import { correction, isGoodError, readoutValue } from '@/utils/tppaReadout';
+import { AXIS_GOOD_DEG } from '@/utils/tppaRun';
 
 const { t } = useI18n();
 const tppaStore = useTppaStore();
@@ -77,34 +65,35 @@ const ICONS = {
   left: ArrowLeftIcon,
   right: ArrowRightIcon,
 };
-const LEVEL_BORDERS = {
-  ok: 'border-status-ok',
-  warn: 'border-status-warn',
-  danger: 'border-status-danger',
-};
-// The labels were made for a line of text
-const withoutColon = (label) => label.replace(/\s*[:：]\s*$/, '');
 
-const level = computed(() => errorLevel(tppaStore.totalErrorDeg));
-const levelBorder = computed(() => tppaStore.showTotalError && LEVEL_BORDERS[level.value]);
+const measurement = computed(() => tppaStore.measurement);
+const good = computed(() => isGoodError(measurement.value.totalDeg));
+
+// Turning a knob while the picture is taken smears it: say so, the numbers stay the old ones
+const trouble = computed(() => Boolean(tppaStore.run?.retrying));
+const underTotal = computed(() => {
+  if (trouble.value) return t('components.tppa.notSolved');
+  if (good.value) return t('components.tppa.goodEnough');
+  return t('components.tppa.totalSince', { value: readoutValue(tppaStore.startDeg) });
+});
 
 const axes = computed(() => {
-  const { altitude, azimuth, azimuthLabel } = correction(tppaStore);
+  const { azimuthDeg, altitudeDeg } = measurement.value;
+  const turn = correction(measurement.value, tppaStore.isSouthernHemisphere);
+  const axis = (id, degrees, arrow, words) => {
+    const fits = good.value || Math.abs(degrees) < AXIS_GOOD_DEG;
+    return {
+      id,
+      label: t(`components.tppa.${id}`),
+      value: readoutValue(degrees),
+      good: fits,
+      icon: fits ? CheckIcon : ICONS[arrow],
+      direction: t(`components.tppa.turn.${fits ? 'fits' : words}`),
+    };
+  };
   return [
-    {
-      id: 'altitude',
-      label: withoutColon(t('components.tppa.altitude_error')),
-      icon: ICONS[altitude],
-      direction: t(`components.tppa.${altitude}`),
-      value: readoutValue(tppaStore.showAltitudeError),
-    },
-    {
-      id: 'azimuth',
-      label: withoutColon(t('components.tppa.azimuth_error')),
-      icon: ICONS[azimuth],
-      direction: t(`components.tppa.${azimuthLabel}`),
-      value: readoutValue(tppaStore.showAzimuthError),
-    },
+    axis('altitude', altitudeDeg, turn.altitude, turn.altitude),
+    axis('azimuth', azimuthDeg, turn.azimuth, turn.azimuthLabel),
   ];
 });
 </script>

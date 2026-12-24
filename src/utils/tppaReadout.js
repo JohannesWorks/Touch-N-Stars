@@ -2,36 +2,32 @@
 
 /** Below this the alignment is good, in degrees (one arc minute) */
 const GOOD_DEG = 1 / 60;
-const CLOSE_DEG = 2 / 60;
 
 /**
- * "-00° 09' 21''" becomes "9′ 21″": read from the tripod every character counts, and which way to
+ * -0.1558 degrees become "9′ 21″": read from the tripod every character counts, and which way to
  * turn is said by the arrow, not by the sign.
  */
-export function readoutValue(dms) {
-  const parts = String(dms ?? '').match(/\d+/g);
-  if (parts?.length !== 3) return '';
-  const [degrees, minutes, seconds] = parts.map(Number);
+export function readoutValue(degrees) {
+  if (!Number.isFinite(degrees)) return '';
+  const total = Math.round(Math.abs(degrees) * 3600);
+  const [whole, minutes, seconds] = [
+    Math.floor(total / 3600),
+    Math.floor(total / 60) % 60,
+    total % 60,
+  ];
   const two = (value) => String(value).padStart(2, '0');
-  if (degrees) return `${degrees}° ${two(minutes)}′ ${two(seconds)}″`;
+  if (whole) return `${whole}° ${two(minutes)}′ ${two(seconds)}″`;
   return minutes ? `${minutes}′ ${two(seconds)}″` : `${seconds}″`;
 }
 
 /** Which way to turn the two knobs. In the south one looks at the other pole: both turn around. */
-export function correction({
-  azimuthCorDirectionLeft: left,
-  altitudeCorDirectionTop: top,
-  isSouthernHemisphere: south,
-}) {
+export function correction({ azimuthDeg, altitudeDeg }, southern = false) {
+  const left = azimuthDeg > 0;
   return {
-    altitude: top !== south ? 'up' : 'down',
+    altitude: altitudeDeg < 0 !== southern ? 'up' : 'down',
     azimuth: left ? 'left' : 'right',
-    azimuthLabel: left !== south ? 'west' : 'east',
+    azimuthLabel: left !== southern ? 'west' : 'east',
   };
 }
 
-/** @returns {'ok' | 'warn' | 'danger'} */
-export function errorLevel(totalErrorDeg) {
-  if (totalErrorDeg < GOOD_DEG) return 'ok';
-  return totalErrorDeg < CLOSE_DEG ? 'warn' : 'danger';
-}
+export const isGoodError = (totalDeg) => totalDeg < GOOD_DEG;

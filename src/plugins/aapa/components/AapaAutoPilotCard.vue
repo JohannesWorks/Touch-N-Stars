@@ -59,8 +59,7 @@
         <h2 class="text-xl font-bold">{{ $t('plugins.aapa.assist.tppaSettings') }}</h2>
       </template>
       <template #body>
-        <PinsTppaSettings v-if="api.isPINS" />
-        <TppaSettings v-else />
+        <TppaSettings />
       </template>
     </Modal>
 
@@ -91,7 +90,6 @@ import { useI18n } from 'vue-i18n';
 import { Cog6ToothIcon } from '@heroicons/vue/24/outline';
 import Modal from '@/components/helpers/Modal.vue';
 import TppaSettings from '@/components/tppa/TppaSettings.vue';
-import PinsTppaSettings from '@/components/tppa/PinsTppaSettings.vue';
 import { apiStore } from '@/store/store';
 import { useTppaStore } from '@/store/tppaStore';
 import { useAapaStore } from '../store/aapaStore';

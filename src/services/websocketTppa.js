@@ -11,13 +11,12 @@ const backendPfad = '/v2/tppa';
  * idle recheck while unreachable) is shared with the other sockets.
  *
  * App-scoped: the socket survives page navigation. TppaPage only nulls the
- * callbacks on unmount; only store.clearAllStates() / disconnect() closes it.
+ * status callback on unmount; only store.clearAllStates() / disconnect() closes it.
  */
 class WebSocketTppaService {
   constructor() {
     this.statusCallback = null;
-    this.messageCallback = null;
-    // Extra subscribers besides the TPPA page (e.g. the AAPA plugin's one-button flow).
+    // The TPPA store and the AAPA plugin's one-button flow
     this.messageListeners = new Set();
 
     this._rws = new ReconnectingWebSocket({
@@ -44,7 +43,6 @@ class WebSocketTppaService {
         else if (status === 'error') this.statusCallback('Error: TPPA websocket error');
       },
       onMessage: (message) => {
-        if (this.messageCallback) this.messageCallback(message);
         for (const listener of this.messageListeners) listener(message);
       },
     });
@@ -52,10 +50,6 @@ class WebSocketTppaService {
 
   setStatusCallback(callback) {
     this.statusCallback = callback;
-  }
-
-  setMessageCallback(callback) {
-    this.messageCallback = callback;
   }
 
   /** @returns {() => void} unsubscribe */

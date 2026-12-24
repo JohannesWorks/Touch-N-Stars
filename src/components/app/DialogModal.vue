@@ -38,7 +38,7 @@
         />
 
         <!-- TPPA (Polar Alignment) Dialog -->
-        <TppaPage v-if="isTPPADialog" @close="handleClose" />
+        <TppaPage v-if="isTPPADialog" inDialog @close="handleClose" />
 
         <!-- Slew with centering, or a plate solve of the sequence -->
         <CenteringDialog v-else-if="isPlateSolvingDialog" :run="centering" @close="handleClose" />

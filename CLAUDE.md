@@ -172,7 +172,10 @@ one. Anything fixed takes its offsets from `--nav-top`, `--nav-bar-top` and
 because the SkyAtlas entry links there.
 
 Polar alignment (TPPA) is the page `/polar-alignment`, not a tab of the mount. `TppaPage` also opens inside
-the NINA dialog, so its layout follows its own width (`@container`), not the screen.
+the NINA dialog, so its layout follows its own width (`@container`), not the screen. TPPA never sends which of the
+three points it is at: `src/utils/tppaRun.js` counts them from the status lines, `tppaStore.handleMessage()` holds
+the run, also while the page is closed. While it waits for the axis to be turned by hand it ignores a stop unless a
+pause follows.
 `npm run test:browser -- --tppa` checks both.
 
 Android back button: only through `useBackButton()` (`src/composables/useBackButton.js`), never with a
