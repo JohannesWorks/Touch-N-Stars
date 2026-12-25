@@ -18,8 +18,7 @@
       </div>
 
       <template v-if="currentTab !== 'settings'">
-        <NativeStateStrip />
-        <NativeGuiderControls v-if="currentTab !== 'coach'" class="short:order-first" />
+        <NativeStateStrip :collapsible="!isWide" />
       </template>
 
       <!-- A coach session runs while another tab is shown: one tap back to it -->
@@ -39,16 +38,22 @@
 
       <!-- Phone / small tablet: one panel per tab -->
       <template v-if="!isWide">
-        <NativeFrameView v-if="currentTab === 'frame'" :active="pageVisible" />
-        <template v-else-if="currentTab === 'graph'">
-          <NativeGuideGraph v-model:window="graphWindow" v-model:unit="graphUnit" />
-          <NativeTargetPlot :window="graphWindow" :unit="graphUnit" :active="pageVisible" />
+        <template v-if="currentTab === 'guiding'">
+          <SegmentTabs v-model="view" :tabs="views" />
+          <NativeFrameView v-if="view === 'frame'" :active="pageVisible" />
+          <template v-else>
+            <NativeGuideGraph v-model:window="graphWindow" v-model:unit="graphUnit" />
+            <NativeTargetPlot :window="graphWindow" :unit="graphUnit" :active="pageVisible" />
+          </template>
         </template>
-        <NativeStatsCard v-else-if="currentTab === 'stats'" />
-        <NativeCalibrationCard v-else-if="currentTab === 'calibration'" />
-        <NativeEventLog v-else-if="currentTab === 'log'" max-height="60vh" />
+        <template v-else-if="currentTab === 'analysis'">
+          <SegmentTabs v-model="report" :tabs="reports" />
+          <NativeStatsCard v-if="report === 'stats'" />
+          <NativeCalibrationCard v-else-if="report === 'calibration'" />
+          <NativeIncidentsTab v-else-if="report === 'incidents'" />
+          <NativeEventLog v-else max-height="60vh" />
+        </template>
         <NativeCoachTab v-else-if="currentTab === 'coach'" />
-        <NativeIncidentsTab v-else-if="currentTab === 'incidents'" />
         <NativeSettingsSheet v-else-if="currentTab === 'settings'" />
       </template>
 
@@ -82,6 +87,10 @@
           <NativeSettingsSheet />
         </div>
       </template>
+
+      <NativeGuiderControls
+        v-if="store.isAvailable && !['settings', 'coach'].includes(currentTab)"
+      />
     </div>
 
     <!-- Flight recorder replay (full screen), opened from the Incidents tab, an alert or a toast -->
@@ -100,6 +109,7 @@ import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch 
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { AcademicCapIcon } from '@heroicons/vue/24/outline';
+import SegmentTabs from '@/components/helpers/SegmentTabs.vue';
 import SubNav from '@/components/SubNav.vue';
 import { useOrientation } from '@/composables/useOrientation';
 import { useNativeGuiderStore } from '@/store/nativeGuiderStore';
@@ -123,7 +133,9 @@ const NativeIncidentReplay = defineAsyncComponent(
 );
 
 // Remember the tab and graph options across visits within one app session.
-let lastPhoneTab = 'frame';
+let lastPhoneTab = 'guiding';
+let lastView = 'frame';
+let lastReport = 'stats';
 let lastWideTab = 'dashboard';
 let lastGraphWindow = 100;
 let lastGraphUnit = 'arcsec';
@@ -147,6 +159,25 @@ const incidentsTab = computed(() => ({
   badge: currentTab.value === 'incidents' ? '' : badgeText(store.unseenIncidents),
 }));
 
+// What the two phone tabs show below the state
+const tabName = (tab) => t(`components.guider.native.tabs.${tab}`);
+const view = ref(lastView);
+const report = ref(lastReport);
+watch(view, (value) => (lastView = value));
+watch(report, (value) => (lastReport = value));
+const views = computed(() => ['frame', 'graph'].map((value) => ({ value, label: tabName(value) })));
+const reports = computed(() =>
+  ['stats', 'calibration', 'incidents', 'log'].map((value) => {
+    const unseen = value === 'incidents' ? incidentsBadge.value : '';
+    return { value, label: unseen ? `${tabName(value)} (${unseen})` : tabName(value) };
+  })
+);
+const incidentsBadge = computed(() =>
+  currentTab.value === 'analysis' && report.value === 'incidents'
+    ? ''
+    : badgeText(store.unseenIncidents)
+);
+
 const tabs = computed(() =>
   isWide.value
     ? [
@@ -156,13 +187,9 @@ const tabs = computed(() =>
         { name: t('components.guider.native.tabs.settings'), value: 'settings' },
       ]
     : [
-        { name: t('components.guider.native.tabs.frame'), value: 'frame' },
-        { name: t('components.guider.native.tabs.graph'), value: 'graph' },
-        { name: t('components.guider.native.tabs.stats'), value: 'stats' },
-        { name: t('components.guider.native.tabs.calibration'), value: 'calibration' },
-        { name: t('components.guider.native.tabs.log'), value: 'log' },
-        { name: t('components.guider.native.tabs.coach'), value: 'coach' },
-        incidentsTab.value,
+        { name: tabName('dashboard'), value: 'guiding' },
+        { name: tabName('analysis'), value: 'analysis', badge: incidentsBadge.value },
+        { name: tabName('coach'), value: 'coach' },
         { name: t('components.guider.native.tabs.settings'), value: 'settings' },
       ]
 );
@@ -180,8 +207,16 @@ watch(graphWindow, (value) => (lastGraphWindow = value));
 watch(graphUnit, (value) => (lastGraphUnit = value));
 
 watch(isWide, (wide) => {
-  if (['settings', 'coach', 'incidents'].includes(currentTab.value)) return;
-  currentTab.value = wide ? lastWideTab : lastPhoneTab;
+  if (['settings', 'coach'].includes(currentTab.value)) return;
+  // The incidents have a tab of their own only where there is room
+  if (!wide && currentTab.value === 'incidents') {
+    report.value = 'incidents';
+    currentTab.value = 'analysis';
+  } else if (wide && currentTab.value === 'analysis' && report.value === 'incidents') {
+    currentTab.value = 'incidents';
+  } else {
+    currentTab.value = wide ? 'dashboard' : 'guiding';
+  }
 });
 watch(currentTab, (tab) => {
   if (isWide.value) lastWideTab = tab;

@@ -2673,8 +2673,8 @@
           }
         },
         "starComponents": {
-          "show": "Show Star Components",
-          "hide": "Hide Star Components"
+          "show": "Show star",
+          "hide": "Hide star"
         },
         "autoSelectStar": "Auto-select guide star",
         "resetZoom": "Reset Zoom",
@@ -2771,7 +2771,8 @@
           "settings": "Settings",
           "dashboard": "Guiding",
           "coach": "Coach",
-          "incidents": "Incidents"
+          "incidents": "Incidents",
+          "analysis": "Analysis"
         },
         "strip": {
           "dismissError": "Dismiss this error",
@@ -2856,7 +2857,9 @@
             "South": "gear S",
             "Floating": "gear floating",
             "Unknown": "gear ?"
-          }
+          },
+          "details": "All values",
+          "weakStar": "The guide star is weak (SNR {snr}). A longer exposure or more gain helps, clouds may be the reason."
         },
         "controls": {
           "loop": "Loop",
@@ -2916,7 +2919,7 @@
           "stretch_high": "High",
           "overlay": "Show/hide star overlay",
           "resetZoom": "Reset zoom",
-          "noFrame": "No guide frame yet. Press Loop to start exposures.",
+          "noFrame": "No guide frame yet. “Only take pictures” starts the exposures.",
           "imageFailed": "Loading the guide frame failed",
           "starCount": "{count} stars",
           "age": "{seconds} s ago",
@@ -2951,18 +2954,18 @@
             "useStar": "Guide on this star",
             "useStarHere": "Guide on the star here",
             "waiting": "Choosing it on the next frame…",
-            "done": "Guide star chosen, with {count} secondary stars around it. Press Guide to start guiding.",
+            "done": "Guide star chosen, with {count} secondary stars around it. You can start guiding now.",
             "close": "Close",
             "unavailable": {
-              "guiding": "Stop guiding and press Loop to choose another guide star.",
-              "notLooping": "Press Loop to choose a guide star.",
+              "guiding": "To choose another guide star, stop guiding and tap “Only take pictures”.",
+              "notLooping": "To choose a guide star, tap “Only take pictures”.",
               "coach": "Not while the Guiding Coach is running."
             },
             "errors": {
               "NoStar": "No usable star there. Tap right on a star; very faint stars can't be used.",
               "NearEdge": "This star is too close to the edge of the frame to be tracked.",
               "Busy": "The guider is busy guiding, calibrating or running the Guiding Coach. Stop guiding first.",
-              "NotLooping": "Press Loop first: the guide star is chosen on a looping frame.",
+              "NotLooping": "Tap “Only take pictures” first: the guide star is chosen while the camera takes pictures.",
               "Cancelled": "Not chosen: looping stopped, or another star was chosen meanwhile.",
               "TimedOut": "No new guide frame arrived. Is the guide camera still exposing?"
             }
@@ -4475,7 +4478,9 @@
             "lastCompensation": "How much the model lengthened the last Dec correction to cross the play still left on that side. 0 ms means the gear already rested against the right side."
           }
         }
-      }
+      },
+      "calibrateAndStart": "Calibrate and start",
+      "onlyPictures": "Only take pictures"
     },
     "guideCamera": {
       "title": "Guide Camera",
@@ -6437,7 +6442,10 @@
       "binning": "Binning could not be changed",
       "binningNotTaken": "The camera did not take {mode} and is now at {actual}.",
       "readout": "Readout mode could not be changed",
-      "switchSet": "Switch could not be set"
+      "switchSet": "Switch could not be set",
+      "guidingStop": "Guiding could not be stopped",
+      "guidingPictures": "The guide camera could not be started",
+      "guidingStar": "No guide star could be chosen"
     },
     "about": {
       "devChannelUnlocked": "Dev update channel unlocked.",
