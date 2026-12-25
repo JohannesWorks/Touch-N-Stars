@@ -47,7 +47,10 @@ backend in `scripts/lib/fakeBackend.mjs` and fails on uncaught exceptions, raw i
 pages and horizontal overflow. No device is connected there, so it covers the disconnected state
 only; pages that need more get fixtures through `BACKEND_ROUTES` in `scripts/browser-test.mjs`.
 A pass proves nothing about real N.I.N.A., PINS or hardware. Screenshots land in
-`.cache/browser-tests/` for before/after comparisons of UI work.
+`.cache/browser-tests/` for before/after comparisons of UI work. It runs as parts side by side,
+each with its own Chrome and backend (`scripts/lib/browserTestParts.mjs`): checks of different parts
+must not rely on each other, and a check waits for a state instead of a fixed time. `--jobs=1` runs
+one at a time, `--part=<name>` repeats a single one.
 
 ## PINS is NINA, forked to Linux
 

@@ -4,7 +4,12 @@
 // actions are checked against a simulated rig of their own (lib/mainActionChecks.mjs);
 // `--main-actions` runs only these, `--main-actions=cool,flats` only the named ones.
 // `--atlas-framing` runs only the framing of sequence targets in the sky atlas.
+// `--device-problems` runs only the devices that do not connect or drop out.
 // `--tppa` runs only the polar alignment page and its dialogs.
+//
+// The tests are split into parts that run side by side (lib/browserTestParts.mjs), each in a process
+// of its own. `--jobs=1` runs one part at a time, `--part=<name>` only the one with the name
+// from the "===" line of the output.
 //
 // Screenshots land in .cache/browser-tests/ for before/after comparisons of UI refactors.
 // Run `npm run build:app` first.
@@ -13,12 +18,13 @@ import path from 'node:path';
 import { launchChrome, openPage } from './lib/chrome.mjs';
 import { PINS_DAEMON_PATH, startFakeBackend } from './lib/fakeBackend.mjs';
 import { findPageProblems } from './lib/browserChecks.mjs';
-import { checkMainActions } from './lib/mainActionChecks.mjs';
+import { MAIN_ACTION_NAMES, checkMainActions } from './lib/mainActionChecks.mjs';
 import { PINS_DAEMON_ROUTES } from './lib/pinsDaemonFixtures.mjs';
 import { SERIAL_PORTS, SERIAL_SETTINGS, createRig } from './lib/rigFixtures.mjs';
 import { checkDeviceProblems } from './lib/deviceProblemChecks.mjs';
 import { checkAtlasFraming } from './lib/atlasFramingChecks.mjs';
 import { SEQUENCE_ROUTES } from './lib/sequenceFixtures.mjs';
+import { defaultJobs, listParts, runParts } from './lib/browserTestParts.mjs';
 
 const DIST_DIR = path.resolve('dist');
 const SCREENSHOT_DIR = path.resolve('.cache/browser-tests');
@@ -1615,9 +1621,54 @@ if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
   process.exit(1);
 }
 
-const { version } = JSON.parse(fs.readFileSync(path.join(DIST_DIR, 'whats-new.json'), 'utf8'));
-fs.rmSync(SCREENSHOT_DIR, { recursive: true, force: true });
+const option = (name) =>
+  process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
+const verbose = process.argv.includes('--verbose');
 
+if (!option('part')) {
+  const onlyMainActions = option('main-actions')?.split(',');
+  const unknown = onlyMainActions?.filter((name) => !MAIN_ACTION_NAMES.includes(name)) ?? [];
+  if (unknown.length > 0) {
+    console.error(`Unknown main action: ${unknown}. Known: ${MAIN_ACTION_NAMES.join(', ')}`);
+    process.exit(1);
+  }
+  const jobs = Number(option('jobs') ?? defaultJobs());
+  if (!Number.isInteger(jobs) || jobs < 1) {
+    console.error('--jobs needs a number from 1.');
+    process.exit(1);
+  }
+  const chosen = ['tppa', 'main-actions', 'device-problems', 'atlas-framing'].filter((group) =>
+    process.argv.some((arg) => arg === `--${group}` || arg.startsWith(`--${group}=`))
+  );
+  const parts = listParts({
+    groups:
+      chosen.length > 0 ? chosen : ['pages', 'main-actions', 'device-problems', 'atlas-framing'],
+    viewports: Object.keys(VIEWPORTS),
+    mainActions: onlyMainActions ?? MAIN_ACTION_NAMES,
+    languages: fs.readdirSync('src/locales').map((name) => path.basename(name, '.json')),
+  });
+  fs.rmSync(SCREENSHOT_DIR, { recursive: true, force: true });
+  console.log(`${parts.length} parts, up to ${jobs} at a time`);
+  const failed = await runParts(process.argv[1], parts, {
+    jobs,
+    extraArgs: verbose ? ['--verbose'] : [],
+  });
+
+  console.log(`\nScreenshots: ${SCREENSHOT_DIR}`);
+  if (failed.length > 0) {
+    for (const { part, output } of failed) {
+      const findings = output.split('\n').filter((line) => line.startsWith('PROBLEM '));
+      console.error(`\n${part}\n${findings.join('\n') || '     stopped, see its output above'}`);
+    }
+    console.error(`\nBrowser tests failed in ${failed.length} of ${parts.length} parts.`);
+    process.exit(1);
+  }
+  console.log('Browser tests passed.');
+  process.exit(0);
+}
+
+const [group, detail] = option('part').split(':');
+const { version } = JSON.parse(fs.readFileSync(path.join(DIST_DIR, 'whats-new.json'), 'utf8'));
 const backend = await startFakeBackend({
   rootDir: DIST_DIR,
   routes: BACKEND_ROUTES,
@@ -1627,15 +1678,11 @@ const backend = await startFakeBackend({
 const daemonOrigin = backend.origin.replace(/:\d+$/, `:${PINS_DAEMON_PORT}`);
 const chrome = await launchChrome();
 const failures = [];
-const mainActionsFlag = process.argv.find((arg) => arg.startsWith('--main-actions'));
-const onlyMainActions = mainActionsFlag?.split('=')[1]?.split(',') ?? null;
-const deviceProblemsFlag = process.argv.includes('--device-problems');
-const atlasFramingFlag = process.argv.includes('--atlas-framing');
-const tppaFlag = process.argv.includes('--tppa');
-const runAll = !mainActionsFlag && !deviceProblemsFlag && !atlasFramingFlag && !tppaFlag;
 
 try {
-  for (const [viewportName, viewport] of runAll || tppaFlag ? Object.entries(VIEWPORTS) : []) {
+  if (group === 'pages' || group === 'tppa') {
+    const viewportName = detail;
+    const viewport = VIEWPORTS[viewportName];
     const page = await openPage(chrome.devTools, {
       allowedOrigin: backend.origin,
       originAliases: { [daemonOrigin]: `${backend.origin}${PINS_DAEMON_PATH}` },
@@ -1644,31 +1691,30 @@ try {
     });
     await page.navigate(`${backend.origin}/equipment`);
     await page.waitFor(`!!document.querySelector('.stage-frame')`, 'the app to connect');
-    if (tppaFlag) {
+    if (group === 'tppa') {
       failures.push(...(await checkTppa(page, viewportName, backend)));
-      await page.close();
-      continue;
-    }
-    for (const type of ['deviceorientationabsolute', 'deviceorientation']) {
-      if (await page.windowListenerCount(type)) {
-        failures.push(`${viewportName}: unexpected ${type} listener at startup`);
+    } else {
+      for (const type of ['deviceorientationabsolute', 'deviceorientation']) {
+        if (await page.windowListenerCount(type)) {
+          failures.push(`${viewportName}: unexpected ${type} listener at startup`);
+        }
       }
+      failures.push(...(await visitRoutes(page, viewportName)));
+      failures.push(...(await visitSettingsAreas(page, viewportName)));
+      failures.push(...(await checkSettingsEdges(page, viewportName)));
+      failures.push(...(await checkInfoModal(page, viewportName)));
+      failures.push(...(await checkModal(page, viewportName)));
+      failures.push(...(await checkNinaDialog(page, viewportName, backend)));
+      failures.push(...(await checkDialogContent(page, viewportName)));
+      failures.push(...(await checkTppa(page, viewportName, backend)));
+      failures.push(...(await checkImageHistory(page, viewportName, backend)));
+      failures.push(...(await checkEquipment(page, viewportName)));
+      failures.push(...(await checkGuider(page, viewportName)));
+      failures.push(...(await checkFocuser(page, viewportName)));
+      failures.push(...(await checkPins(page, viewportName, backend)));
+      failures.push(...(await checkSequence(page, viewportName, backend)));
+      failures.push(...(await checkConnectionHelp(page, viewportName, backend)));
     }
-    failures.push(...(await visitRoutes(page, viewportName)));
-    failures.push(...(await visitSettingsAreas(page, viewportName)));
-    failures.push(...(await checkSettingsEdges(page, viewportName)));
-    failures.push(...(await checkInfoModal(page, viewportName)));
-    failures.push(...(await checkModal(page, viewportName)));
-    failures.push(...(await checkNinaDialog(page, viewportName, backend)));
-    failures.push(...(await checkDialogContent(page, viewportName)));
-    failures.push(...(await checkTppa(page, viewportName, backend)));
-    failures.push(...(await checkImageHistory(page, viewportName, backend)));
-    failures.push(...(await checkEquipment(page, viewportName)));
-    failures.push(...(await checkGuider(page, viewportName)));
-    failures.push(...(await checkFocuser(page, viewportName)));
-    failures.push(...(await checkPins(page, viewportName, backend)));
-    failures.push(...(await checkSequence(page, viewportName, backend)));
-    failures.push(...(await checkConnectionHelp(page, viewportName, backend)));
     await page.close();
   }
 
@@ -1681,19 +1727,21 @@ try {
   });
   try {
     const options = { chrome, backend: rigBackend, rig, initScript: initScript(version) };
-    if (runAll || mainActionsFlag) {
+    if (group === 'main-actions') {
       const screenshotDir = path.join(SCREENSHOT_DIR, 'main-actions');
       failures.push(
-        ...(await checkMainActions({ ...options, screenshotDir, only: onlyMainActions }))
+        ...(await checkMainActions({ ...options, screenshotDir, only: detail.split(',') }))
       );
     }
-    if (runAll || deviceProblemsFlag) {
+    if (group === 'device-problems') {
       const screenshotDir = path.join(SCREENSHOT_DIR, 'device-problems');
-      failures.push(...(await checkDeviceProblems({ ...options, screenshotDir })));
+      const [language, area] = detail.split(',');
+      failures.push(...(await checkDeviceProblems({ ...options, screenshotDir, language, area })));
     }
-    if (runAll || atlasFramingFlag) {
+    if (group === 'atlas-framing') {
       const screenshotDir = path.join(SCREENSHOT_DIR, 'atlas-framing');
-      failures.push(...(await checkAtlasFraming({ ...options, screenshotDir })));
+      const languages = detail === 'framing' ? null : detail.split(',');
+      failures.push(...(await checkAtlasFraming({ ...options, screenshotDir, languages })));
     }
   } finally {
     await rigBackend.stop();
@@ -1703,12 +1751,8 @@ try {
   await backend.stop();
 }
 
-if (process.argv.includes('--verbose')) {
+if (verbose) {
   console.log(`\nUnanswered backend requests:\n${[...backend.unhandled].sort().join('\n')}`);
 }
-console.log(`\nScreenshots: ${SCREENSHOT_DIR}`);
-if (failures.length > 0) {
-  console.error(`Browser tests failed: ${failures.length} problem(s).`);
-  process.exit(1);
-}
-console.log('Browser tests passed.');
+failures.forEach((failure) => console.log(`PROBLEM ${failure}`));
+if (failures.length > 0) process.exit(1);

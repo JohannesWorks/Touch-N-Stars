@@ -128,7 +128,14 @@ export const PAGE_ACTIONS = [
   },
   { name: 'mount-parked', route: '/mount', scenario: 'mount', action: 'Unpark' },
   { name: 'polar', route: '/polar-alignment', scenario: 'plan-ready', action: 'Start Alignment' },
-  { name: 'autofocus', route: '/autofocus', scenario: 'focus', action: 'Start autofocus' },
+  {
+    name: 'autofocus',
+    route: '/autofocus',
+    scenario: 'focus',
+    // Loaded directly, the page starts on its settings when the focuser is not known in time
+    prepare: `document.querySelector('.subnav-button').click()`,
+    action: 'Start autofocus',
+  },
   {
     name: 'framing',
     route: '/framing',
@@ -313,9 +320,7 @@ async function tapButton(page, { label, until }) {
 // One page at every screen size.
 export async function checkSizes(page, { name, title, action, disabled = false, screenshotDir }) {
   const failures = [];
-  for (const [size, viewport] of Object.entries(ACTION_VIEWPORTS)) {
-    await page.setViewport(viewport);
-    await page.evaluate(WAIT(300));
+  const measure = async () => {
     const state = await page.evaluate(READ_PAGE);
     const found = await page.evaluate(READ_ACTION(action));
     const problems = [
@@ -327,6 +332,18 @@ export async function checkSizes(page, { name, title, action, disabled = false, 
     }
     if (found[0] && found[0].disabled !== disabled) {
       problems.push(`"${action}" is ${disabled ? 'not ' : ''}disabled`);
+    }
+    return { found, problems };
+  };
+  for (const [size, viewport] of Object.entries(ACTION_VIEWPORTS)) {
+    await page.setViewport(viewport);
+    await page.evaluate(WAIT(300));
+    // On a busy machine the layout takes longer to settle, so only a problem that stays counts
+    const deadline = Date.now() + 3000;
+    let { found, problems } = await measure();
+    while (problems.length > 0 && Date.now() < deadline) {
+      await page.evaluate(WAIT(200));
+      ({ found, problems } = await measure());
     }
     page.exceptions.length = 0;
     await page.screenshot(path.join(screenshotDir, size, `${name}.png`));
@@ -804,6 +821,25 @@ async function checkGuiderStop({ screenshotDir, ...options }) {
   return failures;
 }
 
+// Checks with a flow of their own; the slow ones first, see shard() in browserTestParts.mjs
+const FLOW_CHECKS = {
+  'guider-settings': checkGuiderSettings,
+  'dome-commands': checkDomeCommands,
+  settings: checkSettings,
+  'guider-stop': checkGuiderStop,
+  'no-exposures': checkNoExposures,
+  'double-tap': checkDoubleTap,
+  'switch-value': checkSwitchValue,
+};
+
+export const MAIN_ACTION_NAMES = [
+  ...new Set([
+    ...Object.keys(FLOW_CHECKS),
+    ...Object.keys(SCENARIOS),
+    ...PAGE_ACTIONS.map(({ name }) => name),
+  ]),
+];
+
 /**
  * @param {object} options
  * @param {{ devTools: object }} options.chrome
@@ -811,11 +847,11 @@ async function checkGuiderStop({ screenshotDir, ...options }) {
  * @param {{ useScenario: (name: string|null) => object }} options.rig
  * @param {string} options.initScript
  * @param {string} options.screenshotDir
- * @param {string[]} [options.only] names of scenarios or pages, all of them by default
+ * @param {string[]} options.only names out of MAIN_ACTION_NAMES
  */
-export async function checkMainActions({ screenshotDir, only = null, ...options }) {
+export async function checkMainActions({ screenshotDir, only, ...options }) {
   const failures = [];
-  const wanted = (name) => only === null || only.includes(name);
+  const wanted = (name) => only.includes(name);
 
   // The start page of the simple mode through a whole night
   for (const [scenario, { action, tap }] of Object.entries(SCENARIOS)) {
@@ -833,21 +869,8 @@ export async function checkMainActions({ screenshotDir, only = null, ...options 
     await page.close();
   }
 
-  if (wanted('double-tap')) failures.push(...(await checkDoubleTap(options)));
-  if (wanted('no-exposures')) {
-    failures.push(...(await checkNoExposures({ screenshotDir, ...options })));
-  }
-
-  if (wanted('guider-stop')) {
-    failures.push(...(await checkGuiderStop({ screenshotDir, ...options })));
-  }
-  if (wanted('switch-value')) failures.push(...(await checkSwitchValue(options)));
-  if (wanted('guider-settings')) {
-    failures.push(...(await checkGuiderSettings({ screenshotDir, ...options })));
-  }
-  if (wanted('settings')) failures.push(...(await checkSettings({ screenshotDir, ...options })));
-  if (wanted('dome-commands')) {
-    failures.push(...(await checkDomeCommands({ screenshotDir, ...options })));
+  for (const [name, check] of Object.entries(FLOW_CHECKS)) {
+    if (wanted(name)) failures.push(...(await check({ screenshotDir, ...options })));
   }
 
   for (const { name, prepare, simpleMode = false, ...target } of PAGE_ACTIONS) {

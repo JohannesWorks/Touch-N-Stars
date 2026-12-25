@@ -666,17 +666,20 @@ class DeviceProblemChecks {
   }
 }
 
-/** Takes the options of checkMainActions() in mainActionChecks.mjs. */
-export async function checkDeviceProblems(options) {
-  const failures = [];
-  for (const language of ['en', 'de']) {
-    const checks = new DeviceProblemChecks(options, language);
+/**
+ * Takes the options of checkMainActions() in mainActionChecks.mjs.
+ * @param {string} options.language
+ * @param {'equipment'|'start'} options.area
+ */
+export async function checkDeviceProblems({ language, area, ...options }) {
+  const checks = new DeviceProblemChecks(options, language);
+  if (area === 'equipment') {
     await checks.connectInPlace();
     await checks.equipmentPage();
+  } else {
     await checks.startPage();
     await checks.profileStates();
-    failures.push(...checks.failures);
   }
   options.rig.useScenario(null);
-  return failures;
+  return checks.failures;
 }

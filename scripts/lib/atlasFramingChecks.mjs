@@ -61,8 +61,7 @@ const near = (value, expected, tolerance) => Math.abs(value - expected) <= toler
 
 // Every language at the sizes with the least room: the way into the edit, the editor with its
 // longest message, the target sheet and the note on the framing assistant.
-async function checkLanguages(options, { screenshotDir, changes, expect }) {
-  const languages = fs.readdirSync('src/locales').map((name) => path.basename(name, '.json'));
+async function checkLanguages(options, { languages, screenshotDir, changes, expect }) {
   for (const language of languages) {
     const { components, common, nav } = JSON.parse(
       fs.readFileSync(`src/locales/${language}.json`, 'utf8')
@@ -175,7 +174,11 @@ const PAGE_ROUTE = (page, route) =>
     `document.querySelector('#app').__vue_app__.config.globalProperties.$router.push('${route}')`
   );
 
-export async function checkAtlasFraming({ screenshotDir, ...options }) {
+/**
+ * Takes the options of checkMainActions() in mainActionChecks.mjs.
+ * @param {string[]|null} options.languages checks only the texts in these, null only the behaviour
+ */
+export async function checkAtlasFraming({ screenshotDir, languages, ...options }) {
   const failures = [];
   const { rig, backend } = options;
   let title = '';
@@ -513,6 +516,25 @@ export async function checkAtlasFraming({ screenshotDir, ...options }) {
     await page.close();
   }
 
+  function checkNoCommands() {
+    title = 'atlas framing';
+    const commands = [...backend.unhandled].filter(
+      (request) =>
+        /slew|rotat|move|capture|center|track|sync|\/framing\//i.test(request) &&
+        // Reads of the mount page
+        !/\/info$|\/slew-rates$/.test(request)
+    );
+    expect(commands.length === 0, `sends no hardware command (${commands})`);
+  }
+
+  if (languages) {
+    title = 'atlas framing languages';
+    await checkLanguages(options, { languages, screenshotDir, changes, expect });
+    checkNoCommands();
+    rig.useScenario(null);
+    return failures;
+  }
+
   for (const simpleMode of [false, true]) {
     title = `atlas framing, ${simpleMode ? 'simple' : 'full'} mode`;
     const page = await openRigPage(options, {
@@ -769,9 +791,6 @@ export async function checkAtlasFraming({ screenshotDir, ...options }) {
   await checkSaving();
   await checkChosenTarget();
 
-  title = 'atlas framing languages';
-  await checkLanguages(options, { screenshotDir, changes, expect });
-
   title = 'framing assistant';
   const page = await openRigPage(options, {
     scenario: 'target',
@@ -838,14 +857,7 @@ export async function checkAtlasFraming({ screenshotDir, ...options }) {
   expect(page.exceptions.length === 0, `no exceptions (${page.exceptions})`);
   await page.close();
 
-  title = 'atlas framing';
-  const commands = [...backend.unhandled].filter(
-    (request) =>
-      /slew|rotat|move|capture|center|track|sync|\/framing\//i.test(request) &&
-      // Reads of the mount page
-      !/\/info$|\/slew-rates$/.test(request)
-  );
-  expect(commands.length === 0, `sends no hardware command (${commands})`);
+  checkNoCommands();
   rig.useScenario(null);
   return failures;
 }
