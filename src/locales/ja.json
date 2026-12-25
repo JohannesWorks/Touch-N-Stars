@@ -4474,6 +4474,18 @@
             "learnedTakeUps": "学習した値が何回分のガタ通過に基づいているかです。古いものほど重みが小さいため、モデルは夜の間に変わるガタに追従します。数が大きいほど、学習したガタの信頼性が高くなります。",
             "lastCompensation": "その側に残っていたガタを通過するために、モデルが直前の Dec 補正をどれだけ延長したかです。0 ms はギアがすでに正しい側に当たっていたことを意味します。"
           }
+        },
+        "progress": {
+          "settling": "安定化中: {distance} px, {time}/{settleTime} s",
+          "calibrating": "校正: {step}",
+          "starting": "校正を開始します",
+          "complete": "校正が完了しました",
+          "step": "{direction}、ステップ {step}",
+          "stepDistance": "{direction}、ステップ {step}（{distance} px）",
+          "clearing": "バックラッシュを解消中、ステップ {step}",
+          "play": "Dec のガタを測定中、{direction} {ms} ms",
+          "playMeasured": "Dec のガタを測定しました",
+          "playNotMeasured": "Dec のガタを測定できませんでした: {reason}"
         }
       },
       "calibrateAndStart": "校正して開始",

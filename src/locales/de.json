@@ -4506,6 +4506,18 @@
             "learnedTakeUps": "Auf wie vielen Durchfahrten des Spiels die gelernten Werte beruhen. Ältere zählen weniger, so folgt das Modell einem Spiel, das sich im Lauf der Nacht ändert. Je höher die Zahl, desto verlässlicher das gelernte Spiel.",
             "lastCompensation": "Um wie viel das Modell die letzte Dec-Korrektur verlängert hat, um das auf dieser Seite noch verbleibende Spiel zu durchfahren. 0 ms heißt, das Zahnrad lag schon an der richtigen Seite an."
           }
+        },
+        "progress": {
+          "settling": "Einpendeln: {distance} px, {time}/{settleTime} s",
+          "calibrating": "Kalibrierung: {step}",
+          "starting": "Kalibrierung beginnt",
+          "complete": "Kalibrierung abgeschlossen",
+          "step": "{direction}, Schritt {step}",
+          "stepDistance": "{direction}, Schritt {step} ({distance} px)",
+          "clearing": "Spiel wird überwunden, Schritt {step}",
+          "play": "Dec-Spiel messen, {direction} {ms} ms",
+          "playMeasured": "Dec-Spiel gemessen",
+          "playNotMeasured": "Dec-Spiel nicht gemessen: {reason}"
         }
       },
       "calibrateAndStart": "Kalibrieren und starten",

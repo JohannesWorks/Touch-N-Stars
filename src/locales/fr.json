@@ -4465,6 +4465,18 @@
             "learnedTakeUps": "Sur combien de traversées du jeu reposent les valeurs apprises. Les plus anciennes comptent moins, ainsi le modèle suit un jeu qui change au cours de la nuit. Plus le nombre est élevé, plus le jeu appris est fiable.",
             "lastCompensation": "De combien le modèle a allongé la dernière correction Dec pour traverser le jeu qui restait de ce côté. 0 ms signifie que l'engrenage reposait déjà du bon côté."
           }
+        },
+        "progress": {
+          "settling": "Stabilisation : {distance} px, {time}/{settleTime} s",
+          "calibrating": "Calibration : {step}",
+          "starting": "La calibration commence",
+          "complete": "Calibration terminée",
+          "step": "{direction}, étape {step}",
+          "stepDistance": "{direction}, étape {step} ({distance} px)",
+          "clearing": "Rattrapage du jeu, étape {step}",
+          "play": "Mesure du jeu Dec, {direction} {ms} ms",
+          "playMeasured": "Jeu Dec mesuré",
+          "playNotMeasured": "Jeu Dec non mesuré : {reason}"
         }
       },
       "calibrateAndStart": "Calibrer et démarrer",

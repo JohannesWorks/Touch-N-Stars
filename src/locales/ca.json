@@ -4506,6 +4506,18 @@
             "learnedTakeUps": "En quants recorreguts del joc es basen els valors apresos. Els més antics compten menys, de manera que el model segueix un joc que canvia durant la nit. Com més alt és el nombre, més fiable és el joc après.",
             "lastCompensation": "Quant ha allargat el model l'última correcció de Dec per recórrer el joc que encara quedava en aquest costat. 0 ms vol dir que l'engranatge ja era contra el costat correcte."
           }
+        },
+        "progress": {
+          "settling": "Estabilitzant: {distance} px, {time}/{settleTime} s",
+          "calibrating": "Calibratge: {step}",
+          "starting": "Comença el calibratge",
+          "complete": "Calibratge completat",
+          "step": "{direction}, pas {step}",
+          "stepDistance": "{direction}, pas {step} ({distance} px)",
+          "clearing": "Eliminant el joc, pas {step}",
+          "play": "Mesurant el joc en Dec, {direction} {ms} ms",
+          "playMeasured": "Joc en Dec mesurat",
+          "playNotMeasured": "Joc en Dec no mesurat: {reason}"
         }
       },
       "calibrateAndStart": "Calibra i inicia",

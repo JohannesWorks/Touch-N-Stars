@@ -1,5 +1,7 @@
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue';
+import i18n from '@/i18n';
 import { useProgressStore } from '@/store/progressStore';
+import { guiderStatusText, isGuiderSource } from '@/utils/guiderStatusText';
 import {
   APPEAR_MS,
   createCalmValue,
@@ -7,6 +9,18 @@ import {
   pickActivity,
   stepKey,
 } from '@/utils/activity';
+
+// N.I.N.A. sends its own texts in its language, only those of the built-in guider are English
+function runningActivities(progressStore) {
+  return listActivities(progressStore.progresses).map((activity) => {
+    if (!isGuiderSource(activity.source)) return activity;
+    const lines = activity.lines.map((line) => ({
+      ...line,
+      text: guiderStatusText(i18n.global.t, line.text),
+    }));
+    return { ...activity, lines };
+  });
+}
 
 /** The current action for the status bar, null while nothing runs. */
 export function useCurrentActivity() {
@@ -17,7 +31,7 @@ export function useCurrentActivity() {
     onChange: (value) => (current.value = value),
   });
 
-  watch(() => pickActivity(listActivities(progressStore.progresses)), calm.push, {
+  watch(() => pickActivity(runningActivities(progressStore)), calm.push, {
     immediate: true,
   });
   onScopeDispose(calm.stop);
@@ -48,7 +62,7 @@ export function useActivityList() {
   }
 
   watch(
-    () => listActivities(progressStore.progresses),
+    () => runningActivities(progressStore),
     (activities) => {
       const running = new Set(activities.map((activity) => activity.source));
       activities.forEach((activity) => calmFor(activity.source).push(activity));

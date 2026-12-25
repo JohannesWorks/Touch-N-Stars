@@ -100,6 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mount: The app now says so when parking, unparking, homing, setting the park position or stopping the mount fails.
 - Monitor: On a phone held sideways, the settings button no longer covers the delete button of the image.
 - Guiding (PINS): The graph and its RMS start anew after a long pause, instead of pressing the new values into a line beside those of an earlier run.
+- Guiding (PINS): Stopping while it still settles no longer reports a failed start, and the steps of calibration and settling are translated.
 - Polar alignment: When it finishes by itself, a message of N.I.N.A. no longer covers the result.
 
 ## [App6.8.0-beta9] - 2026-12-22

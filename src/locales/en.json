@@ -4506,6 +4506,18 @@
             "learnedTakeUps": "How many crossings of the play the learned values are based on. Older ones count less, so the model follows a play that changes during the night. The higher the number, the more reliable the learned play.",
             "lastCompensation": "How much the model lengthened the last Dec correction to cross the play still left on that side. 0 ms means the gear already rested against the right side."
           }
+        },
+        "progress": {
+          "settling": "Settling: {distance} px, {time}/{settleTime} s",
+          "calibrating": "Calibrating: {step}",
+          "starting": "Calibration is starting",
+          "complete": "Calibration complete",
+          "step": "{direction}, step {step}",
+          "stepDistance": "{direction}, step {step} ({distance} px)",
+          "clearing": "Clearing backlash, step {step}",
+          "play": "Measuring Dec backlash, {direction} {ms} ms",
+          "playMeasured": "Dec backlash measured",
+          "playNotMeasured": "Dec backlash not measured: {reason}"
         }
       },
       "calibrateAndStart": "Calibrate and start",

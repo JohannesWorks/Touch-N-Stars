@@ -333,6 +333,7 @@ import NativeHintChip from './coach/NativeHintChip.vue';
 import NativeTimingBreakdown from './NativeTimingBreakdown.vue';
 import { apiStore } from '@/store/store';
 import { useNativeGuiderStore } from '@/store/nativeGuiderStore';
+import { guiderStatusText } from '@/utils/guiderStatusText';
 import { readStored, writeStored } from '@/utils/safeStorage';
 import {
   textOr,
@@ -490,7 +491,7 @@ const processingTileClass = computed(() => {
 });
 
 const calibrationStep = computed(() =>
-  store.state === 'Calibrating' ? store.status?.calibrationStep || '' : ''
+  store.state === 'Calibrating' ? guiderStatusText(t, store.status?.calibrationStep) : ''
 );
 const calibrationPercent = computed(() => {
   const p = store.status?.calibrationProgress;
@@ -498,7 +499,9 @@ const calibrationPercent = computed(() => {
   return Math.round(Math.min(100, Math.max(0, p <= 1 ? p * 100 : p)));
 });
 
-const settleText = computed(() => (store.isSettling ? store.status?.settleStatus || '' : ''));
+const settleText = computed(() =>
+  store.isSettling ? guiderStatusText(t, store.status?.settleStatus) : ''
+);
 
 // Only while guiding: what was learned is kept across stops, but the chip is about the running session.
 const guidingNow = computed(() =>

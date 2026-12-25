@@ -4465,6 +4465,18 @@
             "learnedTakeUps": "Na kolika průjezdech vůlí se naučené hodnoty zakládají. Starší se počítají méně, takže model sleduje vůli, která se během noci mění. Čím vyšší číslo, tím spolehlivější naučená vůle.",
             "lastCompensation": "O kolik model prodloužil poslední korekci Dec, aby projel vůli, která na té straně ještě zbývala. 0 ms znamená, že kolo už se opíralo o správnou stranu."
           }
+        },
+        "progress": {
+          "settling": "Ustálení: {distance} px, {time}/{settleTime} s",
+          "calibrating": "Kalibrace: {step}",
+          "starting": "Kalibrace začíná",
+          "complete": "Kalibrace dokončena",
+          "step": "{direction}, krok {step}",
+          "stepDistance": "{direction}, krok {step} ({distance} px)",
+          "clearing": "Vymezování vůle, krok {step}",
+          "play": "Měření vůle v Dec, {direction} {ms} ms",
+          "playMeasured": "Vůle v Dec změřena",
+          "playNotMeasured": "Vůle v Dec nezměřena: {reason}"
         }
       },
       "calibrateAndStart": "Kalibrovat a spustit",

@@ -4465,6 +4465,18 @@
             "learnedTakeUps": "En cuántos recorridos de la holgura se basan los valores aprendidos. Los más antiguos cuentan menos, así el modelo sigue una holgura que cambia durante la noche. Cuanto mayor es el número, más fiable es la holgura aprendida.",
             "lastCompensation": "Cuánto alargó el modelo la última corrección de Dec para recorrer la holgura que aún quedaba en ese lado. 0 ms significa que el engranaje ya estaba contra el lado correcto."
           }
+        },
+        "progress": {
+          "settling": "Estabilizando: {distance} px, {time}/{settleTime} s",
+          "calibrating": "Calibración: {step}",
+          "starting": "Empieza la calibración",
+          "complete": "Calibración terminada",
+          "step": "{direction}, paso {step}",
+          "stepDistance": "{direction}, paso {step} ({distance} px)",
+          "clearing": "Eliminando la holgura, paso {step}",
+          "play": "Midiendo la holgura en Dec, {direction} {ms} ms",
+          "playMeasured": "Holgura en Dec medida",
+          "playNotMeasured": "Holgura en Dec no medida: {reason}"
         }
       },
       "calibrateAndStart": "Calibrar e iniciar",

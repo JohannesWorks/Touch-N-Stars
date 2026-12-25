@@ -4465,6 +4465,18 @@
             "learnedTakeUps": "Em quantos percursos da folga se baseiam os valores aprendidos. Os mais antigos contam menos, assim o modelo acompanha uma folga que muda durante a noite. Quanto maior o número, mais fiável é a folga aprendida.",
             "lastCompensation": "Quanto o modelo prolongou a última correção de Dec para percorrer a folga que ainda restava desse lado. 0 ms significa que a engrenagem já estava encostada ao lado certo."
           }
+        },
+        "progress": {
+          "settling": "A estabilizar: {distance} px, {time}/{settleTime} s",
+          "calibrating": "Calibração: {step}",
+          "starting": "A calibração está a começar",
+          "complete": "Calibração concluída",
+          "step": "{direction}, passo {step}",
+          "stepDistance": "{direction}, passo {step} ({distance} px)",
+          "clearing": "A eliminar a folga, passo {step}",
+          "play": "A medir a folga em Dec, {direction} {ms} ms",
+          "playMeasured": "Folga em Dec medida",
+          "playNotMeasured": "Folga em Dec não medida: {reason}"
         }
       },
       "calibrateAndStart": "Calibrar e iniciar",

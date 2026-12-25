@@ -4465,6 +4465,18 @@
             "learnedTakeUps": "Na ilu przejściach przez luz opierają się wyuczone wartości. Starsze liczą się mniej, więc model podąża za luzem, który zmienia się w ciągu nocy. Im wyższa liczba, tym bardziej wiarygodny wyuczony luz.",
             "lastCompensation": "O ile model wydłużył ostatnią korektę Dec, aby przejść luz pozostały po tej stronie. 0 ms oznacza, że koło już opierało się o właściwą stronę."
           }
+        },
+        "progress": {
+          "settling": "Stabilizacja: {distance} px, {time}/{settleTime} s",
+          "calibrating": "Kalibracja: {step}",
+          "starting": "Kalibracja się rozpoczyna",
+          "complete": "Kalibracja zakończona",
+          "step": "{direction}, krok {step}",
+          "stepDistance": "{direction}, krok {step} ({distance} px)",
+          "clearing": "Wybieranie luzu, krok {step}",
+          "play": "Pomiar luzu Dec, {direction} {ms} ms",
+          "playMeasured": "Luz Dec zmierzony",
+          "playNotMeasured": "Luz Dec niezmierzony: {reason}"
         }
       },
       "calibrateAndStart": "Kalibruj i rozpocznij",

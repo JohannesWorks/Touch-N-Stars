@@ -4465,6 +4465,18 @@
             "learnedTakeUps": "已学习数值所依据的间隙穿越次数。较早的次数权重较低，因此模型能跟随夜间变化的间隙。数值越高，学到的间隙越可靠。",
             "lastCompensation": "模型为穿过该侧剩余的间隙，把上一次 Dec 修正延长了多少。0 ms 表示齿轮已经靠在正确的一侧。"
           }
+        },
+        "progress": {
+          "settling": "稳定中: {distance} px, {time}/{settleTime} s",
+          "calibrating": "校准：{step}",
+          "starting": "校准开始",
+          "complete": "校准完成",
+          "step": "{direction}，第 {step} 步",
+          "stepDistance": "{direction}，第 {step} 步（{distance} px）",
+          "clearing": "正在消除回差，第 {step} 步",
+          "play": "正在测量 Dec 回差，{direction} {ms} ms",
+          "playMeasured": "Dec 回差已测量",
+          "playNotMeasured": "未测得 Dec 回差：{reason}"
         }
       },
       "calibrateAndStart": "校准并开始",

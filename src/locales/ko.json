@@ -4506,6 +4506,18 @@
             "learnedTakeUps": "학습한 값이 몇 번의 유격 통과에 근거하는지입니다. 오래된 것일수록 덜 반영되므로, 모델은 밤사이 바뀌는 유격을 따라갑니다. 숫자가 클수록 학습한 유격을 더 믿을 수 있습니다.",
             "lastCompensation": "그쪽에 남아 있던 유격을 지나기 위해 모델이 마지막 Dec 보정을 얼마나 늘렸는지입니다. 0 ms는 기어가 이미 올바른 쪽에 닿아 있었다는 뜻입니다."
           }
+        },
+        "progress": {
+          "settling": "안정화 중: {distance} px, {time}/{settleTime} s",
+          "calibrating": "보정: {step}",
+          "starting": "보정을 시작합니다",
+          "complete": "보정 완료",
+          "step": "{direction}, 스텝 {step}",
+          "stepDistance": "{direction}, 스텝 {step} ({distance} px)",
+          "clearing": "백래시 해소 중, 스텝 {step}",
+          "play": "Dec 유격 측정 중, {direction} {ms} ms",
+          "playMeasured": "Dec 유격 측정 완료",
+          "playNotMeasured": "Dec 유격을 측정하지 못함: {reason}"
         }
       },
       "calibrateAndStart": "보정 후 시작",

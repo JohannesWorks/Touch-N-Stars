@@ -4465,6 +4465,18 @@
             "learnedTakeUps": "Op hoeveel doorgangen door de speling de geleerde waarden berusten. Oudere tellen minder, zo volgt het model een speling die in de loop van de nacht verandert. Hoe hoger het getal, hoe betrouwbaarder de geleerde speling.",
             "lastCompensation": "Hoeveel het model de laatste Dec-correctie heeft verlengd om de speling te doorlopen die aan die kant nog over was. 0 ms betekent dat het tandwiel al tegen de juiste kant lag."
           }
+        },
+        "progress": {
+          "settling": "Stabiliseert: {distance} px, {time}/{settleTime} s",
+          "calibrating": "Kalibratie: {step}",
+          "starting": "Kalibratie begint",
+          "complete": "Kalibratie voltooid",
+          "step": "{direction}, stap {step}",
+          "stepDistance": "{direction}, stap {step} ({distance} px)",
+          "clearing": "Speling opheffen, stap {step}",
+          "play": "Dec-speling meten, {direction} {ms} ms",
+          "playMeasured": "Dec-speling gemeten",
+          "playNotMeasured": "Dec-speling niet gemeten: {reason}"
         }
       },
       "calibrateAndStart": "Kalibreren en starten",
