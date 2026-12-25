@@ -194,6 +194,20 @@ export const PAGE_ACTIONS = [
     action: 'Stop',
   },
   {
+    name: 'guider-graph',
+    route: '/guider',
+    scenario: 'target',
+    changes: guiding(),
+    // The dashboard of a large screen has neither the tab nor the gear
+    prepare: `(async () => {
+      [...document.querySelectorAll('[role="tab"]')]
+        .find((tab) => tab.innerText.trim() === 'Graph').click();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      document.querySelector('[data-testid="native-guider-graph-settings"]').click();
+    })()`,
+    action: 'Stop',
+  },
+  {
     name: 'guider-paused',
     route: '/guider',
     scenario: 'target',
