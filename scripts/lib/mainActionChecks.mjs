@@ -434,7 +434,7 @@ async function checkGuiderSettings({ screenshotDir, ...options }) {
     if (!ok) failures.push(`guider settings: ${text}`);
   };
   const byId = (id) => `document.querySelector('[data-testid="native-guider-${id}"]')`;
-  const page = await openRigPage(options, {
+  const target = {
     scenario: 'target',
     route: '/guider?tab=settings',
     simpleMode: false,
@@ -446,7 +446,8 @@ async function checkGuiderSettings({ screenshotDir, ...options }) {
         BacklashCompensation: 'true',
       },
     },
-  });
+  };
+  let page = await openRigPage(options, target);
   const click = async (id) => {
     await page.evaluate(`${byId(id)}.click()`);
     await page.evaluate(WAIT(300));
@@ -509,6 +510,17 @@ async function checkGuiderSettings({ screenshotDir, ...options }) {
   await click('group-Dither');
   await shoot('dither');
   await page.close();
+
+  // The longest texts
+  for (const language of ['de', 'uk']) {
+    page = await openRigPage(options, { ...target, language });
+    await page.setViewport(ACTION_VIEWPORTS['390x844']);
+    await page.waitFor(`!!${byId('group-Algorithms')}`, `the overview in ${language}`);
+    await shoot(`overview-${language}`);
+    await click('group-Algorithms');
+    await shoot(`group-${language}`);
+    await page.close();
+  }
   return failures;
 }
 
