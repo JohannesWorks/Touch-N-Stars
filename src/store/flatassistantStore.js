@@ -22,8 +22,8 @@ const IDLE_STATUS_INTERVAL_MS = 5000;
 // update of the plugin is picked up without reconnecting.
 const SERVER_WORKFLOW_REPROBE_MS = 60000;
 
-// How many reported flat run ids a device remembers (the plugin keeps only its last run).
-const SEEN_RUN_IDS_MAX = 20;
+// How many flat runs without a shown outcome a device remembers (the plugin keeps only its last run).
+const OPEN_RUN_IDS_MAX = 20;
 
 export const useFlatassistantStore = defineStore('flatassistantStore', {
   state: () => ({
@@ -213,6 +213,7 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
         CompletedFilters: -1,
       };
       this._coverPromptRunId = null;
+      this._runIdBeforeStart = null;
       this._serverWorkflowProbeAt = 0;
     },
 
@@ -242,6 +243,17 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
         }
       }
 
+      const settingsStore = useSettingsStore();
+      const openRunIds = settingsStore.openFlatRunIds ?? [];
+      // A run started here can be over before the first status of it arrives.
+      const startedHere =
+        typeof this._runIdBeforeStart === 'string' && s.RunId !== this._runIdBeforeStart;
+      const isOpenRun = Boolean(s.RunId) && (startedHere || openRunIds.includes(s.RunId));
+      if (startedHere) this._runIdBeforeStart = null;
+      if (isRunning && s.RunId && !openRunIds.includes(s.RunId)) {
+        settingsStore.openFlatRunIds = [...openRunIds, s.RunId].slice(-OPEN_RUN_IDS_MAX);
+      }
+
       this.status = s;
       const multiFilter = (s.Filters?.length ?? 0) > 1;
       this.currentRunType = s.Type === 'darks' ? 'darks' : multiFilter ? 'flats-multi' : 'flats';
@@ -262,21 +274,17 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
         this.promptCoverConfirmation(s.RunId);
       }
 
-      if (s.State === 'Finished' && s.RunId) {
-        const settingsStore = useSettingsStore();
-        const seen = settingsStore.seenFlatRunIds ?? [];
-        if (!seen.includes(s.RunId)) {
-          settingsStore.seenFlatRunIds = [...seen, s.RunId].slice(-SEEN_RUN_IDS_MAX);
-          const summary = buildServerRunSummary(s, {
-            dimLabel: i18n.global.t('components.flatassistant.result_dim'),
-            brightLabel: i18n.global.t('components.flatassistant.result_bright'),
-          });
-          // The App.vue watcher shows the outcome toast, but only for a null -> run change;
-          // a run that finished unseen while an older result was still shown is committed here.
-          const replacesShownRun = this.lastRun !== null;
-          this.lastRun = summary;
-          if (replacesShownRun) this.commitRunOutcome(summary);
-        }
+      if (s.State === 'Finished' && isOpenRun) {
+        settingsStore.openFlatRunIds = openRunIds.filter((id) => id !== s.RunId);
+        const summary = buildServerRunSummary(s, {
+          dimLabel: i18n.global.t('components.flatassistant.result_dim'),
+          brightLabel: i18n.global.t('components.flatassistant.result_bright'),
+        });
+        // The App.vue watcher shows the outcome toast, but only for a null -> run change;
+        // a run that finished unseen while an older result was still shown is committed here.
+        const replacesShownRun = this.lastRun !== null;
+        this.lastRun = summary;
+        if (replacesShownRun) this.commitRunOutcome(summary);
       }
     },
 
@@ -314,6 +322,7 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
      */
     async startServerRun({ mode, keepClosed, darkCount, filters, targetName }) {
       const settingsStore = useSettingsStore();
+      const runIdBeforeStart = this.serverRunId ?? '';
       this.startManagedRun(filters.length > 1 ? 'flats-multi' : 'flats');
       for (const filter of filters) {
         if (filter.filterId !== null && filter.filterId !== undefined) {
@@ -362,6 +371,7 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
         return false;
       }
 
+      this._runIdBeforeStart = runIdBeforeStart;
       // Pick the new run up right away instead of waiting for the next idle tick.
       await this.fetchServerRunStatus({ force: true });
       return true;
