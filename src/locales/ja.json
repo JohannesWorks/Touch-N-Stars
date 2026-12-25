@@ -5379,19 +5379,42 @@
           "sync": "同期エラー",
           "slew": "ドーム旋回エラー",
           "home": "ホーム移動エラー",
-          "follow": "望遠鏡追従エラー"
+          "follow": "望遠鏡追従エラー",
+          "set_park": "パーク位置の設定エラー"
         },
-        "slew": "導入",
-        "slew_label": "指定した角度へ導入",
+        "slew": "回転",
+        "slew_label": "指定した方位角へ回転 (°)",
         "follow": "ドームを望遠鏡に追従させる",
         "sync": "望遠鏡に同期",
         "park": "パーク",
-        "home": "ホーム"
+        "home": "ホーム",
+        "stop_all": "停止",
+        "set_park": "パーク位置を設定"
       },
       "please_connect_dome": "ドームを接続してください",
       "indi": {
         "settings": "ドームの設定"
-      }
+      },
+      "shutter_opening": "シャッターを開いています…",
+      "shutter_closing": "シャッターを閉じています…",
+      "shutter_error": "シャッターがエラーを報告しています",
+      "shutter_unknown": "シャッターの位置が不明です",
+      "turning": "回転中",
+      "standing": "回転していません",
+      "in_home": "ホーム位置",
+      "parked": "パーク中",
+      "shutter_unanswered": "シャッターが動きません。N.I.N.A. が拒否した可能性があります：危険な天候、安全モニター未接続、赤道儀が未パークまたは未接続。理由は N.I.N.A. で確認してください。",
+      "unanswered": "ドームの動きが報告されていません。理由は N.I.N.A. で確認してください。",
+      "follow_needs_shutter": "N.I.N.A. ではシャッターが開いているときのみドームが追従できます。",
+      "follow_needs_mount": "ドームは赤道儀が接続されているときのみ追従できます。",
+      "follow_ends_with_stop": "ここでオフにできない場合は「停止」で追従が終了します。",
+      "follow_aligned": "開口部は望遠鏡の前にあります。",
+      "follow_not_aligned": "開口部はまだ望遠鏡の前にありません。",
+      "slew_ends_follow": "手動で回転させると追従が終了します。",
+      "stop_hint": "「停止」はドーム全体を止め、追従を終了します。",
+      "confirm_open": "ドームのシャッターを今すぐ開きますか？",
+      "confirm_close": "赤道儀がパークされていないか、接続されていません。屋根が望遠鏡に当たる可能性があります。それでも閉じますか？",
+      "confirm_set_park": "現在の位置をドームのパーク位置として使用しますか？以前の位置は上書きされます。"
     },
     "camera": {
       "defaults": {

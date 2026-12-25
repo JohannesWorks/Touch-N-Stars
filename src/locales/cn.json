@@ -5370,19 +5370,42 @@
           "sync": "同步错误",
           "slew": "圆顶转动出错",
           "home": "归位错误",
-          "follow": "跟随望远镜错误"
+          "follow": "跟随望远镜错误",
+          "set_park": "设置停靠位置时出错"
         },
         "slew": "转动",
-        "slew_label": "转动到度数",
+        "slew_label": "转动到方位角 (°)",
         "follow": "穹顶跟随望远镜",
         "sync": "与望远镜同步",
         "park": "停靠",
-        "home": "归位"
+        "home": "归位",
+        "stop_all": "停止",
+        "set_park": "设置停靠位置"
       },
       "please_connect_dome": "请连接穹顶",
       "indi": {
         "settings": "圆顶设置"
-      }
+      },
+      "shutter_opening": "快门正在打开…",
+      "shutter_closing": "快门正在关闭…",
+      "shutter_error": "快门报告错误",
+      "shutter_unknown": "快门位置未知",
+      "turning": "正在转动",
+      "standing": "未转动",
+      "in_home": "位于归位位置",
+      "parked": "已停靠",
+      "shutter_unanswered": "快门没有移动。N.I.N.A. 可能拒绝了该操作：天气不安全、安全监视器未连接、赤道仪未停靠或未连接。具体原因请在 N.I.N.A. 中查看。",
+      "unanswered": "穹顶未报告任何移动。请在 N.I.N.A. 中查看原因。",
+      "follow_needs_shutter": "N.I.N.A. 仅在快门打开时允许穹顶跟随。",
+      "follow_needs_mount": "只有连接赤道仪后，穹顶才能跟随。",
+      "follow_ends_with_stop": "如果无法在此关闭，“停止”会结束跟随。",
+      "follow_aligned": "开口已对准望远镜。",
+      "follow_not_aligned": "开口尚未对准望远镜。",
+      "slew_ends_follow": "手动转动会结束跟随。",
+      "stop_hint": "“停止”会停下整个穹顶并结束跟随。",
+      "confirm_open": "现在打开穹顶快门吗？",
+      "confirm_close": "赤道仪未停靠或未连接。屋顶可能会撞到望远镜。仍要关闭吗？",
+      "confirm_set_park": "将当前位置用作穹顶的停靠位置？之前的位置将被覆盖。"
     },
     "camera": {
       "defaults": {

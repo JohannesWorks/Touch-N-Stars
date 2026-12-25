@@ -5411,19 +5411,42 @@
           "sync": "Error en sincronitzar",
           "slew": "Error en girar la cúpula",
           "home": "Error en anar a la posició inicial",
-          "follow": "Error en seguir el telescopi"
+          "follow": "Error en seguir el telescopi",
+          "set_park": "Error en establir la posició d'aparcament"
         },
-        "slew": "Desplaça",
-        "slew_label": "Desplaça a graus",
+        "slew": "Gira",
+        "slew_label": "Gira a l'azimut (°)",
         "follow": "La cúpula segueix el telescopi",
         "sync": "Sincronitza amb el telescopi",
         "park": "Aparca",
-        "home": "Posició inicial"
+        "home": "Posició inicial",
+        "stop_all": "Atura",
+        "set_park": "Estableix la posició d'aparcament"
       },
       "please_connect_dome": "Connecta la cúpula",
       "indi": {
         "settings": "Configuració de la cúpula"
-      }
+      },
+      "shutter_opening": "L'obturador s'obre …",
+      "shutter_closing": "L'obturador es tanca …",
+      "shutter_error": "L'obturador indica un error",
+      "shutter_unknown": "Posició de l'obturador desconeguda",
+      "turning": "Girant",
+      "standing": "No gira",
+      "in_home": "A la posició inicial",
+      "parked": "Aparcada",
+      "shutter_unanswered": "L'obturador no es mou. Potser N.I.N.A. ho ha rebutjat: temps insegur, monitor de seguretat no connectat, muntura no aparcada o no connectada. El motiu és a N.I.N.A.",
+      "unanswered": "La cúpula no indica cap moviment. Consulta el motiu a N.I.N.A.",
+      "follow_needs_shutter": "N.I.N.A. només permet que la cúpula segueixi amb l'obturador obert.",
+      "follow_needs_mount": "La cúpula només pot seguir quan la muntura està connectada.",
+      "follow_ends_with_stop": "Si no es pot desactivar aquí, «Atura» finalitza el seguiment.",
+      "follow_aligned": "L'obertura és davant del telescopi.",
+      "follow_not_aligned": "L'obertura encara no és davant del telescopi.",
+      "slew_ends_follow": "Girar manualment finalitza el seguiment.",
+      "stop_hint": "«Atura» para tota la cúpula i finalitza el seguiment.",
+      "confirm_open": "Vols obrir ara l'obturador de la cúpula?",
+      "confirm_close": "La muntura no està aparcada o no està connectada. El sostre podria colpejar el telescopi. Vols tancar-lo igualment?",
+      "confirm_set_park": "Vols fer servir la posició actual com a posició d'aparcament de la cúpula? Se sobreescriurà l'anterior."
     },
     "safetyMonitor": {
       "indi": {

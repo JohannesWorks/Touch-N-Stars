@@ -5370,19 +5370,42 @@
           "sync": "Erro de sincronização",
           "slew": "Erro ao girar a cúpula",
           "home": "Erro de posição inicial",
-          "follow": "Erro ao seguir telescópio"
+          "follow": "Erro ao seguir telescópio",
+          "set_park": "Erro ao definir a posição de estacionamento"
         },
-        "slew": "Mover",
-        "slew_label": "Mover para graus",
+        "slew": "Rodar",
+        "slew_label": "Rodar para o azimute (°)",
         "follow": "Domo segue telescópio",
         "sync": "Sincronizar com telescópio",
         "park": "Estacionar",
-        "home": "Posição inicial"
+        "home": "Posição inicial",
+        "stop_all": "Parar",
+        "set_park": "Definir posição de estacionamento"
       },
       "please_connect_dome": "Conecte o domo",
       "indi": {
         "settings": "Configurações de cúpula"
-      }
+      },
+      "shutter_opening": "Obturador a abrir …",
+      "shutter_closing": "Obturador a fechar …",
+      "shutter_error": "O obturador indica um erro",
+      "shutter_unknown": "Posição do obturador desconhecida",
+      "turning": "A rodar",
+      "standing": "Sem rotação",
+      "in_home": "Na posição inicial",
+      "parked": "Estacionado",
+      "shutter_unanswered": "O obturador não se move. O N.I.N.A. pode ter recusado: tempo inseguro, monitor de segurança não conectado, montagem não estacionada ou não conectada. O motivo está no N.I.N.A.",
+      "unanswered": "O domo não indica movimento. Veja o motivo no N.I.N.A.",
+      "follow_needs_shutter": "O N.I.N.A. só deixa o domo seguir com o obturador aberto.",
+      "follow_needs_mount": "O domo só pode seguir com a montagem conectada.",
+      "follow_ends_with_stop": "Se não for possível desligar aqui, «Parar» termina o seguimento.",
+      "follow_aligned": "A abertura está à frente do telescópio.",
+      "follow_not_aligned": "A abertura ainda não está à frente do telescópio.",
+      "slew_ends_follow": "Rodar manualmente termina o seguimento.",
+      "stop_hint": "«Parar» imobiliza todo o domo e termina o seguimento.",
+      "confirm_open": "Abrir agora o obturador do domo?",
+      "confirm_close": "A montagem não está estacionada ou não está conectada. O teto pode atingir o telescópio. Fechar mesmo assim?",
+      "confirm_set_park": "Usar a posição atual como posição de estacionamento do domo? A anterior será substituída."
     },
     "camera": {
       "defaults": {

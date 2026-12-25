@@ -5370,19 +5370,42 @@
           "sync": "Błąd synchronizacji",
           "slew": "Błąd obrotu kopuły",
           "home": "Błąd powrotu do home",
-          "follow": "Błąd podążania za teleskopem"
+          "follow": "Błąd podążania za teleskopem",
+          "set_park": "Błąd ustawiania pozycji parkowania"
         },
-        "slew": "Obrót",
-        "slew_label": "Obróć do stopni",
+        "slew": "Obróć",
+        "slew_label": "Obróć do azymutu (°)",
         "follow": "Kopuła podąża za teleskopem",
         "sync": "Synchronizuj z teleskopem",
         "park": "Parkuj",
-        "home": "Home"
+        "home": "Home",
+        "stop_all": "Zatrzymaj",
+        "set_park": "Ustaw pozycję parkowania"
       },
       "please_connect_dome": "Proszę podłączyć kopułę",
       "indi": {
         "settings": "Ustawienia kopuły"
-      }
+      },
+      "shutter_opening": "Roleta się otwiera …",
+      "shutter_closing": "Roleta się zamyka …",
+      "shutter_error": "Roleta zgłasza błąd",
+      "shutter_unknown": "Położenie rolety nieznane",
+      "turning": "Obraca się",
+      "standing": "Nie obraca się",
+      "in_home": "W pozycji Home",
+      "parked": "Zaparkowana",
+      "shutter_unanswered": "Roleta się nie porusza. N.I.N.A. mogła odmówić: niebezpieczna pogoda, monitor bezpieczeństwa niepołączony, montaż niezaparkowany lub niepołączony. Powód znajdziesz w N.I.N.A.",
+      "unanswered": "Kopuła nie zgłasza ruchu. Powód znajdziesz w N.I.N.A.",
+      "follow_needs_shutter": "N.I.N.A. pozwala kopule podążać tylko przy otwartej rolecie.",
+      "follow_needs_mount": "Kopuła może podążać tylko, gdy montaż jest połączony.",
+      "follow_ends_with_stop": "Jeśli nie można tego wyłączyć tutaj, podążanie zakończy „Zatrzymaj”.",
+      "follow_aligned": "Otwór jest przed teleskopem.",
+      "follow_not_aligned": "Otwór nie jest jeszcze przed teleskopem.",
+      "slew_ends_follow": "Ręczny obrót kończy podążanie.",
+      "stop_hint": "„Zatrzymaj” zatrzymuje całą kopułę i kończy podążanie.",
+      "confirm_open": "Otworzyć teraz roletę kopuły?",
+      "confirm_close": "Montaż nie jest zaparkowany lub połączony. Dach może uderzyć w teleskop. Mimo to zamknąć?",
+      "confirm_set_park": "Użyć bieżącej pozycji jako pozycji parkowania kopuły? Poprzednia zostanie nadpisana."
     },
     "camera": {
       "defaults": {

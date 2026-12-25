@@ -5370,19 +5370,42 @@
           "sync": "Error sincronizando",
           "slew": "Error al girar la cúpula",
           "home": "Error en home",
-          "follow": "Error al seguir el telescopio"
+          "follow": "Error al seguir el telescopio",
+          "set_park": "Error al definir la posición de aparcamiento"
         },
-        "slew": "Desplazar",
-        "slew_label": "Ir a grados",
+        "slew": "Girar",
+        "slew_label": "Girar al azimut (°)",
         "follow": "La cúpula sigue al telescopio",
         "sync": "Sincronización con telescopio",
         "park": "Aparcar",
-        "home": "Home"
+        "home": "Home",
+        "stop_all": "Detener",
+        "set_park": "Definir posición de aparcamiento"
       },
       "please_connect_dome": "Conecte la cúpula",
       "indi": {
         "settings": "Configuración del domo"
-      }
+      },
+      "shutter_opening": "Abriendo obturador …",
+      "shutter_closing": "Cerrando obturador …",
+      "shutter_error": "El obturador indica un error",
+      "shutter_unknown": "Posición del obturador desconocida",
+      "turning": "Girando",
+      "standing": "Sin girar",
+      "in_home": "En posición Home",
+      "parked": "Aparcada",
+      "shutter_unanswered": "El obturador no se mueve. Puede que N.I.N.A. lo haya rechazado: tiempo inseguro, monitor de seguridad no conectado, montura no aparcada o no conectada. El motivo está en N.I.N.A.",
+      "unanswered": "La cúpula no indica ningún movimiento. Consulta el motivo en N.I.N.A.",
+      "follow_needs_shutter": "N.I.N.A. solo permite que la cúpula siga con el obturador abierto.",
+      "follow_needs_mount": "La cúpula solo puede seguir si la montura está conectada.",
+      "follow_ends_with_stop": "Si no se puede desactivar aquí, «Detener» termina el seguimiento.",
+      "follow_aligned": "La abertura está delante del telescopio.",
+      "follow_not_aligned": "La abertura aún no está delante del telescopio.",
+      "slew_ends_follow": "Girar a mano termina el seguimiento.",
+      "stop_hint": "«Detener» para toda la cúpula y termina el seguimiento.",
+      "confirm_open": "¿Abrir ahora el obturador de la cúpula?",
+      "confirm_close": "La montura no está aparcada o no está conectada. El techo podría golpear el telescopio. ¿Cerrar de todos modos?",
+      "confirm_set_park": "¿Usar la posición actual como posición de aparcamiento de la cúpula? Se sobrescribirá la anterior."
     },
     "camera": {
       "defaults": {

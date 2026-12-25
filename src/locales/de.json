@@ -5411,19 +5411,42 @@
           "sync": "Fehler beim synchronisieren",
           "slew": "Fehler beim Schwenken der Kuppel",
           "home": "Fehler beim Heimkehren",
-          "follow": "Fehler beim Folgen des Teleskops"
+          "follow": "Fehler beim Folgen des Teleskops",
+          "set_park": "Fehler beim Setzen der Parkposition"
         },
-        "slew": "Schwenken",
-        "slew_label": "Schwenke zu Grad",
+        "slew": "Drehen",
+        "slew_label": "Auf Azimut drehen (°)",
         "follow": "Dome folgt dem Teleskop",
         "sync": "Sync mit Teleskop",
         "park": "Park",
-        "home": "Heim"
+        "home": "Heim",
+        "stop_all": "Stopp",
+        "set_park": "Parkposition setzen"
       },
       "please_connect_dome": "Bitte verbinden Sie die Kuppel",
       "indi": {
         "settings": "Dome-Einstellungen"
-      }
+      },
+      "shutter_opening": "Dach öffnet …",
+      "shutter_closing": "Dach schließt …",
+      "shutter_error": "Dach meldet einen Fehler",
+      "shutter_unknown": "Stellung des Dachs unbekannt",
+      "turning": "Dreht sich",
+      "standing": "Dreht sich nicht",
+      "in_home": "In Home-Position",
+      "parked": "Geparkt",
+      "shutter_unanswered": "Das Dach bewegt sich nicht. Vielleicht hat N.I.N.A. es abgelehnt: unsicheres Wetter, Sicherheitsmonitor nicht verbunden, Montierung nicht geparkt oder nicht verbunden. Der Grund steht in N.I.N.A.",
+      "unanswered": "Die Kuppel meldet keine Bewegung. Der Grund steht in N.I.N.A.",
+      "follow_needs_shutter": "N.I.N.A. lässt die Kuppel nur bei geöffnetem Dach folgen.",
+      "follow_needs_mount": "Die Kuppel kann nur folgen, wenn die Montierung verbunden ist.",
+      "follow_ends_with_stop": "Lässt es sich hier nicht ausschalten, beendet „Stopp“ das Folgen.",
+      "follow_aligned": "Die Öffnung steht vor dem Teleskop.",
+      "follow_not_aligned": "Die Öffnung steht noch nicht vor dem Teleskop.",
+      "slew_ends_follow": "Drehen von Hand beendet das Folgen.",
+      "stop_hint": "Stopp hält die ganze Kuppel an und beendet das Folgen.",
+      "confirm_open": "Das Dach der Kuppel jetzt öffnen?",
+      "confirm_close": "Die Montierung ist nicht geparkt oder nicht verbunden. Das Dach könnte das Teleskop treffen. Trotzdem schließen?",
+      "confirm_set_park": "Aktuelle Position als Parkposition der Kuppel verwenden? Die bisherige wird überschrieben."
     },
     "camera": {
       "defaults": {

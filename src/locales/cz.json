@@ -5370,19 +5370,42 @@
           "sync": "Chyba synch.",
           "slew": "Chyba při otáčení kopule",
           "home": "Chyba home",
-          "follow": "Chyba sledování dalekohledu"
+          "follow": "Chyba sledování dalekohledu",
+          "set_park": "Chyba při nastavení parkovací polohy"
         },
-        "slew": "Přejezd",
-        "slew_label": "Přejet na stupně",
+        "slew": "Otočit",
+        "slew_label": "Otočit na azimut (°)",
         "follow": "Kopule sleduje dalekohled",
         "sync": "Synchronizace s dalekohledem",
         "park": "Park",
-        "home": "Domov"
+        "home": "Domov",
+        "stop_all": "Zastavit",
+        "set_park": "Nastavit parkovací polohu"
       },
       "please_connect_dome": "Připojte kopuli",
       "indi": {
         "settings": "Nastavení kopule"
-      }
+      },
+      "shutter_opening": "Štěrbina se otevírá …",
+      "shutter_closing": "Štěrbina se zavírá …",
+      "shutter_error": "Štěrbina hlásí chybu",
+      "shutter_unknown": "Poloha štěrbiny není známa",
+      "turning": "Otáčí se",
+      "standing": "Neotáčí se",
+      "in_home": "V domovské poloze",
+      "parked": "Zaparkovaná",
+      "shutter_unanswered": "Štěrbina se nepohybuje. N.I.N.A. to možná odmítla: nebezpečné počasí, bezpečnostní monitor není připojen, montáž není zaparkovaná nebo připojená. Důvod najdete v N.I.N.A.",
+      "unanswered": "Kopule nehlásí žádný pohyb. Důvod najdete v N.I.N.A.",
+      "follow_needs_shutter": "N.I.N.A. dovolí kopuli sledovat jen při otevřené štěrbině.",
+      "follow_needs_mount": "Kopule může sledovat, jen když je připojená montáž.",
+      "follow_ends_with_stop": "Pokud to zde nelze vypnout, sledování ukončí „Zastavit“.",
+      "follow_aligned": "Otvor je před dalekohledem.",
+      "follow_not_aligned": "Otvor ještě není před dalekohledem.",
+      "slew_ends_follow": "Ruční otočení ukončí sledování.",
+      "stop_hint": "„Zastavit“ zastaví celou kopuli a ukončí sledování.",
+      "confirm_open": "Otevřít nyní štěrbinu kopule?",
+      "confirm_close": "Montáž není zaparkovaná nebo připojená. Střecha by mohla narazit do dalekohledu. Přesto zavřít?",
+      "confirm_set_park": "Použít aktuální polohu jako parkovací polohu kopule? Předchozí bude přepsána."
     },
     "camera": {
       "defaults": {

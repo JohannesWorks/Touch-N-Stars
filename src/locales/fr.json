@@ -5370,19 +5370,42 @@
           "sync": "Erreur de synchronisation",
           "slew": "Erreur lors du déplacement du dôme",
           "home": "Erreur de position de référence",
-          "follow": "Erreur de suivi du télescope"
+          "follow": "Erreur de suivi du télescope",
+          "set_park": "Erreur lors de la définition de la position de parking"
         },
-        "slew": "Déplacer",
-        "slew_label": "Déplacer vers degrés",
+        "slew": "Tourner",
+        "slew_label": "Tourner vers l'azimut (°)",
         "follow": "Le dôme suit le télescope",
         "sync": "Synchroniser avec le télescope",
         "park": "Parquer",
-        "home": "Position de référence"
+        "home": "Position de référence",
+        "stop_all": "Arrêter",
+        "set_park": "Définir la position de parking"
       },
       "please_connect_dome": "Veuillez connecter le dôme",
       "indi": {
         "settings": "Paramètres du dôme"
-      }
+      },
+      "shutter_opening": "Ouverture de l'obturateur …",
+      "shutter_closing": "Fermeture de l'obturateur …",
+      "shutter_error": "L'obturateur signale une erreur",
+      "shutter_unknown": "Position de l'obturateur inconnue",
+      "turning": "En rotation",
+      "standing": "Pas de rotation",
+      "in_home": "À la position de référence",
+      "parked": "Parqué",
+      "shutter_unanswered": "L'obturateur ne bouge pas. N.I.N.A. l'a peut-être refusé : météo dangereuse, moniteur de sécurité non connecté, monture non parquée ou non connectée. La raison se trouve dans N.I.N.A.",
+      "unanswered": "Le dôme ne signale aucun mouvement. Consultez la raison dans N.I.N.A.",
+      "follow_needs_shutter": "N.I.N.A. ne laisse le dôme suivre que si l'obturateur est ouvert.",
+      "follow_needs_mount": "Le dôme ne peut suivre que si la monture est connectée.",
+      "follow_ends_with_stop": "S'il ne peut pas être désactivé ici, « Arrêter » met fin au suivi.",
+      "follow_aligned": "L'ouverture est devant le télescope.",
+      "follow_not_aligned": "L'ouverture n'est pas encore devant le télescope.",
+      "slew_ends_follow": "Tourner à la main met fin au suivi.",
+      "stop_hint": "« Arrêter » immobilise tout le dôme et met fin au suivi.",
+      "confirm_open": "Ouvrir l'obturateur du dôme maintenant ?",
+      "confirm_close": "La monture n'est pas parquée ou pas connectée. Le toit pourrait heurter le télescope. Fermer quand même ?",
+      "confirm_set_park": "Utiliser la position actuelle comme position de parking du dôme ? La précédente sera remplacée."
     },
     "camera": {
       "defaults": {

@@ -5370,19 +5370,42 @@
           "sync": "Fout sync",
           "slew": "Fout bij draaien van de koepel",
           "home": "Fout home",
-          "follow": "Fout bij volgen Telescoop"
+          "follow": "Fout bij volgen Telescoop",
+          "set_park": "Fout bij instellen van de parkeerpositie"
         },
-        "slew": "Zwenken",
-        "slew_label": "Slew naar graden",
+        "slew": "Draaien",
+        "slew_label": "Draaien naar azimut (°)",
         "follow": "Dome volgt telescoop",
         "sync": "Sync met telescoop",
         "park": "Park",
-        "home": "Home"
+        "home": "Home",
+        "stop_all": "Stop",
+        "set_park": "Parkeerpositie instellen"
       },
       "please_connect_dome": "Maak verbinding met dome",
       "indi": {
         "settings": "Dome-instellingen"
-      }
+      },
+      "shutter_opening": "Sluiter gaat open …",
+      "shutter_closing": "Sluiter gaat dicht …",
+      "shutter_error": "Sluiter meldt een fout",
+      "shutter_unknown": "Positie van de sluiter onbekend",
+      "turning": "Draait",
+      "standing": "Draait niet",
+      "in_home": "In homepositie",
+      "parked": "Geparkeerd",
+      "shutter_unanswered": "De sluiter beweegt niet. Misschien heeft N.I.N.A. het geweigerd: onveilig weer, veiligheidsmonitor niet verbonden, montering niet geparkeerd of niet verbonden. De reden staat in N.I.N.A.",
+      "unanswered": "De dome meldt geen beweging. Kijk in N.I.N.A. voor de reden.",
+      "follow_needs_shutter": "N.I.N.A. laat de dome alleen volgen als de sluiter open is.",
+      "follow_needs_mount": "De dome kan alleen volgen als de montering verbonden is.",
+      "follow_ends_with_stop": "Als het hier niet uitgezet kan worden, beëindigt ‘Stop’ het volgen.",
+      "follow_aligned": "De opening staat voor de telescoop.",
+      "follow_not_aligned": "De opening staat nog niet voor de telescoop.",
+      "slew_ends_follow": "Handmatig draaien beëindigt het volgen.",
+      "stop_hint": "Stop zet de hele dome stil en beëindigt het volgen.",
+      "confirm_open": "De sluiter van de dome nu openen?",
+      "confirm_close": "De montering is niet geparkeerd of niet verbonden. Het dak kan de telescoop raken. Toch sluiten?",
+      "confirm_set_park": "Huidige positie als parkeerpositie van de dome gebruiken? De vorige wordt overschreven."
     },
     "camera": {
       "defaults": {

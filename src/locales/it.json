@@ -5370,19 +5370,42 @@
           "sync": "Errore sincronizzazione",
           "slew": "Errore nella rotazione della cupola",
           "home": "Errore posizione home",
-          "follow": "Errore inseguimento telescopio"
+          "follow": "Errore inseguimento telescopio",
+          "set_park": "Errore nell'impostare la posizione di parcheggio"
         },
-        "slew": "Sposta",
-        "slew_label": "Sposta a gradi",
+        "slew": "Ruota",
+        "slew_label": "Ruota all'azimut (°)",
         "follow": "Cupola insegue telescopio",
         "sync": "Sincronizza con telescopio",
         "park": "Parcheggia",
-        "home": "Posizione home"
+        "home": "Posizione home",
+        "stop_all": "Ferma",
+        "set_park": "Imposta posizione di parcheggio"
       },
       "please_connect_dome": "Connetti la cupola",
       "indi": {
         "settings": "Impostazioni della cupola"
-      }
+      },
+      "shutter_opening": "Apertura otturatore …",
+      "shutter_closing": "Chiusura otturatore …",
+      "shutter_error": "L'otturatore segnala un errore",
+      "shutter_unknown": "Posizione dell'otturatore sconosciuta",
+      "turning": "In rotazione",
+      "standing": "Non in rotazione",
+      "in_home": "In posizione home",
+      "parked": "Parcheggiata",
+      "shutter_unanswered": "L'otturatore non si muove. N.I.N.A. potrebbe averlo rifiutato: meteo non sicuro, monitor di sicurezza non connesso, montatura non parcheggiata o non connessa. Il motivo è in N.I.N.A.",
+      "unanswered": "La cupola non segnala alcun movimento. Controlla il motivo in N.I.N.A.",
+      "follow_needs_shutter": "N.I.N.A. permette alla cupola di inseguire solo con l'otturatore aperto.",
+      "follow_needs_mount": "La cupola può inseguire solo se la montatura è connessa.",
+      "follow_ends_with_stop": "Se non si può disattivare qui, «Ferma» termina l'inseguimento.",
+      "follow_aligned": "L'apertura è davanti al telescopio.",
+      "follow_not_aligned": "L'apertura non è ancora davanti al telescopio.",
+      "slew_ends_follow": "La rotazione manuale termina l'inseguimento.",
+      "stop_hint": "«Ferma» blocca tutta la cupola e termina l'inseguimento.",
+      "confirm_open": "Aprire ora l'otturatore della cupola?",
+      "confirm_close": "La montatura non è parcheggiata o non è connessa. Il tetto potrebbe colpire il telescopio. Chiudere comunque?",
+      "confirm_set_park": "Usare la posizione attuale come posizione di parcheggio della cupola? Quella precedente verrà sovrascritta."
     },
     "camera": {
       "defaults": {
