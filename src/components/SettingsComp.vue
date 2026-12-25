@@ -51,17 +51,15 @@
     <!-- Hidden, not removed, during a search: the PINS areas keep running below -->
     <div
       v-show="!searching"
+      ref="panes"
       :class="twoPanes ? 'grid grid-cols-[20rem_minmax(0,1fr)] items-start gap-4' : ''"
     >
       <!-- Side by side the list scrolls by itself, so it stays beside a long area -->
       <div
         v-if="twoPanes || !current"
         ref="overview"
-        :class="
-          twoPanes
-            ? 'sticky top-[calc(var(--list-top)+0.5rem)] max-h-[calc(100dvh-var(--list-top)-var(--statusbar-height)-env(safe-area-inset-bottom)-var(--stage-inset)-1rem)] overflow-y-auto overscroll-contain [--list-top:calc(var(--nav-top)+var(--subnav-offset))] landscape:[--list-top:calc(var(--stage-inset)+var(--subnav-offset))]'
-            : ''
-        "
+        :class="twoPanes ? 'sticky overflow-y-auto overscroll-contain' : ''"
+        :style="twoPanes ? listStyle : null"
         data-testid="settings-overview"
       >
         <OverviewNav
@@ -98,7 +96,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ChevronRightIcon } from '@heroicons/vue/24/outline';
 import { apiStore } from '@/store/store';
@@ -163,6 +161,21 @@ const query = ref('');
 const searching = computed(() => hasQuery(query.value));
 const root = ref(null);
 const overview = ref(null);
+const panes = ref(null);
+
+// Side by side the list stays where it starts, below title and search, and ends above the status bar
+const listTop = ref(0);
+const listStyle = computed(() => ({
+  top: `${listTop.value}px`,
+  maxHeight: `calc(100dvh - ${listTop.value}px - var(--statusbar-height) - env(safe-area-inset-bottom) - var(--stage-inset) - 0.5rem)`,
+}));
+function measureList() {
+  if (!props.twoPanes || searching.value) return;
+  listTop.value = Math.round(panes.value.getBoundingClientRect().top + window.scrollY);
+}
+const resizeObserver = new ResizeObserver(measureList);
+onMounted(() => resizeObserver.observe(root.value));
+onBeforeUnmount(() => resizeObserver.disconnect());
 
 // Without a connection there is one thing to do here
 const linkedArea = () =>

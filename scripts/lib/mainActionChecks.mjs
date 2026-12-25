@@ -520,6 +520,20 @@ async function checkSettings({ screenshotDir, ...options }) {
       if (Math.abs(after - before) > 2) bad.push(`${id} scrolls from ${before} to ${after}`);
     }
     expect(bad.length === 0, `every area opens at its top and fits at ${size} ${bad.join(', ')}`);
+    if (twoPanes) {
+      // The end of the list has to be reachable without scrolling the page, also beside a long area
+      for (const id of ['power', 'meridianFlip']) {
+        await click(page, `area-${id}`);
+        const reachable = await page.evaluate(`(() => {
+          const list = ${byId('overview')};
+          const entry = ${byId('area-power')};
+          list.scrollTop = list.scrollHeight;
+          const { left, bottom } = entry.getBoundingClientRect();
+          return entry.contains(document.elementFromPoint(left + 40, bottom - 4));
+        })()`);
+        expect(reachable, `the status bar leaves the end of the list free beside ${id}`);
+      }
+    }
     await shoot(page, size, 'last');
     await page.close();
   }
