@@ -378,6 +378,16 @@ const READ_PAGE_STATE = `({
 })`;
 
 const SUBNAV_BUTTONS = `document.querySelectorAll('.subnav-button')`;
+const SETTINGS_AREAS = `[...document.querySelectorAll('[data-testid^="settings-area-"]')]`;
+// On a phone the open area takes the place of the overview, so the way there leads back first.
+async function openSettingsArea(page, id) {
+  await page.evaluate(`document.querySelector('[data-testid="settings-back"]')?.click()`);
+  const entry = `document.querySelector('[data-testid="settings-area-${id}"]')`;
+  await page.waitFor(`!!${entry}`, `the settings area ${id}`);
+  page.exceptions.length = 0;
+  await page.evaluate(`${entry}.click()`);
+  await page.evaluate(WAIT_FOR_QUIET_DOM);
+}
 const INFO_TOGGLE = `document.querySelector('[data-testid="info-modal-toggle"]')`;
 const DIALOG = `document.querySelector('[role="dialog"]')`;
 const CONSOLE_TOGGLE = `document.querySelector('[data-testid="debug-console-toggle"]')`;
@@ -493,25 +503,21 @@ async function visitRoutes(page, viewportName) {
   return failures;
 }
 
-// The settings page renders one tab at a time, so the route visit only sees the first one.
-async function visitSettingsTabs(page, viewportName) {
+// The settings page renders one area at a time, the route visit only sees the overview.
+async function visitSettingsAreas(page, viewportName) {
   const failures = [];
 
   await openRoute(page, '/settings');
-  await page.waitFor(`${SUBNAV_BUTTONS}.length > 1`, 'the settings tabs');
-  const tabCount = await page.evaluate(`${SUBNAV_BUTTONS}.length`);
+  // Without a connection the page opens in the area of the connection
+  await page.evaluate(`document.querySelector('[data-testid="settings-back"]')?.click()`);
+  await page.waitFor(`${SETTINGS_AREAS}.length > 1`, 'the settings areas');
+  const ids = await page.evaluate(
+    `${SETTINGS_AREAS}.map((entry) => entry.dataset.testid.replace('settings-area-', ''))`
+  );
 
-  for (let index = 1; index < tabCount; index++) {
-    page.exceptions.length = 0;
-    const tab = await page.evaluate(`(() => {
-      const button = ${SUBNAV_BUTTONS}[${index}];
-      button.click();
-      return button.title;
-    })()`);
-    await page.evaluate(WAIT_FOR_QUIET_DOM);
-
-    const slug = tab.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    failures.push(...(await checkPage(page, viewportName, `/settings ${tab}`, `settings-${slug}`)));
+  for (const id of ids) {
+    await openSettingsArea(page, id);
+    failures.push(...(await checkPage(page, viewportName, `/settings ${id}`, `settings-${id}`)));
   }
 
   return failures;
@@ -557,9 +563,7 @@ async function checkInfoModal(page, viewportName) {
   };
 
   await openRoute(page, '/settings');
-  await page.evaluate(
-    `[...${SUBNAV_BUTTONS}].find((button) => button.title === 'Plate Solver').click()`
-  );
+  await openSettingsArea(page, 'plateSolver');
   await page.waitFor(`!!${INFO_TOGGLE}`, 'an info button');
   await page.evaluate(`${INFO_TOGGLE}.click()`);
   await page.waitFor(`!!${DIALOG}`, 'the info modal to open');
@@ -1223,16 +1227,9 @@ async function checkPins(page, viewportName, backend) {
   };
   const buttonWithText = (text) =>
     `[...document.querySelectorAll('button')].find((button) => button.innerText.trim() === ${JSON.stringify(text)})`;
-  const openTab = async (name) => {
-    page.exceptions.length = 0;
-    await page.evaluate(
-      `[...${SUBNAV_BUTTONS}].find((button) => button.title === ${JSON.stringify(name)}).click()`
-    );
-    await page.evaluate(WAIT_FOR_QUIET_DOM);
-  };
   const checkTab = async (name, ready, readyLabel) => {
-    const slug = `pins-${name.toLowerCase()}`;
-    await openTab(name);
+    const slug = `pins-${name}`;
+    await openSettingsArea(page, name);
     try {
       await page.waitFor(ready, readyLabel);
     } catch (error) {
@@ -1287,7 +1284,7 @@ async function checkPins(page, viewportName, backend) {
   await setPins(page, true);
   await openRoute(page, '/pins');
   await checkTab(
-    'Network',
+    'network',
     `!!document.querySelector('[title="Rescan WiFi networks"]') && document.body.innerText.includes('Star party') && document.body.innerText.includes('Hotspot')`,
     'the Wi-Fi status'
   );
@@ -1307,14 +1304,14 @@ async function checkPins(page, viewportName, backend) {
   );
   await openDialog(buttonWithText('Disconnect WiFi'), 'Wi-Fi disconnect', 'pins-disconnect');
 
-  await checkTab('Services', `document.body.innerText.includes('Samba')`, 'the services');
+  await checkTab('services', `document.body.innerText.includes('Samba')`, 'the services');
   await checkTab(
-    'System',
+    'device',
     `!!document.querySelector('select option[value="Europe/Berlin"]')`,
     'the localization'
   );
   await checkTab(
-    'INDI',
+    'indi',
     `!!document.querySelector('option[value^="indi-eqmod"]')`,
     'the INDI drivers'
   );
@@ -1327,7 +1324,7 @@ async function checkPins(page, viewportName, backend) {
   await openDialog(buttonWithText('Edit config'), 'driver config', 'pins-indi-registry');
 
   await checkTab(
-    'Software',
+    'software',
     `document.body.innerText.includes('pins-plugin-alpaca')`,
     'the plugins'
   );
@@ -1339,7 +1336,7 @@ async function checkPins(page, viewportName, backend) {
     'pins-repository-confirm'
   );
 
-  await checkTab('Upgrade', `!!${buttonWithText('Updates available (2)')}`, 'the update hint');
+  await checkTab('upgrade', `!!${buttonWithText('Updates available (2)')}`, 'the update hint');
   await openDialog(
     buttonWithText('Updates available (2)'),
     'update list',
@@ -1614,7 +1611,7 @@ try {
       }
     }
     failures.push(...(await visitRoutes(page, viewportName)));
-    failures.push(...(await visitSettingsTabs(page, viewportName)));
+    failures.push(...(await visitSettingsAreas(page, viewportName)));
     failures.push(...(await checkInfoModal(page, viewportName)));
     failures.push(...(await checkModal(page, viewportName)));
     failures.push(...(await checkNinaDialog(page, viewportName, backend)));

@@ -755,16 +755,10 @@
     "settings": {
       "title": "Impostazioni",
       "general": "Generale",
-      "tabs": {
-        "connection": "Connessione e posizione",
-        "interface": "Interfaccia",
-        "system": "Sistema"
-      },
       "add": "aggiungi",
       "coordinates": "Coordinate GPS",
       "save": "Salva",
       "infoSetLocationSync": "Si prega di impostare prima la sincronizzazione della posizione sulla montatura",
-      "connection": "Impostazioni di connessione",
       "language": "Lingua",
       "image": {
         "title": "Immagine",
@@ -876,8 +870,6 @@
       },
       "showTutorial": "Mostra tutorial",
       "plugins": {
-        "title": "Gestione plugin",
-        "description": "Gestisci i plugin installati",
         "author": "Autore"
       },
       "system": {
@@ -992,8 +984,7 @@
         "astapDatabaseUnknownError": "Errore sconosciuto"
       },
       "equipment": {
-        "title": "Attrezzatura",
-        "description": "Gestisci le impostazioni dell'attrezzatura"
+        "title": "Attrezzatura"
       },
       "update": "Aggiorna",
       "errors": {
@@ -1125,6 +1116,11 @@
       "areaNavigation": {
         "title": "Navigazione con quattro aree",
         "description": "Oggi, Cielo, Piano e Setup invece di una voce per pagina. Tutti i dispositivi, gli strumenti e i plugin si trovano poi in Setup."
+      },
+      "overview": {
+        "search": "Cerca impostazioni",
+        "empty": "Nessuna impostazione trovata.",
+        "all": "Tutte le impostazioni"
       }
     },
     "alpacaDirect": {
@@ -3537,9 +3533,6 @@
             "wormPeriodOutOfRange": "Fuori dall'intervallo 180–1200 s: la guida non usa questo periodo e lo rileva dai frame di guida."
           },
           "automatic": "Automatico",
-          "search": "Cerca impostazioni",
-          "searchEmpty": "Nessuna impostazione trovata.",
-          "overview": "Tutte le impostazioni",
           "changedCount": "{count} modificate",
           "changed": "Diverso dal valore predefinito",
           "axes": {
@@ -7490,11 +7483,7 @@
       "tabs": {
         "network": "Rete",
         "services": "Servizi",
-        "pictures": "Immagini",
-        "system": "Sistema",
-        "indi": "INDI",
-        "software": "Software",
-        "upgrade": "Aggiornamento"
+        "pictures": "Immagini"
       },
       "wifiAdapterRefresh": "Aggiorna l'elenco degli adattatori",
       "wifiAdapterSave": "Salva selezione adattatore",

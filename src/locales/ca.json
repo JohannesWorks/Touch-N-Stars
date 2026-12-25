@@ -796,11 +796,6 @@
     "settings": {
       "title": "Configuració",
       "general": "General",
-      "tabs": {
-        "connection": "Connexió i ubicació",
-        "interface": "Interfície",
-        "system": "Sistema"
-      },
       "add": "afegeix",
       "coordinates": "Coordenades GPS",
       "save": "Desa",
@@ -818,7 +813,6 @@
         "syncError": "Error en la sincronització horària. Comprova la connexió al dispositiu PINS.",
         "loadError": "No s'ha pogut carregar la informació horària."
       },
-      "connection": "Configuració de connexió",
       "language": "Idioma",
       "imageSavePath": {
         "title": "Ruta per desar imatges",
@@ -959,8 +953,6 @@
       },
       "showTutorial": "Mostra el tutorial",
       "plugins": {
-        "title": "Gestió de connectors",
-        "description": "Gestiona els connectors instal·lats",
         "author": "Autor"
       },
       "system": {
@@ -1075,8 +1067,7 @@
         "astapDatabaseRecommendedDefault": "Recomanat: {id}. Introdueix distància focal, mida del píxel i mida del sensor per obtenir una recomanació adequada al teu telescopi."
       },
       "equipment": {
-        "title": "Equip",
-        "description": "Gestiona la configuració de l'equip"
+        "title": "Equip"
       },
       "navbarCustomization": {
         "title": "Personalització de la barra de navegació",
@@ -1166,6 +1157,11 @@
       "areaNavigation": {
         "title": "Navegació amb quatre àrees",
         "description": "Avui, Cel, Pla i Equip en lloc d'una entrada per pàgina. Tots els dispositius, eines i connectors són llavors a Equip."
+      },
+      "overview": {
+        "search": "Cerca paràmetres",
+        "empty": "No s'ha trobat cap paràmetre.",
+        "all": "Tots els paràmetres"
       }
     },
     "alpacaDirect": {
@@ -3578,9 +3574,6 @@
             "wormPeriodOutOfRange": "Fora de 180 a 1200 s: el guiador no fa servir aquest període i el detecta a partir de les imatges de guiatge."
           },
           "automatic": "Automàtic",
-          "search": "Cerca paràmetres",
-          "searchEmpty": "No s'ha trobat cap paràmetre.",
-          "overview": "Tots els paràmetres",
           "changedCount": "{count} modificats",
           "changed": "Diferent del valor per defecte",
           "axes": {
@@ -7328,11 +7321,7 @@
       "tabs": {
         "network": "Xarxa",
         "services": "Serveis",
-        "pictures": "Imatges",
-        "system": "Sistema",
-        "indi": "INDI",
-        "software": "Programari",
-        "upgrade": "Actualitza"
+        "pictures": "Imatges"
       },
       "wifiTitle": "Configuració Wi-Fi",
       "wifiAdaptersTitle": "Assignació d'adaptadors Wi-Fi",

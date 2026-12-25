@@ -755,16 +755,10 @@
     "settings": {
       "title": "Instellingen",
       "general": "Algemeen",
-      "tabs": {
-        "connection": "Verbinding & locatie",
-        "interface": "Interface",
-        "system": "Systeem"
-      },
       "add": "toevoegen",
       "coordinates": "GPS Coordinaten",
       "save": "Opslaan",
       "infoSetLocationSync": "Stel eerst locatiesynchronisatie naar montering in",
-      "connection": "Connectie instellingen",
       "language": "Taal",
       "image": {
         "title": "Beeld",
@@ -876,8 +870,6 @@
       },
       "showTutorial": "Toon korte instructie",
       "plugins": {
-        "title": "Plugin Beheer",
-        "description": "Zet geinstalleerde plugins AAN of UIT",
         "author": "Auteur"
       },
       "system": {
@@ -992,8 +984,7 @@
         "astapDatabaseUnknownError": "Onbekende fout"
       },
       "equipment": {
-        "title": "Apparatuur",
-        "description": "Beheer uw apparatuurinstellingen"
+        "title": "Apparatuur"
       },
       "update": "Update",
       "errors": {
@@ -1125,6 +1116,11 @@
       "areaNavigation": {
         "title": "Navigatie met vier onderdelen",
         "description": "Vandaag, Hemel, Plan en Setup in plaats van één knop per pagina. Alle apparaten, hulpmiddelen en plug-ins staan dan onder Setup."
+      },
+      "overview": {
+        "search": "Instellingen zoeken",
+        "empty": "Geen instelling gevonden.",
+        "all": "Alle instellingen"
       }
     },
     "alpacaDirect": {
@@ -3537,9 +3533,6 @@
             "wormPeriodOutOfRange": "Buiten 180 tot 1200 s: de guider gebruikt deze periode niet en bepaalt ze uit de guideframes."
           },
           "automatic": "Automatisch",
-          "search": "Instellingen zoeken",
-          "searchEmpty": "Geen instelling gevonden.",
-          "overview": "Alle instellingen",
           "changedCount": "{count} gewijzigd",
           "changed": "Wijkt af van de standaard",
           "axes": {
@@ -7490,11 +7483,7 @@
       "tabs": {
         "network": "Netwerk",
         "services": "Diensten",
-        "pictures": "Foto's",
-        "system": "Systeem",
-        "indi": "INDI",
-        "software": "Software",
-        "upgrade": "Upgraden"
+        "pictures": "Foto's"
       },
       "wifiAdapterRefresh": "Adapterlijst vernieuwen",
       "wifiAdapterSave": "Adapterselectie opslaan",

@@ -189,6 +189,11 @@ of a single axis belongs into `AXIS_SETTINGS` there. With `names` the sheet stay
 The dome API answers a movement before N.I.N.A. has decided on it, so `useDomeControl()` waits until the dome shows it
 and says so when nothing moves. `stop` ends every movement and the following; it never asks and never waits.
 
+The app settings (`SettingsComp`) are an overview of areas too, built from the same parts (`useOverview()`, `OverviewNav`,
+`SettingRow`, `SearchField`). `src/utils/settingsAreas.js` lists the areas; the label of a new setting belongs into `search`
+there, or the search does not find it. The PINS administration is a block of it: `/pins` opens the same page at that block, and
+`PinsAreas` keeps its tabs mounted once opened, because a running job lives in them.
+
 Polar alignment (TPPA) is the page `/polar-alignment`, not a tab of the mount. `TppaPage` also opens inside
 the NINA dialog, so its layout follows its own width (`@container`), not the screen. TPPA never sends which of the
 three points it is at: `src/utils/tppaRun.js` counts them from the status lines, `tppaStore.handleMessage()` holds

@@ -8,16 +8,15 @@ const updatesCheckResult = ref(null);
 const isCheckingUpdates = ref(false);
 // The reason of the last failed check; an empty package list must not read as "up to date".
 const updatesCheckError = ref('');
+/** What the last check found, also for the overview of the settings. */
+export const availableUpdatePackages = computed(() =>
+  (updatesCheckResult.value?.packages ?? []).filter((pkg) => pkg.updateAvailable)
+);
 
 /** Pending system package updates on the PINS host. */
 export function usePinsUpdates({ t, runner, loadOnPins = false }) {
   const store = apiStore();
   const { appendLog, getIp } = runner;
-
-  const availableUpdatePackages = computed(() => {
-    const packages = updatesCheckResult.value?.packages || [];
-    return packages.filter((pkg) => pkg.updateAvailable);
-  });
 
   async function checkUpdates() {
     if (!getIp() || isCheckingUpdates.value) return;

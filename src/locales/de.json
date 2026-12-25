@@ -796,16 +796,10 @@
     "settings": {
       "title": "Einstellungen",
       "general": "Allgemein",
-      "tabs": {
-        "connection": "Verbindung & Standort",
-        "interface": "Oberfläche",
-        "system": "System"
-      },
       "add": "hinzufügen",
       "coordinates": "GPS-Koordinaten",
       "save": "Speichern",
       "infoSetLocationSync": "Bitte setzen Sie zuerst die Standortsynchronisation auf Mount",
-      "connection": "Verbindungseinstellungen",
       "language": "Sprache",
       "imageSavePath": {
         "title": "Speicherpfad",
@@ -946,8 +940,6 @@
       },
       "showTutorial": "Tutorial anzeigen",
       "plugins": {
-        "title": "Plugin-Verwaltung",
-        "description": "Installierte Plugins verwalten",
         "author": "Autor"
       },
       "system": {
@@ -1062,8 +1054,7 @@
         "astapDatabaseUnknownError": "Unbekannter Fehler"
       },
       "equipment": {
-        "title": "Ausrüstung",
-        "description": "Verwalten Sie Ihre Ausrüstungseinstellungen"
+        "title": "Ausrüstung"
       },
       "navbarCustomization": {
         "title": "Navigationsleiste anpassen",
@@ -1166,6 +1157,11 @@
       "areaNavigation": {
         "title": "Navigation mit vier Bereichen",
         "description": "Heute, Himmel, Plan und Rig statt eines Eintrags pro Seite. Alle Geräte, Werkzeuge und Plugins findest du dann unter Rig."
+      },
+      "overview": {
+        "search": "Einstellungen suchen",
+        "empty": "Keine Einstellung gefunden.",
+        "all": "Alle Einstellungen"
       }
     },
     "alpacaDirect": {
@@ -3578,9 +3574,6 @@
             "wormPeriodOutOfRange": "Außerhalb von 180 bis 1200 s: Der Guider verwendet diese Periode nicht und bestimmt sie aus den Guide-Frames."
           },
           "automatic": "Automatisch",
-          "search": "Einstellungen suchen",
-          "searchEmpty": "Keine Einstellung gefunden.",
-          "overview": "Alle Einstellungen",
           "changedCount": "{count} geändert",
           "changed": "Weicht vom Standard ab",
           "axes": {
@@ -7311,11 +7304,7 @@
       "tabs": {
         "network": "Netzwerk",
         "services": "Dienste",
-        "pictures": "Bilder",
-        "system": "System",
-        "indi": "INDI",
-        "software": "Software",
-        "upgrade": "Upgrade"
+        "pictures": "Bilder"
       },
       "wifiTitle": "WLAN-Konfiguration",
       "wifiAdaptersTitle": "WLAN-Adapter-Zuweisung",

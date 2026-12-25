@@ -1424,7 +1424,7 @@ const setupFix = computed(() => {
     to: { path: '/settings', query: { tab } },
     warning: t(`${C}.blockedPolar`),
   });
-  if (locationMissing.value) return fix('locationAction', 'connection');
+  if (locationMissing.value) return fix('locationAction', 'location');
   if (databaseMissing.value) return fix('databaseAction', 'plateSolver');
   return null;
 });
@@ -1508,7 +1508,7 @@ const guideAction = computed(() => {
       return { label: t(`${STEPS}.guide.useNative`), run: switchToNativeGuider, busy: busy.guide };
     }
     return nativeGuiderOffered.value === false
-      ? { label: t(`${STEPS}.guide.openUpdates`), to: '/pins' }
+      ? { label: t(`${STEPS}.guide.openUpdates`), to: '/pins?tab=upgrade' }
       : null;
   }
   if (!guideCameraChosen.value) return null;

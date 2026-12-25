@@ -796,11 +796,6 @@
     "settings": {
       "title": "Settings",
       "general": "General",
-      "tabs": {
-        "connection": "Connection & Location",
-        "interface": "Interface",
-        "system": "System"
-      },
       "add": "add",
       "coordinates": "GPS Coordinates",
       "save": "Save",
@@ -818,7 +813,6 @@
         "syncError": "Time synchronisation failed. Check the connection to the PINS device.",
         "loadError": "Could not load time information."
       },
-      "connection": "Connection Settings",
       "language": "Language",
       "imageSavePath": {
         "title": "Image Save Path",
@@ -959,9 +953,9 @@
       },
       "showTutorial": "Show Tutorial",
       "plugins": {
-        "title": "Plugin Management",
-        "description": "Manage installed plugins",
-        "author": "Author"
+        "author": "Author",
+        "active": "{count} active",
+        "none": "No plugins available"
       },
       "system": {
         "title": "System Controls",
@@ -1075,8 +1069,7 @@
         "astapDatabaseRecommendedDefault": "Recommended: {id}. Enter focal length, pixel size and sensor size for a recommendation that fits your telescope."
       },
       "equipment": {
-        "title": "Equipment",
-        "description": "Manage your equipment settings"
+        "title": "Equipment"
       },
       "navbarCustomization": {
         "title": "Navbar Customization",
@@ -1166,7 +1159,33 @@
       "areaNavigation": {
         "title": "Navigation with four areas",
         "description": "Today, Sky, Plan and Rig instead of one entry per page. All devices, tools and plugins are then under Rig."
-      }
+      },
+      "overview": {
+        "search": "Search settings",
+        "empty": "No setting found.",
+        "all": "All settings"
+      },
+      "blocks": {
+        "app": "App",
+        "rig": "Telescope and imaging",
+        "pins": "PINS device"
+      },
+      "areas": {
+        "interface": "Display and controls",
+        "navigation": "Navigation and status bar",
+        "plugins": "Plugins",
+        "help": "Backup and help",
+        "guides": "Guides",
+        "connection": "Connection",
+        "location": "Location",
+        "image": "Images and files",
+        "device": "Time, region, storage",
+        "indi": "INDI drivers",
+        "software": "Package source and plugins",
+        "upgrade": "Updates",
+        "power": "Restart or shut down"
+      },
+      "updatesCount": "{count} new"
     },
     "alpacaDirect": {
       "title": "Alpaca Direct Settings",
@@ -3578,9 +3597,6 @@
             "wormPeriodOutOfRange": "Outside 180 to 1200 s: the guider doesn't use this period and detects it from the guide frames."
           },
           "automatic": "Automatic",
-          "search": "Search settings",
-          "searchEmpty": "No setting found.",
-          "overview": "All settings",
           "changedCount": "{count} changed",
           "changed": "Changed from the default",
           "axes": {
@@ -7470,11 +7486,7 @@
       "tabs": {
         "network": "Network",
         "services": "Services",
-        "pictures": "Pictures",
-        "software": "Software",
-        "upgrade": "Upgrade",
-        "system": "System",
-        "indi": "INDI"
+        "pictures": "Pictures"
       },
       "wifiTitle": "WiFi Configuration",
       "wifiAdaptersTitle": "WiFi Adapter Assignment",

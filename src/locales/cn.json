@@ -755,16 +755,10 @@
     "settings": {
       "title": "设置",
       "general": "一般的",
-      "tabs": {
-        "connection": "连接与位置",
-        "interface": "界面",
-        "system": "系统"
-      },
       "add": "添加",
       "coordinates": "GPS坐标",
       "save": "保存",
       "infoSetLocationSync": "请先设置位置同步到赤道仪",
-      "connection": "连接设置",
       "language": "语言",
       "image": {
         "title": "图像",
@@ -876,8 +870,6 @@
       },
       "showTutorial": "显示教程",
       "plugins": {
-        "title": "插件管理",
-        "description": "管理已安装的插件",
         "author": "作者"
       },
       "system": {
@@ -992,8 +984,7 @@
         "astapDatabaseUnknownError": "未知错误"
       },
       "equipment": {
-        "title": "设备",
-        "description": "管理您的设备设置"
+        "title": "设备"
       },
       "update": "更新",
       "errors": {
@@ -1125,6 +1116,11 @@
       "areaNavigation": {
         "title": "四区导航",
         "description": "用“今晚”、“星空”、“计划”和“器材”代替每页一个入口。所有设备、工具和插件都在“器材”中。"
+      },
+      "overview": {
+        "search": "搜索设置",
+        "empty": "未找到设置。",
+        "all": "所有设置"
       }
     },
     "alpacaDirect": {
@@ -3537,9 +3533,6 @@
             "wormPeriodOutOfRange": "不在 180 到 1200 秒之间：导星不会使用此周期，而是从导星帧中检测周期。"
           },
           "automatic": "自动",
-          "search": "搜索设置",
-          "searchEmpty": "未找到设置。",
-          "overview": "所有设置",
           "changedCount": "已更改 {count} 项",
           "changed": "与默认值不同",
           "axes": {
@@ -7490,11 +7483,7 @@
       "tabs": {
         "network": "Network",
         "services": "Services",
-        "pictures": "照片",
-        "system": "系统",
-        "indi": "INDI",
-        "software": "Software",
-        "upgrade": "Upgrade"
+        "pictures": "照片"
       },
       "wifiAdapterRefresh": "刷新网卡列表",
       "wifiAdapterSave": "保存网卡选择",

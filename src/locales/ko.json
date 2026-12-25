@@ -796,11 +796,6 @@
     "settings": {
       "title": "설정",
       "general": "일반",
-      "tabs": {
-        "connection": "연결 및 위치",
-        "interface": "인터페이스",
-        "system": "시스템"
-      },
       "add": "추가",
       "coordinates": "GPS 좌표",
       "save": "저장",
@@ -818,7 +813,6 @@
         "syncError": "시간 동기화에 실패했습니다. PINS 기기 연결을 확인하세요.",
         "loadError": "시간 정보를 불러올 수 없습니다."
       },
-      "connection": "연결 설정",
       "language": "언어",
       "imageSavePath": {
         "title": "이미지 저장 경로",
@@ -959,8 +953,6 @@
       },
       "showTutorial": "튜토리얼 보기",
       "plugins": {
-        "title": "플러그인 관리",
-        "description": "설치된 플러그인 관리",
         "author": "제작자"
       },
       "system": {
@@ -1075,8 +1067,7 @@
         "astapDatabaseUnknownError": "알 수 없는 오류"
       },
       "equipment": {
-        "title": "장비",
-        "description": "장비 설정 관리"
+        "title": "장비"
       },
       "navbarCustomization": {
         "title": "내비게이션 바 사용자 지정",
@@ -1166,6 +1157,11 @@
       "areaNavigation": {
         "title": "네 영역 내비게이션",
         "description": "페이지마다 항목을 두는 대신 오늘 밤, 하늘, 플랜, 장비로 나눕니다. 모든 장치, 도구, 플러그인은 장비에 있습니다."
+      },
+      "overview": {
+        "search": "설정 검색",
+        "empty": "설정을 찾을 수 없습니다.",
+        "all": "모든 설정"
       }
     },
     "alpacaDirect": {
@@ -3578,9 +3574,6 @@
             "wormPeriodOutOfRange": "180~1200초 범위 밖: 가이더가 이 주기를 사용하지 않고 가이드 프레임에서 감지합니다."
           },
           "automatic": "자동",
-          "search": "설정 검색",
-          "searchEmpty": "설정을 찾을 수 없습니다.",
-          "overview": "모든 설정",
           "changedCount": "{count}개 변경됨",
           "changed": "기본값과 다름",
           "axes": {
@@ -7311,11 +7304,7 @@
       "tabs": {
         "network": "네트워크",
         "services": "서비스",
-        "pictures": "사진",
-        "system": "시스템",
-        "indi": "INDI",
-        "software": "소프트웨어",
-        "upgrade": "업그레이드"
+        "pictures": "사진"
       },
       "wifiTitle": "WiFi 설정",
       "wifiAdaptersTitle": "WiFi 어댑터 할당",

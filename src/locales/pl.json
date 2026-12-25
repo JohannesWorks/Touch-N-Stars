@@ -755,16 +755,10 @@
     "settings": {
       "title": "Ustawienia",
       "general": "Ogólny",
-      "tabs": {
-        "connection": "Połączenie i lokalizacja",
-        "interface": "Interfejs",
-        "system": "System"
-      },
       "add": "dodaj",
       "coordinates": "Współrzędne GPS",
       "save": "Zapisz",
       "infoSetLocationSync": "Najpierw ustaw synchronizację lokalizacji z montażem",
-      "connection": "Ustawienia połączenia",
       "language": "Język",
       "image": {
         "title": "Obraz",
@@ -876,8 +870,6 @@
       },
       "showTutorial": "Pokaż samouczek",
       "plugins": {
-        "title": "Zarządzanie wtyczkami",
-        "description": "Zarządzaj zainstalowanymi wtyczkami",
         "author": "Autor"
       },
       "system": {
@@ -992,8 +984,7 @@
         "astapDatabaseUnknownError": "Nieznany błąd"
       },
       "equipment": {
-        "title": "Sprzęt",
-        "description": "Zarządzaj ustawieniami sprzętu"
+        "title": "Sprzęt"
       },
       "update": "Aktualizuj",
       "errors": {
@@ -1125,6 +1116,11 @@
       "areaNavigation": {
         "title": "Nawigacja z czterema obszarami",
         "description": "Dziś, Niebo, Plan i Sprzęt zamiast osobnej pozycji dla każdej strony. Wszystkie urządzenia, narzędzia i wtyczki są wtedy w obszarze Sprzęt."
+      },
+      "overview": {
+        "search": "Szukaj ustawień",
+        "empty": "Nie znaleziono ustawienia.",
+        "all": "Wszystkie ustawienia"
       }
     },
     "alpacaDirect": {
@@ -3537,9 +3533,6 @@
             "wormPeriodOutOfRange": "Poza zakresem 180–1200 s: guider nie używa tego okresu i wykrywa go z klatek prowadzenia."
           },
           "automatic": "Automatycznie",
-          "search": "Szukaj ustawień",
-          "searchEmpty": "Nie znaleziono ustawienia.",
-          "overview": "Wszystkie ustawienia",
           "changedCount": "Zmienione: {count}",
           "changed": "Inne niż domyślne",
           "axes": {
@@ -7490,11 +7483,7 @@
       "tabs": {
         "network": "Sieć",
         "services": "Usługi",
-        "pictures": "Zdjęcia",
-        "system": "System",
-        "indi": "INDI",
-        "software": "Oprogramowanie",
-        "upgrade": "Aktualizacja"
+        "pictures": "Zdjęcia"
       },
       "wifiAdapterRefresh": "Odśwież listę adapterów",
       "wifiAdapterSave": "Zapisz wybór adaptera",

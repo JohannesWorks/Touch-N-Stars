@@ -9,6 +9,7 @@ import {
   settingLabel,
   settingOptionLabel,
 } from '@/utils/nativeGuider';
+import { hasQuery, matchesQuery } from '@/utils/textSearch';
 
 const TEXTS = 'components.guider.native.settings';
 
@@ -126,24 +127,12 @@ export function summarySettings({ group, settings }) {
     .filter(Boolean);
 }
 
-const words = (text) =>
-  String(text ?? '')
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean);
-
-/** Whether every word of the query is somewhere in the texts. */
-export function matchesQuery(query, texts) {
-  const text = texts.filter(Boolean).join(' ').toLowerCase();
-  return words(query).every((word) => text.includes(word));
-}
-
 /**
  * The groups with the settings a search finds, advanced ones included. The backend's English label
  * holds the words known from PHD2 ("min move"), so they are found whatever the app calls it.
  */
 export function searchSettings(i18n, settings, query) {
-  if (!words(query).length) return [];
+  if (!hasQuery(query)) return [];
   const applying = (settings || []).filter((s) => settingApplies(s, settings));
   const byLabel = (s) => matchesQuery(query, [settingLabel(i18n, s), s.label, s.name]);
   const byText = (s) => matchesQuery(query, [settingLabel(i18n, s), settingDescription(i18n, s)]);

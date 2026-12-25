@@ -356,7 +356,7 @@ const problemText = computed(() => {
     return {
       title: t('components.tppa.problem.cannotStart'),
       body: t('components.tppa.problem.noLocation'),
-      link: settingsLink('connection'),
+      link: settingsLink('location'),
       linkText: t('components.simpleMode.setupChecks.locationAction'),
     };
   }

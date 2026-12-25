@@ -22,7 +22,7 @@
         :max="600"
       />
       <SetPlateSolverBinning />
-      <div class="flex flex-row items-center justify-between w-full">
+      <div class="flex flex-row items-center justify-between w-full gap-3">
         <span class="flex items-center gap-1">
           <label for="astapLocation" class="text-xs sm:text-sm text-content">
             {{ $t('components.settings.plate_solver.ASTAPLocation') }}
@@ -38,7 +38,7 @@
           v-model="astapLocation"
           @change="setAstapLocation"
           type="text"
-          class="tns-input text-xs sm:text-sm w-48"
+          class="tns-input w-48! min-w-0 text-xs sm:text-sm"
           :class="statusClassAstapLocation"
           placeholder="C:\\Program Files\\astap\\astap.exe"
         />

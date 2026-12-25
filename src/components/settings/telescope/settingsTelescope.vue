@@ -3,15 +3,15 @@
     <h3 class="tns-section-title">
       {{ $t('components.settings.telescope.titel') }}
     </h3>
-    <div class="flex flex-row items-center justify-between w-full">
-      <label for="telescope-name" class="text-sm text-content whitespace-nowrap">
+    <div class="flex flex-row items-center justify-between w-full gap-3">
+      <label for="telescope-name" class="shrink-0 text-xs text-content md:text-sm">
         {{ $t('components.settings.telescope.name') }}
       </label>
       <input
         id="telescope-name"
         v-model="telescopeName"
         type="text"
-        class="tns-input text-xs md:text-sm w-48"
+        class="tns-input w-48! min-w-0 text-xs md:text-sm"
         :class="nameStatusClass"
         @change="updateTelescopeName"
       />

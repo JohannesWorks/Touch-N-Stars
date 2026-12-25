@@ -764,11 +764,6 @@
     "settings": {
       "title": "設定",
       "general": "全般",
-      "tabs": {
-        "connection": "接続と位置",
-        "interface": "インターフェース",
-        "system": "システム"
-      },
       "add": "追加",
       "coordinates": "GPS座標",
       "save": "保存",
@@ -786,7 +781,6 @@
         "syncError": "時刻同期に失敗しました。 PINS デバイスへの接続を確認してください。",
         "syncSuccess": "時刻が正常に同期されました。"
       },
-      "connection": "接続設定",
       "language": "言語",
       "imageSavePath": {
         "title": "画像保存パス",
@@ -927,8 +921,6 @@
       },
       "showTutorial": "チュートリアルを表示",
       "plugins": {
-        "title": "プラグイン管理",
-        "description": "インストール済みプラグインの管理",
         "author": "作成者"
       },
       "system": {
@@ -1043,8 +1035,7 @@
         "astapDatabaseUnknownError": "不明なエラー"
       },
       "equipment": {
-        "title": "機器",
-        "description": "機器設定の管理"
+        "title": "機器"
       },
       "navbarCustomization": {
         "title": "ナビゲーションバーのカスタマイズ",
@@ -1134,6 +1125,11 @@
       "areaNavigation": {
         "title": "4つのエリアのナビゲーション",
         "description": "ページごとの項目の代わりに「今夜」「星空」「プラン」「機材」を表示します。機器、ツール、プラグインはすべて「機材」にまとまります。"
+      },
+      "overview": {
+        "search": "設定を検索",
+        "empty": "設定が見つかりません。",
+        "all": "すべての設定"
       }
     },
     "alpacaDirect": {
@@ -3546,9 +3542,6 @@
             "wormPeriodOutOfRange": "180～1200 秒の範囲外：ガイダーはこの周期を使わず、ガイドフレームから検出します。"
           },
           "automatic": "自動",
-          "search": "設定を検索",
-          "searchEmpty": "設定が見つかりません。",
-          "overview": "すべての設定",
           "changedCount": "{count} 件変更",
           "changed": "デフォルトと異なる",
           "axes": {
@@ -7490,11 +7483,7 @@
       "tabs": {
         "network": "ネットワーク",
         "services": "サービス",
-        "pictures": "画像",
-        "system": "システム",
-        "indi": "INDI",
-        "software": "ソフトウェア",
-        "upgrade": "アップグレード"
+        "pictures": "画像"
       },
       "wifiAdapterRefresh": "アダプタリストを更新する",
       "wifiAdapterSave": "アダプターの選択を保存",

@@ -755,16 +755,10 @@
     "settings": {
       "title": "Configuración",
       "general": "General",
-      "tabs": {
-        "connection": "Conexión y ubicación",
-        "interface": "Interfaz",
-        "system": "Sistema"
-      },
       "add": "agregar",
       "coordinates": "Coordenadas GPS",
       "save": "Guardar",
       "infoSetLocationSync": "Por favor, configure primero la sincronización de ubicación en la montura",
-      "connection": "Configuración de conexión",
       "language": "Idioma",
       "image": {
         "title": "Imagen",
@@ -876,8 +870,6 @@
       },
       "showTutorial": "Mostrar tutorial",
       "plugins": {
-        "title": "Gestión de plugins",
-        "description": "Gestionar plugins instalados",
         "author": "Autor"
       },
       "system": {
@@ -992,8 +984,7 @@
         "astapDatabaseUnknownError": "Error desconocido"
       },
       "equipment": {
-        "title": "Equipo",
-        "description": "Gestionar la configuración de su equipo"
+        "title": "Equipo"
       },
       "update": "Actualizar",
       "errors": {
@@ -1125,6 +1116,11 @@
       "areaNavigation": {
         "title": "Navegación con cuatro áreas",
         "description": "Hoy, Cielo, Plan y Equipo en lugar de una entrada por página. Todos los dispositivos, herramientas y plugins están entonces en Equipo."
+      },
+      "overview": {
+        "search": "Buscar ajustes",
+        "empty": "No se encontró ningún ajuste.",
+        "all": "Todos los ajustes"
       }
     },
     "alpacaDirect": {
@@ -3537,9 +3533,6 @@
             "wormPeriodOutOfRange": "Fuera de 180 a 1200 s: el guiador no usa este período y lo detecta a partir de las imágenes de guiado."
           },
           "automatic": "Automático",
-          "search": "Buscar ajustes",
-          "searchEmpty": "No se encontró ningún ajuste.",
-          "overview": "Todos los ajustes",
           "changedCount": "{count} modificados",
           "changed": "Distinto del valor predeterminado",
           "axes": {
@@ -7490,11 +7483,7 @@
       "tabs": {
         "network": "Red",
         "services": "Servicios",
-        "pictures": "Imágenes",
-        "system": "Sistema",
-        "indi": "INDI",
-        "software": "Software",
-        "upgrade": "Actualización"
+        "pictures": "Imágenes"
       },
       "wifiAdapterRefresh": "Actualizar lista de adaptadores",
       "wifiAdapterSave": "Guardar selección de adaptador",

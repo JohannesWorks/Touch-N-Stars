@@ -15,7 +15,6 @@ const Flatassistant = () => import('@/views/FlatassistantPage.vue');
 const FocusPage = () => import('@/views/FocusPage.vue');
 const SequencePage = () => import('@/views/SequencePage.vue');
 const FramingPage = () => import('@/views/FramingPage.vue');
-const PinsPage = () => import('@/views/PinsPage.vue');
 const OverviewPage = () => import('@/views/OverviewPage.vue');
 const PolarAlignmentPage = () => import('@/views/PolarAlignmentPage.vue');
 const RigPage = () => import('@/views/RigPage.vue');
@@ -33,7 +32,7 @@ const routes = [
   { path: '/autofocus', component: FocusPage },
   { path: '/guider', component: GuidingPage },
   { path: '/dome', component: DomePage },
-  { path: '/settings', component: SettingsPage },
+  { path: '/settings', component: SettingsPage, props: ({ query }) => ({ tab: query.tab }) },
   { path: '/flat', component: FlatdevicePage },
   // The former monitor page is part of the overview
   {
@@ -46,7 +45,12 @@ const routes = [
   { path: '/flats', component: Flatassistant },
   { path: '/sequence', component: SequencePage },
   { path: '/framing', component: FramingPage },
-  { path: '/pins', component: PinsPage },
+  // The settings, at the block of the PINS device
+  {
+    path: '/pins',
+    component: SettingsPage,
+    props: ({ query }) => ({ block: 'pins', tab: query.tab }),
+  },
   // Home page of the PINS simple mode. Reachable directly as well; it explains itself when
   // the mode is off or the backend is not PINS.
   { path: '/start', component: SimpleHomePage },

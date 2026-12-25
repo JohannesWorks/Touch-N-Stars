@@ -310,7 +310,7 @@
         <h2 class="text-xl font-bold text-white">{{ $t('components.settings.title') }}</h2>
       </template>
       <template #body>
-        <SettingsComp @navigate="showSettingsModal = false" />
+        <SettingsComp />
       </template>
     </Modal>
 

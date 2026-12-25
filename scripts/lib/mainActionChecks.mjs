@@ -468,6 +468,101 @@ async function checkSwitchValue(options) {
   return failures;
 }
 
+// The settings page: overview and search, every area, two panes, simple mode, with and without PINS.
+async function checkSettings({ screenshotDir, ...options }) {
+  const failures = [];
+  const expect = (ok, text) => {
+    console.log(`${ok ? 'ok  ' : 'FAIL'} settings: ${text}`);
+    if (!ok) failures.push(`settings: ${text}`);
+  };
+  const byId = (id) => `document.querySelector('[data-testid="settings-${id}"]')`;
+  const IDS = `[...document.querySelectorAll('[data-testid^="settings-area-"]')]
+    .map((entry) => entry.dataset.testid.replace('settings-area-', ''))`;
+  const TITLE_ON_TOP = `(() => {
+    const top = ${byId('content')}.firstElementChild.getBoundingClientRect().top;
+    return top >= 0 && top < innerHeight / 2;
+  })()`;
+  const FITS = `document.documentElement.scrollWidth <= document.documentElement.clientWidth`;
+  const target = { scenario: 'target', route: '/settings', simpleMode: false };
+  const click = async (page, id) => {
+    await page.evaluate(`${byId(id)}.click()`);
+    await page.evaluate(WAIT(200));
+  };
+  const openAt = async (size, options_) => {
+    const page = await openRigPage(options, { ...target, ...options_ });
+    await page.setViewport(ACTION_VIEWPORTS[size]);
+    await page.evaluate(WAIT(400));
+    return page;
+  };
+  const shoot = (page, size, name) =>
+    page.screenshot(path.join(screenshotDir, size, `settings-${name}.png`));
+
+  for (const size of ['320x568', '1024x768']) {
+    const twoPanes = size === '1024x768';
+    const page = await openAt(size);
+    await shoot(page, size, 'overview');
+    const ids = await page.evaluate(IDS);
+    expect(ids.length === 17, `lists every area at ${size} (${ids.length})`);
+    const bad = [];
+    for (const id of ids) {
+      if (!twoPanes) await page.evaluate(`${byId(`area-${id}`)}.scrollIntoView()`);
+      const before = await page.evaluate('Math.round(scrollY)');
+      await click(page, `area-${id}`);
+      const state = await page.evaluate(`({
+        onTop: ${TITLE_ON_TOP},
+        fits: ${FITS},
+        filled: ${byId('content')}.innerText.trim().split('\\n').length > 1,
+      })`);
+      if (!state.onTop || !state.fits || !state.filled) bad.push(`${id} ${JSON.stringify(state)}`);
+      if (twoPanes) continue;
+      await click(page, 'back');
+      const after = await page.evaluate('Math.round(scrollY)');
+      if (Math.abs(after - before) > 2) bad.push(`${id} scrolls from ${before} to ${after}`);
+    }
+    expect(bad.length === 0, `every area opens at its top and fits at ${size} ${bad.join(', ')}`);
+    await shoot(page, size, 'last');
+    await page.close();
+  }
+
+  let page = await openAt('390x844');
+  await page.evaluate(`(() => {
+    const field = ${byId('search')}.querySelector('input');
+    field.value = 'samba';
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  })()`);
+  await page.evaluate(WAIT(300));
+  await shoot(page, '390x844', 'search');
+  await page.evaluate(`${byId('results')}.querySelector('button').click()`);
+  await page.evaluate(WAIT(300));
+  expect(
+    (await page.evaluate(`${byId('content')}.innerText`)).includes('Samba'),
+    'a search result opens its area'
+  );
+  await page.close();
+
+  page = await openAt('390x844', { simpleMode: true });
+  const simple = await page.evaluate(IDS);
+  expect(
+    simple.includes('network') && !simple.includes('plugins') && !simple.includes('indi'),
+    'the simple mode leaves out the expert areas'
+  );
+  await page.close();
+
+  page = await openAt('390x844', { route: '/switch' });
+  await page.evaluate(`(() => {
+    ${STORE('store')}.isPINS = false;
+    document.querySelector('#app').__vue_app__.config.globalProperties.$router.push('/settings');
+  })()`);
+  await page.waitFor(`!!${byId('overview')}`, 'the overview');
+  const windows = await page.evaluate(IDS);
+  expect(
+    windows.includes('equipment') && !windows.includes('network'),
+    'without PINS its areas are left out'
+  );
+  await page.close();
+  return failures;
+}
+
 // The settings of the built-in guider: an overview, one group at a time, one control open.
 async function checkGuiderSettings({ screenshotDir, ...options }) {
   const failures = [];
@@ -497,7 +592,7 @@ async function checkGuiderSettings({ screenshotDir, ...options }) {
   const text = (id) => page.evaluate(`${byId(id)}?.innerText ?? ''`);
   const search = async (query) => {
     await page.evaluate(`(() => {
-      const field = ${byId('settings-search')};
+      const field = ${byId('settings-search')}.querySelector('input');
       field.value = ${JSON.stringify(query)};
       field.dispatchEvent(new Event('input', { bubbles: true }));
     })()`);
@@ -736,6 +831,7 @@ export async function checkMainActions({ screenshotDir, only = null, ...options 
   if (wanted('guider-settings')) {
     failures.push(...(await checkGuiderSettings({ screenshotDir, ...options })));
   }
+  if (wanted('settings')) failures.push(...(await checkSettings({ screenshotDir, ...options })));
   if (wanted('dome-commands')) {
     failures.push(...(await checkDomeCommands({ screenshotDir, ...options })));
   }

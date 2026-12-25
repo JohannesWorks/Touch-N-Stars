@@ -70,6 +70,7 @@ function profileFor({ guiderInfo, profileId, devices, coolingPreset, guideCamera
       MinutesAfterMeridian: 5,
       MaxMinutesAfterMeridian: 15,
     },
+    PlateSolveSettings: { PlateSolverType: 'ASTAP', ExposureTime: 2, Gain: -1, Binning: 1 },
   };
   for (const [name, { section }] of Object.entries(DEVICES)) {
     profile[section] = devices.includes(name)

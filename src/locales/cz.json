@@ -755,16 +755,10 @@
     "settings": {
       "title": "Nastavení",
       "general": "Obecné",
-      "tabs": {
-        "connection": "Připojení a poloha",
-        "interface": "Rozhraní",
-        "system": "Systém"
-      },
       "add": "přidat",
       "coordinates": "GPS souřadnice",
       "save": "Uložit",
       "infoSetLocationSync": "Nejprve nastavte synchronizaci polohy na montáž",
-      "connection": "Nastavení připojení",
       "language": "Jazyk",
       "image": {
         "title": "Obrázek",
@@ -876,8 +870,6 @@
       },
       "showTutorial": "Zobrazit tutoriál",
       "plugins": {
-        "title": "Správa pluginů",
-        "description": "Spravovat nainstalované pluginy",
         "author": "Autor"
       },
       "system": {
@@ -992,8 +984,7 @@
         "astapDatabaseUnknownError": "Neznámá chyba"
       },
       "equipment": {
-        "title": "Vybavení",
-        "description": "Spravovat nastavení vybavení"
+        "title": "Vybavení"
       },
       "update": "Aktualizace",
       "errors": {
@@ -1125,6 +1116,11 @@
       "areaNavigation": {
         "title": "Navigace se čtyřmi oblastmi",
         "description": "Dnes, Obloha, Plán a Technika místo jedné položky na stránku. Všechna zařízení, nástroje a pluginy jsou pak v oblasti Technika."
+      },
+      "overview": {
+        "search": "Hledat nastavení",
+        "empty": "Žádné nastavení nenalezeno.",
+        "all": "Všechna nastavení"
       }
     },
     "alpacaDirect": {
@@ -3537,9 +3533,6 @@
             "wormPeriodOutOfRange": "Mimo rozsah 180 až 1200 s: naváděč tuto periodu nepoužije a zjistí ji z naváděcích snímků."
           },
           "automatic": "Automaticky",
-          "search": "Hledat nastavení",
-          "searchEmpty": "Žádné nastavení nenalezeno.",
-          "overview": "Všechna nastavení",
           "changedCount": "Změněno: {count}",
           "changed": "Liší se od výchozí hodnoty",
           "axes": {
@@ -7490,11 +7483,7 @@
       "tabs": {
         "network": "Network",
         "services": "Services",
-        "pictures": "Snímky",
-        "system": "Systém",
-        "indi": "INDI",
-        "software": "Software",
-        "upgrade": "Upgrade"
+        "pictures": "Snímky"
       },
       "wifiAdapterRefresh": "Obnovit seznam adaptérů",
       "wifiAdapterSave": "Uložit výběr adaptérů",
