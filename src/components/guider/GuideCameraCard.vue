@@ -51,9 +51,10 @@
       :decimalPlaces="3"
       inputId="guide-camera-exposure"
     />
+    <!-- Next to a connected guider the start of the guiding is the main action -->
     <button
       type="button"
-      class="tns-btn-primary"
+      :class="store.guiderInfo.Connected ? 'tns-btn-secondary' : 'tns-btn-primary'"
       :disabled="isCapturing || info.IsExposing"
       data-testid="guide-camera-capture"
       @click="capture"

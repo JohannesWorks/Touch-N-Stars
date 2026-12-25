@@ -1039,8 +1039,11 @@ async function checkGuider(page, viewportName) {
     console.log(`${passed ? 'ok  ' : 'FAIL'} ${viewportName} guider: ${problem}`);
     if (!passed) failures.push(`${viewportName} guider: ${problem}`);
   };
-  const buttonWithTitle = (title) =>
-    `document.querySelector('button[title=${JSON.stringify(title)}]')`;
+  const actionButton = (action) => `document.querySelector('[data-testid="guider-${action}"]')`;
+  const openMore = async () => {
+    await page.waitFor(`!!${actionButton('more')}`, 'the PHD2 controls');
+    await page.evaluate(`${actionButton('more')}.click()`);
+  };
   const openTab = async (name) => {
     page.exceptions.length = 0;
     await page.evaluate(
@@ -1065,11 +1068,12 @@ async function checkGuider(page, viewportName) {
   guiderFixtures = true;
   await page.evaluate(`${STORES}.store.isGuiderConnected = true`);
   await openRoute(page, '/guider');
-  await page.waitFor(`!!${buttonWithTitle('Calibration Assistant')}`, 'the PHD2 controls');
+  await page.waitFor(`!!${actionButton('more')}`, 'the PHD2 controls');
   await page.evaluate(WAIT_FOR_QUIET_DOM);
   failures.push(...(await checkPage(page, viewportName, '/guider PHD2', 'guider-phd2')));
+  await openMore();
   await openDialog(
-    buttonWithTitle('Calibration Assistant'),
+    actionButton('calibrationAssistant'),
     'calibration assistant',
     'guider-calibration-assistant'
   );
@@ -1094,11 +1098,8 @@ async function checkGuider(page, viewportName) {
   );
 
   await openTab('Guider');
-  await openDialog(
-    buttonWithTitle('Review Calibration'),
-    'calibration data',
-    'guider-calibration-data'
-  );
+  await openMore();
+  await openDialog(actionButton('calibrationData'), 'calibration data', 'guider-calibration-data');
 
   await setPins(page, false);
   await page.evaluate(`Object.assign(${STORES}.store, {

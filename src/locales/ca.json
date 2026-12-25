@@ -2455,13 +2455,9 @@
     },
     "guider": {
       "notConnected": "Connecta la guia",
-      "start": "Inicia",
-      "startWithCal": "Inicia amb calibratge",
       "stop": "Atura",
       "rms_error": "Error RMS",
       "title": "Guia",
-      "running": "EN EXECUCIÓ",
-      "statusLabel": "Estat",
       "settings": "Configuració de la guia",
       "clearGraph": "Neteja el gràfic",
       "clearGraphConfirm": "Vols netejar l'historial de passos de guiatge? El gràfic començarà buit i el guiatge continuarà.",
@@ -2488,11 +2484,6 @@
       "guidingStartTimeout": "Temps d'espera d'inici de guia (s)",
       "roiPercentage": "Percentatge de ROI per trobar l'estrella guia (%)",
       "status": {
-        "looping": "Capturant",
-        "lostLock": "Estrella perduda",
-        "guiding": "Guiant",
-        "stopped": "Aturat",
-        "calibrating": "Calibrant",
         "unknown": "Desconegut"
       },
       "calibrationAssistant": {
@@ -2859,14 +2850,11 @@
           }
         },
         "controls": {
-          "loop": "Bucle",
           "stop": "Atura",
-          "guide": "Guia",
           "calibrate": "Calibra",
           "pause": "Pausa",
           "resume": "Reprèn",
           "dither": "Dither",
-          "clearCalibration": "Esborra cal.",
           "ditherTitle": "Dither",
           "ditherPixels": "Quantitat (píxels de guiatge)",
           "ditherRaOnly": "Només RA",

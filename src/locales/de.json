@@ -2455,13 +2455,9 @@
     },
     "guider": {
       "notConnected": "Bitte Guider verbinden",
-      "start": "Starten",
-      "startWithCal": "Starten mit Kalibrierung",
       "stop": "Stopp",
       "rms_error": "RMS-Fehler",
       "title": "Guider",
-      "running": "WIRD AUSGEFÜHRT",
-      "statusLabel": "Status",
       "settings": "Guider-Einstellungen",
       "clearGraph": "Graph leeren",
       "clearGraphConfirm": "Verlauf der Guide-Steps leeren? Der Graph startet leer, das Guiding läuft weiter.",
@@ -2488,11 +2484,6 @@
       "guidingStartTimeout": "Guiding-Start-Timeout(s)",
       "roiPercentage": "ROI-Prozentsatz für die Suche nach Guide Star (%)",
       "status": {
-        "looping": "Looping",
-        "lostLock": "Stern verloren",
-        "guiding": "Guiding",
-        "stopped": "Gestoppt",
-        "calibrating": "Kalibrierung",
         "unknown": "Unbekannt"
       },
       "calibrationAssistant": {
@@ -2859,14 +2850,11 @@
           }
         },
         "controls": {
-          "loop": "Loop",
           "stop": "Stopp",
-          "guide": "Guide",
           "calibrate": "Kalibrieren",
           "pause": "Pause",
           "resume": "Weiter",
           "dither": "Dither",
-          "clearCalibration": "Kalibr. löschen",
           "ditherTitle": "Dither",
           "ditherPixels": "Betrag (Guide-Pixel)",
           "ditherRaOnly": "Nur RA",

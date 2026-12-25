@@ -2394,13 +2394,9 @@
     },
     "guider": {
       "notConnected": "Будь ласка, підключіть гід",
-      "start": "Старт",
-      "startWithCal": "Старт з калібрацією",
       "stop": "Стоп",
       "rms_error": "Помилка RMS",
       "title": "Гід",
-      "running": "ПРАЦЮЄ",
-      "statusLabel": "Статус",
       "settings": "Налаштування гіда",
       "clearGraph": "Очистити графік",
       "clearGraphConfirm": "Очистити історію кроків гідування? Графік почнеться порожнім, а гідування продовжить працювати.",
@@ -2427,11 +2423,6 @@
       "guidingStartTimeout": "Таймаут запуску гідування (с)",
       "roiPercentage": "ROI для пошуку зірки гіда (%)",
       "status": {
-        "looping": "Зациклення",
-        "lostLock": "Втрачено захоплення",
-        "guiding": "Гідування",
-        "stopped": "Зупинено",
-        "calibrating": "Калібрація",
         "unknown": "Невідомо"
       },
       "calibrationAssistant": {
@@ -2798,14 +2789,11 @@
           }
         },
         "controls": {
-          "loop": "Цикл",
           "stop": "Стоп",
-          "guide": "Гідувати",
           "calibrate": "Калібрувати",
           "pause": "Пауза",
           "resume": "Продовжити",
           "dither": "Dither",
-          "clearCalibration": "Очист. каліб.",
           "ditherTitle": "Dither",
           "ditherPixels": "Величина (пікселі гідування)",
           "ditherRaOnly": "Лише RA",

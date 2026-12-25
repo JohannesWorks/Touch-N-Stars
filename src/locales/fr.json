@@ -2414,13 +2414,9 @@
     },
     "guider": {
       "notConnected": "Veuillez connecter le guideur",
-      "start": "Démarrer",
-      "startWithCal": "Démarrer avec calibration",
       "stop": "Arrêter",
       "rms_error": "Erreur RMS",
       "title": "Guideur",
-      "running": "EN COURS D'EXÉCUTION",
-      "statusLabel": "Statut",
       "settings": "Paramètres du guideur",
       "clearGraph": "Effacer le graphique",
       "clearGraphConfirm": "Effacer l'historique des pas de guidage ? Le graphique repart à vide et le guidage continue.",
@@ -2447,11 +2443,6 @@
       "guidingStartTimeout": "Délai d'expiration (s) de démarrage du guidage",
       "roiPercentage": "Pourcentage de ROI pour trouver l'étoile guide (%)",
       "status": {
-        "looping": "Boucle",
-        "lostLock": "Étoile perdue",
-        "guiding": "Guidage",
-        "stopped": "Arrêté",
-        "calibrating": "Calibration",
         "unknown": "Inconnu"
       },
       "calibrationAssistant": {
@@ -2818,14 +2809,11 @@
           }
         },
         "controls": {
-          "loop": "Boucle",
           "stop": "Stop",
-          "guide": "Guider",
           "calibrate": "Calibrer",
           "pause": "Pause",
           "resume": "Reprendre",
           "dither": "Dither",
-          "clearCalibration": "Suppr. calib.",
           "ditherTitle": "Dither",
           "ditherPixels": "Quantité (pixels de guidage)",
           "ditherRaOnly": "RA seulement",

@@ -10,7 +10,9 @@ import {
   FLAT_RUN_RUNNING,
   RIG_PROFILE_ID,
   SCENARIOS,
+  guiding,
   nightKey,
+  otherGuider,
   withDome,
 } from './rigFixtures.mjs';
 
@@ -126,7 +128,6 @@ export const PAGE_ACTIONS = [
   { name: 'mount-parked', route: '/mount', scenario: 'mount', action: 'Unpark' },
   { name: 'polar', route: '/polar-alignment', scenario: 'plan-ready', action: 'Start Alignment' },
   { name: 'autofocus', route: '/autofocus', scenario: 'focus', action: 'Start autofocus' },
-  { name: 'guider', route: '/guider', scenario: 'guide', action: 'Guide' },
   {
     name: 'framing',
     route: '/framing',
@@ -177,6 +178,48 @@ export const PAGE_ACTIONS = [
     scenario: 'finished-flats',
     changes: { flatRun: FLAT_RUN_FAILED },
     action: 'Repeat unfinished filters',
+  },
+  { name: 'guider', route: '/guider', scenario: 'target', action: 'Start guiding' },
+  {
+    name: 'guider-uncalibrated',
+    route: '/guider',
+    scenario: 'guide',
+    action: 'Calibrate and start',
+  },
+  {
+    name: 'guider-guiding',
+    route: '/guider',
+    scenario: 'target',
+    changes: guiding(),
+    action: 'Stop',
+  },
+  {
+    name: 'guider-paused',
+    route: '/guider',
+    scenario: 'target',
+    changes: guiding(7.2, { state: 'Paused' }),
+    action: 'Resume',
+  },
+  {
+    name: 'guider-phd2',
+    route: '/guider',
+    scenario: 'target',
+    changes: otherGuider('Looping'),
+    action: 'Start guiding',
+  },
+  {
+    name: 'guider-phd2-guiding',
+    route: '/guider',
+    scenario: 'target',
+    changes: otherGuider('Guiding'),
+    action: 'Stop',
+  },
+  {
+    name: 'guider-other',
+    route: '/guider',
+    scenario: 'target',
+    changes: otherGuider('Stopped', 'MGEN3'),
+    action: 'Start guiding',
   },
   { name: 'dome', route: '/dome', scenario: 'target', changes: withDome(), action: 'Open shutter' },
   {
@@ -433,6 +476,63 @@ async function checkDomeCommands({ screenshotDir, ...options }) {
   return failures;
 }
 
+// Stopping the guider asks only during a sequence, and a refused stop says so.
+async function checkGuiderStop({ screenshotDir, ...options }) {
+  const failures = [];
+  const expect = (ok, text) => {
+    console.log(`${ok ? 'ok  ' : 'FAIL'} guider stop: ${text}`);
+    if (!ok) failures.push(`guider stop: ${text}`);
+  };
+  const toast = STORE('toastStore');
+  const button = (action) => `document.querySelector('[data-testid="guider-${action}"]')`;
+  const tap = async (page, action) => {
+    await page.waitFor(`!!${button(action)}`, `the ${action} button`);
+    await page.evaluate(`${button(action)}.click()`);
+    await page.evaluate(WAIT(500));
+  };
+  const open = (changes) =>
+    openRigPage(options, { scenario: 'target', route: '/guider', simpleMode: false, changes });
+  // The built-in guider is driven by POST, which the fake backend does not answer
+  const sent = async (page) => {
+    const posted = await page.evaluate(`performance.getEntriesByType('resource')
+      .map(({ name }) => name.match(/internal-guider\\/(stop|start-guiding)/)?.[1])
+      .filter(Boolean)`);
+    return [...posted, ...options.rig.current().guiderCommands].join(', ');
+  };
+
+  // One guider each: the built-in one, then one that N.I.N.A. drives
+  for (const [name, changes] of [
+    ['built-in', guiding()],
+    ['other', otherGuider('Guiding', 'MGEN3')],
+  ]) {
+    let page = await open(changes);
+    await tap(page, 'stop');
+    expect((await sent(page)) === 'stop', `${name}: stops at once without a sequence`);
+    if (name === 'other') {
+      const message = await page.evaluate(`${toast}.message`);
+      expect(message === 'The guider does not answer', `${name}: says why the stop was refused`);
+    }
+    await page.close();
+
+    page = await open(changes);
+    await page.evaluate(`${STORE('sequenceStore')}.stopFetching()`);
+    await page.evaluate(`${STORE('sequenceStore')}.sequenceRunning = true`);
+    await tap(page, 'stop');
+    expect(await page.evaluate(`${toast}.isConfirmation`), `${name}: asks during a sequence`);
+    expect((await sent(page)) === '', `${name}: sends nothing before the answer`);
+    await page.close();
+  }
+
+  const page = await open({});
+  await tap(page, 'more');
+  await page.screenshot(path.join(screenshotDir, '390x844', 'guider-more.png'));
+  await tap(page, 'calibrate');
+  expect((await sent(page)) === '', 'a recalibration opens its dialog first');
+  await page.screenshot(path.join(screenshotDir, '390x844', 'guider-calibrate.png'));
+  await page.close();
+  return failures;
+}
+
 /**
  * @param {object} options
  * @param {{ devTools: object }} options.chrome
@@ -467,6 +567,9 @@ export async function checkMainActions({ screenshotDir, only = null, ...options 
     failures.push(...(await checkNoExposures({ screenshotDir, ...options })));
   }
 
+  if (wanted('guider-stop')) {
+    failures.push(...(await checkGuiderStop({ screenshotDir, ...options })));
+  }
   if (wanted('dome-commands')) {
     failures.push(...(await checkDomeCommands({ screenshotDir, ...options })));
   }

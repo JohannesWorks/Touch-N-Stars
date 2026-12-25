@@ -179,6 +179,9 @@ the run; with a filter wheel the values are always those of the filter in the pr
 N.I.N.A.'s tolerance is a part of the target, not of the full scale (`flatLevelBounds` in `src/utils/flatAssistant.js`).
 `src/utils/flatAppRun.js` is only the fallback for plugins that cannot run flats themselves.
 
+Which commands a guider offers in its state is decided in `src/utils/guiderActions.js` for all of them; `GuiderActionBar`
+shows them, `useGuiderCommands()` sends them for PHD2 and the others, `NativeGuiderControls` for the built-in guider.
+
 The dome API answers a movement before N.I.N.A. has decided on it, so `useDomeControl()` waits until the dome shows it
 and says so when nothing moves. `stop` ends every movement and the following; it never asks and never waits.
 

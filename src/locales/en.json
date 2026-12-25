@@ -2455,13 +2455,9 @@
     },
     "guider": {
       "notConnected": "Please connect guider",
-      "start": "Start",
-      "startWithCal": "Starting with calibration",
       "stop": "Stop",
       "rms_error": "RMS Error",
       "title": "Guider",
-      "running": "RUNNING",
-      "statusLabel": "Status",
       "settings": "Guider Settings",
       "clearGraph": "Clear graph",
       "clearGraphConfirm": "Clear the guide step history? The graph starts empty and guiding itself keeps running.",
@@ -2488,11 +2484,6 @@
       "guidingStartTimeout": "Guiding Start Timeout (s)",
       "roiPercentage": "ROI Percentage to Find Guide Star (%)",
       "status": {
-        "looping": "Looping",
-        "lostLock": "Lost Lock",
-        "guiding": "Guiding",
-        "stopped": "Stopped",
-        "calibrating": "Calibrating",
         "unknown": "Unknown"
       },
       "calibrationAssistant": {
@@ -2862,14 +2853,11 @@
           "weakStar": "The guide star is weak (SNR {snr}). A longer exposure or more gain helps, clouds may be the reason."
         },
         "controls": {
-          "loop": "Loop",
           "stop": "Stop",
-          "guide": "Guide",
           "calibrate": "Calibrate",
           "pause": "Pause",
           "resume": "Resume",
           "dither": "Dither",
-          "clearCalibration": "Clear cal.",
           "ditherTitle": "Dither",
           "ditherPixels": "Amount (guide pixels)",
           "ditherRaOnly": "RA only",

@@ -2414,13 +2414,9 @@
     },
     "guider": {
       "notConnected": "Verbind guider",
-      "start": "Begin",
-      "startWithCal": "Start met calibratie",
       "stop": "Stop",
       "rms_error": "RMS Fout",
       "title": "Guider",
-      "running": "IN WERKING",
-      "statusLabel": "Status",
       "settings": "Guider Instellingen",
       "clearGraph": "Grafiek wissen",
       "clearGraphConfirm": "Geschiedenis van de guide steps wissen? De grafiek start leeg en het guiden loopt gewoon door.",
@@ -2447,11 +2443,6 @@
       "guidingStartTimeout": "Guiding start timeout (s)",
       "roiPercentage": "ROI percentage voor zoeken Guide Ster (%)",
       "status": {
-        "looping": "Looping",
-        "lostLock": "Lock verloren",
-        "guiding": "Guiding",
-        "stopped": "Gestopt",
-        "calibrating": "Calibreren",
         "unknown": "Onbekend"
       },
       "calibrationAssistant": {
@@ -2818,14 +2809,11 @@
           }
         },
         "controls": {
-          "loop": "Loop",
           "stop": "Stop",
-          "guide": "Guide",
           "calibrate": "Kalibreer",
           "pause": "Pauze",
           "resume": "Hervat",
           "dither": "Dither",
-          "clearCalibration": "Wis kal.",
           "ditherTitle": "Dither",
           "ditherPixels": "Hoeveelheid (guide-pixels)",
           "ditherRaOnly": "Alleen RA",

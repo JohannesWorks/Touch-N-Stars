@@ -2414,13 +2414,9 @@
     },
     "guider": {
       "notConnected": "请连接导星系统",
-      "start": "开始",
-      "startWithCal": "开始并校准",
       "stop": "停止",
       "rms_error": "RMS 误差",
       "title": "导星系统",
-      "running": "运行中",
-      "statusLabel": "状态",
       "settings": "引导设置",
       "clearGraph": "清除图表",
       "clearGraphConfirm": "确定清除导星步骤的历史记录吗？图表将从空白开始，导星本身会继续运行。",
@@ -2447,11 +2443,6 @@
       "guidingStartTimeout": "引导启动超时（秒）",
       "roiPercentage": "寻找导星的 ROI 百分比 (%)",
       "status": {
-        "looping": "拍摄中",
-        "lostLock": "丢失导星",
-        "guiding": "导星中",
-        "stopped": "已停止",
-        "calibrating": "校准中",
         "unknown": "未知"
       },
       "calibrationAssistant": {
@@ -2818,14 +2809,11 @@
           }
         },
         "controls": {
-          "loop": "循环",
           "stop": "停止",
-          "guide": "导星",
           "calibrate": "校准",
           "pause": "暂停",
           "resume": "继续",
           "dither": "抖动",
-          "clearCalibration": "清除校准",
           "ditherTitle": "抖动",
           "ditherPixels": "幅度（导星像素）",
           "ditherRaOnly": "仅 RA",

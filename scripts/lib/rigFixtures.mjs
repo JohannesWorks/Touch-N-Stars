@@ -57,7 +57,7 @@ export const SERIAL_PORTS = {
 
 export const RIG_PROFILE_ID = 'rig-profile';
 const EMPTY_PROFILE_SECTION = { Id: 'No_Device' };
-function profileFor({ profileId, devices, coolingPreset, guideCamera, optics }) {
+function profileFor({ guiderInfo, profileId, devices, coolingPreset, guideCamera, optics }) {
   const profile = {
     Id: profileId,
     Name: 'Main rig',
@@ -76,7 +76,9 @@ function profileFor({ profileId, devices, coolingPreset, guideCamera, optics }) 
       : { ...EMPTY_PROFILE_SECTION };
   }
   profile.GuiderSettings = {
-    GuiderName: devices.includes('guider') ? 'InternalGuider' : 'No_Guider',
+    GuiderName: devices.includes('guider')
+      ? (guiderInfo?.DeviceId ?? 'InternalGuider')
+      : 'No_Guider',
   };
   Object.assign(profile.CameraSettings, {
     Gain: 100,
@@ -177,6 +179,7 @@ const infoOf = {
     Name: 'Internal Guider',
     DeviceId: 'InternalGuider',
     State: rig.running ? 'Guiding' : 'Stopped',
+    ...rig.guiderInfo,
   }),
   rotator: () => ({ Connected: true, Name: 'Falcon Rotator', Position: 12 }),
   flatdevice: () => ({ Connected: true, Name: 'Flat panel', MaxBrightness: 255, Brightness: 0 }),
@@ -347,6 +350,42 @@ const pictures = (count) =>
   }));
 
 // --- Scenarios ------------------------------------------------------------------------------------
+/** The built-in guider while it guides on a star of the given signal. */
+export const guiding = (snr = 34.5, extra = {}) => ({
+  guider: {
+    state: 'Guiding',
+    exposureSeconds: 2,
+    primaryStar: { x: 640, y: 480, snr, hfd: 2.4, mass: 41000 },
+    starsUsed: 7,
+    starCount: 9,
+    lastProcessingMs: 38,
+    windowStats: {
+      frames: 100,
+      rmsTotalArcsec: 0.62,
+      rmsRaArcsec: 0.41,
+      rmsDecArcsec: 0.46,
+      rmsTotalPx: 0.21,
+      rmsRaPx: 0.14,
+      rmsDecPx: 0.16,
+    },
+    ...extra,
+  },
+});
+
+/** Another guider of N.I.N.A. in place of the built-in one, PHD2 by default. */
+export const otherGuider = (State, DeviceId = 'PHD2_Single') => ({
+  guiderInfo: {
+    DeviceId,
+    Name: DeviceId,
+    State,
+    RMSError: {
+      Total: { Pixel: 0.21, Arcseconds: 0.62 },
+      RA: { Pixel: 0.14, Arcseconds: 0.41 },
+      Dec: { Pixel: 0.16, Arcseconds: 0.46 },
+    },
+  },
+});
+
 /** Changes that add a dome to a scenario, in the state given. */
 export const withDome = (dome = {}) => ({
   devices: [...EIGHT_DEVICES, 'dome'],
@@ -529,6 +568,10 @@ const DEFAULTS = {
   autofocusRunning: false,
   // The status of a flat run, null = none
   flatRun: null,
+  // Overrides of the status of the built-in guider
+  guider: {},
+  // Another guider than the built-in one
+  guiderInfo: null,
   // Overrides of the closed dome
   dome: {},
   // Pixel size, focal length and sensor size in the profile, so that a camera frame can be drawn
@@ -621,10 +664,35 @@ export function createRig(readPicture) {
         status: {
           state: rig.running ? 'Guiding' : 'Stopped',
           isCalibrated: rig.calibrated,
+          ...rig.guider,
         },
       },
     })),
   };
+  pluginRoutes['/api/phd2/all-info'] = when(() =>
+    rig.guiderInfo?.DeviceId === 'PHD2_Single'
+      ? {
+          Success: true,
+          Response: {
+            Connection: { IsConnected: true },
+            Status: { AppState: rig.guiderInfo.State },
+            StarLostInfo: null,
+            EquipmentProfiles: ['Main rig'],
+            StarImage: { Available: false },
+            StarInfo: null,
+          },
+        }
+      : undefined
+  );
+  routes['/v2/api/equipment/guider/start'] = when((query) => {
+    rig.guiderCommands.push(`start ${query.get('calibrate')}`);
+    return 'Guiding started';
+  });
+  // Refuses, so that a test sees whether the page says so
+  routes['/v2/api/equipment/guider/stop'] = when(() => {
+    rig.guiderCommands.push('stop');
+    return new Refusal('The guider does not answer', 409);
+  });
   // Like N.I.N.A.: says yes at once, whether or not the dome then moves
   for (const command of ['open', 'close', 'stop', 'home', 'park', 'slew', 'set-park-position']) {
     routes[`/v2/api/equipment/dome/${command}`] = when((query) => {
@@ -679,6 +747,7 @@ export function createRig(readPicture) {
             connectRequests: [],
             targetWrites: [],
             domeCommands: [],
+            guiderCommands: [],
           }
         : null;
       if (rig) {

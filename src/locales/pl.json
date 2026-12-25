@@ -2414,13 +2414,9 @@
     },
     "guider": {
       "notConnected": "Proszę podłączyć guider",
-      "start": "Start",
-      "startWithCal": "Start z kalibracją",
       "stop": "Zatrzymaj",
       "rms_error": "Błąd RMS",
       "title": "Guider",
-      "running": "W TRAKCIE",
-      "statusLabel": "Status",
       "settings": "Ustawienia guidera",
       "clearGraph": "Wyczyść wykres",
       "clearGraphConfirm": "Wyczyścić historię kroków naprowadzania? Wykres zacznie się od nowa, a naprowadzanie działa dalej.",
@@ -2447,11 +2443,6 @@
       "guidingStartTimeout": "Limit czasu rozpoczęcia prowadzenia (s)",
       "roiPercentage": "Procent ROI potrzebny do znalezienia gwiazdy prowadzącej (%)",
       "status": {
-        "looping": "Pętla",
-        "lostLock": "Utracono blokadę",
-        "guiding": "Naprowadzanie",
-        "stopped": "Zatrzymany",
-        "calibrating": "Kalibracja",
         "unknown": "Nieznany"
       },
       "calibrationAssistant": {
@@ -2818,14 +2809,11 @@
           }
         },
         "controls": {
-          "loop": "Pętla",
           "stop": "Stop",
-          "guide": "Prowadź",
           "calibrate": "Kalibruj",
           "pause": "Wstrzymaj",
           "resume": "Wznów",
           "dither": "Dither",
-          "clearCalibration": "Wyczyść kalibr.",
           "ditherTitle": "Dither",
           "ditherPixels": "Wartość (piksele prowadzenia)",
           "ditherRaOnly": "Tylko RA",

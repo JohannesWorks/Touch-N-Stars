@@ -2423,13 +2423,9 @@
     },
     "guider": {
       "notConnected": "ガイダーを接続してください",
-      "start": "開始",
-      "startWithCal": "キャリブレーションを開始",
       "stop": "停止",
       "rms_error": "RMSエラー",
       "title": "ガイダー",
-      "running": "実行中",
-      "statusLabel": "ステータス",
       "settings": "ガイダー設定",
       "clearGraph": "グラフをクリア",
       "clearGraphConfirm": "ガイドステップの履歴をクリアしますか？グラフは空から始まり、ガイド自体は継続します。",
@@ -2456,11 +2452,6 @@
       "guidingStartTimeout": "ガイド開始タイムアウト (秒)",
       "roiPercentage": "ガイド星探索ROI範囲 (%)",
       "status": {
-        "looping": "ループ中",
-        "lostLock": "ロック ロスト",
-        "guiding": "ガイド中",
-        "stopped": "停止",
-        "calibrating": "キャリブレーション中",
         "unknown": "不明"
       },
       "calibrationAssistant": {
@@ -2827,14 +2818,11 @@
           }
         },
         "controls": {
-          "loop": "ループ",
           "stop": "停止",
-          "guide": "ガイド",
           "calibrate": "校正",
           "pause": "一時停止",
           "resume": "再開",
           "dither": "ディザー",
-          "clearCalibration": "校正消去",
           "ditherTitle": "ディザー",
           "ditherPixels": "移動量（ガイドピクセル）",
           "ditherRaOnly": "RA のみ",

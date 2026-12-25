@@ -5,9 +5,7 @@
       <span class="tns-stat-value">{{ axis.value }}</span>
     </div>
   </div>
-  <div class="flex flex-col gap-2">
-    <ControlGuider />
-  </div>
+  <ControlGuider inline />
 </template>
 
 <script setup>

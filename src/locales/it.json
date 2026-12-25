@@ -2414,13 +2414,9 @@
     },
     "guider": {
       "notConnected": "Connetti la guida",
-      "start": "Avvia",
-      "startWithCal": "Avvia con calibrazione",
       "stop": "Ferma",
       "rms_error": "Errore RMS",
       "title": "Guida",
-      "running": "IN ESECUZIONE",
-      "statusLabel": "Stato",
       "settings": "Impostazioni della guida",
       "clearGraph": "Cancella grafico",
       "clearGraphConfirm": "Cancellare la cronologia dei passi di guida? Il grafico riparte vuoto e la guida resta attiva.",
@@ -2447,11 +2443,6 @@
       "guidingStartTimeout": "Timeout inizio guida (s)",
       "roiPercentage": "Percentuale ROI per trovare la stella guida (%)",
       "status": {
-        "looping": "In loop",
-        "lostLock": "Stella persa",
-        "guiding": "Guidando",
-        "stopped": "Fermato",
-        "calibrating": "Calibrando",
         "unknown": "Sconosciuto"
       },
       "calibrationAssistant": {
@@ -2818,14 +2809,11 @@
           }
         },
         "controls": {
-          "loop": "Loop",
           "stop": "Stop",
-          "guide": "Guida",
           "calibrate": "Calibra",
           "pause": "Pausa",
           "resume": "Riprendi",
           "dither": "Dither",
-          "clearCalibration": "Canc. cal.",
           "ditherTitle": "Dither",
           "ditherPixels": "Quantità (pixel guida)",
           "ditherRaOnly": "Solo RA",

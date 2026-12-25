@@ -2414,13 +2414,9 @@
     },
     "guider": {
       "notConnected": "Připojte pointaci",
-      "start": "Spustit",
-      "startWithCal": "Spustit s kalibarcí",
       "stop": "Zastavit",
       "rms_error": "RMS Chyba",
       "title": "Navádění",
-      "running": "PROBÍHÁ",
-      "statusLabel": "Stav",
       "settings": "Nastavení guideru",
       "clearGraph": "Vymazat graf",
       "clearGraphConfirm": "Vymazat historii kroků pointace? Graf začne prázdný a pointace poběží dál.",
@@ -2447,11 +2443,6 @@
       "guidingStartTimeout": "Časový limit spuštění guidingu (s)",
       "roiPercentage": "Procento ROI pro nalezení vodicí hvězdy (%)",
       "status": {
-        "looping": "Smyčka",
-        "lostLock": "Ztracená hvězda",
-        "guiding": "Vedení",
-        "stopped": "Zastaveno",
-        "calibrating": "Kalibrace",
         "unknown": "Neznámé"
       },
       "calibrationAssistant": {
@@ -2818,14 +2809,11 @@
           }
         },
         "controls": {
-          "loop": "Smyčka",
           "stop": "Stop",
-          "guide": "Navádět",
           "calibrate": "Kalibrovat",
           "pause": "Pozastavit",
           "resume": "Pokračovat",
           "dither": "Dither",
-          "clearCalibration": "Vymazat kalibr.",
           "ditherTitle": "Dither",
           "ditherPixels": "Hodnota (pixely navádění)",
           "ditherRaOnly": "Jen RA",

@@ -2455,13 +2455,9 @@
     },
     "guider": {
       "notConnected": "가이더를 연결하세요",
-      "start": "시작",
-      "startWithCal": "캘리브레이션부터 시작",
       "stop": "정지",
       "rms_error": "RMS 오차",
       "title": "가이더",
-      "running": "실행 중",
-      "statusLabel": "상태",
       "settings": "가이더 설정",
       "clearGraph": "그래프 지우기",
       "clearGraphConfirm": "가이드 스텝 기록을 지울까요? 그래프는 비어 있는 상태로 시작하며 가이딩은 계속됩니다.",
@@ -2488,11 +2484,6 @@
       "guidingStartTimeout": "가이딩 시작 타임아웃 (s)",
       "roiPercentage": "가이드 별 탐색 ROI 비율 (%)",
       "status": {
-        "looping": "루핑",
-        "lostLock": "락 손실",
-        "guiding": "가이딩 중",
-        "stopped": "정지됨",
-        "calibrating": "캘리브레이션 중",
         "unknown": "알 수 없음"
       },
       "calibrationAssistant": {
@@ -2859,14 +2850,11 @@
           }
         },
         "controls": {
-          "loop": "루프",
           "stop": "정지",
-          "guide": "가이드",
           "calibrate": "보정",
           "pause": "일시정지",
           "resume": "재개",
           "dither": "디더링",
-          "clearCalibration": "보정 지우기",
           "ditherTitle": "디더링",
           "ditherPixels": "이동량 (가이드 픽셀)",
           "ditherRaOnly": "RA만",
