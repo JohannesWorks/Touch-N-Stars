@@ -5384,6 +5384,15 @@
             "unsteady": "Die Sterngröße ist zwischen den Bildern gesprungen. Warte auf ruhigere Bedingungen und miss erneut."
           }
         }
+      },
+      "ready": "Bereit",
+      "stop": "Stop",
+      "goTo": "Gehe zu…",
+      "moveLocked": "Während des Autofokus lässt sich der Fokussierer nicht von Hand bewegen.",
+      "last": {
+        "none": "Noch kein Autofokus ausgeführt",
+        "since": "Seitdem",
+        "details": "Details"
       }
     },
     "dome": {
@@ -5841,7 +5850,6 @@
       "target_name": "Zielname",
       "target_name_from_favorites": "Name aus Favoriten übernehmen",
       "count": "Anzahl Flats",
-      "darks_to_take": "Darkflats aufnehmen",
       "exposure_time": "Belichtungszeit",
       "min_exposure_time": "Min Belichtungszeit",
       "max_exposure_time": "Max Belichtungszeit",
@@ -5850,9 +5858,6 @@
       "max_brightness": "Max Helligkeit",
       "histogram_mean_target": "Histogramm-Durchschnittsziel",
       "mean_tolerance": "Durchschnittstoleranz",
-      "completed_recordings": "Abgeschlossene Aufnahmen:",
-      "status_running_flats": "Läuft: {completed} / {total} Flats",
-      "status_running_darks": "Läuft: {completed} / {total} Darks",
       "status_success_flats": "Fertig - {count} Flats aufgenommen",
       "status_success_darks": "Fertig - {count} Darks aufgenommen",
       "status_stopped_flats": "Vorzeitig gestoppt - {completed} von {total} Flats aufgenommen",
@@ -5863,40 +5868,54 @@
       "status_darks_incomplete": "Darks: {completed} von {total} aufgenommen.",
       "status_darks_skipped": "Darks übersprungen.",
       "status_waiting_cover": "Warte auf das Abdecken des Teleskops vor den Darks",
-      "status_adu_live": "Letzter gemessener ADU: {adu}",
       "status_exposure_live": "Belichtung: {time} s",
       "cover_scope_title": "Teleskop jetzt abdecken",
       "cover_scope_message": "Decke dein Teleskop jetzt ab und druecke OK, um mit den Darks zu beginnen.",
       "cover_scope_confirm": "OK",
       "operation_failed": "Vorgang fehlgeschlagen",
-      "start_auto_exposure": "Flats starten",
-      "start_auto_brightness": "Flats starten",
-      "start_sky_flat": "Flats starten",
       "stop": "Stop",
-      "auto_exposure": "Dynamische Belichtungszeit",
-      "auto_brightness": "Dynamische Helligkeit",
-      "skyflat": "Skyflat",
       "button_slew_to_zenith": "Zum Zenit schwenken",
       "keep_closed": "Flat-Panel geschlossen lassen",
-      "mode": "Modus",
-      "single_mode": "Einzel Modus",
-      "multi_mode": "Multi Modus",
-      "start_multi_mode": "Multi Modus starten",
-      "multi_mode_no_filters": "Kein Filterrad verbunden",
-      "multi_mode_pick_filter": "Schalte mindestens einen Filter ein.",
-      "status_filter_progress": "Filter: {completed} / {total}",
-      "status_failed": "Fehlgeschlagen",
-      "status_running": "Läuft",
-      "status_stopped": "Angehalten",
-      "status_success": "Erfolgreich",
-      "filter_label": "Filter",
       "result_bright": "zu hell",
       "result_dim": "zu dunkel",
       "status_completed_flats": "Vollendet",
       "status_failed_flats_multi": "Alle Filter konnten keine gültige Belichtung ermitteln",
       "status_partial_flats_multi": "Fehlerhafte Filter: {filters}",
       "status_running_unknown": "Bestimmen…",
-      "target": "Ziel"
+      "darkFlats": "Dark Flats pro Filter",
+      "countsDiffer": "Einige Filter haben eine eigene Anzahl. Eine Änderung hier gilt für alle gewählten Filter.",
+      "oneFilterOnly": "Mehrere Filter in einem Durchgang brauchen ein neueres Touch'N'Stars-Plugin.",
+      "extras": "Teleskop und Zielname",
+      "start": "{count} Flat aufnehmen | {count} Flats aufnehmen",
+      "newRun": "Neue Flats",
+      "repeat": "Offene Filter wiederholen",
+      "lastFlat": "Das letzte Flat",
+      "levelTarget": "Ziel {low} bis {high} ADU",
+      "light": {
+        "title": "Licht",
+        "panelHint": "Das Setup schaltet das Panel selbst.",
+        "sky": "Himmel",
+        "skyHint": "Für die Dämmerung: Die Belichtungszeit folgt der wechselnden Helligkeit des Himmels.",
+        "adjust": "Was das Setup anpasst",
+        "panel": "Flat-Panel",
+        "tablet": "Tablet oder Lichtfolie",
+        "tabletHint": "Halte es gleichmäßig beleuchtet vor das Teleskop; das Setup findet die Belichtungszeit."
+      },
+      "values": {
+        "title": "Werte",
+        "exposureRange": "{min} bis {max} s",
+        "brightnessRange": "{time} s, Helligkeit {min} bis {max}",
+        "target": "Ziel {mean} %",
+        "toleranceHint": "Mit diesen Werten akzeptiert N.I.N.A. Flats zwischen {low} und {high} % des vollen Bereichs.",
+        "copy": "Für alle gewählten Filter übernehmen",
+        "copied": "Für alle gewählten Filter übernommen",
+        "notSaved": "Der Wert konnte nicht gespeichert werden"
+      },
+      "blocked": {
+        "sequence": "Die Sequenz läuft. Flats können aufgenommen werden, sobald sie fertig oder gestoppt ist.",
+        "panel": "Das Flat-Panel ist nicht verbunden."
+      },
+      "filters": "Filter"
     },
     "weatherModal": {
       "weatherInformation": "Wetterinformationen",
@@ -8479,9 +8498,10 @@
       "errors": {
         "start_failed": "Failed to start livestack",
         "stop_failed": "Failed to stop livestack",
-        "failed_to_load": "Failed to load livestack image",
+        "failed_to_load": "Das Bild für {filter} konnte nicht geladen werden",
         "api_version_required": "API version {version} or higher required",
-        "reset_failed": "Livestack konnte nicht zurückgesetzt werden"
+        "reset_failed": "Livestack konnte nicht zurückgesetzt werden",
+        "reset_unsupported": "Die installierte Advanced API kann den Stapel nicht löschen"
       },
       "reset": "Stapel zurücksetzen",
       "rgb": {
@@ -8598,6 +8618,32 @@
           "path_not_responding": "Der Ordner antwortet nicht (Netzlaufwerk nicht erreichbar?)",
           "profile_changed": "Das Profil wurde inzwischen gewechselt. Füge den Master erneut hinzu."
         }
+      },
+      "status": {
+        "running": "Läuft",
+        "stopped": "Gestoppt",
+        "waiting": "Einen Moment…"
+      },
+      "frames": "{count} Bild | {count} Bilder",
+      "start": "Start",
+      "stop": "Stop",
+      "latest": "Neuestes",
+      "menu": {
+        "title": "Mehr"
+      },
+      "empty": {
+        "stopped": "Noch kein Stapel",
+        "stopped_hint": "Livestack addiert die Bilder während der Aufnahme. Starte es hier und danach deine Sequenz.",
+        "waiting": "Warte auf das erste Bild",
+        "waiting_hint": "Der Stapel erscheint, sobald die Sequenz ihr erstes Light gespeichert hat.",
+        "to_sequence": "Zur Sequenz",
+        "no_rgb": "Noch kein RGB-Stapel",
+        "no_rgb_hint": "Im Moment wird nur das RGB-Bild angezeigt. Für die einzelnen Filter gibt es schon Stapel.",
+        "show_all": "Alle Filter zeigen"
+      },
+      "reset_confirm": {
+        "title": "Stapel löschen?",
+        "message": "Alle bisher gesammelten Stapel werden verworfen, für jedes Ziel und jeden Filter. Deine gespeicherten Bilder bleiben erhalten."
       }
     },
     "narrowband": {

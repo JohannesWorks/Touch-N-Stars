@@ -5352,6 +5352,15 @@
             "unsteady": "画像ごとに星の大きさが大きく変動しました。条件が安定するのを待ってから再測定してください。"
           }
         }
+      },
+      "ready": "準備完了",
+      "stop": "停止",
+      "goTo": "指定位置へ…",
+      "moveLocked": "オートフォーカス中はフォーカサーを手動で動かせません。",
+      "last": {
+        "none": "オートフォーカスはまだ実行されていません",
+        "since": "それ以降",
+        "details": "詳細"
       }
     },
     "dome": {
@@ -5817,33 +5826,13 @@
       "max_brightness": "最大輝度",
       "histogram_mean_target": "ヒストグラム平均目標値",
       "mean_tolerance": "許容誤差",
-      "completed_recordings": "完了記録数:",
-      "status_running": "実行中",
-      "status_success": "成功",
-      "status_stopped": "停止済み",
-      "status_failed": "フラットを撮影できませんでした — 有効な露出を決定できませんでした",
-      "status_adu_live": "最後に測定したADU：{adu}",
       "status_exposure_live": "露出：{time} 秒",
-      "start_auto_exposure": "自動露光開始",
-      "start_auto_brightness": "自動輝度調整開始",
-      "start_sky_flat": "スカイフラット開始",
       "stop": "停止",
-      "auto_exposure": "自動露光",
-      "auto_brightness": "自動輝度",
-      "skyflat": "スカイフラット",
       "button_slew_to_zenith": "天頂へ移動",
       "keep_closed": "フラットパネルを閉じたまま",
-      "mode": "モード",
-      "single_mode": "シングルモード",
-      "multi_mode": "マルチモード",
-      "start_multi_mode": "マルチモードを開始",
-      "multi_mode_no_filters": "フィルターホイールが接続されていません",
-      "multi_mode_pick_filter": "フィルターを1つ以上オンにしてください。",
-      "status_filter_progress": "フィルター：{completed} / {total}",
       "cover_scope_confirm": "わかりました",
       "cover_scope_message": "今すぐ望遠鏡をカバーし、OK を押してダークの撮影を開始します。",
       "cover_scope_title": "今すぐ望遠鏡をカバーしましょう",
-      "darks_to_take": "撮影するDarkflats",
       "operation_failed": "操作が失敗しました",
       "status_failed_darks": "ダークが撮影されていません - 有効な露出を判断できませんでした",
       "status_darks_taken": "{count} 枚のダークを撮影しました。",
@@ -5851,20 +5840,50 @@
       "status_darks_skipped": "ダークをスキップしました。",
       "status_waiting_cover": "ダーク撮影前に望遠鏡のカバーを待っています",
       "status_failed_flats": "有効な露出を決定できませんでした",
-      "status_running_darks": "実行中: {completed} / {total} ダーク",
-      "status_running_flats": "実行中: {completed} / {total} フラット",
       "status_stopped_darks": "早期に停止しました - {total} 件中 {completed} 枚のダークを確保しました",
       "status_stopped_flats": "早期に停止しました - {total} 件中 {completed} 枚のフラットを確保しました",
       "status_success_darks": "完了 - {count} 枚のダークを確保しました",
       "status_success_flats": "完了 - {count} 枚のフラットを確保しました",
-      "filter_label": "フィルター",
       "result_bright": "明るすぎる",
       "result_dim": "薄暗すぎる",
       "status_completed_flats": "完了",
       "status_failed_flats_multi": "すべてのフィルターが有効な露出を決定できませんでした",
       "status_partial_flats_multi": "失敗したフィルター: {filters}",
       "status_running_unknown": "決定中…",
-      "target": "ターゲット"
+      "darkFlats": "フィルターごとのDark Flat枚数",
+      "countsDiffer": "個別の枚数が設定されたフィルターがあります。ここでの変更は選択中のすべてのフィルターに適用されます。",
+      "oneFilterOnly": "複数のフィルターを続けて撮影するには、新しいTouch'N'Starsプラグインが必要です。",
+      "extras": "望遠鏡とターゲット名",
+      "start": "Flatを{count}枚撮影",
+      "newRun": "新しいFlat",
+      "repeat": "未完了のフィルターを再撮影",
+      "lastFlat": "最後のFlat",
+      "levelTarget": "目標 {low}~{high} ADU",
+      "light": {
+        "title": "光源",
+        "panelHint": "パネルは機材が自動で操作します。",
+        "sky": "空",
+        "skyHint": "薄明時用:空の明るさの変化に合わせて露光時間が変わります。",
+        "adjust": "機材が調整する項目",
+        "panel": "Flatパネル",
+        "tablet": "タブレットまたはライトフォイル",
+        "tabletHint": "望遠鏡の前に均一に光らせて置いてください。露出時間は機材が見つけます。"
+      },
+      "values": {
+        "title": "設定値",
+        "exposureRange": "{min}~{max} 秒",
+        "brightnessRange": "{time} 秒、輝度 {min}~{max}",
+        "target": "目標 {mean} %",
+        "toleranceHint": "この設定では、N.I.N.A.はフルスケールの{low}~{high} %のFlatを受け入れます。",
+        "copy": "選択中のすべてのフィルターに使用",
+        "copied": "選択中のすべてのフィルターに適用しました",
+        "notSaved": "値を保存できませんでした"
+      },
+      "blocked": {
+        "sequence": "シーケンスが実行中です。Flatはシーケンスの完了または停止後に撮影できます。",
+        "panel": "Flatパネルが接続されていません。"
+      },
+      "filters": "フィルター"
     },
     "weatherModal": {
       "weatherInformation": "気象情報",
@@ -8474,9 +8493,10 @@
       "errors": {
         "start_failed": "Livestackの開始に失敗しました",
         "stop_failed": "Livestackの停止に失敗しました",
-        "failed_to_load": "Livestack画像の読み込みに失敗しました",
+        "failed_to_load": "{filter}の画像を読み込めませんでした",
         "api_version_required": "APIバージョン{version}以上が必要です",
-        "reset_failed": "ライブスタックのリセットに失敗しました"
+        "reset_failed": "ライブスタックのリセットに失敗しました",
+        "reset_unsupported": "インストール済みのAdvanced APIではスタックを削除できません"
       },
       "reset": "スタックをリセット",
       "rgb": {
@@ -8593,6 +8613,32 @@
           "path_not_responding": "フォルダーが応答しません（ネットワークドライブに接続できない可能性があります）",
           "profile_changed": "その間にプロファイルが切り替えられました。マスターをもう一度追加してください。"
         }
+      },
+      "status": {
+        "running": "実行中",
+        "stopped": "停止中",
+        "waiting": "お待ちください…"
+      },
+      "frames": "{count}枚",
+      "start": "開始",
+      "stop": "停止",
+      "latest": "最新",
+      "menu": {
+        "title": "その他"
+      },
+      "empty": {
+        "stopped": "スタックはまだありません",
+        "stopped_hint": "Livestackは撮影しながらフレームを重ね合わせます。ここで開始してから、シーケンスを開始してください。",
+        "waiting": "最初のフレームを待っています",
+        "waiting_hint": "シーケンスが最初のLightフレームを保存すると、スタックが表示されます。",
+        "to_sequence": "シーケンスへ",
+        "no_rgb": "RGBスタックはまだありません",
+        "no_rgb_hint": "現在はRGB合成のみ表示しています。各フィルターのスタックはすでにあります。",
+        "show_all": "すべてのフィルターを表示"
+      },
+      "reset_confirm": {
+        "title": "スタックを削除しますか?",
+        "message": "これまでのスタックは、すべてのターゲットとフィルターについて破棄されます。保存済みの画像は残ります。"
       }
     },
     "narrowband": {

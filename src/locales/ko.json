@@ -5384,6 +5384,15 @@
             "unsteady": "이미지마다 별 크기가 크게 달라졌습니다. 조건이 안정될 때까지 기다린 뒤 다시 측정하세요."
           }
         }
+      },
+      "ready": "준비됨",
+      "stop": "중지",
+      "goTo": "이동…",
+      "moveLocked": "오토포커스 중에는 포커서를 수동으로 움직일 수 없습니다.",
+      "last": {
+        "none": "아직 오토포커스를 실행하지 않았습니다",
+        "since": "그 이후",
+        "details": "세부 정보"
       }
     },
     "dome": {
@@ -5846,7 +5855,6 @@
       "target_name": "대상 이름",
       "target_name_from_favorites": "즐겨찾기에서 이름 가져오기",
       "count": "촬영할 플랫 수",
-      "darks_to_take": "촬영할 다크플랫 수",
       "exposure_time": "노출 시간",
       "min_exposure_time": "최소 노출 시간",
       "max_exposure_time": "최대 노출 시간",
@@ -5855,11 +5863,7 @@
       "max_brightness": "최대 밝기",
       "histogram_mean_target": "히스토그램 평균 목표",
       "mean_tolerance": "평균 허용 오차",
-      "completed_recordings": "완료된 촬영:",
-      "status_running_flats": "진행 중: {completed} / {total} 플랫",
-      "status_running_darks": "진행 중: {completed} / {total} 다크",
       "status_running_unknown": "결정 중…",
-      "filter_label": "필터",
       "status_success_flats": "완료 - 플랫 {count}장 촬영됨",
       "status_success_darks": "완료 - 다크 {count}장 촬영됨",
       "status_completed_flats": "완료됨",
@@ -5875,33 +5879,48 @@
       "status_darks_incomplete": "다크: {total}장 중 {completed}장 촬영됨.",
       "status_darks_skipped": "다크를 건너뜀.",
       "status_waiting_cover": "다크 촬영 전 망원경 덮개를 기다리는 중",
-      "status_adu_live": "마지막 측정 ADU: {adu}",
       "status_exposure_live": "노출: {time}초",
-      "target": "목표",
       "cover_scope_title": "지금 망원경을 덮으세요",
       "cover_scope_message": "지금 망원경을 덮고 OK를 눌러 다크 촬영을 시작하세요.",
       "cover_scope_confirm": "OK",
       "operation_failed": "작업 실패",
-      "start_auto_exposure": "자동 노출 시작",
-      "start_auto_brightness": "자동 밝기 시작",
-      "start_sky_flat": "스카이 플랫 시작",
       "stop": "중지",
-      "auto_exposure": "자동 노출",
-      "auto_brightness": "자동 밝기",
-      "skyflat": "스카이 플랫",
       "button_slew_to_zenith": "천정으로 슬루",
       "keep_closed": "플랫 패널 닫힌 상태 유지",
-      "mode": "모드",
-      "single_mode": "싱글 모드",
-      "multi_mode": "멀티 모드",
-      "start_multi_mode": "멀티 모드 시작",
-      "multi_mode_no_filters": "필터휠이 연결되지 않음",
-      "multi_mode_pick_filter": "필터를 하나 이상 켜세요.",
-      "status_filter_progress": "필터: {completed} / {total}",
-      "status_failed": "실패",
-      "status_running": "실행 중",
-      "status_stopped": "정지됨",
-      "status_success": "성공"
+      "darkFlats": "필터당 Dark Flat 수",
+      "countsDiffer": "일부 필터에는 개별 수량이 있습니다. 여기서 바꾸면 선택한 모든 필터에 적용됩니다.",
+      "oneFilterOnly": "한 번에 여러 필터를 촬영하려면 최신 Touch'N'Stars 플러그인이 필요합니다.",
+      "extras": "망원경과 대상 이름",
+      "start": "Flat {count}장 촬영",
+      "newRun": "새 Flat",
+      "repeat": "미완료 필터 다시 촬영",
+      "lastFlat": "마지막 Flat",
+      "levelTarget": "목표 {low}~{high} ADU",
+      "light": {
+        "title": "광원",
+        "panelHint": "장비가 패널을 직접 제어합니다.",
+        "sky": "하늘",
+        "skyHint": "박명용: 하늘 밝기의 변화에 따라 노출 시간이 바뀝니다.",
+        "adjust": "장비가 조정하는 항목",
+        "panel": "Flat 패널",
+        "tablet": "태블릿 또는 라이트 포일",
+        "tabletHint": "망원경 앞에 고르게 빛나게 놓으세요. 장비가 노출 시간을 찾습니다."
+      },
+      "values": {
+        "title": "설정값",
+        "exposureRange": "{min}~{max}초",
+        "brightnessRange": "{time}초, 밝기 {min}~{max}",
+        "target": "목표 {mean} %",
+        "toleranceHint": "이 값에서 N.I.N.A.는 전체 범위의 {low}~{high} %인 Flat을 허용합니다.",
+        "copy": "선택한 모든 필터에 사용",
+        "copied": "선택한 모든 필터에 적용됨",
+        "notSaved": "값을 저장할 수 없습니다"
+      },
+      "blocked": {
+        "sequence": "시퀀스가 실행 중입니다. 시퀀스가 끝나거나 중지된 후에 Flat을 촬영할 수 있습니다.",
+        "panel": "Flat 패널이 연결되지 않았습니다."
+      },
+      "filters": "필터"
     },
     "weatherModal": {
       "weatherInformation": "날씨 정보",
@@ -8476,8 +8495,9 @@
         "start_failed": "라이브스택 시작 실패",
         "stop_failed": "라이브스택 중지 실패",
         "reset_failed": "라이브스택 초기화 실패",
-        "failed_to_load": "라이브스택 이미지 로드 실패",
-        "api_version_required": "API 버전 {version} 이상이 필요합니다"
+        "failed_to_load": "{filter} 이미지를 불러올 수 없습니다",
+        "api_version_required": "API 버전 {version} 이상이 필요합니다",
+        "reset_unsupported": "설치된 Advanced API로는 스택을 삭제할 수 없습니다"
       },
       "rgb": {
         "title": "RGB 합성",
@@ -8593,6 +8613,32 @@
           "path_not_responding": "폴더가 응답하지 않습니다(네트워크 드라이브에 연결할 수 없나요?)",
           "profile_changed": "그사이 프로필이 바뀌었습니다. 마스터를 다시 추가하세요."
         }
+      },
+      "status": {
+        "running": "실행 중",
+        "stopped": "중지됨",
+        "waiting": "잠시만요…"
+      },
+      "frames": "{count}장",
+      "start": "시작",
+      "stop": "중지",
+      "latest": "최신",
+      "menu": {
+        "title": "더 보기"
+      },
+      "empty": {
+        "stopped": "아직 스택이 없습니다",
+        "stopped_hint": "Livestack은 촬영하는 동안 프레임을 합성합니다. 여기서 시작한 다음 시퀀스를 시작하세요.",
+        "waiting": "첫 프레임을 기다리는 중",
+        "waiting_hint": "시퀀스가 첫 Light 프레임을 저장하면 스택이 나타납니다.",
+        "to_sequence": "시퀀스로 이동",
+        "no_rgb": "아직 RGB 스택이 없습니다",
+        "no_rgb_hint": "지금은 RGB 합성만 표시됩니다. 개별 필터에는 이미 스택이 있습니다.",
+        "show_all": "모든 필터 표시"
+      },
+      "reset_confirm": {
+        "title": "스택을 삭제할까요?",
+        "message": "지금까지 모은 모든 대상과 필터의 스택이 삭제됩니다. 저장된 이미지는 유지됩니다."
       }
     },
     "narrowband": {

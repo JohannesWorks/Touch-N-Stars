@@ -5343,6 +5343,15 @@
             "unsteady": "Rozmiar gwiazd skakał między zdjęciami. Poczekaj na stabilniejsze warunki i zmierz ponownie."
           }
         }
+      },
+      "ready": "Gotowy",
+      "stop": "Zatrzymaj",
+      "goTo": "Idź do…",
+      "moveLocked": "Podczas autofokusa nie można ręcznie przesuwać fokusera.",
+      "last": {
+        "none": "Nie wykonano jeszcze autofokusa",
+        "since": "Od tego czasu",
+        "details": "Szczegóły"
       }
     },
     "dome": {
@@ -5808,33 +5817,13 @@
       "max_brightness": "Max jasność",
       "histogram_mean_target": "Docelowa średnia histogramu",
       "mean_tolerance": "Tolerancja średniej",
-      "completed_recordings": "Ukończone nagrania:",
-      "start_auto_exposure": "Rozpocznij auto naświetlanie",
-      "start_auto_brightness": "Rozpocznij auto jasność",
-      "start_sky_flat": "Rozpocznij sky flat",
       "stop": "Zatrzymaj",
-      "auto_exposure": "Auto naświetlanie",
-      "auto_brightness": "Auto jasność",
-      "skyflat": "Skyflat",
       "button_slew_to_zenith": "Obróć do zenitu",
       "keep_closed": "Trzymaj panel flat zamknięty",
-      "status_adu_live": "Ostatni zmierzony ADU: {adu}",
       "status_exposure_live": "Naświetlanie: {time} s",
-      "status_failed": "Niepowodzenie",
-      "status_running": "W trakcie",
-      "status_stopped": "Zatrzymano",
-      "status_success": "Gotowe",
-      "mode": "Tryb",
-      "multi_mode": "Tryb wielu",
-      "multi_mode_no_filters": "Brak podłączonego koła filtrującego",
-      "multi_mode_pick_filter": "Włącz co najmniej jeden filtr.",
-      "single_mode": "Tryb pojedynczy",
-      "start_multi_mode": "Uruchom tryb Multi",
-      "status_filter_progress": "Filtr: {completed} / {total}",
       "cover_scope_confirm": "OK",
       "cover_scope_message": "Zakryj teraz teleskop i naciśnij OK, aby rozpocząć wykonywanie darków.",
       "cover_scope_title": "Zakryj teraz teleskop",
-      "darks_to_take": "Darkflats do wykonania",
       "operation_failed": "Operacja nie powiodła się",
       "status_failed_darks": "Nie zarejestrowano żadnych darków — nie udało się określić prawidłowej ekspozycji",
       "status_darks_taken": "Wykonano {count} darków.",
@@ -5842,20 +5831,50 @@
       "status_darks_skipped": "Darki pominięte.",
       "status_waiting_cover": "Czekam na zakrycie teleskopu przed darkami",
       "status_failed_flats": "Nie udało się określić prawidłowej ekspozycji",
-      "status_running_darks": "W trakcie: {completed} / {total} darków",
-      "status_running_flats": "W trakcie: {completed} / {total} flatów",
       "status_stopped_darks": "Zatrzymano wcześniej – wykonano {completed} z {total} darków",
       "status_stopped_flats": "Zatrzymano wcześniej – wykonano {completed} z {total} flatów",
       "status_success_darks": "Gotowe — wykonano {count} darków",
       "status_success_flats": "Gotowe – wykonano {count} flatów",
-      "filter_label": "Filtr",
       "result_bright": "zbyt jasny",
       "result_dim": "zbyt ciemne",
       "status_completed_flats": "Zakończony",
       "status_failed_flats_multi": "Żaden filtr nie pozwolił określić prawidłowej ekspozycji",
       "status_partial_flats_multi": "Nieudane filtry: {filters}",
       "status_running_unknown": "Określanie…",
-      "target": "Cel"
+      "darkFlats": "Dark flaty na filtr",
+      "countsDiffer": "Niektóre filtry mają własną liczbę. Zmiana tutaj dotyczy wszystkich wybranych filtrów.",
+      "oneFilterOnly": "Kilka filtrów w jednym przebiegu wymaga nowszej wtyczki Touch'N'Stars.",
+      "extras": "Teleskop i nazwa celu",
+      "start": "Zrób flaty: {count}",
+      "newRun": "Nowe flaty",
+      "repeat": "Powtórz nieukończone filtry",
+      "lastFlat": "Ostatni flat",
+      "levelTarget": "Cel {low} do {high} ADU",
+      "light": {
+        "title": "Światło",
+        "panelHint": "Zestaw sam steruje panelem.",
+        "sky": "Niebo",
+        "skyHint": "Na zmierzch lub świt: czas ekspozycji podąża za zmienną jasnością nieba.",
+        "adjust": "Co dostosowuje zestaw",
+        "panel": "Panel flat",
+        "tablet": "Tablet lub folia świetlna",
+        "tabletHint": "Ustaw go równomiernie oświetlony przed teleskopem; zestaw dobierze czas ekspozycji."
+      },
+      "values": {
+        "title": "Wartości",
+        "exposureRange": "{min} do {max} s",
+        "brightnessRange": "{time} s, jasność {min} do {max}",
+        "target": "Cel {mean} %",
+        "toleranceHint": "Przy tych wartościach N.I.N.A. akceptuje flaty od {low} do {high} % pełnej skali.",
+        "copy": "Użyj dla wszystkich wybranych filtrów",
+        "copied": "Użyto dla wszystkich wybranych filtrów",
+        "notSaved": "Nie udało się zapisać wartości"
+      },
+      "blocked": {
+        "sequence": "Sekwencja działa. Flaty można zrobić po jej zakończeniu lub zatrzymaniu.",
+        "panel": "Panel flat nie jest połączony."
+      },
+      "filters": "Filtry"
     },
     "weatherModal": {
       "weatherInformation": "Informacje o pogodzie",
@@ -8363,9 +8382,10 @@
       "errors": {
         "start_failed": "Nie udało się uruchomić livestacka",
         "stop_failed": "Nie udało się zatrzymać livestacka",
-        "failed_to_load": "Nie udało się załadować obrazu livestack",
+        "failed_to_load": "Nie udało się wczytać obrazu {filter}",
         "api_version_required": "Wymagana wersja API {version} lub wyższa",
-        "reset_failed": "Nie udało się zresetować livestacka"
+        "reset_failed": "Nie udało się zresetować livestacka",
+        "reset_unsupported": "Zainstalowane Advanced API nie może usunąć stosu"
       },
       "reset": "Zresetuj stos",
       "rgb": {
@@ -8482,6 +8502,32 @@
           "path_not_responding": "Folder nie odpowiada (niedostępny dysk sieciowy?)",
           "profile_changed": "W międzyczasie zmieniono profil. Dodaj master ponownie."
         }
+      },
+      "status": {
+        "running": "Działa",
+        "stopped": "Zatrzymany",
+        "waiting": "Chwileczkę…"
+      },
+      "frames": "Klatki: {count}",
+      "start": "Start",
+      "stop": "Stop",
+      "latest": "Najnowszy",
+      "menu": {
+        "title": "Więcej"
+      },
+      "empty": {
+        "stopped": "Brak stosu",
+        "stopped_hint": "Livestack sumuje klatki podczas ich wykonywania. Uruchom go tutaj, a potem uruchom sekwencję.",
+        "waiting": "Oczekiwanie na pierwszą klatkę",
+        "waiting_hint": "Stos pojawi się, gdy sekwencja zapisze pierwszą klatkę light.",
+        "to_sequence": "Do sekwencji",
+        "no_rgb": "Brak stosu RGB",
+        "no_rgb_hint": "Obecnie wyświetlana jest tylko kompozycja RGB. Pojedyncze filtry mają już stosy.",
+        "show_all": "Pokaż wszystkie filtry"
+      },
+      "reset_confirm": {
+        "title": "Usunąć stos?",
+        "message": "Wszystkie zebrane dotąd stosy zostaną usunięte, dla każdego celu i filtra. Zapisane zdjęcia pozostaną."
       }
     },
     "narrowband": {

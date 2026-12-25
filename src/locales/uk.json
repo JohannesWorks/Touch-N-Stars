@@ -5323,6 +5323,15 @@
             "unsteady": "Розмір зірок стрибав між кадрами. Зачекай на стабільніші умови і виміряй знову."
           }
         }
+      },
+      "ready": "Готово",
+      "stop": "Зупинити",
+      "goTo": "Перейти до…",
+      "moveLocked": "Під час автофокусу фокусер не можна рухати вручну.",
+      "last": {
+        "none": "Автофокус ще не виконувався",
+        "since": "Відтоді",
+        "details": "Деталі"
       }
     },
     "dome": {
@@ -5788,18 +5797,8 @@
       "max_brightness": "Макс. яскравість",
       "histogram_mean_target": "Цільове середнє гістограми",
       "mean_tolerance": "Допуск середнього",
-      "completed_recordings": "Завершені записи:",
-      "start_auto_exposure": "Почати автоекспозицію",
-      "start_auto_brightness": "Почати автояскравість",
-      "start_sky_flat": "Почати sky flat",
       "stop": "Зупинити",
-      "auto_exposure": "Автоекспозиція",
-      "auto_brightness": "Автояскравість",
-      "skyflat": "Sky flat",
       "button_slew_to_zenith": "Навести на зеніт",
-      "darks_to_take": "Кількість darkflats",
-      "status_running_flats": "Виконання: {completed} / {total} флетів",
-      "status_running_darks": "Виконання: {completed} / {total} darks",
       "status_success_flats": "Готово — {count} флетів знято",
       "status_success_darks": "Готово — {count} darks знято",
       "status_stopped_flats": "Зупинено раніше — {completed} з {total} флетів знято",
@@ -5810,32 +5809,52 @@
       "status_darks_incomplete": "Darks: знято {completed} з {total}.",
       "status_darks_skipped": "Darks пропущено.",
       "status_waiting_cover": "Очікування закриття телескопа перед darks",
-      "status_adu_live": "Останнє виміряне ADU: {adu}",
       "status_exposure_live": "Експозиція: {time} с",
       "cover_scope_title": "Закрийте телескоп зараз",
       "cover_scope_message": "Закрийте телескоп зараз і натисніть OK, щоб почати зйомку darks.",
       "cover_scope_confirm": "OK",
       "operation_failed": "Операція не вдалася",
       "keep_closed": "Тримати флет-панель закритою",
-      "mode": "Режим",
-      "single_mode": "Одиночний режим",
-      "multi_mode": "Мультирежим",
-      "start_multi_mode": "Запустити мультирежим",
-      "multi_mode_no_filters": "Колесо фільтрів не підключено",
-      "multi_mode_pick_filter": "Увімкніть принаймні один фільтр.",
-      "status_filter_progress": "Фільтр: {completed} / {total}",
-      "status_failed": "не вдалося",
-      "status_running": "Виконується",
-      "status_stopped": "Зупинено",
-      "status_success": "Успішно",
-      "filter_label": "фільтр",
       "result_bright": "занадто яскравий",
       "result_dim": "занадто тьмяний",
       "status_completed_flats": "Виконано",
       "status_failed_flats_multi": "Усім фільтрам не вдалося визначити дійсну експозицію",
       "status_partial_flats_multi": "Невдалі фільтри: {filters}",
       "status_running_unknown": "Визначення…",
-      "target": "Цільова"
+      "darkFlats": "Dark flats на фільтр",
+      "countsDiffer": "Деякі фільтри мають власну кількість. Зміна тут діє для всіх вибраних фільтрів.",
+      "oneFilterOnly": "Для кількох фільтрів за один запуск потрібен новіший плагін Touch'N'Stars.",
+      "extras": "Телескоп і назва цілі",
+      "start": "Знімати flats: {count}",
+      "newRun": "Нові flats",
+      "repeat": "Повторити незавершені фільтри",
+      "lastFlat": "Останній flat",
+      "levelTarget": "Ціль {low}–{high} ADU",
+      "light": {
+        "title": "Світло",
+        "panelHint": "Риг сам керує панеллю.",
+        "sky": "Небо",
+        "skyHint": "Для сутінків: час експозиції змінюється разом із яскравістю неба.",
+        "adjust": "Що налаштовує риг",
+        "panel": "Flat-панель",
+        "tablet": "Планшет або світлова плівка",
+        "tabletHint": "Розмістіть її рівномірно освітленою перед телескопом; риг сам знайде час експозиції."
+      },
+      "values": {
+        "title": "Значення",
+        "exposureRange": "{min}–{max} с",
+        "brightnessRange": "{time} с, яскравість {min}–{max}",
+        "target": "Ціль {mean} %",
+        "toleranceHint": "З цими значеннями N.I.N.A. приймає flats від {low} до {high} % повної шкали.",
+        "copy": "Застосувати до всіх вибраних фільтрів",
+        "copied": "Застосовано до всіх вибраних фільтрів",
+        "notSaved": "Не вдалося зберегти значення"
+      },
+      "blocked": {
+        "sequence": "Послідовність виконується. Flats можна знімати, коли вона завершиться або буде зупинена.",
+        "panel": "Flat-панель не підключено."
+      },
+      "filters": "Фільтри"
     },
     "weatherModal": {
       "weatherInformation": "Інформація про погоду",
@@ -8118,9 +8137,10 @@
       "errors": {
         "start_failed": "Не вдалося запустити livestack",
         "stop_failed": "Не вдалося зупинити livestack",
-        "failed_to_load": "Не вдалося завантажити зображення livestack",
+        "failed_to_load": "Не вдалося завантажити зображення {filter}",
         "api_version_required": "Потрібна версія API {version} або новіша",
-        "reset_failed": "Не вдалось скинути стос"
+        "reset_failed": "Не вдалось скинути стос",
+        "reset_unsupported": "Встановлений Advanced API не може видалити стек"
       },
       "reset": "Скинути стек",
       "rgb": {
@@ -8237,6 +8257,32 @@
           "path_not_responding": "Тека не відповідає (мережевий диск недоступний?)",
           "profile_changed": "Тим часом профіль змінено. Додайте master-кадр ще раз."
         }
+      },
+      "status": {
+        "running": "Працює",
+        "stopped": "Зупинено",
+        "waiting": "Хвилинку…"
+      },
+      "frames": "Кадри: {count}",
+      "start": "Запустити",
+      "stop": "Зупинити",
+      "latest": "Останній",
+      "menu": {
+        "title": "Більше"
+      },
+      "empty": {
+        "stopped": "Стека ще немає",
+        "stopped_hint": "Livestack складає кадри під час знімання. Запустіть його тут, а потім запустіть послідовність.",
+        "waiting": "Очікування першого кадру",
+        "waiting_hint": "Стек з'явиться, щойно послідовність збереже перший light-кадр.",
+        "to_sequence": "До послідовності",
+        "no_rgb": "RGB-стека ще немає",
+        "no_rgb_hint": "Зараз показано лише RGB-композицію. Для окремих фільтрів стеки вже є.",
+        "show_all": "Показати всі фільтри"
+      },
+      "reset_confirm": {
+        "title": "Видалити стек?",
+        "message": "Усі зібрані досі стеки буде видалено, для кожної цілі та фільтра. Збережені зображення залишаться."
       }
     },
     "shortcuts": {

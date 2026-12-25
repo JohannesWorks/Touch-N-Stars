@@ -5343,6 +5343,15 @@
             "unsteady": "图像之间的星点大小跳动。请等待更稳定的条件后重新测量。"
           }
         }
+      },
+      "ready": "就绪",
+      "stop": "停止",
+      "goTo": "移动到…",
+      "moveLocked": "自动对焦期间无法手动移动调焦器。",
+      "last": {
+        "none": "尚未执行过自动对焦",
+        "since": "此后",
+        "details": "详情"
       }
     },
     "dome": {
@@ -5808,33 +5817,13 @@
       "max_brightness": "最大亮度",
       "histogram_mean_target": "直方图平均目标",
       "mean_tolerance": "平均容差",
-      "completed_recordings": "已完成记录：",
-      "start_auto_exposure": "开始自动曝光",
-      "start_auto_brightness": "开始自动亮度",
-      "start_sky_flat": "开始天空平场",
       "stop": "停止",
-      "auto_exposure": "自动曝光",
-      "auto_brightness": "自动亮度",
-      "skyflat": "天空平场",
       "button_slew_to_zenith": "转向天顶",
       "keep_closed": "保持平板关闭",
-      "status_adu_live": "最后测量的 ADU：{adu}",
       "status_exposure_live": "曝光：{time} 秒",
-      "status_failed": "失败",
-      "status_running": "运行中",
-      "status_stopped": "已停止",
-      "status_success": "成功",
-      "mode": "模式",
-      "multi_mode": "多模式",
-      "multi_mode_no_filters": "未连接滤镜轮",
-      "multi_mode_pick_filter": "请至少启用一个滤镜。",
-      "single_mode": "单模式",
-      "start_multi_mode": "启动多重模式",
-      "status_filter_progress": "滤镜: {completed} / {total}",
       "cover_scope_confirm": "OK",
       "cover_scope_message": "请现在盖上望远镜，然后按“确定”开始拍摄暗场。",
       "cover_scope_title": "请盖上望远镜",
-      "darks_to_take": "要拍摄的 Darkflats",
       "operation_failed": "操作失败",
       "status_failed_darks": "未拍摄暗场——无法确定有效曝光",
       "status_darks_taken": "已拍摄 {count} 张暗场。",
@@ -5842,20 +5831,50 @@
       "status_darks_skipped": "已跳过暗场。",
       "status_waiting_cover": "等待盖上望远镜后拍摄暗场",
       "status_failed_flats": "无法确定有效曝光",
-      "status_running_darks": "进行中：{completed} / {total} 张暗场",
-      "status_running_flats": "进行中：{completed} / {total} 张平场",
       "status_stopped_darks": "提前停止——已拍摄 {completed} / {total} 张暗场",
       "status_stopped_flats": "提前停止——已拍摄 {completed} / {total} 张平场",
       "status_success_darks": "完成——已拍摄 {count} 张暗场",
       "status_success_flats": "完成——已拍摄 {count} 张平场",
-      "filter_label": "滤镜",
       "result_bright": "太亮",
       "result_dim": "太暗",
       "status_completed_flats": "已完成",
       "status_failed_flats_multi": "所有滤镜都无法确定有效曝光",
       "status_partial_flats_multi": "失败的滤镜：{filters}",
       "status_running_unknown": "正在确定…",
-      "target": "目标"
+      "darkFlats": "每个滤镜的 Dark Flat 数",
+      "countsDiffer": "部分滤镜有各自的数量。此处的更改适用于所有已选滤镜。",
+      "oneFilterOnly": "一次拍摄多个滤镜需要更新版本的 Touch'N'Stars 插件。",
+      "extras": "望远镜和目标名称",
+      "start": "拍摄 {count} 张 Flat",
+      "newRun": "重新拍摄 Flat",
+      "repeat": "重拍未完成的滤镜",
+      "lastFlat": "最近一张 Flat",
+      "levelTarget": "目标 {low} 至 {high} ADU",
+      "light": {
+        "title": "光源",
+        "panelHint": "设备会自动控制面板。",
+        "sky": "天空",
+        "skyHint": "适用于晨昏：曝光时间会随天空亮度变化。",
+        "adjust": "设备调整的项目",
+        "panel": "Flat 面板",
+        "tablet": "平板或光膜",
+        "tabletHint": "将它均匀发光地放在望远镜前；设备会找到曝光时间。"
+      },
+      "values": {
+        "title": "参数",
+        "exposureRange": "{min} 至 {max} 秒",
+        "brightnessRange": "{time} 秒，亮度 {min} 至 {max}",
+        "target": "目标 {mean} %",
+        "toleranceHint": "使用这些参数时，N.I.N.A. 接受满量程 {low} 至 {high} % 之间的 Flat。",
+        "copy": "应用于所有已选滤镜",
+        "copied": "已应用于所有已选滤镜",
+        "notSaved": "无法保存该参数"
+      },
+      "blocked": {
+        "sequence": "序列正在运行。序列完成或停止后才能拍摄 Flat。",
+        "panel": "Flat 面板未连接。"
+      },
+      "filters": "滤镜"
     },
     "weatherModal": {
       "weatherInformation": "天气信息",
@@ -8363,9 +8382,10 @@
       "errors": {
         "start_failed": "无法启动 Livestack",
         "stop_failed": "无法停止 Livestack",
-        "failed_to_load": "无法加载 Livestack 图像",
+        "failed_to_load": "无法加载 {filter} 图像",
         "api_version_required": "需要 API 版本 {version} 或更高",
-        "reset_failed": "Failed to reset livestack"
+        "reset_failed": "Failed to reset livestack",
+        "reset_unsupported": "已安装的 Advanced API 无法删除叠加图像"
       },
       "reset": "Reset stack",
       "rgb": {
@@ -8482,6 +8502,32 @@
           "path_not_responding": "文件夹无响应（网络驱动器无法访问？）",
           "profile_changed": "期间切换了配置文件。请重新添加主帧。"
         }
+      },
+      "status": {
+        "running": "运行中",
+        "stopped": "已停止",
+        "waiting": "请稍候…"
+      },
+      "frames": "{count} 帧",
+      "start": "开始",
+      "stop": "停止",
+      "latest": "最新",
+      "menu": {
+        "title": "更多"
+      },
+      "empty": {
+        "stopped": "尚无叠加图像",
+        "stopped_hint": "Livestack 会在拍摄过程中叠加图像。请先在此启动，然后启动序列。",
+        "waiting": "正在等待第一帧",
+        "waiting_hint": "序列保存第一张 Light 帧后，叠加图像就会出现。",
+        "to_sequence": "前往序列",
+        "no_rgb": "尚无 RGB 叠加图像",
+        "no_rgb_hint": "目前仅显示 RGB 合成图像。各单独滤镜已有叠加图像。",
+        "show_all": "显示所有滤镜"
+      },
+      "reset_confirm": {
+        "title": "删除叠加图像？",
+        "message": "将丢弃迄今为止所有目标和滤镜的叠加图像。已保存的图像会保留。"
       }
     },
     "narrowband": {

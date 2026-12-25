@@ -5343,6 +5343,15 @@
             "unsteady": "De stergrootte sprong tussen de beelden. Wacht op rustigere omstandigheden en meet opnieuw."
           }
         }
+      },
+      "ready": "Gereed",
+      "stop": "Stop",
+      "goTo": "Ga naar…",
+      "moveLocked": "Tijdens de autofocus kan de focuser niet met de hand worden bewogen.",
+      "last": {
+        "none": "Nog geen autofocus uitgevoerd",
+        "since": "Sindsdien",
+        "details": "Details"
       }
     },
     "dome": {
@@ -5808,33 +5817,13 @@
       "max_brightness": "Max helderheid",
       "histogram_mean_target": "Histogram gemiddeld doel",
       "mean_tolerance": "Gemiddelde tolerantie",
-      "completed_recordings": "Voltooide opnames:",
-      "start_auto_exposure": "Start auto belichting",
-      "start_auto_brightness": "Start auto helderheid",
-      "start_sky_flat": "Start hemel flat",
       "stop": "Stop",
-      "auto_exposure": "Auto belichting",
-      "auto_brightness": "Auto helderheid",
-      "skyflat": "Skyflat",
       "button_slew_to_zenith": "Slew naar zenith",
       "keep_closed": "Houd het flatpanel gesloten",
-      "status_adu_live": "Laatst gemeten ADU: {adu}",
       "status_exposure_live": "Belichting: {time} s",
-      "status_failed": "mislukt",
-      "status_running": "Actief",
-      "status_stopped": "Gestopt",
-      "status_success": "Voltooid",
-      "mode": "Modus",
-      "multi_mode": "Multi-modus",
-      "multi_mode_no_filters": "Geen filterwiel aangesloten",
-      "multi_mode_pick_filter": "Schakel minstens één filter in.",
-      "single_mode": "Enkele modus",
-      "start_multi_mode": "Start Multi-modus",
-      "status_filter_progress": "Filter: {completed} / {total}",
       "cover_scope_confirm": "OK",
       "cover_scope_message": "Dek nu uw telescoop af en druk op OK om te beginnen met het maken van de darks.",
       "cover_scope_title": "Dek nu uw telescoop af",
-      "darks_to_take": "Darkflats om te maken",
       "operation_failed": "Operatie mislukt",
       "status_failed_darks": "Geen donkere beelden vastgelegd - kon geen geldige belichting bepalen",
       "status_darks_taken": "{count} darks vastgelegd.",
@@ -5842,20 +5831,50 @@
       "status_darks_skipped": "Darks overgeslagen.",
       "status_waiting_cover": "Wachten tot de telescoop is afgedekt voor de darks",
       "status_failed_flats": "Kon geen geldige belichting bepalen",
-      "status_running_darks": "Bezig: {completed} / {total} darks",
-      "status_running_flats": "Bezig: {completed} / {total} flats",
       "status_stopped_darks": "Vroeg gestopt - {completed} van {total} darks vastgelegd",
       "status_stopped_flats": "Vroeg gestopt - {completed} van {total} flats vastgelegd",
       "status_success_darks": "Klaar - {count} darks vastgelegd",
       "status_success_flats": "Klaar - {count} flats vastgelegd",
-      "filter_label": "Filter",
       "result_bright": "te helder",
       "result_dim": "te zwak",
       "status_completed_flats": "Voltooid",
       "status_failed_flats_multi": "Alle filters konden geen geldige blootstelling vaststellen",
       "status_partial_flats_multi": "Mislukte filters: {filters}",
       "status_running_unknown": "Bepalen…",
-      "target": "Doel"
+      "darkFlats": "Dark flats per filter",
+      "countsDiffer": "Sommige filters hebben een eigen aantal. Een wijziging hier geldt voor alle gekozen filters.",
+      "oneFilterOnly": "Meerdere filters in één keer vereisen een nieuwere Touch'N'Stars-plugin.",
+      "extras": "Telescoop en doelnaam",
+      "start": "{count} flat maken | {count} flats maken",
+      "newRun": "Nieuwe flats",
+      "repeat": "Onvoltooide filters herhalen",
+      "lastFlat": "De laatste flat",
+      "levelTarget": "Doel {low} tot {high} ADU",
+      "light": {
+        "title": "Licht",
+        "panelHint": "De setup schakelt het panel zelf.",
+        "sky": "Hemel",
+        "skyHint": "Voor de schemering: de belichtingstijd volgt de veranderende helderheid van de hemel.",
+        "adjust": "Wat de setup aanpast",
+        "panel": "Flatpanel",
+        "tablet": "Tablet of lichtfolie",
+        "tabletHint": "Plaats het gelijkmatig verlicht voor de telescoop; de setup vindt de belichtingstijd."
+      },
+      "values": {
+        "title": "Waarden",
+        "exposureRange": "{min} tot {max} s",
+        "brightnessRange": "{time} s, helderheid {min} tot {max}",
+        "target": "Doel {mean} %",
+        "toleranceHint": "Met deze waarden accepteert N.I.N.A. flats tussen {low} en {high} % van het volledige bereik.",
+        "copy": "Voor alle gekozen filters gebruiken",
+        "copied": "Voor alle gekozen filters gebruikt",
+        "notSaved": "De waarde kon niet worden opgeslagen"
+      },
+      "blocked": {
+        "sequence": "De sequentie loopt. Flats kunnen worden gemaakt zodra deze klaar of gestopt is.",
+        "panel": "Het flatpanel is niet verbonden."
+      },
+      "filters": "Filters"
     },
     "weatherModal": {
       "weatherInformation": "Weer Informatie",
@@ -8363,9 +8382,10 @@
       "errors": {
         "start_failed": "livestack start niet",
         "stop_failed": "Fout bij stoppen livestack",
-        "failed_to_load": "Livestack fout bij beeld laden",
+        "failed_to_load": "Het beeld van {filter} kon niet worden geladen",
         "api_version_required": "API versie {version} of hoger vereist",
-        "reset_failed": "Kan de livestack niet resetten"
+        "reset_failed": "Kan de livestack niet resetten",
+        "reset_unsupported": "De geïnstalleerde Advanced API kan de stapel niet verwijderen"
       },
       "reset": "Stapel opnieuw instellen",
       "rgb": {
@@ -8482,6 +8502,32 @@
           "path_not_responding": "De map reageert niet (netwerkschijf onbereikbaar?)",
           "profile_changed": "Het profiel is intussen gewisseld. Voeg de master opnieuw toe."
         }
+      },
+      "status": {
+        "running": "Actief",
+        "stopped": "Gestopt",
+        "waiting": "Een ogenblik…"
+      },
+      "frames": "{count} beeld | {count} beelden",
+      "start": "Start",
+      "stop": "Stop",
+      "latest": "Nieuwste",
+      "menu": {
+        "title": "Meer"
+      },
+      "empty": {
+        "stopped": "Nog geen stapel",
+        "stopped_hint": "Livestack telt de beelden op tijdens het opnemen. Start het hier en start daarna je sequentie.",
+        "waiting": "Wachten op het eerste beeld",
+        "waiting_hint": "De stapel verschijnt zodra de sequentie de eerste light heeft opgeslagen.",
+        "to_sequence": "Naar de sequentie",
+        "no_rgb": "Nog geen RGB-stapel",
+        "no_rgb_hint": "Nu wordt alleen de RGB-compositie getoond. De afzonderlijke filters hebben al stapels.",
+        "show_all": "Alle filters tonen"
+      },
+      "reset_confirm": {
+        "title": "Stapel verwijderen?",
+        "message": "Alle tot nu toe verzamelde stapels worden verwijderd, voor elk doel en filter. Je opgeslagen beelden blijven behouden."
       }
     },
     "narrowband": {

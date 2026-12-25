@@ -5343,6 +5343,15 @@
             "unsteady": "Velikost hvězd mezi snímky skákala. Počkej na klidnější podmínky a změř znovu."
           }
         }
+      },
+      "ready": "Připraveno",
+      "stop": "Zastavit",
+      "goTo": "Přejít na…",
+      "moveLocked": "Během AutoOstření nelze ostřením pohybovat ručně.",
+      "last": {
+        "none": "AutoOstření zatím neproběhlo",
+        "since": "Od té doby",
+        "details": "Podrobnosti"
       }
     },
     "dome": {
@@ -5808,33 +5817,13 @@
       "max_brightness": "Max jas",
       "histogram_mean_target": "Cílový průměr histogramu",
       "mean_tolerance": "Tolerance průměru",
-      "completed_recordings": "Ukončené záznamy:",
-      "start_auto_exposure": "Spustit auto expozici",
-      "start_auto_brightness": "Spustit auto jas",
-      "start_sky_flat": "Spustit flat z oblohy",
       "stop": "Zastavit",
-      "auto_exposure": "Automatická expozice",
-      "auto_brightness": "Automatický jas",
-      "skyflat": "FlatOblohy",
       "button_slew_to_zenith": "Přejet na zenit",
       "keep_closed": "Ponechat flat panel zavřený",
-      "status_adu_live": "Poslední měření ADU: {adu}",
       "status_exposure_live": "Expozice: {time} s",
-      "status_failed": "Selhalo",
-      "status_running": "Běží",
-      "status_stopped": "Zastaveno",
-      "status_success": "Hotovo",
-      "mode": "Režim",
-      "multi_mode": "Multi režim",
-      "multi_mode_no_filters": "Není připojeno žádné filtrové kolo",
-      "multi_mode_pick_filter": "Zapněte alespoň jeden filtr.",
-      "single_mode": "Jednotlivý režim",
-      "start_multi_mode": "Spusťte režim Multi",
-      "status_filter_progress": "Filtr: {completed} / {total}",
       "cover_scope_confirm": "OK",
       "cover_scope_message": "Teď zakryj dalekohled a stiskni OK, aby se začaly pořizovat darky.",
       "cover_scope_title": "Teď zakryj dalekohled",
-      "darks_to_take": "Darkflats k pořízení",
       "operation_failed": "Operace selhala",
       "status_failed_darks": "Žádné darky – nepodařilo se určit platnou expozici",
       "status_darks_taken": "Pořízeno {count} darků.",
@@ -5842,20 +5831,50 @@
       "status_darks_skipped": "Darky přeskočeny.",
       "status_waiting_cover": "Čekám na zakrytí dalekohledu před darky",
       "status_failed_flats": "Nepodařilo se určit platnou expozici",
-      "status_running_darks": "Probíhá: {completed} / {total} darků",
-      "status_running_flats": "Probíhá: {completed} / {total} flatů",
       "status_stopped_darks": "Zastaveno předčasně – pořízeno {completed} z {total} darků",
       "status_stopped_flats": "Zastaveno předčasně – pořízeno {completed} z {total} flatů",
       "status_success_darks": "Hotovo – pořízeno {count} darků",
       "status_success_flats": "Hotovo – pořízeno {count} flatů",
-      "filter_label": "Filtr",
       "result_bright": "příliš světlé",
       "result_dim": "příliš tmavé",
       "status_completed_flats": "Dokončeno",
       "status_failed_flats_multi": "Pro žádný filtr se nepodařilo určit platnou expozici",
       "status_partial_flats_multi": "Neúspěšné filtry: {filters}",
       "status_running_unknown": "Zjišťování…",
-      "target": "Cíl"
+      "darkFlats": "Dark flatů na filtr",
+      "countsDiffer": "Některé filtry mají vlastní počet. Změna zde platí pro všechny vybrané filtry.",
+      "oneFilterOnly": "Více filtrů v jednom běhu vyžaduje novější plugin Touch'N'Stars.",
+      "extras": "Dalekohled a název cíle",
+      "start": "Pořídit flaty: {count}",
+      "newRun": "Nové flaty",
+      "repeat": "Opakovat nedokončené filtry",
+      "lastFlat": "Poslední flat",
+      "levelTarget": "Cíl {low} až {high} ADU",
+      "light": {
+        "title": "Světlo",
+        "panelHint": "Sestava ovládá panel sama.",
+        "sky": "Obloha",
+        "skyHint": "Pro soumrak: expoziční čas sleduje měnící se jas oblohy.",
+        "adjust": "Co sestava upravuje",
+        "panel": "Flat panel",
+        "tablet": "Tablet nebo světelná fólie",
+        "tabletHint": "Dejte ji rovnoměrně osvětlenou před dalekohled; sestava najde expoziční dobu."
+      },
+      "values": {
+        "title": "Hodnoty",
+        "exposureRange": "{min} až {max} s",
+        "brightnessRange": "{time} s, jas {min} až {max}",
+        "target": "Cíl {mean} %",
+        "toleranceHint": "S těmito hodnotami N.I.N.A. přijme flaty mezi {low} a {high} % plného rozsahu.",
+        "copy": "Použít pro všechny vybrané filtry",
+        "copied": "Použito pro všechny vybrané filtry",
+        "notSaved": "Hodnotu se nepodařilo uložit"
+      },
+      "blocked": {
+        "sequence": "Sekvence běží. Flaty lze pořídit po jejím dokončení nebo zastavení.",
+        "panel": "Flat panel není připojen."
+      },
+      "filters": "Filtry"
     },
     "weatherModal": {
       "weatherInformation": "Informace o Počasí",
@@ -8363,9 +8382,10 @@
       "errors": {
         "start_failed": "Nepodařilo se spustit livestack",
         "stop_failed": "Nepodařilo se zastavit livestack",
-        "failed_to_load": "Nepodařilo se načíst obrázek livestack",
+        "failed_to_load": "Snímek {filter} se nepodařilo načíst",
         "api_version_required": "Vyžadována verze API {version} nebo vyšší",
-        "reset_failed": "Failed to reset livestack"
+        "reset_failed": "Failed to reset livestack",
+        "reset_unsupported": "Nainstalované Advanced API neumí stack smazat"
       },
       "reset": "Reset stack",
       "rgb": {
@@ -8482,6 +8502,32 @@
           "path_not_responding": "Složka neodpovídá (nedostupný síťový disk?)",
           "profile_changed": "Profil byl mezitím přepnut. Přidejte master znovu."
         }
+      },
+      "status": {
+        "running": "Běží",
+        "stopped": "Zastaveno",
+        "waiting": "Okamžik…"
+      },
+      "frames": "Snímky: {count}",
+      "start": "Spustit",
+      "stop": "Zastavit",
+      "latest": "Nejnovější",
+      "menu": {
+        "title": "Více"
+      },
+      "empty": {
+        "stopped": "Zatím žádný stack",
+        "stopped_hint": "Livestack sčítá snímky během pořizování. Spusťte jej zde a poté spusťte sekvenci.",
+        "waiting": "Čeká se na první snímek",
+        "waiting_hint": "Stack se objeví, jakmile sekvence uloží první light snímek.",
+        "to_sequence": "K sekvenci",
+        "no_rgb": "Zatím žádný RGB stack",
+        "no_rgb_hint": "Nyní se zobrazuje jen RGB kompozice. Jednotlivé filtry už stacky mají.",
+        "show_all": "Zobrazit všechny filtry"
+      },
+      "reset_confirm": {
+        "title": "Smazat stack?",
+        "message": "Všechny dosud nasbírané stacky budou zahozeny, pro každý cíl a filtr. Uložené snímky zůstanou."
       }
     },
     "narrowband": {

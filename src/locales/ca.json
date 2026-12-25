@@ -5384,6 +5384,15 @@
             "unsteady": "La mida dels estels ha saltat entre imatges. Espera unes condicions més estables i torna a mesurar."
           }
         }
+      },
+      "ready": "A punt",
+      "stop": "Atura",
+      "goTo": "Ves a…",
+      "moveLocked": "L'enfocador no es pot moure a mà durant l'enfocament automàtic.",
+      "last": {
+        "none": "Encara no s'ha fet cap enfocament automàtic",
+        "since": "Des de llavors",
+        "details": "Detalls"
       }
     },
     "dome": {
@@ -5843,7 +5852,6 @@
     "flatassistant": {
       "title": "Assistent de flats",
       "count": "Flats a capturar",
-      "darks_to_take": "Flats foscos a capturar",
       "exposure_time": "Temps d'exposició",
       "min_exposure_time": "Temps d'exposició mín.",
       "max_exposure_time": "Temps d'exposició màx.",
@@ -5852,11 +5860,7 @@
       "max_brightness": "Brillantor màx.",
       "histogram_mean_target": "Objectiu de la mitjana de l'histograma",
       "mean_tolerance": "Tolerància de la mitjana",
-      "completed_recordings": "Enregistraments completats:",
-      "status_running_flats": "En execució: {completed} / {total} flats",
-      "status_running_darks": "En execució: {completed} / {total} foscos",
       "status_running_unknown": "Determinant…",
-      "filter_label": "Filtre",
       "status_success_flats": "Fet - {count} flats capturats",
       "status_success_darks": "Fet - {count} foscos capturats",
       "status_completed_flats": "Completat",
@@ -5872,36 +5876,51 @@
       "status_darks_incomplete": "Foscos: {completed} de {total} capturats.",
       "status_darks_skipped": "Foscos omesos.",
       "status_waiting_cover": "Esperant que es tapi el telescopi abans dels foscos",
-      "status_adu_live": "Últim ADU mesurat: {adu}",
       "status_exposure_live": "Exposició: {time} s",
-      "target": "Objectiu",
       "cover_scope_title": "Tapa el telescopi ara",
       "cover_scope_message": "Tapa el telescopi ara i prem D'ACORD per començar a capturar els foscos.",
       "cover_scope_confirm": "D'acord",
       "operation_failed": "L'operació ha fallat",
-      "start_auto_exposure": "Inicia l'exposició automàtica",
-      "start_auto_brightness": "Inicia la brillantor automàtica",
-      "start_sky_flat": "Inicia el flat de cel",
       "stop": "Atura",
-      "auto_exposure": "Exposició automàtica",
-      "auto_brightness": "Brillantor automàtica",
-      "skyflat": "Flat de cel",
       "button_slew_to_zenith": "Desplaça al zenit",
       "keep_closed": "Mantén el panell de flats tancat",
-      "mode": "Mode",
-      "single_mode": "Mode individual",
-      "multi_mode": "Mode múltiple",
-      "start_multi_mode": "Inicia el mode múltiple",
-      "multi_mode_no_filters": "Cap roda de filtres connectada",
-      "multi_mode_pick_filter": "Activa almenys un filtre.",
-      "status_filter_progress": "Filtre: {completed} / {total}",
-      "status_failed": "ha fallat",
-      "status_running": "En execució",
-      "status_stopped": "Aturat",
-      "status_success": "Correcte",
       "set_target_name": "Estableix el nom de l'objectiu",
       "target_name": "Nom de l'objectiu",
-      "target_name_from_favorites": "Pren el nom dels preferits"
+      "target_name_from_favorites": "Pren el nom dels preferits",
+      "darkFlats": "Dark flats per filtre",
+      "countsDiffer": "Alguns filtres tenen un nombre propi. Un canvi aquí s'aplica a tots els filtres triats.",
+      "oneFilterOnly": "Per fer diversos filtres seguits cal un connector Touch'N'Stars més recent.",
+      "extras": "Telescopi i nom de l'objectiu",
+      "start": "Fes {count} flat | Fes {count} flats",
+      "newRun": "Flats nous",
+      "repeat": "Repeteix els filtres pendents",
+      "lastFlat": "L'últim flat",
+      "levelTarget": "Objectiu {low} a {high} ADU",
+      "light": {
+        "title": "Llum",
+        "panelHint": "L'equip controla el panell tot sol.",
+        "sky": "Cel",
+        "skyHint": "Per al crepuscle: el temps d'exposició segueix la brillantor canviant del cel.",
+        "adjust": "Què ajusta l'equip",
+        "panel": "Panell de flats",
+        "tablet": "Tauleta o làmina de llum",
+        "tabletHint": "Posa-la ben il·luminada de manera uniforme davant del telescopi; l'equip troba el temps d'exposició."
+      },
+      "values": {
+        "title": "Valors",
+        "exposureRange": "{min} a {max} s",
+        "brightnessRange": "{time} s, brillantor {min} a {max}",
+        "target": "Objectiu {mean} %",
+        "toleranceHint": "Amb aquests valors, N.I.N.A. accepta flats entre el {low} i el {high} % de l'escala completa.",
+        "copy": "Usa per a tots els filtres triats",
+        "copied": "Usat per a tots els filtres triats",
+        "notSaved": "No s'ha pogut desar el valor"
+      },
+      "blocked": {
+        "sequence": "La seqüència s'està executant. Els flats es poden fer quan acabi o s'aturi.",
+        "panel": "El panell de flats no està connectat."
+      },
+      "filters": "Filtres"
     },
     "weatherModal": {
       "weatherInformation": "Informació meteorològica",
@@ -8567,8 +8586,9 @@
         "start_failed": "No s'ha pogut iniciar el livestack",
         "stop_failed": "No s'ha pogut aturar el livestack",
         "reset_failed": "No s'ha pogut restablir el livestack",
-        "failed_to_load": "No s'ha pogut carregar la imatge del livestack",
-        "api_version_required": "Es requereix la versió {version} o superior de l'API"
+        "failed_to_load": "No s'ha pogut carregar la imatge de {filter}",
+        "api_version_required": "Es requereix la versió {version} o superior de l'API",
+        "reset_unsupported": "L'Advanced API instal·lada no pot suprimir l'acumulació"
       },
       "rgb": {
         "blue": "Canal blau",
@@ -8684,6 +8704,32 @@
           "path_not_responding": "La carpeta no respon (unitat de xarxa inaccessible?)",
           "profile_changed": "Mentrestant s'ha canviat el perfil. Torna a afegir el màster."
         }
+      },
+      "status": {
+        "running": "En execució",
+        "stopped": "Aturat",
+        "waiting": "Un moment…"
+      },
+      "frames": "{count} imatge | {count} imatges",
+      "start": "Inicia",
+      "stop": "Atura",
+      "latest": "Últim",
+      "menu": {
+        "title": "Més"
+      },
+      "empty": {
+        "stopped": "Encara no hi ha cap acumulació",
+        "stopped_hint": "Livestack suma les imatges mentre es capturen. Inicia'l aquí i després inicia la seqüència.",
+        "waiting": "S'espera la primera imatge",
+        "waiting_hint": "L'acumulació apareix quan la seqüència ha desat el primer light.",
+        "to_sequence": "A la seqüència",
+        "no_rgb": "Encara no hi ha cap acumulació RGB",
+        "no_rgb_hint": "Ara només es mostra la composició RGB. Els filtres individuals ja tenen acumulacions.",
+        "show_all": "Mostra tots els filtres"
+      },
+      "reset_confirm": {
+        "title": "Vols suprimir l'acumulació?",
+        "message": "Es descarten totes les acumulacions recollides fins ara, de cada objectiu i filtre. Les imatges desades es conserven."
       }
     },
     "narrowband": {
