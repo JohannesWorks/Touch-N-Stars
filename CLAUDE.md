@@ -182,6 +182,10 @@ N.I.N.A.'s tolerance is a part of the target, not of the full scale (`flatLevelB
 Which commands a guider offers in its state is decided in `src/utils/guiderActions.js` for all of them; `GuiderActionBar`
 shows them, `useGuiderCommands()` sends them for PHD2 and the others, `NativeGuiderControls` for the built-in guider.
 
+The settings of the built-in guider (`NativeSettingsSheet`) are an overview of groups that open one at a time; what a line
+shows of a setting is decided in `src/utils/nativeGuiderSettings.js`. A new setting of the backend appears by itself, but one
+of a single axis belongs into `AXIS_SETTINGS` there. With `names` the sheet stays the flat list of the wizard.
+
 The dome API answers a movement before N.I.N.A. has decided on it, so `useDomeControl()` waits until the dome shows it
 and says so when nothing moves. `stop` ends every movement and the following; it never asks and never waits.
 

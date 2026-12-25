@@ -83,8 +83,8 @@
         <div v-else-if="currentTab === 'incidents'" class="max-w-3xl w-full mx-auto">
           <NativeIncidentsTab />
         </div>
-        <div v-else class="max-w-3xl w-full mx-auto">
-          <NativeSettingsSheet />
+        <div v-else class="max-w-5xl w-full mx-auto">
+          <NativeSettingsSheet twoPanes />
         </div>
       </template>
 

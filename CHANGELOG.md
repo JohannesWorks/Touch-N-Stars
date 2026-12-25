@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dome: One stop button that is always in reach, the shutter also shows opening, closing and errors, and the page says when the dome does not move or cannot follow. Opening asks first, closing only when the roof could hit the telescope. The park position can be set.
 - Guiding: Every guider now has the same bar at the bottom with the next step or Stop, and the rarer commands with their names behind "More". Stopping asks only while a sequence runs, and a refused stop is shown.
 - Guiding (PINS): On a phone there are four tabs instead of eight. The guiding error stands large at the top, the other values open with a tap, and the settings of the graph are behind its gear icon.
+- Guiding (PINS): The settings now start with an overview of the groups. Every setting is one line with its value, changed values are marked, and a search finds them by the names known from PHD2 too.
 - Guiding (PHD2): The buttons no longer lie on the picture, and the start button says when it calibrates first.
 - Flat assistant: While flats are taken the page shows only the progress, the last flat and the result of every filter. Filters that did not work out can be repeated with one tap.
 - Focuser: The buttons now say how many steps they move, and a tap on the position between them lets you enter one.

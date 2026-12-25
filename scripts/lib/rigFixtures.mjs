@@ -3,6 +3,7 @@
 // the profile holds, which are connected, the loaded plan, the pictures taken and the hand marks.
 // Nothing here is proof of real PINS or hardware behavior.
 
+import { guiderSettings } from './guiderSettingsFixture.mjs';
 import { Refusal } from './fakeBackend.mjs';
 
 const SEQ = 'NINA.Sequencer';
@@ -570,6 +571,8 @@ const DEFAULTS = {
   flatRun: null,
   // Overrides of the status of the built-in guider
   guider: {},
+  // Settings of the built-in guider that are not at their default
+  guiderSettings: {},
   // Another guider than the built-in one
   guiderInfo: null,
   // Overrides of the closed dome
@@ -667,6 +670,9 @@ export function createRig(readPicture) {
           ...rig.guider,
         },
       },
+    })),
+    '/api/internal-guider/settings': when(() => ({
+      response: guiderSettings(rig.guiderSettings, rig.connected.includes('guider')),
     })),
   };
   pluginRoutes['/api/phd2/all-info'] = when(() =>

@@ -426,6 +426,92 @@ async function checkNoExposures({ screenshotDir, ...options }) {
   return failures;
 }
 
+// The settings of the built-in guider: an overview, one group at a time, one control open.
+async function checkGuiderSettings({ screenshotDir, ...options }) {
+  const failures = [];
+  const expect = (ok, text) => {
+    console.log(`${ok ? 'ok  ' : 'FAIL'} guider settings: ${text}`);
+    if (!ok) failures.push(`guider settings: ${text}`);
+  };
+  const byId = (id) => `document.querySelector('[data-testid="native-guider-${id}"]')`;
+  const page = await openRigPage(options, {
+    scenario: 'target',
+    route: '/guider?tab=settings',
+    simpleMode: false,
+    changes: {
+      guiderSettings: {
+        RaAlgorithm: 'Hysteresis',
+        DecAlgorithm: 'ResistSwitch',
+        RaAggression: '0.65',
+        BacklashCompensation: 'true',
+      },
+    },
+  });
+  const click = async (id) => {
+    await page.evaluate(`${byId(id)}.click()`);
+    await page.evaluate(WAIT(300));
+  };
+  const text = (id) => page.evaluate(`${byId(id)}?.innerText ?? ''`);
+  const search = async (query) => {
+    await page.evaluate(`(() => {
+      const field = ${byId('settings-search')};
+      field.value = ${JSON.stringify(query)};
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    })()`);
+    await page.evaluate(WAIT(300));
+  };
+  const shoot = async (name) => {
+    for (const size of ['390x844', '320x568', '844x390', '1024x768']) {
+      if (!ACTION_VIEWPORTS[size]) continue;
+      await page.setViewport(ACTION_VIEWPORTS[size]);
+      await page.evaluate(WAIT(400));
+      const wide = await page.evaluate(
+        `document.documentElement.scrollWidth > document.documentElement.clientWidth`
+      );
+      expect(!wide, `${name} fits the width at ${size}`);
+      await page.screenshot(path.join(screenshotDir, size, `guider-settings-${name}.png`));
+    }
+    await page.setViewport(ACTION_VIEWPORTS['390x844']);
+    await page.evaluate(WAIT(400));
+  };
+
+  await page.setViewport(ACTION_VIEWPORTS['390x844']);
+  await page.waitFor(`!!${byId('settings-overview')}`, 'the overview');
+  expect(
+    (await text('group-Algorithms')).includes('changed'),
+    'the overview counts changed values'
+  );
+  await shoot('overview');
+
+  await page.evaluate(
+    `[...document.querySelectorAll('[role="tab"]')]
+      .find((tab) => tab.innerText.trim() === 'Advanced').click()`
+  );
+  await click('group-Algorithms');
+  expect(!(await text('settings-overview')), 'the group takes the place of the overview');
+  const input = `document.querySelectorAll('[data-testid^="native-guider-row-"] input').length`;
+  expect((await page.evaluate(input)) === 0, 'every control is closed at first');
+  await page.evaluate(`${byId('row-RaAggression')}.querySelector('button').click()`);
+  await page.evaluate(WAIT(300));
+  expect((await page.evaluate(input)) === 1, 'a tap opens one control');
+  expect((await text('row-RaAggression')).includes('0.7'), 'offers the way back to the default');
+  await shoot('group');
+
+  await click('settings-back');
+  expect(Boolean(await text('settings-overview')), 'back leads to the overview');
+  await search('min move');
+  expect(Boolean(await text('row-RaMinMove')), 'the search knows the words of PHD2');
+  await shoot('search');
+  await search('');
+  await click('group-Camera');
+  await shoot('camera');
+  await click('settings-back');
+  await click('group-Dither');
+  await shoot('dither');
+  await page.close();
+  return failures;
+}
+
 // Opening asks, closing only while the mount is not parked, stopping never; and a shutter that
 // does not move although N.I.N.A. said yes is not shown as a success.
 async function checkDomeCommands({ screenshotDir, ...options }) {
@@ -583,6 +669,9 @@ export async function checkMainActions({ screenshotDir, only = null, ...options 
 
   if (wanted('guider-stop')) {
     failures.push(...(await checkGuiderStop({ screenshotDir, ...options })));
+  }
+  if (wanted('guider-settings')) {
+    failures.push(...(await checkGuiderSettings({ screenshotDir, ...options })));
   }
   if (wanted('dome-commands')) {
     failures.push(...(await checkDomeCommands({ screenshotDir, ...options })));
