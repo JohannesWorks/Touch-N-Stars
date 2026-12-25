@@ -148,6 +148,12 @@ A hint that a device is missing always offers the way out: `DeviceNotConnected` 
 `deviceSlots.js`), or `ConnectDevice` under a text of its own (`compact` for tight rows). It connects in
 place, shows the problem card, and links to `/equipment`.
 
+The equipment page is an overview too: one line per slot (`EquipmentRow`), and `DeviceSetup` for the open one, whose
+apiName stands in the address (`/equipment?device=mount`; link there, not just to `/equipment`, when a device is meant).
+`useDeviceChooser()` holds list, selection and connect for it and for the wizard's `selectDevices`. Which connection
+settings a device gets is decided in `src/utils/deviceConnectionPanels.js`. `selectGuiderCam` stays mounted on the page
+while hidden: it finds out whether PHD2 may be connected, also for "connect all".
+
 Steps, triggers and conditions are added through `sequence/TypePicker.vue` in both editors. Names come from
 N.I.N.A. in its own language, so `src/utils/sequenceSearchWords.js` holds the other words a search has to find
 (by FullTypeName, per language, never shown); groups and the types offered per place are in `sequenceTypes.js`.

@@ -1212,7 +1212,6 @@
         "onstepPort": "USB 端口已被赤道仪占用"
       },
       "titleWithDevice": "{device}：{problem}",
-      "summary": "未连接：",
       "steps": {
         "lost": "如果没有人特意断开它：请检查电源和线缆，然后重新连接。",
         "lostNetwork": "如果没有人特意断开它：请检查它是否已开启并位于同一网络中，然后重新连接。",

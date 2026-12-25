@@ -1212,7 +1212,6 @@
         "onstepPort": "USB port obsazen montáží"
       },
       "titleWithDevice": "{device}: {problem}",
-      "summary": "Nepřipojeno:",
       "steps": {
         "lost": "Pokud ho nikdo neodpojil úmyslně: zkontroluj, že má napájení a zapojený kabel, a pak ho připoj znovu.",
         "lostNetwork": "Pokud ho nikdo neodpojil úmyslně: zkontroluj, že je zapnuté a ve stejné síti, a pak ho připoj znovu.",

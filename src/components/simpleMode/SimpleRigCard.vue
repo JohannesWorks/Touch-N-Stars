@@ -35,7 +35,7 @@
           @retry="retryDevice(device.apiName)"
           @ports="openPorts(device.apiAction)"
           @driver="openFinder(device.apiAction)"
-          @settings="router.push('/equipment')"
+          @settings="router.push({ path: '/equipment', query: { device: device.apiName } })"
         />
         <button
           v-else

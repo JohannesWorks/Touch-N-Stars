@@ -25,7 +25,11 @@ const routes = [
   { path: '/', component: EquipmentPage },
   { path: '/overview', component: OverviewPage },
   { path: '/rig', component: RigPage },
-  { path: '/equipment', component: EquipmentPage },
+  {
+    path: '/equipment',
+    component: EquipmentPage,
+    props: ({ query }) => ({ device: query.device }),
+  },
   { path: '/camera', component: CameraPage },
   { path: '/mount', component: MountPage },
   { path: '/polar-alignment', component: PolarAlignmentPage },

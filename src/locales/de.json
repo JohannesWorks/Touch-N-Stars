@@ -1253,7 +1253,6 @@
         "onstepPort": "USB-Anschluss von der Montierung belegt"
       },
       "titleWithDevice": "{device}: {problem}",
-      "summary": "Nicht verbunden:",
       "steps": {
         "lost": "Falls niemand das Gerät absichtlich getrennt hat: Prüfe, ob es Strom hat und das Kabel steckt, und verbinde es dann erneut.",
         "lostNetwork": "Falls niemand das Gerät absichtlich getrennt hat: Prüfe, ob es eingeschaltet und im selben Netzwerk ist, und verbinde es dann erneut.",

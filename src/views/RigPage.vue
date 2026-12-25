@@ -30,7 +30,11 @@
         </li>
         <!-- In the count above, but without a page of their own -->
         <li v-for="device in otherDevices" :key="device.apiName">
-          <router-link to="/equipment" class="rig-row" :data-testid="`rig-${device.apiName}`">
+          <router-link
+            :to="{ path: '/equipment', query: { device: device.apiName } }"
+            class="rig-row"
+            :data-testid="`rig-${device.apiName}`"
+          >
             <NavIcon
               :id="device.apiName"
               :pluginIcon="device.icon"

@@ -91,18 +91,19 @@ class DeviceProblemChecks {
     return this.t(`components.connectEquipment.${name}.name`);
   }
 
-  row(name) {
-    return `[...document.querySelectorAll('label[for="deviceSelect"]')]
-      .find((label) => label.innerText.trim() === ${JSON.stringify(`${this.device(name)}:`)})
-      .parentElement`;
+  // The list of the equipment page; on a phone an open device covers it.
+  async showList(page) {
+    await page.evaluate(`${byTestId('equipment-back')}?.click()`);
+    await page.waitFor(`!!${byTestId('equipment-mount')}`, 'the list of the devices');
   }
 
-  // Taps the round button at the end of a device's row.
-  async toggleConnection(page, name, labelKey) {
-    const button = `[...${this.row(name)}.querySelectorAll('button')]
-      .find((entry) => entry.ariaLabel === ${JSON.stringify(this.t(labelKey))} && !entry.disabled)`;
-    await page.waitFor(`!!${button}`, `${name} to offer "${this.t(labelKey)}"`);
-    await page.evaluate(`${button}.click()`);
+  // Opens a device of the list and taps its button: 'device-connect' or 'device-disconnect'.
+  async tapDevice(page, name, button) {
+    await this.showList(page);
+    await page.evaluate(`${byTestId(`equipment-${name}`)}.click()`);
+    const element = `${byTestId(`device-setup-${name}`)}?.querySelector('[data-testid="${button}"]')`;
+    await page.waitFor(`!!${element} && !${element}.disabled`, `${name} to offer "${button}"`);
+    await page.evaluate(`${element}.click()`);
   }
 
   async tapLabel(page, label) {
@@ -176,7 +177,7 @@ class DeviceProblemChecks {
     const { rig, t } = this;
     const box = byTestId('connect-device-camera');
     const button = `${box}?.querySelector('[data-testid="connect-device-button"]')`;
-    const link = `${box}?.querySelector('a[href="/equipment"]')`;
+    const link = `${box}?.querySelector('a[href="/equipment?device=camera"]')`;
 
     const page = await this.open('/camera', {
       scenario: 'eight-disconnected',
@@ -227,14 +228,14 @@ class DeviceProblemChecks {
     });
     const state = rig.current();
 
-    // One device, from its own row
-    await this.toggleConnection(page, 'mount', 'components.selectDevices.connect');
+    // One device, from its own view
+    await this.tapDevice(page, 'mount', 'device-connect');
     await page.waitFor(`!!${card('mount')}`, 'the help at the mount');
     this.expect(
       await page.evaluate(
-        `${this.row('mount')}.innerText.includes(${JSON.stringify(t('components.deviceProblem.titles.failed'))})`
+        `${byTestId('device-setup-mount')}.innerText.includes(${JSON.stringify(t('components.deviceProblem.titles.failed'))})`
       ),
-      'a failed single connect is explained in the row of the device'
+      'a failed single connect is explained at the device'
     );
     await this.expectNoToast(page, 'a failed single connect shows no toast');
     this.expect(
@@ -288,9 +289,11 @@ class DeviceProblemChecks {
     await page.waitFor(`!document.querySelector('[role="dialog"]')`, 'the driver finder to close');
 
     // All of them, two fail
+    const problemBox = byTestId('equipment-problems');
+    await this.showList(page);
     await this.tapLabel(page, t('components.connectEquipment.connectAll'));
     await page.waitFor(
-      `!!${card('camera')} && !!${card('mount')} && ${STORE('store')}.isFlatdeviceConnected`,
+      `!!${STORE('deviceProblems')}.problems.cameraAction && ${STORE('store')}.isFlatdeviceConnected`,
       'connect all to finish',
       40000
     );
@@ -305,7 +308,7 @@ class DeviceProblemChecks {
     );
     await this.expectNoToast(page, 'connect all shows no toast for them');
     this.expect(state.connected.length === EIGHT_DEVICES.length - 2, 'the others are connected');
-    const summary = await page.evaluate(`${byTestId('device-problem-summary')}.innerText`);
+    const summary = await page.evaluate(`${problemBox}.innerText`);
     this.expect(
       summary.includes(this.device('camera')) && summary.includes(this.device('mount')),
       'the summary at the top names them'
@@ -313,15 +316,19 @@ class DeviceProblemChecks {
     this.expect(
       await page.evaluate(
         `document.querySelectorAll('[data-testid="device-problem-camera"]').length === 1 &&
+          !!${byTestId('device-problem-line-mount')} &&
           !${card('camera')}.querySelector('[data-testid="serial-port-check"]')`
       ),
-      'one note per device, and no USB port check for a camera'
+      'one note is open, the other a line, and no USB port check for a camera'
     );
-    await this.sizes(page, 'equipment-connect-all', byTestId('device-problem-summary'));
+    await this.sizes(page, 'equipment-connect-all', `(${problemBox} ?? ${card('camera')})`);
 
     // The retry works now and leaves the connected devices alone
     state.refuses = ['camera'];
     state.connectRequests.length = 0;
+    await page.waitFor(`!!${byTestId('device-problem-line-mount')}`, 'the line of the mount');
+    await page.evaluate(`${byTestId('device-problem-line-mount')}.click()`);
+    await page.waitFor(`!!${card('mount')}`, 'the note of the mount to open');
     await page.evaluate(`${card('mount')}.querySelector('[data-testid="device-retry"]').click()`);
     await page.waitFor(`!${card('mount')}`, 'the note to go after the retry');
     this.expect(
@@ -334,17 +341,19 @@ class DeviceProblemChecks {
     );
     await this.expectNoToast(page, 'nothing of the failed connect is left after the retry');
 
-    // Something else goes wrong while the help of the camera is open
+    // Something else goes wrong while the camera has a problem
     state.refusesDisconnect = ['focuser'];
     await page.evaluate(ASK_FOR_EVENTS);
     await page.waitFor(`${STORE('store')}.focuserInfo.Connected`, 'the focuser to connect');
-    await this.toggleConnection(page, 'focuser', 'components.selectDevices.disconnect');
+    await this.tapDevice(page, 'focuser', 'device-disconnect');
     await page.waitFor(
       `document.body.innerText.includes('Failed to disconnect device')`,
       'the toast of the refused disconnect'
     );
     this.expect(
-      await page.evaluate(`!!${card('camera')} && window.shownToasts.length === 1`),
+      await page.evaluate(
+        `!!${STORE('deviceProblems')}.problems.cameraAction && window.shownToasts.length === 1`
+      ),
       'an unrelated error keeps its toast next to the help'
     );
     state.refusesDisconnect = [];
@@ -353,13 +362,16 @@ class DeviceProblemChecks {
     // Another profile
     state.profileId = 'another-profile';
     await page.evaluate(ASK_FOR_PROFILE);
-    await page.waitFor(`!${card('camera')}`, 'the note to go with the profile');
+    await page.waitFor(
+      `!${STORE('deviceProblems')}.problems.cameraAction`,
+      'the note to go with the profile'
+    );
     this.expect(true, 'another profile clears the errors of the previous one');
 
     // A device that was connected drops out; another one is disconnected on purpose
     await page.evaluate(ASK_FOR_EVENTS);
     await page.waitFor(`${STORE('store')}.mountInfo.Connected`, 'the mount to show as connected');
-    await this.toggleConnection(page, 'focuser', 'components.selectDevices.disconnect');
+    await this.tapDevice(page, 'focuser', 'device-disconnect');
     await page.waitFor(`!${STORE('store')}.focuserInfo.Connected`, 'the focuser to disconnect');
     await page.evaluate(ASK_FOR_EVENTS);
     await page.evaluate(WAIT(3000));
@@ -367,6 +379,7 @@ class DeviceProblemChecks {
       !(await page.evaluate(`!!${card('focuser')}`)) && !state.connected.includes('focuser'),
       'a device disconnected on purpose shows no error'
     );
+    await this.showList(page);
     rig.setConnected('mount', false);
     await page.evaluate(ASK_FOR_EVENTS);
     await page.waitFor(`!!${card('mount')}`, 'the note about the drop-out');

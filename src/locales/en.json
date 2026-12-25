@@ -1253,7 +1253,6 @@
         "onstepPort": "USB port in use by the mount"
       },
       "titleWithDevice": "{device}: {problem}",
-      "summary": "Not connected:",
       "steps": {
         "lost": "If nobody disconnected it on purpose: check that it has power and its cable is plugged in, then connect it again.",
         "lostNetwork": "If nobody disconnected it on purpose: check that it is switched on and in the same network, then connect it again.",
@@ -7087,6 +7086,15 @@
       "system": "System and plugins",
       "notConnected": "not connected",
       "equipment": "Connect and choose devices"
+    },
+    "equipmentPage": {
+      "inProfile": "In this profile",
+      "notSetUp": "Not set up",
+      "device": "Device",
+      "openPage": "Open the page: {device}",
+      "settings": "Connection settings",
+      "locked": "Disconnect the device to change these.",
+      "failed": "That did not work. Please try again."
     }
   },
   "plugins": {

@@ -13,6 +13,7 @@ import {
   getIndiDriver,
   isIndiDevice,
   isOfflineDevice,
+  phd2ConnectBlockers,
   redirectManualFilterWheel,
   reloadIndiDriver,
   resolveReloadedDevice,
@@ -63,6 +64,17 @@ export function useEquipmentConnection({ selectedGuiderDevice = '' } = {}) {
   const hasAnyConnection = computed(() =>
     store.existingEquipmentList.some((device) => isDeviceConnected(device.apiName))
   );
+
+  /** Locale keys of what a device still needs before it can connect: PHD2 on PINS only. */
+  function connectBlockers(apiName) {
+    const chosen = store.existingEquipmentList.find((device) => device.apiName === apiName);
+    return phd2ConnectBlockers({
+      selectedGuider: apiName === 'guider' && chosen?.id === 'PHD2_Single' ? 'PHD2' : '',
+      isPINS: store.isPINS,
+      mountConnected: store.mountInfo.Connected,
+      guidecamOk: guiderStore.guidecamOk,
+    });
+  }
 
   /**
    * The devices in use that have a problem, in the order of the profile. The outcome comes from
@@ -360,6 +372,7 @@ export function useEquipmentConnection({ selectedGuiderDevice = '' } = {}) {
     hasAnyConnection,
     isDeviceConnected,
     isReallyConnected,
+    connectBlockers,
     connectAll,
     retryDevice,
     disconnectAll,

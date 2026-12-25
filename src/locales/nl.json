@@ -1212,7 +1212,6 @@
         "onstepPort": "USB-poort in gebruik door de montering"
       },
       "titleWithDevice": "{device}: {problem}",
-      "summary": "Niet verbonden:",
       "steps": {
         "lost": "Als niemand het met opzet heeft losgekoppeld: controleer of het stroom heeft en de kabel erin zit, en verbind het dan opnieuw.",
         "lostNetwork": "Als niemand het met opzet heeft losgekoppeld: controleer of het aan staat en in hetzelfde netwerk zit, en verbind het dan opnieuw.",

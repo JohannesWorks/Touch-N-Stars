@@ -921,18 +921,18 @@ async function checkEquipment(page, viewportName) {
     console.log(`${passed ? 'ok  ' : 'FAIL'} ${viewportName} equipment: ${problem}`);
     if (!passed) failures.push(`${viewportName} equipment: ${problem}`);
   };
-  const deviceRow = (name) =>
-    `[...document.querySelectorAll('label[for="deviceSelect"]')].find((label) => label.innerText.trim() === ${JSON.stringify(`${name}:`)}).parentElement`;
+  const element = (testId) => `document.querySelector('[data-testid="${testId}"]')`;
+  // On a phone an open device covers the list
+  const showList = () => page.evaluate(`${element('equipment-back')}?.click()`);
+  const openMount = async () => {
+    await showList();
+    await page.waitFor(`!!${element('equipment-mount')}`, 'the list of the devices');
+    await page.evaluate(`${element('equipment-mount')}.click()`);
+    await page.waitFor(`${mountSelect}?.value === 'EQMod Mount (INDI)'`, 'the mount list');
+  };
   const manageProfiles = `document.querySelector('[title="Manage Profiles"]')`;
-  // On PINS every INDI-capable device dropdown ends with an entry that opens the INDI setup
-  // dialog (INDI_SETUP_OPTION in src/utils/indiSetup.js).
-  const mountSelect = `${deviceRow('Mount')}.querySelector('select')`;
-  const indiSetupOption = `${mountSelect}.querySelector('option[value="__tns_indi_setup__"]')`;
-  const chooseIndiSetup = `(() => {
-    const select = ${mountSelect};
-    select.value = '__tns_indi_setup__';
-    select.dispatchEvent(new Event('change', { bubbles: true }));
-  })()`;
+  const mountSetup = element('device-setup-mount');
+  const mountSelect = `${mountSetup}?.querySelector('select')`;
   const openDialog = async (openScript, label, screenshotName, inspect) => {
     await page.evaluate(openScript);
     await page.waitFor(`!!${DIALOG}`, `${label} to open`);
@@ -950,14 +950,14 @@ async function checkEquipment(page, viewportName) {
   equipmentFixtures = true;
   await openRoute(page, '/equipment');
   await page.waitFor(
-    `${deviceRow('Camera')}.querySelector('select').value === 'ZWO ASI2600MM Pro'`,
-    'the camera list'
+    `${element('equipment-mount')}?.innerText.includes('EQMod Mount (INDI)')`,
+    'the name of the mount'
   );
   await page.evaluate(WAIT_FOR_QUIET_DOM);
   failures.push(...(await checkPage(page, viewportName, '/equipment rig', 'equipment-rig')));
 
   await setPins(page, true);
-  await page.waitFor(`!!${indiSetupOption} && !!${manageProfiles}`, 'the PINS controls');
+  await page.waitFor(`!!${manageProfiles}`, 'the PINS controls');
   await page.evaluate(WAIT_FOR_QUIET_DOM);
   failures.push(...(await checkPage(page, viewportName, '/equipment PINS', 'equipment-pins')));
   expect(
@@ -976,27 +976,15 @@ async function checkEquipment(page, viewportName) {
       );
     }
   );
-  const mountBefore = await page.evaluate(`${mountSelect}.value`);
-  await openDialog(chooseIndiSetup, 'INDI setup', 'equipment-indi', async () => {
-    expect(
-      (await page.evaluate(`${mountSelect}.value`)) === mountBefore,
-      'the INDI setup entry never becomes the selection'
-    );
-  });
-  // The cog stays disabled while the row is still fetching its device list.
-  const mountCog = `${deviceRow('Mount')}.querySelector('button')`;
-  await page.waitFor(`!${mountCog}.disabled`, 'the mount settings button');
-  await openDialog(
-    `${mountCog}.click()`,
-    'mount settings',
-    'equipment-mount-settings',
-    async () => {
-      expect(
-        await page.evaluate(`${LAST_DIALOG}.querySelector('#devicePort').disabled`),
-        'auto search locks the port'
-      );
-    }
+  await openMount();
+  await openDialog(`${element('device-indi-setup')}.click()`, 'INDI setup', 'equipment-indi');
+  const port = `${mountSetup}.querySelector('#devicePort')`;
+  await page.waitFor(`!!${port}?.disabled`, 'the port, locked by the auto search');
+  await page.evaluate(WAIT_FOR_QUIET_DOM);
+  failures.push(
+    ...(await checkPage(page, viewportName, '/equipment mount', 'equipment-mount-settings'))
   );
+  await showList();
 
   // Serial port overview: the flat panel on ttyUSB0 is flagged for its numbered port name,
   // ttyACM0 is free and offers the mount, which is left to the driver's auto search.
@@ -1053,15 +1041,15 @@ async function checkEquipment(page, viewportName) {
 
   // A failed mount connect (the fake backend has no connect route) offers the USB check, which
   // keeps the flat panel's problem apart. More in scripts/lib/deviceProblemChecks.mjs.
-  await page.evaluate(`${deviceRow('Mount')}.scrollIntoView({ block: 'center' })`);
-  await page.evaluate(
-    `[...${deviceRow('Mount')}.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'Connect').click()`
-  );
+  await openMount();
+  const connectMount = element('device-connect');
+  await page.waitFor(`${connectMount}?.disabled === false`, 'the mount to offer to connect');
+  await page.evaluate(`${connectMount}.click()`);
   const portCheck = `document.querySelector('[data-testid="serial-port-check"]')`;
   await page.waitFor(`!!${portCheck}`, 'the USB check after a failed connect');
   expect(
-    await page.evaluate(`${deviceRow('Mount')}.innerText.includes('Could not connect')`),
-    'the failed connect is explained next to the link'
+    await page.evaluate(`${mountSetup}.innerText.includes('Could not connect')`),
+    'the failed connect is explained at the device'
   );
   await openDialog(
     `${portCheck}.click()`,

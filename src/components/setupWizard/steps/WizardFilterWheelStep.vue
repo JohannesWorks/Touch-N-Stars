@@ -126,7 +126,7 @@
       />
     </div>
 
-    <!-- Filter wheel settings modal (same split as connectEquipment.vue).
+    <!-- Filter wheel settings modal (same split as DeviceConnectionSettings.vue).
          zIndex must clear the wizard overlay (z-overlay) but stay under the PINS
          upgrade overlay (z-dialog) - all of these teleport to body. -->
     <Modal :show="showFilterSettings" zIndex="z-overlay-modal" @close="showFilterSettings = false">

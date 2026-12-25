@@ -1212,7 +1212,6 @@
         "onstepPort": "Port USB utilisé par la monture"
       },
       "titleWithDevice": "{device} : {problem}",
-      "summary": "Non connecté :",
       "steps": {
         "lost": "Si personne ne l’a déconnecté volontairement : vérifie qu’il est alimenté et que son câble est branché, puis reconnecte-le.",
         "lostNetwork": "Si personne ne l’a déconnecté volontairement : vérifie qu’il est allumé et sur le même réseau, puis reconnecte-le.",

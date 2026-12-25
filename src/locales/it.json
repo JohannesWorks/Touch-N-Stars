@@ -1212,7 +1212,6 @@
         "onstepPort": "Porta USB occupata dalla montatura"
       },
       "titleWithDevice": "{device}: {problem}",
-      "summary": "Non connesso:",
       "steps": {
         "lost": "Se nessuno l’ha disconnesso di proposito: controlla che sia alimentato e che il cavo sia collegato, poi connettilo di nuovo.",
         "lostNetwork": "Se nessuno l’ha disconnesso di proposito: controlla che sia acceso e nella stessa rete, poi connettilo di nuovo.",

@@ -1212,7 +1212,6 @@
         "onstepPort": "Puerto USB ocupado por la montura"
       },
       "titleWithDevice": "{device}: {problem}",
-      "summary": "Sin conexión:",
       "steps": {
         "lost": "Si nadie lo desconectó a propósito: comprueba que tiene corriente y que el cable está enchufado, y conéctalo de nuevo.",
         "lostNetwork": "Si nadie lo desconectó a propósito: comprueba que está encendido y en la misma red, y conéctalo de nuevo.",

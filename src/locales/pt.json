@@ -1212,7 +1212,6 @@
         "onstepPort": "Porta USB ocupada pela montagem"
       },
       "titleWithDevice": "{device}: {problem}",
-      "summary": "Sem ligação:",
       "steps": {
         "lost": "Se ninguém cortou a ligação de propósito: verifica se o dispositivo tem corrente e se o cabo está encaixado, e depois liga-o novamente.",
         "lostNetwork": "Se ninguém cortou a ligação de propósito: verifica se o dispositivo tem corrente e está na mesma rede, e depois liga-o novamente.",

@@ -1253,7 +1253,6 @@
         "onstepPort": "Port USB ocupat per la muntura"
       },
       "titleWithDevice": "{device}: {problem}",
-      "summary": "Sense connexió:",
       "steps": {
         "lost": "Si ningú no l’ha desconnectat a propòsit: comprova que té corrent i que el cable està endollat, i torna’l a connectar.",
         "lostNetwork": "Si ningú no l’ha desconnectat a propòsit: comprova que està encès i a la mateixa xarxa, i torna’l a connectar.",

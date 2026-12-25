@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Focuser: The buttons now say how many steps they move, and a tap on the position between them lets you enter one.
 - Livestack: The page now looks like the camera page. Target, state and number of frames stand above the picture, the filters are one tap away below it, and start and stop have a name.
 - Livestack: Deleting the stack is now in the menu and asks first. When nothing is stacked yet, the page says what to do next.
+- Equipment: The page now starts with one line per device of the profile, each with its own connect button. A tap opens the device with its selection and connection settings; on larger screens it stands beside the list.
 - SkyAtlas: The altitude of the target stays in view while its card scrolls.
 - Status bar: A parked mount is only shown as an alarm while targets are being imaged.
 - Screen: It now stays on by itself during polar alignment and focusing, and for a while after moving the mount by hand.

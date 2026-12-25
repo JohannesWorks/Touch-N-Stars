@@ -1212,7 +1212,6 @@
         "onstepPort": "Port USB zajęty przez montaż"
       },
       "titleWithDevice": "{device}: {problem}",
-      "summary": "Nie połączono:",
       "steps": {
         "lost": "Jeśli nikt nie rozłączył go celowo: sprawdź, czy ma zasilanie i czy kabel jest podłączony, a potem połącz je ponownie.",
         "lostNetwork": "Jeśli nikt nie rozłączył go celowo: sprawdź, czy jest włączone i w tej samej sieci, a potem połącz je ponownie.",

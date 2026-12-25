@@ -1253,7 +1253,6 @@
         "onstepPort": "마운트가 USB 포트를 사용 중"
       },
       "titleWithDevice": "{device}: {problem}",
-      "summary": "연결되지 않음:",
       "steps": {
         "lost": "아무도 일부러 연결을 끊지 않았다면 전원과 케이블을 확인한 뒤 다시 연결하세요.",
         "lostNetwork": "아무도 일부러 연결을 끊지 않았다면 장치가 켜져 있고 같은 네트워크에 있는지 확인한 뒤 다시 연결하세요.",
