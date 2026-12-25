@@ -870,7 +870,9 @@
       },
       "showTutorial": "Afficher le tutoriel",
       "plugins": {
-        "author": "Auteur"
+        "author": "Auteur",
+        "active": "Actifs : {count}",
+        "none": "Aucun plugin disponible"
       },
       "system": {
         "title": "Contrôles système",
@@ -1121,7 +1123,28 @@
         "search": "Rechercher un réglage",
         "empty": "Aucun réglage trouvé.",
         "all": "Tous les réglages"
-      }
+      },
+      "blocks": {
+        "app": "Application",
+        "rig": "Télescope et prise de vue",
+        "pins": "Appareil PINS"
+      },
+      "areas": {
+        "interface": "Affichage et commandes",
+        "navigation": "Navigation et barre d'état",
+        "plugins": "Plugins",
+        "help": "Sauvegarde et aide",
+        "guides": "Guides",
+        "connection": "Connexion",
+        "location": "Emplacement",
+        "image": "Images et fichiers",
+        "device": "Heure, région, stockage",
+        "indi": "Pilotes INDI",
+        "software": "Dépôt de paquets et plugins",
+        "upgrade": "Mises à jour",
+        "power": "Redémarrer ou éteindre"
+      },
+      "updatesCount": "Nouveau : {count}"
     },
     "alpacaDirect": {
       "title": "Paramètres Alpaca Direct",

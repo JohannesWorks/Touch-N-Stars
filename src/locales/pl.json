@@ -870,7 +870,9 @@
       },
       "showTutorial": "Pokaż samouczek",
       "plugins": {
-        "author": "Autor"
+        "author": "Autor",
+        "active": "Aktywne: {count}",
+        "none": "Brak dostępnych wtyczek"
       },
       "system": {
         "title": "Sterowanie systemem",
@@ -1121,7 +1123,28 @@
         "search": "Szukaj ustawień",
         "empty": "Nie znaleziono ustawienia.",
         "all": "Wszystkie ustawienia"
-      }
+      },
+      "blocks": {
+        "app": "Aplikacja",
+        "rig": "Teleskop i zdjęcia",
+        "pins": "Urządzenie PINS"
+      },
+      "areas": {
+        "interface": "Ekran i obsługa",
+        "navigation": "Nawigacja i pasek stanu",
+        "plugins": "Wtyczki",
+        "help": "Kopia zapasowa i pomoc",
+        "guides": "Przewodniki",
+        "connection": "Połączenie",
+        "location": "Lokalizacja",
+        "image": "Obrazy i pliki",
+        "device": "Czas, region, pamięć",
+        "indi": "Sterowniki INDI",
+        "software": "Repozytorium i wtyczki",
+        "upgrade": "Aktualizacje",
+        "power": "Uruchom ponownie lub wyłącz"
+      },
+      "updatesCount": "Nowe: {count}"
     },
     "alpacaDirect": {
       "title": "Ustawienia Alpaca Direct",

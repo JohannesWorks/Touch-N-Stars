@@ -870,7 +870,9 @@
       },
       "showTutorial": "显示教程",
       "plugins": {
-        "author": "作者"
+        "author": "作者",
+        "active": "已启用 {count} 个",
+        "none": "没有可用的插件"
       },
       "system": {
         "title": "系统控制",
@@ -1121,7 +1123,28 @@
         "search": "搜索设置",
         "empty": "未找到设置。",
         "all": "所有设置"
-      }
+      },
+      "blocks": {
+        "app": "应用",
+        "rig": "望远镜与拍摄",
+        "pins": "PINS 设备"
+      },
+      "areas": {
+        "interface": "显示与操作",
+        "navigation": "导航与状态栏",
+        "plugins": "插件",
+        "help": "备份与帮助",
+        "guides": "指南",
+        "connection": "连接",
+        "location": "位置",
+        "image": "图像与文件",
+        "device": "时间、地区、存储",
+        "indi": "INDI 驱动程序",
+        "software": "软件包仓库与插件",
+        "upgrade": "更新",
+        "power": "重启或关机"
+      },
+      "updatesCount": "{count} 个新更新"
     },
     "alpacaDirect": {
       "title": "Alpaca Direct 设置",
@@ -7481,8 +7504,8 @@
       "dhcpClientsRefresh": "刷新客户列表",
       "dhcpClientsTitle": "连接的客户端",
       "tabs": {
-        "network": "Network",
-        "services": "Services",
+        "network": "网络",
+        "services": "服务",
         "pictures": "照片"
       },
       "wifiAdapterRefresh": "刷新网卡列表",

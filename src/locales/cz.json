@@ -870,7 +870,9 @@
       },
       "showTutorial": "Zobrazit tutoriál",
       "plugins": {
-        "author": "Autor"
+        "author": "Autor",
+        "active": "Aktivní: {count}",
+        "none": "Žádné pluginy nejsou k dispozici"
       },
       "system": {
         "title": "Systémové ovládání",
@@ -1121,7 +1123,28 @@
         "search": "Hledat nastavení",
         "empty": "Žádné nastavení nenalezeno.",
         "all": "Všechna nastavení"
-      }
+      },
+      "blocks": {
+        "app": "Aplikace",
+        "rig": "Dalekohled a snímání",
+        "pins": "Zařízení PINS"
+      },
+      "areas": {
+        "interface": "Zobrazení a ovládání",
+        "navigation": "Navigace a stavový řádek",
+        "plugins": "Pluginy",
+        "help": "Zálohování a nápověda",
+        "guides": "Průvodci",
+        "connection": "Připojení",
+        "location": "Poloha",
+        "image": "Snímky a soubory",
+        "device": "Čas, region, úložiště",
+        "indi": "Ovladače INDI",
+        "software": "Repozitář a pluginy",
+        "upgrade": "Aktualizace",
+        "power": "Restartovat nebo vypnout"
+      },
+      "updatesCount": "Nové: {count}"
     },
     "alpacaDirect": {
       "title": "Nastavení Alpaca Direct",
@@ -7481,8 +7504,8 @@
       "dhcpClientsRefresh": "Obnovit seznam klientů",
       "dhcpClientsTitle": "Připojení klienti",
       "tabs": {
-        "network": "Network",
-        "services": "Services",
+        "network": "Síť",
+        "services": "Služby",
         "pictures": "Snímky"
       },
       "wifiAdapterRefresh": "Obnovit seznam adaptérů",

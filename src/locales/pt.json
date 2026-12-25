@@ -870,7 +870,9 @@
       },
       "showTutorial": "Mostrar tutorial",
       "plugins": {
-        "author": "Autor"
+        "author": "Autor",
+        "active": "Ativos: {count}",
+        "none": "Nenhum plug-in disponível"
       },
       "system": {
         "title": "Controles do sistema",
@@ -1121,7 +1123,28 @@
         "search": "Procurar definições",
         "empty": "Nenhuma definição encontrada.",
         "all": "Todas as definições"
-      }
+      },
+      "blocks": {
+        "app": "Aplicação",
+        "rig": "Telescópio e captura",
+        "pins": "Dispositivo PINS"
+      },
+      "areas": {
+        "interface": "Ecrã e controlos",
+        "navigation": "Navegação e barra de estado",
+        "plugins": "Plug-ins",
+        "help": "Backup e ajuda",
+        "guides": "Guias",
+        "connection": "Ligação",
+        "location": "Localização",
+        "image": "Imagens e ficheiros",
+        "device": "Hora, região, armazenamento",
+        "indi": "Drivers INDI",
+        "software": "Repositório e plug-ins",
+        "upgrade": "Atualizações",
+        "power": "Reiniciar ou desligar"
+      },
+      "updatesCount": "Novas: {count}"
     },
     "alpacaDirect": {
       "title": "Definições Alpaca Direct",

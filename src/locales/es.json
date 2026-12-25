@@ -870,7 +870,9 @@
       },
       "showTutorial": "Mostrar tutorial",
       "plugins": {
-        "author": "Autor"
+        "author": "Autor",
+        "active": "Activos: {count}",
+        "none": "No hay complementos disponibles"
       },
       "system": {
         "title": "Controles del sistema",
@@ -1121,7 +1123,28 @@
         "search": "Buscar ajustes",
         "empty": "No se encontró ningún ajuste.",
         "all": "Todos los ajustes"
-      }
+      },
+      "blocks": {
+        "app": "Aplicación",
+        "rig": "Telescopio y captura",
+        "pins": "Dispositivo PINS"
+      },
+      "areas": {
+        "interface": "Pantalla y controles",
+        "navigation": "Navegación y barra de estado",
+        "plugins": "Complementos",
+        "help": "Copia de seguridad y ayuda",
+        "guides": "Guías",
+        "connection": "Conexión",
+        "location": "Ubicación",
+        "image": "Imágenes y archivos",
+        "device": "Hora, región, almacenamiento",
+        "indi": "Controladores INDI",
+        "software": "Repositorio y complementos",
+        "upgrade": "Actualizaciones",
+        "power": "Reiniciar o apagar"
+      },
+      "updatesCount": "Nuevas: {count}"
     },
     "alpacaDirect": {
       "title": "Ajustes de Alpaca Direct",

@@ -953,7 +953,9 @@
       },
       "showTutorial": "Mostra el tutorial",
       "plugins": {
-        "author": "Autor"
+        "author": "Autor",
+        "active": "Actius: {count}",
+        "none": "No hi ha connectors disponibles"
       },
       "system": {
         "title": "Controls del sistema",
@@ -1162,7 +1164,28 @@
         "search": "Cerca paràmetres",
         "empty": "No s'ha trobat cap paràmetre.",
         "all": "Tots els paràmetres"
-      }
+      },
+      "blocks": {
+        "app": "Aplicació",
+        "rig": "Telescopi i captura",
+        "pins": "Dispositiu PINS"
+      },
+      "areas": {
+        "interface": "Pantalla i controls",
+        "navigation": "Navegació i barra d'estat",
+        "plugins": "Connectors",
+        "help": "Còpia de seguretat i ajuda",
+        "guides": "Guies",
+        "connection": "Connexió",
+        "location": "Ubicació",
+        "image": "Imatges i fitxers",
+        "device": "Hora, regió, emmagatzematge",
+        "indi": "Controladors INDI",
+        "software": "Repositori i connectors",
+        "upgrade": "Actualitzacions",
+        "power": "Reinicia o atura"
+      },
+      "updatesCount": "Noves: {count}"
     },
     "alpacaDirect": {
       "title": "Configuració Alpaca Direct",

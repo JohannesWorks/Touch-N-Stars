@@ -953,7 +953,9 @@
       },
       "showTutorial": "튜토리얼 보기",
       "plugins": {
-        "author": "제작자"
+        "author": "제작자",
+        "active": "{count}개 활성",
+        "none": "사용 가능한 플러그인이 없습니다"
       },
       "system": {
         "title": "시스템 제어",
@@ -1162,7 +1164,28 @@
         "search": "설정 검색",
         "empty": "설정을 찾을 수 없습니다.",
         "all": "모든 설정"
-      }
+      },
+      "blocks": {
+        "app": "앱",
+        "rig": "망원경 및 촬영",
+        "pins": "PINS 기기"
+      },
+      "areas": {
+        "interface": "화면 및 조작",
+        "navigation": "내비게이션 및 상태 표시줄",
+        "plugins": "플러그인",
+        "help": "백업 및 도움말",
+        "guides": "사용 안내",
+        "connection": "연결",
+        "location": "위치",
+        "image": "이미지 및 파일",
+        "device": "시간, 지역, 저장 공간",
+        "indi": "INDI 드라이버",
+        "software": "저장소 및 플러그인",
+        "upgrade": "업데이트",
+        "power": "재시작 또는 종료"
+      },
+      "updatesCount": "새 업데이트 {count}개"
     },
     "alpacaDirect": {
       "title": "Alpaca 직접 설정",

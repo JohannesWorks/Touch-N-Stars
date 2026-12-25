@@ -870,7 +870,9 @@
       },
       "showTutorial": "Toon korte instructie",
       "plugins": {
-        "author": "Auteur"
+        "author": "Auteur",
+        "active": "{count} actief",
+        "none": "Geen plug-ins beschikbaar"
       },
       "system": {
         "title": "Systeem Beheer",
@@ -1121,7 +1123,28 @@
         "search": "Instellingen zoeken",
         "empty": "Geen instelling gevonden.",
         "all": "Alle instellingen"
-      }
+      },
+      "blocks": {
+        "app": "App",
+        "rig": "Telescoop en opname",
+        "pins": "PINS-apparaat"
+      },
+      "areas": {
+        "interface": "Weergave en bediening",
+        "navigation": "Navigatie en statusbalk",
+        "plugins": "Plug-ins",
+        "help": "Back-up en hulp",
+        "guides": "Handleidingen",
+        "connection": "Verbinding",
+        "location": "Locatie",
+        "image": "Beelden en bestanden",
+        "device": "Tijd, regio, opslag",
+        "indi": "INDI-stuurprogramma's",
+        "software": "Pakketbron en plug-ins",
+        "upgrade": "Updates",
+        "power": "Herstarten of afsluiten"
+      },
+      "updatesCount": "{count} nieuw"
     },
     "alpacaDirect": {
       "title": "Alpaca Direct-instellingen",
@@ -7464,7 +7487,7 @@
       "updatesLatest": "Nieuwste",
       "indi3rdpartyTitle": "INDI stuurprogramma's van derden",
       "indi3rdpartyDescription": "Installeer extra INDI-stuurprogramma's die momenteel niet zijn geïnstalleerd.",
-      "indi3rdpartySearch": "Zoekopdracht",
+      "indi3rdpartySearch": "Zoeken",
       "indi3rdpartySearchPlaceholder": "Stuurprogramma's zoeken (bijvoorbeeld asi)",
       "indi3rdpartyRefresh": "Lijst vernieuwen",
       "indi3rdpartySelect": "Selecteer driverpakket",

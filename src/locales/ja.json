@@ -921,7 +921,9 @@
       },
       "showTutorial": "チュートリアルを表示",
       "plugins": {
-        "author": "作成者"
+        "author": "作成者",
+        "active": "有効: {count}",
+        "none": "利用可能なプラグインはありません"
       },
       "system": {
         "title": "システム制御",
@@ -1130,7 +1132,28 @@
         "search": "設定を検索",
         "empty": "設定が見つかりません。",
         "all": "すべての設定"
-      }
+      },
+      "blocks": {
+        "app": "アプリ",
+        "rig": "望遠鏡と撮影",
+        "pins": "PINSデバイス"
+      },
+      "areas": {
+        "interface": "表示と操作",
+        "navigation": "ナビゲーションとステータスバー",
+        "plugins": "プラグイン",
+        "help": "バックアップとヘルプ",
+        "guides": "使い方",
+        "connection": "接続",
+        "location": "位置情報",
+        "image": "画像とファイル",
+        "device": "時刻・地域・ストレージ",
+        "indi": "INDIドライバー",
+        "software": "リポジトリとプラグイン",
+        "upgrade": "アップデート",
+        "power": "再起動・シャットダウン"
+      },
+      "updatesCount": "新着 {count}件"
     },
     "alpacaDirect": {
       "title": "Alpaca Direct 設定",

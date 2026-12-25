@@ -940,7 +940,9 @@
       },
       "showTutorial": "Tutorial anzeigen",
       "plugins": {
-        "author": "Autor"
+        "author": "Autor",
+        "active": "{count} aktiv",
+        "none": "Keine Plugins verfügbar"
       },
       "system": {
         "title": "Systemsteuerung",
@@ -1162,7 +1164,28 @@
         "search": "Einstellungen suchen",
         "empty": "Keine Einstellung gefunden.",
         "all": "Alle Einstellungen"
-      }
+      },
+      "blocks": {
+        "app": "App",
+        "rig": "Teleskop und Aufnahme",
+        "pins": "PINS-Gerät"
+      },
+      "areas": {
+        "interface": "Anzeige und Bedienung",
+        "navigation": "Navigation und Statusleiste",
+        "plugins": "Plugins",
+        "help": "Sicherung und Hilfe",
+        "guides": "Anleitungen",
+        "connection": "Verbindung",
+        "location": "Standort",
+        "image": "Bilder und Dateien",
+        "device": "Zeit, Region, Speicher",
+        "indi": "INDI-Treiber",
+        "software": "Paketquelle und Plugins",
+        "upgrade": "Updates",
+        "power": "Neu starten oder herunterfahren"
+      },
+      "updatesCount": "{count} neu"
     },
     "alpacaDirect": {
       "title": "Alpaca Direct Einstellungen",
@@ -7505,7 +7528,7 @@
       "updatesLatest": "Latest",
       "indi3rdpartyTitle": "INDI-Drittanbietertreiber",
       "indi3rdpartyDescription": "Zusätzliche INDI-Treiber installieren, die noch nicht installiert sind.",
-      "indi3rdpartySearch": "Search",
+      "indi3rdpartySearch": "Suchen",
       "indi3rdpartySearchPlaceholder": "Treiber suchen (z. B. asi)",
       "indi3rdpartyRefresh": "Liste aktualisieren",
       "indiRegistryEditConfig": "Konfiguration bearbeiten",
