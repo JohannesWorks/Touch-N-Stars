@@ -247,12 +247,6 @@ const listenToTppa = () => websocketService.addMessageListener(onTppaMessage);
 import ConnectDevice from '@/components/equipment/ConnectDevice.vue';
 import { ref, onMounted, onBeforeUnmount, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
-defineProps({
-  // Inside N.I.N.A.'s window, which scrolls by itself
-  inDialog: { type: Boolean, default: false },
-});
-const emit = defineEmits(['close']);
 import { apiStore } from '@/store/store';
 import { useImagetStore } from '@/store/imageStore';
 import TppaReadout from '@/components/tppa/TppaReadout.vue';
@@ -287,6 +281,13 @@ import { tppaStartBlocker, tppaValidationError } from '@/utils/tppaProblems';
 import { useToastStore } from '@/store/toastStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { nightKey } from '@/utils/simpleMode';
+
+const { t } = useI18n();
+defineProps({
+  // Inside N.I.N.A.'s window, which scrolls by itself
+  inDialog: { type: Boolean, default: false },
+});
+const emit = defineEmits(['close']);
 
 const tppaStore = useTppaStore();
 // Both hands are at the mount's adjustment screws while the error is read off the screen
