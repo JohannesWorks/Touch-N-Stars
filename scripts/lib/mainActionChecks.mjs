@@ -13,6 +13,7 @@ import {
   guiding,
   nightKey,
   otherGuider,
+  withDevice,
   withDome,
 } from './rigFixtures.mjs';
 
@@ -426,6 +427,47 @@ async function checkNoExposures({ screenshotDir, ...options }) {
   return failures;
 }
 
+// The value of a switch follows the device, but not below the typing finger.
+async function checkSwitchValue(options) {
+  const failures = [];
+  const expect = (ok, text) => {
+    console.log(`${ok ? 'ok  ' : 'FAIL'} switch value: ${text}`);
+    if (!ok) failures.push(`switch value: ${text}`);
+  };
+  const dewHeater = (Value) => ({
+    switches: [{ Name: 'Dew heater', Description: '', Minimum: 0, Maximum: 100, Value }],
+  });
+  const page = await openRigPage(options, {
+    scenario: 'target',
+    route: '/switch',
+    simpleMode: false,
+    changes: { ...withDevice('switch'), ...dewHeater(30) },
+  });
+  const field = `document.querySelector('input[id^="switch-value"]')`;
+  const shows = (value) => `Number(${field}?.value) === ${value}`;
+  const polled = (value) =>
+    page.waitFor(
+      `${STORE('store')}.switchInfo.WritableSwitches[0].Value === ${value}`,
+      `the value ${value} from the device`
+    );
+  await page.waitFor(shows(30), 'the value of the device');
+  Object.assign(options.rig.current(), dewHeater(55));
+  await polled(55);
+  await page.evaluate(WAIT(200));
+  expect(await page.evaluate(shows(55)), 'follows a change on the device');
+
+  await page.evaluate(`${field}.dispatchEvent(new Event('focus'))`);
+  Object.assign(options.rig.current(), dewHeater(70));
+  await polled(70);
+  await page.evaluate(WAIT(200));
+  expect(await page.evaluate(shows(55)), 'stays while someone types');
+  await page.evaluate(`${field}.dispatchEvent(new Event('blur'))`);
+  await page.evaluate(WAIT(200));
+  expect(await page.evaluate(shows(70)), 'catches up afterwards');
+  await page.close();
+  return failures;
+}
+
 // The settings of the built-in guider: an overview, one group at a time, one control open.
 async function checkGuiderSettings({ screenshotDir, ...options }) {
   const failures = [];
@@ -509,6 +551,14 @@ async function checkGuiderSettings({ screenshotDir, ...options }) {
   await click('settings-back');
   await click('group-Dither');
   await shoot('dither');
+
+  await page.evaluate(`document.querySelector('#app').__vue_app__.config.globalProperties
+    .$router.push('/switch')`);
+  await page.waitFor(`location.pathname === '/switch'`, 'another page');
+  await page.evaluate(`document.querySelector('#app').__vue_app__.config.globalProperties
+    .$router.push('/guider')`);
+  await page.evaluate(WAIT(800));
+  expect(Boolean(await page.evaluate(`!!${byId('settings-back')}`)), 'the tab is remembered');
   await page.close();
 
   // The longest texts
@@ -682,6 +732,7 @@ export async function checkMainActions({ screenshotDir, only = null, ...options 
   if (wanted('guider-stop')) {
     failures.push(...(await checkGuiderStop({ screenshotDir, ...options })));
   }
+  if (wanted('switch-value')) failures.push(...(await checkSwitchValue(options)));
   if (wanted('guider-settings')) {
     failures.push(...(await checkGuiderSettings({ screenshotDir, ...options })));
   }

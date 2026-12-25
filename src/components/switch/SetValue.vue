@@ -6,12 +6,15 @@
     :max="props.max"
     :step="1"
     :decimalPlaces="2"
-    inputId="switch-value"
+    :useDefaultSentinel="false"
+    :inputId="inputId"
     @change="emitValue"
+    @focus="editing = true"
+    @blur="onBlur"
   />
 </template>
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, useId, watch } from 'vue';
 import NumberInputPicker from '@/components/helpers/NumberInputPicker.vue';
 
 const emit = defineEmits(['blur']);
@@ -29,13 +32,28 @@ const props = defineProps({
     required: true,
   },
 });
-const localValue = ref(0);
+const inputId = `switch-value-${useId()}`;
+const localValue = ref(props.storeValue);
+const editing = ref(false);
+let changed = false;
 
 function emitValue() {
+  changed = editing.value;
   emit('blur', localValue.value);
 }
 
-onMounted(() => {
-  localValue.value = props.storeValue;
-});
+// The value also changes elsewhere (N.I.N.A., the device itself), but not below the typing finger
+watch(
+  () => props.storeValue,
+  (value) => {
+    if (!editing.value) localValue.value = value;
+  }
+);
+
+function onBlur() {
+  editing.value = false;
+  // What was typed is on its way; without that, show what came in meanwhile
+  if (!changed) localValue.value = props.storeValue;
+  changed = false;
+}
 </script>

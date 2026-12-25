@@ -65,6 +65,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Switches: The field of a value now follows when the value changes elsewhere.
+- Guiding (PINS): The page opens on the tab used last.
 - Flat assistant: The bar with the measured brightness now shows the target of the current filter and the range N.I.N.A. really accepts.
 - Focuser: It can no longer be moved by hand during an autofocus, which spoiled the measurement.
 - Focuser: The last autofocus is shown again after a restart, and a cancelled one no longer takes its place.

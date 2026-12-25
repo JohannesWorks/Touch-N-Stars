@@ -103,6 +103,17 @@
   </div>
 </template>
 
+<script>
+// Remember the tab and graph options across visits within one app session. Outside of
+// setup, which runs anew with every visit.
+let lastPhoneTab = 'guiding';
+let lastView = 'frame';
+let lastReport = 'stats';
+let lastWideTab = 'dashboard';
+let lastGraphWindow = 100;
+let lastGraphUnit = 'arcsec';
+</script>
+
 <script setup>
 import ConnectDevice from '@/components/equipment/ConnectDevice.vue';
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -131,14 +142,6 @@ const NativeIncidentsTab = defineAsyncComponent(() => import('./incidents/Native
 const NativeIncidentReplay = defineAsyncComponent(
   () => import('./incidents/NativeIncidentReplay.vue')
 );
-
-// Remember the tab and graph options across visits within one app session.
-let lastPhoneTab = 'guiding';
-let lastView = 'frame';
-let lastReport = 'stats';
-let lastWideTab = 'dashboard';
-let lastGraphWindow = 100;
-let lastGraphUnit = 'arcsec';
 
 const WIDE_MIN_WIDTH = 1024;
 
@@ -218,10 +221,15 @@ watch(isWide, (wide) => {
     currentTab.value = wide ? 'dashboard' : 'guiding';
   }
 });
-watch(currentTab, (tab) => {
-  if (isWide.value) lastWideTab = tab;
-  else lastPhoneTab = tab;
-});
+// At once, so that a tab opened by a link is remembered too
+watch(
+  [currentTab, isWide],
+  ([tab, wide]) => {
+    if (wide) lastWideTab = tab;
+    else lastPhoneTab = tab;
+  },
+  { immediate: true }
+);
 
 const coachBannerText = computed(() => {
   const coach = store.coach;

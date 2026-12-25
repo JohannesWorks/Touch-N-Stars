@@ -186,10 +186,10 @@ const infoOf = {
   flatdevice: () => ({ Connected: true, Name: 'Flat panel', MaxBrightness: 255, Brightness: 0 }),
   dome: (rig) => ({ ...DOME_CLOSED, ...rig.dome }),
   weather: () => ({ Connected: true, Name: 'Weather' }),
-  switch: () => ({
+  switch: (rig) => ({
     Connected: true,
     Name: 'Power box',
-    WritableSwitches: [],
+    WritableSwitches: rig.switches ?? [],
     ReadonlySwitches: [],
   }),
   safety: () => ({ Connected: true, Name: 'Safety', IsSafe: true }),
@@ -387,12 +387,14 @@ export const otherGuider = (State, DeviceId = 'PHD2_Single') => ({
   },
 });
 
-/** Changes that add a dome to a scenario, in the state given. */
-export const withDome = (dome = {}) => ({
-  devices: [...EIGHT_DEVICES, 'dome'],
-  connected: [...EIGHT_DEVICES, 'dome'],
-  dome,
+/** Changes that add a connected device to the eight of a scenario. */
+export const withDevice = (device) => ({
+  devices: [...EIGHT_DEVICES, device],
+  connected: [...EIGHT_DEVICES, device],
 });
+
+/** Changes that add a dome to a scenario, in the state given. */
+export const withDome = (dome = {}) => ({ ...withDevice('dome'), dome });
 const PREPARED = { connected: EIGHT_DEVICES, cold: true, parked: false, calibrated: true };
 const FOCUS_AND_POLAR = { focus: 'done', polar: 'done' };
 
