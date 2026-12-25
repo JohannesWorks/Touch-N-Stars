@@ -5398,44 +5398,55 @@
     "dome": {
       "title": "Dome",
       "azimuth": "Azimuth",
-      "slewing": "Slewing",
-      "slewing_stopped": "Slewing stopped",
-      "following": "Following",
-      "following_stopped": "Following stopped",
-      "at_home": "Home",
-      "not_at_home": "Not at home",
-      "park": "Park",
-      "unpark": "Unpark",
       "shutter_close": "Shutter closed",
       "shutter_open": "Shutter open",
       "control": {
         "open": "Open shutter",
         "close": "Close shutter",
-        "stop": "Stop shutter movement",
         "errors": {
           "open": "Error open shutter",
           "close": "Error close shutter",
           "stop": "Error stop shutter",
           "park": "Error Park",
           "sync": "Error sync",
-          "stop_slew": "Error stop slew",
           "slew": "Error slew",
           "home": "Error home",
-          "follow": "Error follow Telescope"
+          "follow": "Error follow Telescope",
+          "set_park": "Error setting the park position"
         },
-        "slew": "Slew",
-        "slew_label": "Slew to degrees",
+        "slew": "Turn",
+        "slew_label": "Turn to azimuth (°)",
         "follow": "Dome follow telescope",
         "sync": "Sync with telescope",
         "park": "Park",
-        "home": "Home"
+        "home": "Home",
+        "stop_all": "Stop",
+        "set_park": "Set park position"
       },
       "please_connect_dome": "Please connect the dome",
-      "is_sync": "Sync",
-      "not_sync": "Not sync",
       "indi": {
         "settings": "Dome Settings"
-      }
+      },
+      "shutter_opening": "Shutter opening …",
+      "shutter_closing": "Shutter closing …",
+      "shutter_error": "Shutter reports an error",
+      "shutter_unknown": "Shutter position unknown",
+      "turning": "Turning",
+      "standing": "Not turning",
+      "in_home": "At home position",
+      "parked": "Parked",
+      "shutter_unanswered": "The shutter does not move. N.I.N.A. may have refused it: unsafe weather, safety monitor not connected, mount not parked or not connected. The reason is in N.I.N.A.",
+      "unanswered": "The dome reports no movement. Look in N.I.N.A. for the reason.",
+      "follow_needs_shutter": "N.I.N.A. lets the dome follow only while the shutter is open.",
+      "follow_needs_mount": "The dome can follow only when the mount is connected.",
+      "follow_ends_with_stop": "If it cannot be switched off here, Stop ends it.",
+      "follow_aligned": "The opening is in front of the telescope.",
+      "follow_not_aligned": "The opening is not in front of the telescope yet.",
+      "slew_ends_follow": "Turning by hand ends the following.",
+      "stop_hint": "Stop halts the whole dome and ends the following.",
+      "confirm_open": "Open the dome shutter now?",
+      "confirm_close": "The mount is not parked or not connected. The roof could hit the telescope. Close it anyway?",
+      "confirm_set_park": "Use the current position as the park position of the dome? This overwrites the previous one."
     },
     "safetyMonitor": {
       "indi": {

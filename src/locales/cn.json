@@ -5357,27 +5357,17 @@
     "dome": {
       "title": "穹顶",
       "azimuth": "方位角",
-      "slewing": "转动中",
-      "slewing_stopped": "转动已停止",
-      "following": "跟随中",
-      "following_stopped": "跟随已停止",
-      "at_home": "在归位位置",
-      "not_at_home": "不在归位位置",
-      "park": "停靠",
-      "unpark": "解除停靠",
       "shutter_close": "快门关闭",
       "shutter_open": "快门打开",
       "control": {
         "open": "打开快门",
         "close": "关闭快门",
-        "stop": "停止快门移动",
         "errors": {
           "open": "打开快门时出错",
           "close": "关闭快门时出错",
           "stop": "停止快门时出错",
           "park": "停靠错误",
           "sync": "同步错误",
-          "stop_slew": "停止转动错误",
           "slew": "圆顶转动出错",
           "home": "归位错误",
           "follow": "跟随望远镜错误"
@@ -5390,8 +5380,6 @@
         "home": "归位"
       },
       "please_connect_dome": "请连接穹顶",
-      "is_sync": "已同步",
-      "not_sync": "未同步",
       "indi": {
         "settings": "圆顶设置"
       }

@@ -5357,27 +5357,17 @@
     "dome": {
       "title": "Kopuła",
       "azimuth": "Azymut",
-      "slewing": "Obrót",
-      "slewing_stopped": "Obrót zatrzymany",
-      "following": "Podążanie",
-      "following_stopped": "Podążanie zatrzymane",
-      "at_home": "Home",
-      "not_at_home": "Nie w pozycji home",
-      "park": "Parkuj",
-      "unpark": "Odparkuj",
       "shutter_close": "Roleta zamknięta",
       "shutter_open": "Roleta otwarta",
       "control": {
         "open": "Otwórz roletę",
         "close": "Zamknij roletę",
-        "stop": "Zatrzymaj ruch rolety",
         "errors": {
           "open": "Błąd otwierania rolety",
           "close": "Błąd zamykania rolety",
           "stop": "Błąd zatrzymywania rolety",
           "park": "Błąd parkowania",
           "sync": "Błąd synchronizacji",
-          "stop_slew": "Błąd zatrzymania obrotu",
           "slew": "Błąd obrotu kopuły",
           "home": "Błąd powrotu do home",
           "follow": "Błąd podążania za teleskopem"
@@ -5390,8 +5380,6 @@
         "home": "Home"
       },
       "please_connect_dome": "Proszę podłączyć kopułę",
-      "is_sync": "Synchronizacja",
-      "not_sync": "Brak synchronizacji",
       "indi": {
         "settings": "Ustawienia kopuły"
       }

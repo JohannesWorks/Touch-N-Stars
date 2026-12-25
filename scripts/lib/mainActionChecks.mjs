@@ -11,6 +11,7 @@ import {
   RIG_PROFILE_ID,
   SCENARIOS,
   nightKey,
+  withDome,
 } from './rigFixtures.mjs';
 
 export const ACTION_VIEWPORTS = {
@@ -176,6 +177,28 @@ export const PAGE_ACTIONS = [
     scenario: 'finished-flats',
     changes: { flatRun: FLAT_RUN_FAILED },
     action: 'Repeat unfinished filters',
+  },
+  { name: 'dome', route: '/dome', scenario: 'target', changes: withDome(), action: 'Open shutter' },
+  {
+    name: 'dome-following',
+    route: '/dome',
+    scenario: 'target',
+    changes: withDome({ ShutterStatus: 'ShutterOpen', IsFollowing: true, IsSynchronized: true }),
+    action: 'Close shutter',
+  },
+  {
+    name: 'dome-moving',
+    route: '/dome',
+    scenario: 'target',
+    changes: withDome({ ShutterStatus: 'ShutterOpening' }),
+    action: 'Stop',
+  },
+  {
+    name: 'dome-error',
+    route: '/dome',
+    scenario: 'target',
+    changes: withDome({ ShutterStatus: 'ShutterError' }),
+    action: 'Close shutter',
   },
 ];
 
@@ -346,6 +369,70 @@ async function checkNoExposures({ screenshotDir, ...options }) {
   return failures;
 }
 
+// Opening asks, closing only while the mount is not parked, stopping never; and a shutter that
+// does not move although N.I.N.A. said yes is not shown as a success.
+async function checkDomeCommands({ screenshotDir, ...options }) {
+  const failures = [];
+  const expect = (ok, text) => {
+    console.log(`${ok ? 'ok  ' : 'FAIL'} dome commands: ${text}`);
+    if (!ok) failures.push(`dome commands: ${text}`);
+  };
+  const { rig } = options;
+  const toast = `${STORE('toastStore')}`;
+  const tap = (page, label) =>
+    page.evaluate(
+      `[...document.querySelectorAll('button')].filter((button) => button.offsetParent)
+        .findLast((button) => button.innerText.trim() === ${JSON.stringify(label)}).click()`
+    );
+  const sent = () => rig.current().domeCommands.join(', ');
+  const open = (scenario, dome) =>
+    openRigPage(options, { scenario, route: '/dome', simpleMode: false, changes: withDome(dome) });
+
+  let page = await open('target', {});
+  await tap(page, 'Open shutter');
+  await page.waitFor(`${toast}.isConfirmation`, 'the question before opening');
+  await page.evaluate(WAIT(400));
+  expect(sent() === '', 'nothing is sent before the answer');
+  await page.screenshot(path.join(screenshotDir, '390x844', 'dome-question.png'));
+  await tap(page, 'Open shutter');
+  await page.evaluate(WAIT(500));
+  expect(sent() === 'open', 'opens after the answer');
+  await page.waitFor(
+    `!!document.querySelector('[data-testid="dome-unanswered"]')`,
+    'the note that the shutter does not move',
+    40000
+  );
+  await page.screenshot(path.join(screenshotDir, '390x844', 'dome-unanswered.png'));
+  rig.current().dome = { ShutterStatus: 'ShutterOpening' };
+  await page.waitFor(
+    `!document.querySelector('[data-testid="dome-unanswered"]')`,
+    'the note to go once it moves'
+  );
+  await tap(page, 'Stop');
+  await page.evaluate(WAIT(300));
+  expect(sent() === 'open, stop', 'stops without a question');
+  await page.close();
+
+  page = await open('target', { ShutterStatus: 'ShutterOpen' });
+  await tap(page, 'Close shutter');
+  await page.waitFor(`${toast}.isConfirmation`, 'the question with the mount not parked');
+  await page.evaluate(WAIT(400));
+  await tap(page, 'Cancel');
+  await page.evaluate(WAIT(300));
+  expect(sent() === '', 'does not close after "Cancel"');
+  await tap(page, 'Turn');
+  await page.evaluate(WAIT(500));
+  expect(sent() === 'slew 182', `turns to the azimuth shown (${sent()})`);
+  await page.close();
+
+  page = await open('mount', { ShutterStatus: 'ShutterOpen' });
+  await tap(page, 'Close shutter');
+  await page.evaluate(WAIT(500));
+  expect(sent() === 'close', 'closes at once with the mount parked');
+  await page.close();
+  return failures;
+}
+
 /**
  * @param {object} options
  * @param {{ devTools: object }} options.chrome
@@ -378,6 +465,10 @@ export async function checkMainActions({ screenshotDir, only = null, ...options 
   if (wanted('double-tap')) failures.push(...(await checkDoubleTap(options)));
   if (wanted('no-exposures')) {
     failures.push(...(await checkNoExposures({ screenshotDir, ...options })));
+  }
+
+  if (wanted('dome-commands')) {
+    failures.push(...(await checkDomeCommands({ screenshotDir, ...options })));
   }
 
   for (const { name, prepare, simpleMode = false, ...target } of PAGE_ACTIONS) {

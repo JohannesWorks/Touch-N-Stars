@@ -5357,27 +5357,17 @@
     "dome": {
       "title": "Cúpula",
       "azimuth": "acimut",
-      "slewing": "desplazando",
-      "slewing_stopped": "desplazamiento parado",
-      "following": "siguiendo",
-      "following_stopped": "seguimiento parado",
-      "at_home": "Home",
-      "not_at_home": "No en home",
-      "park": "aparcar",
-      "unpark": "desaparcar",
       "shutter_close": "obturador cerrado",
       "shutter_open": "obturador abierto",
       "control": {
         "open": "Abrir obturador",
         "close": "Cerrar obturador",
-        "stop": "Parar movimiento obturador",
         "errors": {
           "open": "Error abrir obturador",
           "close": "Error cerrar obturador",
           "stop": "Error parar obturador",
           "park": "Error aparcando",
           "sync": "Error sincronizando",
-          "stop_slew": "Error parando movimiento",
           "slew": "Error al girar la cúpula",
           "home": "Error en home",
           "follow": "Error al seguir el telescopio"
@@ -5390,8 +5380,6 @@
         "home": "Home"
       },
       "please_connect_dome": "Conecte la cúpula",
-      "is_sync": "Sincronizado",
-      "not_sync": "No sincronizado",
       "indi": {
         "settings": "Configuración del domo"
       }

@@ -5398,27 +5398,17 @@
     "dome": {
       "title": "돔",
       "azimuth": "방위각",
-      "slewing": "슬루 중",
-      "slewing_stopped": "슬루 정지됨",
-      "following": "추적 중",
-      "following_stopped": "추적 정지됨",
-      "at_home": "홈",
-      "not_at_home": "홈 아님",
-      "park": "파킹",
-      "unpark": "파킹 해제",
       "shutter_close": "셔터 닫힘",
       "shutter_open": "셔터 열림",
       "control": {
         "open": "셔터 열기",
         "close": "셔터 닫기",
-        "stop": "셔터 움직임 정지",
         "errors": {
           "open": "셔터 열기 오류",
           "close": "셔터 닫기 오류",
           "stop": "셔터 정지 오류",
           "park": "파킹 오류",
           "sync": "동기화 오류",
-          "stop_slew": "슬루 정지 오류",
           "slew": "돔 회전 오류",
           "home": "홈 오류",
           "follow": "망원경 추적 오류"
@@ -5431,8 +5421,6 @@
         "home": "홈"
       },
       "please_connect_dome": "돔을 연결하세요",
-      "is_sync": "동기화",
-      "not_sync": "동기화 안 됨",
       "indi": {
         "settings": "돔 설정"
       }

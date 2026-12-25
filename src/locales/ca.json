@@ -5398,27 +5398,17 @@
     "dome": {
       "title": "Cúpula",
       "azimuth": "Azimut",
-      "slewing": "Desplaçant-se",
-      "slewing_stopped": "Desplaçament aturat",
-      "following": "Seguint",
-      "following_stopped": "Seguiment aturat",
-      "at_home": "A la posició inicial",
-      "not_at_home": "Fora de la posició inicial",
-      "park": "Aparca",
-      "unpark": "Desaparca",
       "shutter_close": "Obturador tancat",
       "shutter_open": "Obturador obert",
       "control": {
         "open": "Obre l'obturador",
         "close": "Tanca l'obturador",
-        "stop": "Atura el moviment de l'obturador",
         "errors": {
           "open": "Error en obrir l'obturador",
           "close": "Error en tancar l'obturador",
           "stop": "Error en aturar l'obturador",
           "park": "Error en aparcar",
           "sync": "Error en sincronitzar",
-          "stop_slew": "Error en aturar el desplaçament",
           "slew": "Error en girar la cúpula",
           "home": "Error en anar a la posició inicial",
           "follow": "Error en seguir el telescopi"
@@ -5431,8 +5421,6 @@
         "home": "Posició inicial"
       },
       "please_connect_dome": "Connecta la cúpula",
-      "is_sync": "Sincronitzada",
-      "not_sync": "No sincronitzada",
       "indi": {
         "settings": "Configuració de la cúpula"
       }

@@ -5357,27 +5357,17 @@
     "dome": {
       "title": "Domo",
       "azimuth": "Azimute",
-      "slewing": "Em movimento",
-      "slewing_stopped": "Movimento parado",
-      "following": "Seguindo",
-      "following_stopped": "Seguimento parado",
-      "at_home": "Na posição inicial",
-      "not_at_home": "Não na posição inicial",
-      "park": "Estacionar",
-      "unpark": "Desestacionar",
       "shutter_close": "Obturador fechado",
       "shutter_open": "Obturador aberto",
       "control": {
         "open": "Abrir obturador",
         "close": "Fechar obturador",
-        "stop": "Parar movimento do obturador",
         "errors": {
           "open": "Erro ao abrir obturador",
           "close": "Erro ao fechar obturador",
           "stop": "Erro ao parar obturador",
           "park": "Erro de estacionamento",
           "sync": "Erro de sincronização",
-          "stop_slew": "Erro ao parar movimento",
           "slew": "Erro ao girar a cúpula",
           "home": "Erro de posição inicial",
           "follow": "Erro ao seguir telescópio"
@@ -5390,8 +5380,6 @@
         "home": "Posição inicial"
       },
       "please_connect_dome": "Conecte o domo",
-      "is_sync": "Sincronizado",
-      "not_sync": "Não sincronizado",
       "indi": {
         "settings": "Configurações de cúpula"
       }

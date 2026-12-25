@@ -5398,27 +5398,17 @@
     "dome": {
       "title": "Kuppel",
       "azimuth": "Azimut",
-      "slewing": "Schwenken",
-      "slewing_stopped": "Schwenken gestoppt",
-      "following": "Folgen",
-      "following_stopped": "Folgen gestoppt",
-      "at_home": "Home",
-      "not_at_home": "Nicht in Home-Position",
-      "park": "Parken",
-      "unpark": "Ausparken",
       "shutter_close": "Dach geschlossen",
       "shutter_open": "Dach geöffnet",
       "control": {
         "open": "Dach öffnen",
         "close": "Dach schließen",
-        "stop": "stoppen",
         "errors": {
           "open": "Fehler beim Öffnen des Verschlusses",
           "close": "Fehler beim Schließen des Verschlusses",
           "stop": "Fehler beim Stoppen der Verschlussbewegung",
           "park": "Fehler beim parken",
           "sync": "Fehler beim synchronisieren",
-          "stop_slew": "Fehler beim stoppen",
           "slew": "Fehler beim Schwenken der Kuppel",
           "home": "Fehler beim Heimkehren",
           "follow": "Fehler beim Folgen des Teleskops"
@@ -5431,8 +5421,6 @@
         "home": "Heim"
       },
       "please_connect_dome": "Bitte verbinden Sie die Kuppel",
-      "is_sync": "Synchronisation",
-      "not_sync": "Nicht synchron",
       "indi": {
         "settings": "Dome-Einstellungen"
       }

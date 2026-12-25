@@ -5357,27 +5357,17 @@
     "dome": {
       "title": "Dôme",
       "azimuth": "Azimut",
-      "slewing": "En mouvement",
-      "slewing_stopped": "Mouvement arrêté",
-      "following": "En suivi",
-      "following_stopped": "Suivi arrêté",
-      "at_home": "À la position de référence",
-      "not_at_home": "Pas à la position de référence",
-      "park": "Parquer",
-      "unpark": "Déparquer",
       "shutter_close": "Obturateur fermé",
       "shutter_open": "Obturateur ouvert",
       "control": {
         "open": "Ouvrir l'obturateur",
         "close": "Fermer l'obturateur",
-        "stop": "Arrêter le mouvement de l'obturateur",
         "errors": {
           "open": "Erreur lors de l'ouverture de l'obturateur",
           "close": "Erreur lors de la fermeture de l'obturateur",
           "stop": "Erreur lors de l'arrêt de l'obturateur",
           "park": "Erreur de parking",
           "sync": "Erreur de synchronisation",
-          "stop_slew": "Erreur d'arrêt de déplacement",
           "slew": "Erreur lors du déplacement du dôme",
           "home": "Erreur de position de référence",
           "follow": "Erreur de suivi du télescope"
@@ -5390,8 +5380,6 @@
         "home": "Position de référence"
       },
       "please_connect_dome": "Veuillez connecter le dôme",
-      "is_sync": "Synchronisé",
-      "not_sync": "Non synchronisé",
       "indi": {
         "settings": "Paramètres du dôme"
       }

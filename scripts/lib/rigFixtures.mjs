@@ -139,6 +139,24 @@ const MOUNT_TRACKING = {
   TrackingMode: 'Siderial',
 };
 
+const DOME_CLOSED = {
+  Connected: true,
+  Name: 'Dome',
+  ShutterStatus: 'ShutterClosed',
+  CanSetShutter: true,
+  CanSetAzimuth: true,
+  CanSyncAzimuth: true,
+  CanFindHome: true,
+  CanPark: true,
+  CanSetPark: true,
+  AtHome: false,
+  AtPark: false,
+  Slewing: false,
+  Azimuth: 182.4,
+  IsFollowing: false,
+  IsSynchronized: false,
+};
+
 const infoOf = {
   camera: (rig) => ({
     ...(rig.cold ? CAMERA_COLD : CAMERA_WARM),
@@ -162,7 +180,7 @@ const infoOf = {
   }),
   rotator: () => ({ Connected: true, Name: 'Falcon Rotator', Position: 12 }),
   flatdevice: () => ({ Connected: true, Name: 'Flat panel', MaxBrightness: 255, Brightness: 0 }),
-  dome: () => ({ Connected: true, Name: 'Dome' }),
+  dome: (rig) => ({ ...DOME_CLOSED, ...rig.dome }),
   weather: () => ({ Connected: true, Name: 'Weather' }),
   switch: () => ({
     Connected: true,
@@ -329,6 +347,12 @@ const pictures = (count) =>
   }));
 
 // --- Scenarios ------------------------------------------------------------------------------------
+/** Changes that add a dome to a scenario, in the state given. */
+export const withDome = (dome = {}) => ({
+  devices: [...EIGHT_DEVICES, 'dome'],
+  connected: [...EIGHT_DEVICES, 'dome'],
+  dome,
+});
 const PREPARED = { connected: EIGHT_DEVICES, cold: true, parked: false, calibrated: true };
 const FOCUS_AND_POLAR = { focus: 'done', polar: 'done' };
 
@@ -505,6 +529,8 @@ const DEFAULTS = {
   autofocusRunning: false,
   // The status of a flat run, null = none
   flatRun: null,
+  // Overrides of the closed dome
+  dome: {},
   // Pixel size, focal length and sensor size in the profile, so that a camera frame can be drawn
   optics: false,
   // An error text here refuses the change of a sequence target
@@ -599,6 +625,13 @@ export function createRig(readPicture) {
       },
     })),
   };
+  // Like N.I.N.A.: says yes at once, whether or not the dome then moves
+  for (const command of ['open', 'close', 'stop', 'home', 'park', 'slew', 'set-park-position']) {
+    routes[`/v2/api/equipment/dome/${command}`] = when((query) => {
+      rig.domeCommands.push([command, query.get('azimuth')].filter(Boolean).join(' '));
+      return 'Accepted';
+    });
+  }
   for (const [name, { path }] of Object.entries(DEVICES)) {
     routes[`/v2/api/equipment/${path}/info`] = when(() =>
       rig.connected.includes(name)
@@ -645,6 +678,7 @@ export function createRig(readPicture) {
             events: [],
             connectRequests: [],
             targetWrites: [],
+            domeCommands: [],
           }
         : null;
       if (rig) {

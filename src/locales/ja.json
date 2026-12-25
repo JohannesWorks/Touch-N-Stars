@@ -5366,27 +5366,17 @@
     "dome": {
       "title": "ドーム",
       "azimuth": "方位角",
-      "slewing": "導入中",
-      "slewing_stopped": "停止中",
-      "following": "追従",
-      "following_stopped": "追従停止",
-      "at_home": "ホーム位置",
-      "not_at_home": "ホーム位置ではない",
-      "park": "パーク",
-      "unpark": "アンパーク",
       "shutter_close": "シャッター閉",
       "shutter_open": "シャッター開",
       "control": {
         "open": "シャッターを開く",
         "close": "シャッターを閉じる",
-        "stop": "動作停止",
         "errors": {
           "open": "シャッター開扉エラー",
           "close": "シャッター閉扉エラー",
           "stop": "停止エラー",
           "park": "パークエラー",
           "sync": "同期エラー",
-          "stop_slew": "導入停止エラー",
           "slew": "ドーム旋回エラー",
           "home": "ホーム移動エラー",
           "follow": "望遠鏡追従エラー"
@@ -5399,8 +5389,6 @@
         "home": "ホーム"
       },
       "please_connect_dome": "ドームを接続してください",
-      "is_sync": "同期中",
-      "not_sync": "非同期",
       "indi": {
         "settings": "ドームの設定"
       }

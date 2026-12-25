@@ -5357,27 +5357,17 @@
     "dome": {
       "title": "Kopule",
       "azimuth": "azimut",
-      "slewing": "otáčení",
-      "slewing_stopped": "otáčení se zastavilo",
-      "following": "sledování",
-      "following_stopped": "sledování zastaveno",
-      "at_home": "Domů",
-      "not_at_home": "Není v domovské poloze",
-      "park": "parkovat",
-      "unpark": "odparkovat",
       "shutter_close": "štěrbina zavřená",
       "shutter_open": "štěrbina otevřená",
       "control": {
         "open": "Otevřít štěrbinu",
         "close": "Zavřít štěrbinu",
-        "stop": "Zastavit pohyb štěrbiny",
         "errors": {
           "open": "Chyba při otevření štěrbiny",
           "close": "Chyba při zavření štěrbiny",
           "stop": "Chyba v zastavení štěrbiny",
           "park": "Chyba Park",
           "sync": "Chyba synch.",
-          "stop_slew": "Chyba zastavení přejezdu",
           "slew": "Chyba při otáčení kopule",
           "home": "Chyba home",
           "follow": "Chyba sledování dalekohledu"
@@ -5390,8 +5380,6 @@
         "home": "Domov"
       },
       "please_connect_dome": "Připojte kopuli",
-      "is_sync": "Synch",
-      "not_sync": "Není synch.",
       "indi": {
         "settings": "Nastavení kopule"
       }

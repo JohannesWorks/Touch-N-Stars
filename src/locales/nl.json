@@ -5357,27 +5357,17 @@
     "dome": {
       "title": "Koepel",
       "azimuth": "Azimut",
-      "slewing": "Zwenken",
-      "slewing_stopped": "Slewing gestopt",
-      "following": "Volgen",
-      "following_stopped": "Volgen gestopt",
-      "at_home": "Home",
-      "not_at_home": "Niet op home",
-      "park": "Park",
-      "unpark": "Uitparkeren",
       "shutter_close": "Shutter gesloten",
       "shutter_open": "Sluiter open",
       "control": {
         "open": "Sluiter openen",
         "close": "Sluit shutter",
-        "stop": "Stop shutter beweging",
         "errors": {
           "open": "Fout bij openen shutter",
           "close": "Fout bij sluiten shutter",
           "stop": "Fout stop shutter",
           "park": "Fout Park",
           "sync": "Fout sync",
-          "stop_slew": "Fout stop slew",
           "slew": "Fout bij draaien van de koepel",
           "home": "Fout home",
           "follow": "Fout bij volgen Telescoop"
@@ -5390,8 +5380,6 @@
         "home": "Home"
       },
       "please_connect_dome": "Maak verbinding met dome",
-      "is_sync": "Synchroniseren",
-      "not_sync": "Geen sync",
       "indi": {
         "settings": "Dome-instellingen"
       }

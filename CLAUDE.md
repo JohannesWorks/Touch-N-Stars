@@ -179,6 +179,9 @@ the run; with a filter wheel the values are always those of the filter in the pr
 N.I.N.A.'s tolerance is a part of the target, not of the full scale (`flatLevelBounds` in `src/utils/flatAssistant.js`).
 `src/utils/flatAppRun.js` is only the fallback for plugins that cannot run flats themselves.
 
+The dome API answers a movement before N.I.N.A. has decided on it, so `useDomeControl()` waits until the dome shows it
+and says so when nothing moves. `stop` ends every movement and the following; it never asks and never waits.
+
 Polar alignment (TPPA) is the page `/polar-alignment`, not a tab of the mount. `TppaPage` also opens inside
 the NINA dialog, so its layout follows its own width (`@container`), not the screen. TPPA never sends which of the
 three points it is at: `src/utils/tppaRun.js` counts them from the status lines, `tppaStore.handleMessage()` holds

@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Camera: Only histogram, loupe and plate solve stay on the picture. The other tools are in a menu with names.
 - Focuser: The curve of the last autofocus now stands first, with its values and how much the temperature has changed since. An autofocus runs right on the page instead of in a window over it. Held sideways, the controls stand beside the curve.
 - Flat assistant: You now choose the light, the filters and how many flats to take; one filter or several is no longer a separate mode. The values of each filter open with a tap and can be used for all chosen filters.
+- Dome: One stop button that is always in reach, the shutter also shows opening, closing and errors, and the page says when the dome does not move or cannot follow. Opening asks first, closing only when the roof could hit the telescope. The park position can be set.
 - Flat assistant: While flats are taken the page shows only the progress, the last flat and the result of every filter. Filters that did not work out can be repeated with one tap.
 - Focuser: The buttons now say how many steps they move, and a tap on the position between them lets you enter one.
 - Livestack: The page now looks like the camera page. Target, state and number of frames stand above the picture, the filters are one tap away below it, and start and stop have a name.

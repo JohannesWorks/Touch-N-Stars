@@ -5357,27 +5357,17 @@
     "dome": {
       "title": "Cupola",
       "azimuth": "Azimut",
-      "slewing": "In movimento",
-      "slewing_stopped": "Movimento fermato",
-      "following": "Inseguendo",
-      "following_stopped": "Inseguimento fermato",
-      "at_home": "In posizione home",
-      "not_at_home": "Non in posizione home",
-      "park": "Parcheggia",
-      "unpark": "Rimuovi parcheggio",
       "shutter_close": "Otturatore chiuso",
       "shutter_open": "Otturatore aperto",
       "control": {
         "open": "Apri otturatore",
         "close": "Chiudi otturatore",
-        "stop": "Ferma movimento otturatore",
         "errors": {
           "open": "Errore apertura otturatore",
           "close": "Errore chiusura otturatore",
           "stop": "Errore arresto otturatore",
           "park": "Errore parcheggio",
           "sync": "Errore sincronizzazione",
-          "stop_slew": "Errore arresto movimento",
           "slew": "Errore nella rotazione della cupola",
           "home": "Errore posizione home",
           "follow": "Errore inseguimento telescopio"
@@ -5390,8 +5380,6 @@
         "home": "Posizione home"
       },
       "please_connect_dome": "Connetti la cupola",
-      "is_sync": "Sincronizzato",
-      "not_sync": "Non sincronizzato",
       "indi": {
         "settings": "Impostazioni della cupola"
       }
