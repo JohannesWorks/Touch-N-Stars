@@ -36,8 +36,9 @@ export function useOverview(root, { twoPanes, covered = () => false, initial = n
     scroller().scrollTop = overviewScroll;
   }
 
-  // `covered`: something else (search results) is shown in place of the entry
-  useBackButton(() => !twoPanes() && opened.value !== null && !covered(), close);
+  // `covered(id)`: something else (search results) is shown in place of the entry. It gets the id,
+  // because this runs before the caller has `opened`.
+  useBackButton(() => !twoPanes() && opened.value !== null && !covered(opened.value), close);
 
   return { opened, open, close };
 }

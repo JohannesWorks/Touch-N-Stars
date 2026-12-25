@@ -193,7 +193,7 @@ const linkedArea = () =>
   findArea(props.tab)?.id ?? (store.isBackendReachable || props.block ? null : 'connection');
 const { opened, open, close } = useOverview(root, {
   twoPanes: () => props.twoPanes,
-  covered: () => searching.value || !isOffered(opened.value),
+  covered: (id) => searching.value || !isOffered(id),
   initial: linkedArea(),
 });
 
