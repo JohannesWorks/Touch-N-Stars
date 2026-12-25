@@ -7086,6 +7086,15 @@
       "system": "系统和插件",
       "notConnected": "未连接",
       "equipment": "连接并选择设备"
+    },
+    "equipmentPage": {
+      "inProfile": "此配置文件中",
+      "notSetUp": "未设置",
+      "device": "设备",
+      "openPage": "打开页面：{device}",
+      "settings": "连接设置",
+      "locked": "请先断开设备连接，再更改这些设置。",
+      "failed": "操作失败，请重试。"
     }
   },
   "plugins": {

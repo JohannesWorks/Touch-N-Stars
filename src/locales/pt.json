@@ -7086,6 +7086,15 @@
       "system": "Sistema e plugins",
       "notConnected": "não conectado",
       "equipment": "Conectar e escolher dispositivos"
+    },
+    "equipmentPage": {
+      "inProfile": "Neste perfil",
+      "notSetUp": "Não configurados",
+      "device": "Dispositivo",
+      "openPage": "Abrir a página: {device}",
+      "settings": "Configurações de ligação",
+      "locked": "Desconecta o dispositivo para alterar estes valores.",
+      "failed": "Não funcionou. Tenta novamente."
     }
   },
   "plugins": {

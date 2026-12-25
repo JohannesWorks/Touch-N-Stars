@@ -7086,6 +7086,15 @@
       "system": "システムとプラグイン",
       "notConnected": "未接続",
       "equipment": "機器の接続と選択"
+    },
+    "equipmentPage": {
+      "inProfile": "このプロファイル",
+      "notSetUp": "未設定",
+      "device": "デバイス",
+      "openPage": "ページを開く：{device}",
+      "settings": "接続設定",
+      "locked": "変更するにはデバイスを切断してください。",
+      "failed": "うまくいきませんでした。もう一度お試しください。"
     }
   },
   "plugins": {

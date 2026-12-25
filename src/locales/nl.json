@@ -7086,6 +7086,15 @@
       "system": "Systeem en plug-ins",
       "notConnected": "niet verbonden",
       "equipment": "Apparaten verbinden en kiezen"
+    },
+    "equipmentPage": {
+      "inProfile": "In dit profiel",
+      "notSetUp": "Niet ingesteld",
+      "device": "Apparaat",
+      "openPage": "Pagina openen: {device}",
+      "settings": "Verbindingsinstellingen",
+      "locked": "Verbreek de verbinding met het apparaat om dit te wijzigen.",
+      "failed": "Dat is niet gelukt. Probeer het opnieuw."
     }
   },
   "plugins": {

@@ -7086,6 +7086,15 @@
       "system": "Sistema i connectors",
       "notConnected": "sense connectar",
       "equipment": "Connecta i tria dispositius"
+    },
+    "equipmentPage": {
+      "inProfile": "En aquest perfil",
+      "notSetUp": "Sense configurar",
+      "device": "Dispositiu",
+      "openPage": "Obre la pàgina: {device}",
+      "settings": "Configuració de la connexió",
+      "locked": "Desconnecta el dispositiu per canviar aquests valors.",
+      "failed": "No ha funcionat. Torna-ho a provar."
     }
   },
   "plugins": {

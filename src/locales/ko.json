@@ -7086,6 +7086,15 @@
       "system": "시스템 및 플러그인",
       "notConnected": "연결되지 않음",
       "equipment": "장치 연결 및 선택"
+    },
+    "equipmentPage": {
+      "inProfile": "이 프로필",
+      "notSetUp": "설정되지 않음",
+      "device": "장치",
+      "openPage": "페이지 열기: {device}",
+      "settings": "연결 설정",
+      "locked": "변경하려면 장치 연결을 해제하세요.",
+      "failed": "실패했습니다. 다시 시도하세요."
     }
   },
   "plugins": {

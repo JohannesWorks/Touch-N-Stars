@@ -7086,6 +7086,15 @@
       "system": "Systém a pluginy",
       "notConnected": "nepřipojeno",
       "equipment": "Připojit a vybrat zařízení"
+    },
+    "equipmentPage": {
+      "inProfile": "V tomto profilu",
+      "notSetUp": "Nenastavená",
+      "device": "Zařízení",
+      "openPage": "Otevřít stránku: {device}",
+      "settings": "Nastavení připojení",
+      "locked": "Pro změnu těchto hodnot zařízení odpoj.",
+      "failed": "Nepodařilo se to. Zkus to znovu."
     }
   },
   "plugins": {

@@ -7086,6 +7086,15 @@
       "system": "System i wtyczki",
       "notConnected": "niepołączone",
       "equipment": "Połącz i wybierz urządzenia"
+    },
+    "equipmentPage": {
+      "inProfile": "W tym profilu",
+      "notSetUp": "Nieskonfigurowane",
+      "device": "Urządzenie",
+      "openPage": "Otwórz stronę: {device}",
+      "settings": "Ustawienia połączenia",
+      "locked": "Rozłącz urządzenie, aby zmienić te wartości.",
+      "failed": "Nie udało się. Spróbuj ponownie."
     }
   },
   "plugins": {
