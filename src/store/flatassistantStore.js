@@ -27,19 +27,6 @@ const SEEN_RUN_IDS_MAX = 20;
 
 export const useFlatassistantStore = defineStore('flatassistantStore', {
   state: () => ({
-    count: 20,
-    darkCount: 0,
-    ExposureTime: 2,
-    minExposureTime: 0.01,
-    maxExposureTime: 20,
-    brightness: 100,
-    minBrightness: 0,
-    maxBrightness: 32000,
-    histogramMean: 35,
-    meanTolerance: 10,
-    binning: '1x1',
-    gain: 100,
-    offset: 0,
     status: {
       State: '',
       TotalIterations: 0,
@@ -67,6 +54,10 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
     filterResults: {},
     // Name of the filter currently being processed in multi-mode, null otherwise.
     currentFilterName: null,
+    currentFilterId: null,
+    // The run the app drives itself (utils/flatAppRun.js): { active, filters }, null otherwise.
+    // Stays after its end, for the result.
+    appRun: null,
     // Whether the Touch'N'Stars plugin runs flat assistant runs itself (single and
     // multi filter, dark flats) so they survive the app being closed.
     // null = not probed yet, true/false = probed.
@@ -75,6 +66,8 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
     serverRunId: null,
   }),
   getters: {
+    /** Flats or dark flats are being taken, also between two filters of a run the app drives. */
+    isRunning: (state) => state.status.State === 'Running' || state.appRun?.active === true,
     // Full-scale ADU that currentADU is measured against (see flatMaxADU).
     maxADU(state) {
       return flatMaxADU(state.currentADUBitDepth, apiStore().cameraInfo?.BitDepth);
@@ -210,6 +203,8 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
       this.serverRunId = null;
       this.filterResults = {};
       this.currentFilterName = null;
+      this.currentFilterId = null;
+      this.appRun = null;
       this.status = {
         State: '',
         TotalIterations: 0,
@@ -236,6 +231,7 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
       // app was reopened): reset the per-run view state once.
       if (s.RunId && s.RunId !== this.serverRunId) {
         this.serverRunId = s.RunId;
+        this.appRun = null;
         this.workflowStopRequested = Boolean(s.StopRequested);
         if (isRunning) {
           this.lastRun = null;
@@ -250,6 +246,7 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
       const multiFilter = (s.Filters?.length ?? 0) > 1;
       this.currentRunType = s.Type === 'darks' ? 'darks' : multiFilter ? 'flats-multi' : 'flats';
       this.currentFilterName = isRunning && multiFilter ? (s.CurrentFilterName ?? null) : null;
+      this.currentFilterId = isRunning ? (s.CurrentFilterId ?? null) : null;
       if (s.StopRequested) this.workflowStopRequested = true;
 
       if (isRunning && s.CurrentADU !== null && s.CurrentADU !== undefined) {
@@ -393,10 +390,6 @@ export const useFlatassistantStore = defineStore('flatassistantStore', {
       // PINS / SkyFlat report -1 — outcome unknown from REST alone, don't claim success
       if (total < 0) return false;
       return total > 0 && completed >= total;
-    },
-
-    shouldOfferDarks(status) {
-      return this.darkCount > 0 && this.didRunSucceed(status) && !this.workflowStopRequested;
     },
 
     formatOperationMessage(payload) {

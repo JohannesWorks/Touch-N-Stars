@@ -144,25 +144,15 @@ export const useSettingsStore = defineStore('settings', {
       snapshotTargetName: 'Snapshot',
     },
     flats: {
-      activeMode: 'single',
-      selectedOption: 'AutoExposure',
+      // What was chosen on the flat assistant page (utils/flatAssistant.js), null until the first
+      // choice. The keys of older versions (activeMode, selectedOption, multiMode, ...) stay in
+      // the stored settings: they are the start for it and keep older apps on the same rig working.
+      setup: null,
       altitudeSite: 'EAST',
-      minBrightness: 0,
-      maxBrightness: 100,
-      brightness: 50,
-      exposureTime: 2,
-      keepClosed: false,
       // Stamps ImageMetaData.Target.Name on flat frames so $$TARGETNAME$$ resolves.
       // Opt-in: the plugin-side hook stays a no-op while this is false.
       targetNameEnabled: false,
       targetName: 'Flat Wizard',
-      multiMode: {
-        selectedMode: 'AutoExposure',
-        keepClosed: false,
-        activeFilterIds: [],
-        expandedFilterIds: [],
-        filterConfigs: {},
-      },
     },
     celestiaAtlas: createDefaultCelestiaAtlasSettings(),
     // Guider graph above the status bar, per device

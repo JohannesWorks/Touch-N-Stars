@@ -174,6 +174,11 @@ because the SkyAtlas entry links there.
 The focus page (`FocusMainPanel`, also the focuser's sheet) shows an autofocus itself. While it is open it counts in
 `autofocusStore.inlineViews`, which keeps the NINA window of the run away; leaving it during a run minimizes that window.
 
+The flat assistant (`/flats`) has one form: `useFlatSetup()` holds the choices (`settingsStore.flats.setup`) and starts
+the run; with a filter wheel the values are always those of the filter in the profile, without one the general ones.
+N.I.N.A.'s tolerance is a part of the target, not of the full scale (`flatLevelBounds` in `src/utils/flatAssistant.js`).
+`src/utils/flatAppRun.js` is only the fallback for plugins that cannot run flats themselves.
+
 Polar alignment (TPPA) is the page `/polar-alignment`, not a tab of the mount. `TppaPage` also opens inside
 the NINA dialog, so its layout follows its own width (`@container`), not the screen. TPPA never sends which of the
 three points it is at: `src/utils/tppaRun.js` counts them from the status lines, `tppaStore.handleMessage()` holds

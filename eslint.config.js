@@ -94,15 +94,12 @@ export default defineConfig([
       'src/components/guider/GuideCameraSettings.vue',
       'src/components/guider/PHD2/selectGuiderCam.vue',
 
+      // Many values of many filters: one queue, so copying them to all filters does not send dozens
+      // of writes at once.
+      'src/composables/useFlatSetup.js',
+
       // Values bound to a store instead of the profile snapshot.
       'src/components/camera/settingsCamera.vue',
-      'src/components/flatassistant/MultiMode.vue',
-      'src/components/flatassistant/setCount.vue',
-      'src/components/flatassistant/setDarkCount.vue',
-      'src/components/flatassistant/setHistogramMeanTarget.vue',
-      'src/components/flatassistant/setHistogramTolerance.vue',
-      'src/components/flatassistant/setMaxExposureTime.vue',
-      'src/components/flatassistant/setMinExposureTime.vue',
       'src/store/hocusFocusStore.js',
       'src/store/store.js',
 

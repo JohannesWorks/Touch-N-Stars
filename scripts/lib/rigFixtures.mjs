@@ -438,6 +438,46 @@ export const SCENARIOS = {
   },
 };
 
+const FLAT_FILTERS = [
+  ['L', 'success', 20],
+  ['Ha', 'running', 12],
+  ['OIII', 'pending', 0],
+];
+const flatRun = (State, filters, extra) => ({
+  Workflow: 2,
+  RunId: `flats-${State}`,
+  State,
+  Type: 'flats',
+  TotalIterations: 20,
+  TotalFilters: 3,
+  BitDepth: 16,
+  Filters: filters.map(([FilterName, state, Completed], FilterId) => ({
+    FilterId,
+    FilterName,
+    State: state,
+    Completed,
+    Count: 20,
+    DarkState: 'none',
+  })),
+  ...extra,
+});
+export const FLAT_RUN_RUNNING = flatRun('Running', FLAT_FILTERS, {
+  CompletedIterations: 12,
+  CompletedFilters: 1,
+  CurrentFilterId: 1,
+  CurrentFilterName: 'Ha',
+  CurrentADU: 22900,
+});
+export const FLAT_RUN_FAILED = flatRun(
+  'Finished',
+  FLAT_FILTERS.map(([name], index) => [
+    name,
+    index === 1 ? 'dim' : 'success',
+    index === 1 ? 0 : 20,
+  ]),
+  { CompletedIterations: 40, TotalIterations: 60, CompletedFilters: -1 }
+);
+
 const DEFAULTS = {
   profileId: RIG_PROFILE_ID,
   devices: EIGHT_DEVICES,
@@ -463,6 +503,8 @@ const DEFAULTS = {
   guideCamera: true,
   hocusFocus: false,
   autofocusRunning: false,
+  // The status of a flat run, null = none
+  flatRun: null,
   // Pixel size, focal length and sensor size in the profile, so that a camera frame can be drawn
   optics: false,
   // An error text here refuses the change of a sequence target
@@ -540,7 +582,7 @@ export function createRig(readPicture) {
     '/api/hocusfocus/status': when(() => (rig.hocusFocus ? { Success: true } : undefined)),
     '/api/flats/status': when(() => ({
       Success: true,
-      Response: { Workflow: 2, State: 'Idle', Filters: [] },
+      Response: rig.flatRun ?? { Workflow: 2, State: 'Idle', Filters: [] },
     })),
     '/api/internal-guider/status': when(() => ({
       response: {

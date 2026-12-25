@@ -1,21 +1,20 @@
 <template>
-  <div class="mt-2 w-full">
-    <canvas ref="canvasEl" class="block w-full rounded" style="height: 56px" />
-    <div class="flex justify-between text-[10px] mt-0.5 px-0.5 select-none">
-      <span class="text-content-faint">0</span>
+  <!-- The measured level against the range N.I.N.A. accepts -->
+  <div class="w-full" data-testid="flat-level">
+    <canvas ref="canvasEl" class="block h-14 w-full rounded" />
+    <div class="mt-1 flex flex-wrap justify-between gap-x-3 text-xs tabular-nums">
+      <span class="text-content-muted">
+        {{ $t('components.flatassistant.levelTarget', range) }}
+      </span>
       <span
         v-if="flatsStore.currentADU !== null"
-        :class="inTolerance ? 'text-status-ok' : 'text-status-warn'"
+        :class="level === 'ok' ? 'text-status-ok' : 'text-status-warn'"
       >
         {{ flatsStore.currentADU.toLocaleString() }} ADU
+        <template v-if="level !== 'ok'">
+          · {{ $t(`components.flatassistant.result_${level}`) }}
+        </template>
       </span>
-      <span v-else class="text-status-ok/80">
-        {{ $t('components.flatassistant.target') }}:
-        {{ Math.round(flatsStore.histogramMean * 100) }}% ±{{
-          Math.round(flatsStore.meanTolerance * 100)
-        }}%
-      </span>
-      <span class="text-content-faint">{{ MAX_ADU.toLocaleString() }}</span>
     </div>
   </div>
 </template>
@@ -23,6 +22,13 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useFlatassistantStore } from '@/store/flatassistantStore';
+import { flatLevel, flatLevelBounds } from '@/utils/flatAssistant';
+
+const { histogramMean, meanTolerance } = defineProps({
+  // Percent, as in flatConfig()
+  histogramMean: { type: Number, required: true },
+  meanTolerance: { type: Number, required: true },
+});
 
 const flatsStore = useFlatassistantStore();
 const canvasEl = ref(null);
@@ -30,11 +36,14 @@ const canvasEl = ref(null);
 const MAX_ADU = computed(() => flatsStore.maxADU);
 const PADDING = 10;
 
-const inTolerance = computed(() => {
-  if (flatsStore.currentADU === null) return false;
-  const fraction = flatsStore.currentADU / MAX_ADU.value;
-  return Math.abs(fraction - flatsStore.histogramMean) <= flatsStore.meanTolerance / 2;
-});
+const bounds = computed(() => flatLevelBounds(histogramMean, meanTolerance));
+const level = computed(() =>
+  flatLevel(flatsStore.currentADU, MAX_ADU.value, { histogramMean, meanTolerance })
+);
+const range = computed(() => ({
+  low: Math.round(bounds.value.low * MAX_ADU.value).toLocaleString(),
+  high: Math.round(bounds.value.high * MAX_ADU.value).toLocaleString(),
+}));
 
 function draw() {
   const canvas = canvasEl.value;
@@ -52,10 +61,9 @@ function draw() {
   ctx.fillStyle = '#1a1a1a';
   ctx.fillRect(0, 0, w, h);
 
-  const mean = flatsStore.histogramMean;
-  const halfTol = flatsStore.meanTolerance / 2;
-  const lo = PADDING + Math.max(0, mean - halfTol) * graphW;
-  const hi = PADDING + Math.min(1, mean + halfTol) * graphW;
+  const { mean, low, high } = bounds.value;
+  const lo = PADDING + low * graphW;
+  const hi = PADDING + high * graphW;
   const mx = PADDING + mean * graphW;
 
   // Tolerance band
@@ -85,7 +93,7 @@ function draw() {
   // Current ADU marker
   if (flatsStore.currentADU !== null) {
     const ax = PADDING + Math.min(Math.max(flatsStore.currentADU / MAX_ADU.value, 0), 1) * graphW;
-    ctx.strokeStyle = inTolerance.value ? '#4ade80' : '#facc15';
+    ctx.strokeStyle = level.value === 'ok' ? '#4ade80' : '#facc15';
     ctx.lineWidth = 2.5;
     ctx.setLineDash([]);
     ctx.beginPath();
@@ -116,15 +124,7 @@ function draw() {
   }
 }
 
-watch(
-  [
-    () => flatsStore.histogramMean,
-    () => flatsStore.meanTolerance,
-    () => flatsStore.currentADU,
-    MAX_ADU,
-  ],
-  draw
-);
+watch([bounds, () => flatsStore.currentADU, MAX_ADU], draw);
 
 const onResize = () => draw();
 

@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Camera: Mount and focus have named buttons and open beside or below the picture instead of in a window over it. The focus buttons say how far they move, and the rotator is in the tools menu.
 - Camera: Only histogram, loupe and plate solve stay on the picture. The other tools are in a menu with names.
 - Focuser: The curve of the last autofocus now stands first, with its values and how much the temperature has changed since. An autofocus runs right on the page instead of in a window over it. Held sideways, the controls stand beside the curve.
+- Flat assistant: You now choose the light, the filters and how many flats to take; one filter or several is no longer a separate mode. The values of each filter open with a tap and can be used for all chosen filters.
+- Flat assistant: While flats are taken the page shows only the progress, the last flat and the result of every filter. Filters that did not work out can be repeated with one tap.
 - Focuser: The buttons now say how many steps they move, and a tap on the position between them lets you enter one.
 - Livestack: The page now looks like the camera page. Target, state and number of frames stand above the picture, the filters are one tap away below it, and start and stop have a name.
 - Livestack: Deleting the stack is now in the menu and asks first. When nothing is stacked yet, the page says what to do next.
@@ -58,6 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Flat assistant: The bar with the measured brightness now shows the target of the current filter and the range N.I.N.A. really accepts.
 - Focuser: It can no longer be moved by hand during an autofocus, which spoiled the measurement.
 - Focuser: The last autofocus is shown again after a restart, and a cancelled one no longer takes its place.
 - Focuser: A position beyond the end of the focuser can no longer be entered, and a refused move is reported.

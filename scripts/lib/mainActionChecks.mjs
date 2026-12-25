@@ -5,7 +5,13 @@
 import path from 'node:path';
 import { openPage } from './chrome.mjs';
 import { findPageProblems } from './browserChecks.mjs';
-import { RIG_PROFILE_ID, SCENARIOS, nightKey } from './rigFixtures.mjs';
+import {
+  FLAT_RUN_FAILED,
+  FLAT_RUN_RUNNING,
+  RIG_PROFILE_ID,
+  SCENARIOS,
+  nightKey,
+} from './rigFixtures.mjs';
 
 export const ACTION_VIEWPORTS = {
   '320x568': { width: 320, height: 568, mobile: true },
@@ -144,15 +150,32 @@ export const PAGE_ACTIONS = [
     action: 'Add to plan',
   },
   { name: 'sequence', route: '/sequence', scenario: 'plan-ready', action: 'Start sequence' },
-  { name: 'flats', route: '/flats', scenario: 'finished-flats', action: 'Start auto exposure' },
+  { name: 'flats', route: '/flats', scenario: 'finished-flats', action: 'Take 20 flats' },
   {
-    name: 'flats-multi',
+    name: 'flats-no-filter',
     route: '/flats',
     scenario: 'finished-flats',
-    prepare: `${STORE('settings')}.flats.activeMode = 'multi'`,
-    action: 'Start Multi Mode',
-    // No filter is switched on yet; the bar says so
+    prepare: `${STORE('settings')}.flats.setup = {
+      light: 'tablet', adjust: 'exposure', keepClosed: false, filterIds: [], configs: {},
+    }`,
+    action: 'Take 0 flats',
+    // The bar says that a filter has to be chosen
     disabled: true,
+  },
+  {
+    name: 'flats-running',
+    route: '/flats',
+    scenario: 'finished-flats',
+    changes: { flatRun: FLAT_RUN_RUNNING },
+    prepare: `${STORE('imageStore')}.imageData = '/v2/api/image/0'`,
+    action: 'Stop',
+  },
+  {
+    name: 'flats-failed',
+    route: '/flats',
+    scenario: 'finished-flats',
+    changes: { flatRun: FLAT_RUN_FAILED },
+    action: 'Repeat unfinished filters',
   },
 ];
 
