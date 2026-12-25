@@ -163,3 +163,13 @@ test('a stop or a newer start voids the start on its way', (t) => {
   second.finish();
   assert.equal(store.isStarting, false);
 });
+
+test("NINA's message about the end is left out only while the page shows it", (t) => {
+  const { store } = setup(t);
+  const message = "Total Error is below alignment tolerance.\nTolerance: 1'";
+  assert.equal(store.isShownOnPage(message), false);
+  store.openPages++;
+  assert.equal(store.isShownOnPage(message), true);
+  assert.equal(store.isShownOnPage('Plate solve failed'), false);
+  assert.equal(store.isShownOnPage(undefined), false);
+});

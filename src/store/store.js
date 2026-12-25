@@ -17,6 +17,7 @@ import { useSecureObservatoryStore } from '@/store/secureObservatoryStore';
 import { useLivestackStore } from '@/plugins/livestack/store/livestackStore';
 import { useNightSummaryStore } from '@/plugins/nightsummary/store/nightsummaryStore';
 import { useGuiderStore } from '@/store/guiderStore';
+import { useTppaStore } from '@/store/tppaStore';
 import { useCameraStore } from '@/store/cameraStore';
 import { useFramingStore } from '@/store/framingStore';
 import { useSequenceStore } from '@/store/sequenceStore';
@@ -567,6 +568,8 @@ export const apiStore = defineStore('store', {
             if (notification.message === 'Not a 10u mount. 10u utilities disabled.') {
               return;
             }
+
+            if (useTppaStore().isShownOnPage(notification.message)) return;
 
             // NINA checks the location it sent to the mount to 0.001°, which a mount that
             // stores its site rounded fails on every connect although the location arrived.

@@ -588,6 +588,7 @@ watch(
 );
 
 onMounted(() => {
+  tppaStore.openPages++;
   // Settings normally arrive with loadAllBackendSettings() when the connection
   // comes up. If that attempt failed the store is still on its defaults and
   // saving is disabled - retry here so opening the page recovers it.
@@ -620,6 +621,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  tppaStore.openPages--;
   websocketService.setStatusCallback(null);
 });
 </script>

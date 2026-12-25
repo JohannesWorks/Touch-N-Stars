@@ -161,6 +161,17 @@ test('appendSteps merges by frame, trims, and restarts on a new session', () => 
   assert.equal(appendSteps([], { foo: 1 }).length, 0);
 });
 
+test('appendSteps starts anew after a long pause, not after a short one', () => {
+  const step = (frame, time) => ({ frame, timestamp: `2026-12-25T${time}Z` });
+  const frames = (steps) => steps.map((s) => s.frame);
+  const afternoon = [step(1, '13:30:00'), step(2, '13:30:02')];
+  assert.deepEqual(frames(appendSteps(afternoon, step(3, '13:38:00'))), [1, 2, 3]);
+  assert.deepEqual(frames(appendSteps(afternoon, step(3, '21:34:00'))), [3]);
+  // The history of the guider comes in one piece
+  const history = [...afternoon, step(3, '21:34:00'), step(4, '21:34:02')];
+  assert.deepEqual(frames(appendSteps([], history)), [3, 4]);
+});
+
 test('windowRms uses the standard deviation and skips settling steps', () => {
   const steps = [
     { raArcsec: 1, decArcsec: 0, raDistanceRaw: 0.5, decDistanceRaw: 0 },

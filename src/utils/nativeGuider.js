@@ -162,9 +162,14 @@ export function toEpochSeconds(timestamp) {
   return ms / 1000;
 }
 
+// After a pause this long the steps before it belong to an earlier run. On the time axis of the
+// graph they would press the current ones into a line, and count into their RMS.
+const RUN_GAP_SECONDS = 10 * 60;
+
 /**
  * Merges new guide steps into the ring (by frame number, oldest first) and trims it to max.
- * A frame number far below the newest one means a new guider session: the ring restarts.
+ * A frame number far below the newest one means a new guider session, a long pause a new run:
+ * the ring restarts.
  */
 export function appendSteps(existing, incoming, max = 2000) {
   const list = Array.isArray(incoming) ? incoming : [incoming];
@@ -172,7 +177,8 @@ export function appendSteps(existing, incoming, max = 2000) {
   for (const step of list) {
     if (!step || step.frame === undefined || step.frame === null) continue;
     const last = result.length ? result[result.length - 1] : null;
-    if (last && step.frame < last.frame - 10) {
+    const pause = last ? toEpochSeconds(step.timestamp) - toEpochSeconds(last.timestamp) : 0;
+    if (last && (step.frame < last.frame - 10 || pause > RUN_GAP_SECONDS)) {
       result = [];
     }
     const tail = result.length ? result[result.length - 1] : null;

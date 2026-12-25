@@ -70,6 +70,8 @@ const defaultSettings = () => ({
 export const useTppaStore = defineStore('tppaStore', {
   state: () => ({
     isRunning: false,
+    // TppaPage components on screen, see isShownOnPage()
+    openPages: 0,
     // The app prepares a start: unparks, slews to the start position, reads the options
     isStarting: false,
     isPause: false,
@@ -190,6 +192,11 @@ export const useTppaStore = defineStore('tppaStore', {
       writeSetting(LAST_RESULT_KEY, this.result).catch((error) =>
         console.error('Error saving the TPPA result:', error)
       );
+    },
+
+    /** NINA's message that TPPA ended by itself: the open page says so, and it would cover it. */
+    isShownOnPage(message) {
+      return this.openPages > 0 && /^Total Error is below alignment tolerance/i.test(message ?? '');
     },
 
     isBelowTolerance() {
