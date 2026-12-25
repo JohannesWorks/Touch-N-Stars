@@ -2611,8 +2611,8 @@
         "imageGammaHint": "Basso = più allungato, Alto = lineare",
         "reviewCalibration": "Rivedere la calibrazione",
         "starComponents": {
-          "hide": "Nascondi componenti stella",
-          "show": "Mostra componenti stellari"
+          "show": "Mostra stella",
+          "hide": "Nascondi stella"
         },
         "applyStep": "Applica",
         "calculatedStep": "Passo calcolato",
@@ -2721,7 +2721,8 @@
           "settings": "Impostazioni",
           "dashboard": "Guida",
           "coach": "Coach",
-          "incidents": "Anomalie"
+          "incidents": "Anomalie",
+          "analysis": "Analisi"
         },
         "strip": {
           "dismissError": "Nascondi questo errore",
@@ -2806,7 +2807,9 @@
             "South": "ingranaggio S",
             "Floating": "ingranaggio flottante",
             "Unknown": "ingranaggio ?"
-          }
+          },
+          "details": "Tutti i valori",
+          "weakStar": "La stella guida è debole (SNR {snr}). Aiuta un'esposizione più lunga o più guadagno; la causa possono essere le nuvole."
         },
         "controls": {
           "stop": "Stop",
@@ -2863,7 +2866,7 @@
           "stretch_high": "Alto",
           "overlay": "Mostra/nascondi overlay stelle",
           "resetZoom": "Reimposta zoom",
-          "noFrame": "Nessun frame guida ancora. Premi Loop per avviare le esposizioni.",
+          "noFrame": "Nessun frame guida ancora. «Scatta solo immagini» avvia le esposizioni.",
           "imageFailed": "Caricamento del frame guida non riuscito",
           "starCount": "{count} stelle",
           "age": "{seconds} s fa",
@@ -2898,18 +2901,18 @@
             "useStar": "Guida su questa stella",
             "useStarHere": "Guida sulla stella qui",
             "waiting": "Scelta al prossimo frame…",
-            "done": "Stella guida scelta, con {count} stelle secondarie intorno. Premi Guida per avviare la guida.",
+            "done": "Stella guida scelta, con {count} stelle secondarie intorno. Ora puoi avviare la guida.",
             "close": "Chiudi",
             "unavailable": {
-              "guiding": "Ferma la guida e premi Loop per scegliere un'altra stella guida.",
-              "notLooping": "Premi Loop per scegliere una stella guida.",
+              "guiding": "Per scegliere un'altra stella guida, ferma la guida e tocca «Scatta solo immagini».",
+              "notLooping": "Per scegliere una stella guida, tocca «Scatta solo immagini».",
               "coach": "Non mentre il Guiding Coach è in esecuzione."
             },
             "errors": {
               "NoStar": "Nessuna stella utilizzabile lì. Tocca proprio sopra una stella; le stelle molto deboli non vanno bene.",
               "NearEdge": "Questa stella è troppo vicina al bordo del frame per essere seguita.",
               "Busy": "La guida è occupata (guida, calibrazione o Guiding Coach). Ferma prima la guida.",
-              "NotLooping": "Premi prima Loop: la stella guida si sceglie su un frame in loop.",
+              "NotLooping": "Tocca prima «Scatta solo immagini»: la stella guida si sceglie mentre la camera scatta immagini.",
               "Cancelled": "Non scelta: il loop si è fermato oppure nel frattempo è stata scelta un'altra stella.",
               "TimedOut": "Nessun nuovo frame guida arrivato. La camera guida sta ancora esponendo?"
             }
@@ -4422,7 +4425,9 @@
             "lastCompensation": "Di quanto il modello ha allungato l'ultima correzione Dec per attraversare il gioco ancora rimasto su quel lato. 0 ms significa che l'ingranaggio poggiava già sul lato giusto."
           }
         }
-      }
+      },
+      "calibrateAndStart": "Calibra e avvia",
+      "onlyPictures": "Scatta solo immagini"
     },
     "guideCamera": {
       "title": "Camera di guida",
@@ -6425,7 +6430,10 @@
       "binning": "Impossibile modificare il binning",
       "binningNotTaken": "La camera non ha accettato {mode} e ora è a {actual}.",
       "readout": "Impossibile modificare la modalità di lettura",
-      "switchSet": "Impossibile impostare l'interruttore"
+      "switchSet": "Impossibile impostare l'interruttore",
+      "guidingStop": "Impossibile fermare la guida",
+      "guidingPictures": "Impossibile avviare la camera guida",
+      "guidingStar": "Impossibile scegliere una stella guida"
     },
     "about": {
       "devChannelUnlocked": "Canale di aggiornamento dev sbloccato.",

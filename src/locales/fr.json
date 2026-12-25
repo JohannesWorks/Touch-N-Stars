@@ -2611,8 +2611,8 @@
         "imageGammaHint": "Bas = plus étiré, Haut = linéaire",
         "reviewCalibration": "Vérifier l'étalonnage",
         "starComponents": {
-          "hide": "Masquer les composants étoiles",
-          "show": "Afficher les composants étoiles"
+          "show": "Afficher l'étoile",
+          "hide": "Masquer l'étoile"
         },
         "applyStep": "Appliquer",
         "calculatedStep": "Pas calculé",
@@ -2721,7 +2721,8 @@
           "settings": "Réglages",
           "dashboard": "Guidage",
           "coach": "Coach",
-          "incidents": "Incidents"
+          "incidents": "Incidents",
+          "analysis": "Analyse"
         },
         "strip": {
           "dismissError": "Masquer cette erreur",
@@ -2806,7 +2807,9 @@
             "South": "engrenage S",
             "Floating": "engrenage flottant",
             "Unknown": "engrenage ?"
-          }
+          },
+          "details": "Toutes les valeurs",
+          "weakStar": "L'étoile guide est faible (SNR {snr}). Une pose plus longue ou plus de gain aide ; des nuages peuvent en être la cause."
         },
         "controls": {
           "stop": "Stop",
@@ -2863,7 +2866,7 @@
           "stretch_high": "Élevé",
           "overlay": "Afficher/masquer les étoiles",
           "resetZoom": "Réinit. zoom",
-          "noFrame": "Aucune image de guidage. Appuyez sur Boucle pour démarrer les poses.",
+          "noFrame": "Aucune image de guidage. « Prendre seulement des images » démarre les poses.",
           "imageFailed": "Échec du chargement de l'image de guidage",
           "starCount": "{count} étoiles",
           "age": "il y a {seconds} s",
@@ -2898,18 +2901,18 @@
             "useStar": "Guider sur cette étoile",
             "useStarHere": "Guider sur l'étoile ici",
             "waiting": "Sélection sur la prochaine image…",
-            "done": "Étoile guide choisie, avec {count} étoiles secondaires autour. Appuyez sur Guider pour lancer le guidage.",
+            "done": "Étoile guide choisie, avec {count} étoiles secondaires autour. Vous pouvez maintenant démarrer le guidage.",
             "close": "Fermer",
             "unavailable": {
-              "guiding": "Arrêtez le guidage et appuyez sur Boucle pour choisir une autre étoile guide.",
-              "notLooping": "Appuyez sur Boucle pour choisir une étoile guide.",
+              "guiding": "Pour choisir une autre étoile guide, arrêtez le guidage et touchez « Prendre seulement des images ».",
+              "notLooping": "Pour choisir une étoile guide, touchez « Prendre seulement des images ».",
               "coach": "Impossible pendant que le Guiding Coach tourne."
             },
             "errors": {
               "NoStar": "Aucune étoile utilisable ici. Touchez une étoile au plus près ; les étoiles très faibles ne conviennent pas.",
               "NearEdge": "Cette étoile est trop près du bord de l'image pour être suivie.",
               "Busy": "Le guideur est occupé (guidage, calibration ou Guiding Coach). Arrêtez d'abord le guidage.",
-              "NotLooping": "Appuyez d'abord sur Boucle : l'étoile guide est choisie sur une image en boucle.",
+              "NotLooping": "Touchez d'abord « Prendre seulement des images » : l'étoile guide est choisie pendant que la caméra prend des images.",
               "Cancelled": "Non choisie : la boucle s'est arrêtée ou une autre étoile a été choisie entre-temps.",
               "TimedOut": "Aucune nouvelle image de guidage reçue. La caméra de guidage expose-t-elle encore ?"
             }
@@ -4422,7 +4425,9 @@
             "lastCompensation": "De combien le modèle a allongé la dernière correction Dec pour traverser le jeu qui restait de ce côté. 0 ms signifie que l'engrenage reposait déjà du bon côté."
           }
         }
-      }
+      },
+      "calibrateAndStart": "Calibrer et démarrer",
+      "onlyPictures": "Prendre seulement des images"
     },
     "guideCamera": {
       "title": "Caméra de guidage",
@@ -6425,7 +6430,10 @@
       "binning": "Impossible de modifier le binning",
       "binningNotTaken": "La caméra n'a pas pris {mode} et est maintenant en {actual}.",
       "readout": "Impossible de modifier le mode de lecture",
-      "switchSet": "Impossible de régler l'interrupteur"
+      "switchSet": "Impossible de régler l'interrupteur",
+      "guidingStop": "Impossible d'arrêter le guidage",
+      "guidingPictures": "Impossible de démarrer la caméra de guidage",
+      "guidingStar": "Impossible de choisir une étoile guide"
     },
     "about": {
       "devChannelUnlocked": "Canal de mise à jour dev déverrouillé.",

@@ -2611,8 +2611,8 @@
         "imageGammaHint": "Niskie = mocniejsze rozciąganie, Wysokie = liniowe",
         "reviewCalibration": "Przejrzyj kalibrację",
         "starComponents": {
-          "hide": "Ukryj komponenty gwiazdy",
-          "show": "Pokaż komponenty gwiazdy"
+          "show": "Pokaż gwiazdę",
+          "hide": "Ukryj gwiazdę"
         },
         "applyStep": "Zastosuj",
         "calculatedStep": "Obliczony krok",
@@ -2721,7 +2721,8 @@
           "settings": "Ustawienia",
           "dashboard": "Prowadzenie",
           "coach": "Coach",
-          "incidents": "Incydenty"
+          "incidents": "Incydenty",
+          "analysis": "Analiza"
         },
         "strip": {
           "dismissError": "Ukryj ten błąd",
@@ -2806,7 +2807,9 @@
             "South": "koło S",
             "Floating": "koło swobodne",
             "Unknown": "koło ?"
-          }
+          },
+          "details": "Wszystkie wartości",
+          "weakStar": "Gwiazda prowadząca jest słaba (SNR {snr}). Pomoże dłuższa ekspozycja lub większe wzmocnienie; przyczyną mogą być chmury."
         },
         "controls": {
           "stop": "Stop",
@@ -2863,7 +2866,7 @@
           "stretch_high": "Wysokie",
           "overlay": "Pokaż/ukryj nakładkę gwiazd",
           "resetZoom": "Resetuj zoom",
-          "noFrame": "Brak klatki prowadzenia. Naciśnij Pętla, aby rozpocząć ekspozycje.",
+          "noFrame": "Brak klatki prowadzenia. „Tylko rób zdjęcia” rozpoczyna ekspozycje.",
           "imageFailed": "Nie udało się wczytać klatki prowadzenia",
           "starCount": "{count} gwiazd",
           "age": "{seconds} s temu",
@@ -2898,18 +2901,18 @@
             "useStar": "Prowadź na tej gwieździe",
             "useStarHere": "Prowadź na gwieździe tutaj",
             "waiting": "Wybór przy następnej klatce…",
-            "done": "Wybrano gwiazdę prowadzącą (gwiazdy pomocnicze wokół: {count}). Naciśnij Prowadź, aby rozpocząć prowadzenie.",
+            "done": "Wybrano gwiazdę prowadzącą (gwiazdy pomocnicze wokół: {count}). Możesz teraz rozpocząć prowadzenie.",
             "close": "Zamknij",
             "unavailable": {
-              "guiding": "Zatrzymaj prowadzenie i naciśnij Pętla, aby wybrać inną gwiazdę prowadzącą.",
-              "notLooping": "Naciśnij Pętla, aby wybrać gwiazdę prowadzącą.",
+              "guiding": "Aby wybrać inną gwiazdę prowadzącą, zatrzymaj prowadzenie i dotknij „Tylko rób zdjęcia”.",
+              "notLooping": "Aby wybrać gwiazdę prowadzącą, dotknij „Tylko rób zdjęcia”.",
               "coach": "Niedostępne, gdy działa Guiding Coach."
             },
             "errors": {
               "NoStar": "Brak tam użytecznej gwiazdy. Dotknij dokładnie gwiazdy; bardzo słabe gwiazdy się nie nadają.",
               "NearEdge": "Ta gwiazda jest zbyt blisko krawędzi klatki, by ją śledzić.",
               "Busy": "Guider jest zajęty (prowadzenie, kalibracja lub Guiding Coach). Najpierw zatrzymaj prowadzenie.",
-              "NotLooping": "Najpierw naciśnij Pętla: gwiazdę prowadzącą wybiera się na klatce z pętli.",
+              "NotLooping": "Najpierw dotknij „Tylko rób zdjęcia”: gwiazdę prowadzącą wybiera się, gdy kamera robi zdjęcia.",
               "Cancelled": "Nie wybrano: pętla została zatrzymana lub w międzyczasie wybrano inną gwiazdę.",
               "TimedOut": "Nie nadeszła nowa klatka prowadzenia. Czy kamera prowadząca nadal naświetla?"
             }
@@ -4422,7 +4425,9 @@
             "lastCompensation": "O ile model wydłużył ostatnią korektę Dec, aby przejść luz pozostały po tej stronie. 0 ms oznacza, że koło już opierało się o właściwą stronę."
           }
         }
-      }
+      },
+      "calibrateAndStart": "Kalibruj i rozpocznij",
+      "onlyPictures": "Tylko rób zdjęcia"
     },
     "guideCamera": {
       "title": "Kamera guidingowa",
@@ -6425,7 +6430,10 @@
       "binning": "Nie udało się zmienić binningu",
       "binningNotTaken": "Kamera nie przyjęła {mode} i ma teraz {actual}.",
       "readout": "Nie udało się zmienić trybu odczytu",
-      "switchSet": "Nie udało się ustawić przełącznika"
+      "switchSet": "Nie udało się ustawić przełącznika",
+      "guidingStop": "Nie udało się zatrzymać prowadzenia",
+      "guidingPictures": "Nie udało się uruchomić kamery prowadzącej",
+      "guidingStar": "Nie udało się wybrać gwiazdy prowadzącej"
     },
     "about": {
       "devChannelUnlocked": "Odblokowano kanał aktualizacji dev.",

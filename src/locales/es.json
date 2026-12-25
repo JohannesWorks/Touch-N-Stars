@@ -2611,8 +2611,8 @@
         "imageGammaHint": "Bajo = más estirado, Alto = lineal",
         "reviewCalibration": "Revisar la calibración",
         "starComponents": {
-          "hide": "Ocultar componentes de estrella",
-          "show": "Mostrar componentes estrella"
+          "show": "Mostrar estrella",
+          "hide": "Ocultar estrella"
         },
         "applyStep": "Aplicar",
         "calculatedStep": "Paso calculado",
@@ -2721,7 +2721,8 @@
           "settings": "Ajustes",
           "dashboard": "Guiado",
           "coach": "Coach",
-          "incidents": "Incidencias"
+          "incidents": "Incidencias",
+          "analysis": "Análisis"
         },
         "strip": {
           "dismissError": "Ocultar este error",
@@ -2806,7 +2807,9 @@
             "South": "engranaje S",
             "Floating": "engranaje flotante",
             "Unknown": "engranaje ?"
-          }
+          },
+          "details": "Todos los valores",
+          "weakStar": "La estrella guía es débil (SNR {snr}). Ayuda una exposición más larga o más ganancia; las nubes pueden ser la causa."
         },
         "controls": {
           "stop": "Parar",
@@ -2863,7 +2866,7 @@
           "stretch_high": "Alto",
           "overlay": "Mostrar/ocultar superposición de estrellas",
           "resetZoom": "Restablecer zoom",
-          "noFrame": "Aún no hay cuadro de guiado. Pulsa Bucle para iniciar las exposiciones.",
+          "noFrame": "Aún no hay cuadro de guiado. «Solo tomar imágenes» inicia las exposiciones.",
           "imageFailed": "Error al cargar el cuadro de guiado",
           "starCount": "{count} estrellas",
           "age": "hace {seconds} s",
@@ -2898,18 +2901,18 @@
             "useStar": "Guiar con esta estrella",
             "useStarHere": "Guiar con la estrella de aquí",
             "waiting": "Se elige en el siguiente cuadro…",
-            "done": "Estrella guía elegida, con {count} estrellas secundarias alrededor. Pulsa Guiar para empezar a guiar.",
+            "done": "Estrella guía elegida, con {count} estrellas secundarias alrededor. Ya puedes iniciar el guiado.",
             "close": "Cerrar",
             "unavailable": {
-              "guiding": "Detén el guiado y pulsa Bucle para elegir otra estrella guía.",
-              "notLooping": "Pulsa Bucle para elegir una estrella guía.",
+              "guiding": "Para elegir otra estrella guía, detén el guiado y toca «Solo tomar imágenes».",
+              "notLooping": "Para elegir una estrella guía, toca «Solo tomar imágenes».",
               "coach": "No mientras el Guiding Coach está en marcha."
             },
             "errors": {
               "NoStar": "No hay ninguna estrella utilizable ahí. Toca justo sobre una estrella; las muy débiles no sirven.",
               "NearEdge": "Esta estrella está demasiado cerca del borde del cuadro para seguirla.",
               "Busy": "El guiador está ocupado (guiando, calibrando o con el Guiding Coach). Detén primero el guiado.",
-              "NotLooping": "Pulsa primero Bucle: la estrella guía se elige en un cuadro del bucle.",
+              "NotLooping": "Toca primero «Solo tomar imágenes»: la estrella guía se elige mientras la cámara toma imágenes.",
               "Cancelled": "No elegida: el bucle se detuvo o mientras tanto se eligió otra estrella.",
               "TimedOut": "No ha llegado ningún cuadro de guiado nuevo. ¿Sigue exponiendo la cámara guía?"
             }
@@ -4422,7 +4425,9 @@
             "lastCompensation": "Cuánto alargó el modelo la última corrección de Dec para recorrer la holgura que aún quedaba en ese lado. 0 ms significa que el engranaje ya estaba contra el lado correcto."
           }
         }
-      }
+      },
+      "calibrateAndStart": "Calibrar e iniciar",
+      "onlyPictures": "Solo tomar imágenes"
     },
     "guideCamera": {
       "title": "Cámara guía",
@@ -6425,7 +6430,10 @@
       "binning": "No se pudo cambiar el binning",
       "binningNotTaken": "La cámara no aceptó {mode} y ahora está en {actual}.",
       "readout": "No se pudo cambiar el modo de lectura",
-      "switchSet": "No se pudo ajustar el interruptor"
+      "switchSet": "No se pudo ajustar el interruptor",
+      "guidingStop": "No se pudo detener el guiado",
+      "guidingPictures": "No se pudo iniciar la cámara guía",
+      "guidingStar": "No se pudo elegir ninguna estrella guía"
     },
     "about": {
       "devChannelUnlocked": "Canal de actualización dev desbloqueado.",

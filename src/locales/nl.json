@@ -2611,8 +2611,8 @@
         "imageGammaHint": "Laag = sterk gestretcht, Hoog = lineair",
         "reviewCalibration": "Controleer kalibratie",
         "starComponents": {
-          "hide": "Stercomponenten verbergen",
-          "show": "Toon stercomponenten"
+          "show": "Ster tonen",
+          "hide": "Ster verbergen"
         },
         "applyStep": "Toepassen",
         "calculatedStep": "Berekende stap",
@@ -2721,7 +2721,8 @@
           "settings": "Instell.",
           "dashboard": "Guiding",
           "coach": "Coach",
-          "incidents": "Incidenten"
+          "incidents": "Incidenten",
+          "analysis": "Analyse"
         },
         "strip": {
           "dismissError": "Deze fout verbergen",
@@ -2806,7 +2807,9 @@
             "South": "tandwiel Z",
             "Floating": "tandwiel zwevend",
             "Unknown": "tandwiel ?"
-          }
+          },
+          "details": "Alle waarden",
+          "weakStar": "De guidester is zwak (SNR {snr}). Langer belichten of meer gain helpt; wolken kunnen de oorzaak zijn."
         },
         "controls": {
           "stop": "Stop",
@@ -2863,7 +2866,7 @@
           "stretch_high": "Hoog",
           "overlay": "Ster-overlay tonen/verbergen",
           "resetZoom": "Zoom resetten",
-          "noFrame": "Nog geen guide-beeld. Druk op Loop om te belichten.",
+          "noFrame": "Nog geen guide-beeld. ‘Alleen beelden maken’ start de belichtingen.",
           "imageFailed": "Laden van het guide-beeld mislukt",
           "starCount": "{count} sterren",
           "age": "{seconds} s geleden",
@@ -2898,18 +2901,18 @@
             "useStar": "Op deze ster guiden",
             "useStarHere": "Op de ster hier guiden",
             "waiting": "Wordt bij het volgende beeld gekozen…",
-            "done": "Guide-ster gekozen, met {count} secundaire sterren eromheen. Druk op Guide om te starten met guiden.",
+            "done": "Guidester gekozen, met {count} secundaire sterren eromheen. Je kunt nu met guiden starten.",
             "close": "Sluiten",
             "unavailable": {
-              "guiding": "Stop het guiden en druk op Loop om een andere guide-ster te kiezen.",
-              "notLooping": "Druk op Loop om een guide-ster te kiezen.",
+              "guiding": "Stop het guiden en tik op ‘Alleen beelden maken’ om een andere guidester te kiezen.",
+              "notLooping": "Tik op ‘Alleen beelden maken’ om een guidester te kiezen.",
               "coach": "Niet terwijl de Guiding Coach loopt."
             },
             "errors": {
               "NoStar": "Daar is geen bruikbare ster. Tik precies op een ster; zeer zwakke sterren werken niet.",
               "NearEdge": "Deze ster ligt te dicht bij de rand van het beeld om te volgen.",
               "Busy": "De guider is bezig (guiden, kalibreren of de Guiding Coach). Stop eerst het guiden.",
-              "NotLooping": "Druk eerst op Loop: de guide-ster wordt op een loop-beeld gekozen.",
+              "NotLooping": "Tik eerst op ‘Alleen beelden maken’: de guidester wordt gekozen terwijl de camera beelden maakt.",
               "Cancelled": "Niet gekozen: het loopen is gestopt of intussen is een andere ster gekozen.",
               "TimedOut": "Er kwam geen nieuw guide-beeld binnen. Belicht de guidecamera nog?"
             }
@@ -4422,7 +4425,9 @@
             "lastCompensation": "Hoeveel het model de laatste Dec-correctie heeft verlengd om de speling te doorlopen die aan die kant nog over was. 0 ms betekent dat het tandwiel al tegen de juiste kant lag."
           }
         }
-      }
+      },
+      "calibrateAndStart": "Kalibreren en starten",
+      "onlyPictures": "Alleen beelden maken"
     },
     "guideCamera": {
       "title": "Guidecamera",
@@ -6425,7 +6430,10 @@
       "binning": "Binning kon niet worden gewijzigd",
       "binningNotTaken": "De camera heeft {mode} niet overgenomen en staat nu op {actual}.",
       "readout": "Uitleesmodus kon niet worden gewijzigd",
-      "switchSet": "Schakelaar kon niet worden ingesteld"
+      "switchSet": "Schakelaar kon niet worden ingesteld",
+      "guidingStop": "Guiding kon niet worden gestopt",
+      "guidingPictures": "De guidecamera kon niet worden gestart",
+      "guidingStar": "Er kon geen guidester worden gekozen"
     },
     "about": {
       "devChannelUnlocked": "Dev Update Kanaal ontgrendeld.",

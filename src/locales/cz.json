@@ -2611,8 +2611,8 @@
         "imageGammaHint": "Nízké = silněji roztaženo, Vysoké = lineární",
         "reviewCalibration": "Zkontrolujte kalibraci",
         "starComponents": {
-          "hide": "Skrýt hvězdné komponenty",
-          "show": "Zobrazit hvězdné komponenty"
+          "show": "Zobrazit hvězdu",
+          "hide": "Skrýt hvězdu"
         },
         "applyStep": "Použít",
         "calculatedStep": "Vypočtený krok",
@@ -2721,7 +2721,8 @@
           "settings": "Nastavení",
           "dashboard": "Navádění",
           "coach": "Coach",
-          "incidents": "Incidenty"
+          "incidents": "Incidenty",
+          "analysis": "Analýza"
         },
         "strip": {
           "dismissError": "Skrýt tuto chybu",
@@ -2806,7 +2807,9 @@
             "South": "kolo J",
             "Floating": "kolo volně",
             "Unknown": "kolo ?"
-          }
+          },
+          "details": "Všechny hodnoty",
+          "weakStar": "Naváděcí hvězda je slabá (SNR {snr}). Pomůže delší expozice nebo vyšší zisk, příčinou mohou být mraky."
         },
         "controls": {
           "stop": "Stop",
@@ -2863,7 +2866,7 @@
           "stretch_high": "Vysoké",
           "overlay": "Zobrazit/skrýt překryv hvězd",
           "resetZoom": "Obnovit přiblížení",
-          "noFrame": "Zatím žádný snímek navádění. Stiskněte Smyčka pro spuštění expozic.",
+          "noFrame": "Zatím žádný snímek navádění. „Jen snímat“ spustí expozice.",
           "imageFailed": "Načtení snímku navádění selhalo",
           "starCount": "{count} hvězd",
           "age": "před {seconds} s",
@@ -2898,18 +2901,18 @@
             "useStar": "Navádět na této hvězdě",
             "useStarHere": "Navádět na hvězdě zde",
             "waiting": "Vybírá se na dalším snímku…",
-            "done": "Naváděcí hvězda vybrána (vedlejší hvězdy kolem ní: {count}). Stiskněte Navádět pro spuštění navádění.",
+            "done": "Naváděcí hvězda vybrána (vedlejší hvězdy kolem ní: {count}). Nyní můžete spustit navádění.",
             "close": "Zavřít",
             "unavailable": {
-              "guiding": "Zastavte navádění a stiskněte Smyčka, abyste vybrali jinou naváděcí hvězdu.",
-              "notLooping": "Stiskněte Smyčka pro výběr naváděcí hvězdy.",
+              "guiding": "Chcete-li vybrat jinou naváděcí hvězdu, zastavte navádění a klepněte na „Jen snímat“.",
+              "notLooping": "Chcete-li vybrat naváděcí hvězdu, klepněte na „Jen snímat“.",
               "coach": "Není možné, dokud běží Guiding Coach."
             },
             "errors": {
               "NoStar": "Tam není použitelná hvězda. Klepněte přesně na hvězdu; velmi slabé hvězdy použít nelze.",
               "NearEdge": "Tato hvězda je příliš blízko okraje snímku, aby ji šlo sledovat.",
               "Busy": "Navádění je zaneprázdněno (navádění, kalibrace nebo Guiding Coach). Nejprve zastavte navádění.",
-              "NotLooping": "Nejprve stiskněte Smyčka: naváděcí hvězda se vybírá na snímku ze smyčky.",
+              "NotLooping": "Nejprve klepněte na „Jen snímat“: naváděcí hvězda se vybírá, když kamera snímá.",
               "Cancelled": "Nevybráno: smyčka se zastavila nebo byla mezitím vybrána jiná hvězda.",
               "TimedOut": "Nepřišel žádný nový snímek navádění. Exponuje naváděcí kamera ještě?"
             }
@@ -4422,7 +4425,9 @@
             "lastCompensation": "O kolik model prodloužil poslední korekci Dec, aby projel vůli, která na té straně ještě zbývala. 0 ms znamená, že kolo už se opíralo o správnou stranu."
           }
         }
-      }
+      },
+      "calibrateAndStart": "Kalibrovat a spustit",
+      "onlyPictures": "Jen snímat"
     },
     "guideCamera": {
       "title": "Pointační kamera",
@@ -6425,7 +6430,10 @@
       "binning": "Binning nelze změnit",
       "binningNotTaken": "Kamera nepřevzala {mode} a nyní má {actual}.",
       "readout": "Režim vyčítání nelze změnit",
-      "switchSet": "Spínač nelze nastavit"
+      "switchSet": "Spínač nelze nastavit",
+      "guidingStop": "Navádění nelze zastavit",
+      "guidingPictures": "Naváděcí kameru nelze spustit",
+      "guidingStar": "Nelze vybrat naváděcí hvězdu"
     },
     "about": {
       "devChannelUnlocked": "Vývojářský aktualizační kanál odemčen.",

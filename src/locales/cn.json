@@ -2611,8 +2611,8 @@
         "imageGammaHint": "低 = 拉伸强, 高 = 线性",
         "reviewCalibration": "检查校准",
         "starComponents": {
-          "hide": "隐藏星形组件",
-          "show": "显示星型组件"
+          "show": "显示星点",
+          "hide": "隐藏星点"
         },
         "applyStep": "应用",
         "calculatedStep": "计算出的步长",
@@ -2721,7 +2721,8 @@
           "settings": "设置",
           "dashboard": "导星",
           "coach": "Coach",
-          "incidents": "异常"
+          "incidents": "异常",
+          "analysis": "分析"
         },
         "strip": {
           "dismissError": "隐藏此错误",
@@ -2806,7 +2807,9 @@
             "South": "齿轮 南",
             "Floating": "齿轮 悬空",
             "Unknown": "齿轮 ?"
-          }
+          },
+          "details": "所有数值",
+          "weakStar": "导星星点较弱（SNR {snr}）。延长曝光或提高增益会有帮助，也可能是云层所致。"
         },
         "controls": {
           "stop": "停止",
@@ -2863,7 +2866,7 @@
           "stretch_high": "高",
           "overlay": "显示/隐藏星点叠加",
           "resetZoom": "重置缩放",
-          "noFrame": "暂无导星画面。按“循环”开始曝光。",
+          "noFrame": "暂无导星画面。“仅拍摄画面”会开始曝光。",
           "imageFailed": "加载导星画面失败",
           "starCount": "{count} 颗星",
           "age": "{seconds} 秒前",
@@ -2898,18 +2901,18 @@
             "useStar": "用此星导星",
             "useStarHere": "用此处的星导星",
             "waiting": "将在下一帧选定…",
-            "done": "已选定导星，周围有 {count} 颗副星。按“导星”开始导星。",
+            "done": "已选定导星，周围有 {count} 颗副星。现在可以开始导星。",
             "close": "关闭",
             "unavailable": {
-              "guiding": "停止导星并按“循环”以选择其他导星星点。",
-              "notLooping": "按“循环”以选择导星星点。",
+              "guiding": "要选择其他导星星点，请停止导星并点按“仅拍摄画面”。",
+              "notLooping": "要选择导星星点，请点按“仅拍摄画面”。",
               "coach": "Guiding Coach 运行时不可用。"
             },
             "errors": {
               "NoStar": "此处没有可用的星点。请准确点击星点；太暗的星无法使用。",
               "NearEdge": "此星离画面边缘太近，无法跟踪。",
               "Busy": "导星器正忙（导星、校准或 Guiding Coach）。请先停止导星。",
-              "NotLooping": "请先按“循环”：导星星点在循环画面上选定。",
+              "NotLooping": "请先点按“仅拍摄画面”：导星星点在相机拍摄时选定。",
               "Cancelled": "未选定：循环已停止，或期间已选择了其他星点。",
               "TimedOut": "没有收到新的导星画面。导星相机还在曝光吗？"
             }
@@ -4422,7 +4425,9 @@
             "lastCompensation": "模型为穿过该侧剩余的间隙，把上一次 Dec 修正延长了多少。0 ms 表示齿轮已经靠在正确的一侧。"
           }
         }
-      }
+      },
+      "calibrateAndStart": "校准并开始",
+      "onlyPictures": "仅拍摄画面"
     },
     "guideCamera": {
       "title": "导星相机",
@@ -6425,7 +6430,10 @@
       "binning": "无法更改像素合并",
       "binningNotTaken": "相机未接受 {mode}，当前为 {actual}。",
       "readout": "无法更改读出模式",
-      "switchSet": "无法设置开关"
+      "switchSet": "无法设置开关",
+      "guidingStop": "无法停止导星",
+      "guidingPictures": "无法启动导星相机",
+      "guidingStar": "无法选定导星星点"
     },
     "about": {
       "devChannelUnlocked": "开发版更新通道已解锁。",

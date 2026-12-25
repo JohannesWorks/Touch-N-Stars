@@ -2716,8 +2716,8 @@
         "imageGammaHint": "Niedrig = stärker gestreckt, Hoch = linear",
         "reviewCalibration": "Überprüfen Sie die Kalibrierung",
         "starComponents": {
-          "hide": "Sternkomponenten ausblenden",
-          "show": "Sternkomponenten anzeigen"
+          "show": "Stern anzeigen",
+          "hide": "Stern ausblenden"
         },
         "applyStep": "Anwenden",
         "calculatedStep": "Berechneter Schritt",
@@ -2762,7 +2762,8 @@
           "settings": "Einstell.",
           "dashboard": "Guiding",
           "coach": "Coach",
-          "incidents": "Vorfälle"
+          "incidents": "Vorfälle",
+          "analysis": "Auswertung"
         },
         "strip": {
           "dismissError": "Diesen Fehler ausblenden",
@@ -2847,7 +2848,9 @@
             "South": "Zahnrad S",
             "Floating": "Zahnrad schwebt",
             "Unknown": "Zahnrad ?"
-          }
+          },
+          "details": "Alle Werte",
+          "weakStar": "Der Leitstern ist schwach (SNR {snr}). Länger belichten oder mehr Gain hilft, auch Wolken können der Grund sein."
         },
         "controls": {
           "stop": "Stopp",
@@ -2904,7 +2907,7 @@
           "stretch_high": "Hoch",
           "overlay": "Sternoverlay ein-/ausblenden",
           "resetZoom": "Zoom zurücksetzen",
-          "noFrame": "Noch kein Guide-Frame. Drücke Loop, um Belichtungen zu starten.",
+          "noFrame": "Noch kein Guide-Frame. „Nur Bilder aufnehmen“ startet die Belichtungen.",
           "imageFailed": "Laden des Guide-Frames fehlgeschlagen",
           "starCount": "{count} Sterne",
           "age": "vor {seconds} s",
@@ -2939,18 +2942,18 @@
             "useStar": "Auf diesem Stern guiden",
             "useStarHere": "Auf dem Stern hier guiden",
             "waiting": "Wird mit dem nächsten Frame gewählt…",
-            "done": "Guide-Stern gewählt, mit {count} Sekundärsternen drumherum. Drücke Guide, um das Guiding zu starten.",
+            "done": "Leitstern gewählt, mit {count} Sekundärsternen drumherum. Du kannst das Guiding jetzt starten.",
             "close": "Schließen",
             "unavailable": {
-              "guiding": "Stoppe das Guiding und drücke Loop, um einen anderen Guide-Stern zu wählen.",
-              "notLooping": "Drücke Loop, um einen Guide-Stern zu wählen.",
+              "guiding": "Um einen anderen Leitstern zu wählen, stoppe das Guiding und tippe auf „Nur Bilder aufnehmen“.",
+              "notLooping": "Um einen Leitstern zu wählen, tippe auf „Nur Bilder aufnehmen“.",
               "coach": "Nicht, während der Guiding Coach läuft."
             },
             "errors": {
               "NoStar": "Dort ist kein brauchbarer Stern. Tippe genau auf einen Stern; sehr schwache Sterne gehen nicht.",
               "NearEdge": "Dieser Stern liegt zu nah am Bildrand, um ihn zu verfolgen.",
               "Busy": "Der Guider ist beschäftigt (Guiding, Kalibrierung oder Guiding Coach). Stoppe zuerst das Guiding.",
-              "NotLooping": "Drücke zuerst Loop: Der Guide-Stern wird auf einem Loop-Frame gewählt.",
+              "NotLooping": "Tippe zuerst auf „Nur Bilder aufnehmen“: Der Leitstern wird gewählt, während die Kamera Bilder aufnimmt.",
               "Cancelled": "Nicht gewählt: Das Looping wurde beendet oder inzwischen ein anderer Stern gewählt.",
               "TimedOut": "Kein neuer Guide-Frame angekommen. Belichtet die Guide-Kamera noch?"
             }
@@ -4463,7 +4466,9 @@
             "lastCompensation": "Um wie viel das Modell die letzte Dec-Korrektur verlängert hat, um das auf dieser Seite noch verbleibende Spiel zu durchfahren. 0 ms heißt, das Zahnrad lag schon an der richtigen Seite an."
           }
         }
-      }
+      },
+      "calibrateAndStart": "Kalibrieren und starten",
+      "onlyPictures": "Nur Bilder aufnehmen"
     },
     "guideCamera": {
       "title": "Guide-Kamera",
@@ -6425,7 +6430,10 @@
       "binning": "Binning konnte nicht geändert werden",
       "binningNotTaken": "Die Kamera hat {mode} nicht übernommen und steht jetzt auf {actual}.",
       "readout": "Auslesemodus konnte nicht geändert werden",
-      "switchSet": "Schalter konnte nicht gesetzt werden"
+      "switchSet": "Schalter konnte nicht gesetzt werden",
+      "guidingStop": "Guiding konnte nicht gestoppt werden",
+      "guidingPictures": "Die Guiding-Kamera konnte nicht gestartet werden",
+      "guidingStar": "Es konnte kein Leitstern gewählt werden"
     },
     "about": {
       "devChannelUnlocked": "Dev-Update-Kanal freigeschaltet.",
