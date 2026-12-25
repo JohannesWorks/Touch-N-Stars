@@ -57,7 +57,7 @@
         @update:statusValue="togglePinsTimeSync"
       />
     </div>
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex flex-col gap-2">
       <button
         class="tns-btn-secondary"
         :disabled="pinsTimeActionLoading"
@@ -68,7 +68,7 @@
       </button>
       <button
         v-if="pinsStore.suppressTimeWarning"
-        class="min-h-touch shrink-0 text-xs text-status-warn hover:brightness-110 underline"
+        class="min-h-touch text-xs text-status-warn hover:brightness-110 underline"
         @click="pinsStore.setSuppressTimeWarning(false)"
       >
         {{ $t('plugins.pins.timeWarning.reenable') }}
