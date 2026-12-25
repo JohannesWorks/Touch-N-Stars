@@ -132,3 +132,10 @@ test('a series takes changed settings from the next picture on, but no empty exp
     [0.02, 200, true],
   ]);
 });
+
+test('without a fingerprint every newly loaded picture drops the solution', async (t) => {
+  const { cameraStore } = await captureWithSolve(t, SOLVED, { syncToMount: false });
+  assert.deepEqual(cameraStore.plateSolveResult, SOLVED);
+  useImagetStore().imageData = 'blob:sequence-frame';
+  assert.equal(cameraStore.plateSolveResult, null);
+});

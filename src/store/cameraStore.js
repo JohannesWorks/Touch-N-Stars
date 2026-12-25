@@ -9,6 +9,8 @@ import { useMountStore } from './mountStore';
 import { useSequenceStore } from './sequenceStore';
 import { useToastStore } from './toastStore';
 import apiService from '@/services/apiService';
+import { useProfileSetting } from '@/composables/useProfileSetting';
+import { setCameraBinning } from '@/utils/cameraBinning';
 import i18n from '@/i18n';
 import { positionAngleFromNinaPlateSolve } from '@/integrations/celestiaAtlas/positionAngle';
 import { isBackendRefusal, reportBackendRefusal, toastBackendError } from '@/utils/backendErrors';
@@ -559,15 +561,52 @@ export const useCameraStore = defineStore('cameraStore', () => {
 
   // A solution belongs to one picture: once another one is shown (a sequence frame, a picture
   // without solving), "Center here" would aim from the wrong place. The fingerprint and not the
-  // image URL, which also changes when the same picture is loaded again. Synchronous, so that it
-  // runs before the solution of a new picture is stored.
+  // image URL, which also changes when the same picture is loaded again - unless the backend cannot
+  // tell pictures apart, then every load may be another one. Synchronous, so that it runs before
+  // the solution of a new picture is stored.
   watch(
-    () => useImagetStore().preparedImageFingerprint,
-    () => {
-      plateSolveResult.value = null;
+    () => [useImagetStore().preparedImageFingerprint, useImagetStore().imageData],
+    ([fingerprint], [before]) => {
+      if (fingerprint === null || fingerprint !== before) plateSolveResult.value = null;
     },
     { flush: 'sync' }
   );
+
+  // --- Gain of the pictures taken here --------------------------------------
+  // In the store and not in the page: a series goes on while the page is left or built anew, and
+  // it reads the gain before each picture. -1 takes the camera's default.
+  const snapshotGainHeld = ref(false);
+  const { value: snapshotGain, save: saveSnapshotGain } = useProfileSetting(
+    'SnapShotControlSettings-Gain',
+    { fallback: -1, hold: () => snapshotGainHeld.value }
+  );
+
+  // --- Binning after "Center here" ------------------------------------------
+  // N.I.N.A. centers with the binning of its plate solving settings and leaves the camera at that.
+  // Put the user's choice back, also after a failed or cancelled centering, and also when the
+  // overlay was closed or the phone turned meanwhile.
+  let binningToRestore = '';
+  let binningRestoring = Promise.resolve(true);
+  watch(
+    () => framingStore.isSlewingAndCentering,
+    (centering) => {
+      if (centering) {
+        const { BinX, BinY } = store.cameraInfo;
+        binningToRestore = slewModal.value && BinX && BinY ? `${BinX}x${BinY}` : '';
+      } else if (binningToRestore) {
+        binningRestoring = restoreBinning(binningToRestore);
+        binningToRestore = '';
+      }
+    },
+    { flush: 'sync' }
+  );
+  async function restoreBinning(mode) {
+    const response = await setCameraBinning(mode);
+    reportBackendRefusal(response, 'components.backendErrors.binning');
+    return response?.Success !== false;
+  }
+  /** Resolves to false when the camera did not get its binning back after the last centering. */
+  const binningRestored = () => binningRestoring;
 
   // Start capture + image fetch
   /**
@@ -850,6 +889,7 @@ export const useCameraStore = defineStore('cameraStore', () => {
     isLoadingImage.value = false;
     cameraSettings.value = undefined;
     binningMode.value = '1x1';
+    binningToRestore = '';
     readoutMode.value = 0;
     setCoolingPending(null);
     rampDirection.value = null;
@@ -973,6 +1013,10 @@ export const useCameraStore = defineStore('cameraStore', () => {
   }
 
   return {
+    snapshotGain,
+    snapshotGainHeld,
+    saveSnapshotGain,
+    binningRestored,
     loading,
     isLoadingImage,
     isLooping,

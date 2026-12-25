@@ -89,3 +89,12 @@ test('a binning the camera never takes is an error and stays out of the profile'
   assert.equal(useToastStore().showToast.mock.callCount(), 1);
   assert.equal(binningChanging.value, false);
 });
+
+test('a binning request the app cancelled itself stays out of the profile', async (t) => {
+  const { saveBinning, written } = setup(t, { answer: apiFailure(499) });
+  const bin = { value: '2x2' };
+  await saveBinning(bin);
+  assert.equal(bin.value, '1x1');
+  assert.deepEqual(written(), []);
+  assert.equal(useToastStore().showToast.mock.callCount(), 0);
+});

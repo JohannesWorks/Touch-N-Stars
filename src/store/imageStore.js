@@ -127,8 +127,9 @@ export const useImagetStore = defineStore('imageStore', {
             const histogramStore = useHistogramStore();
             histogramStore.clearImageCache(this.imageData);
           }
-          this.imageData = newImageUrl;
+          // First: whoever watches imageData asks which picture it is
           this.preparedImageFingerprint = fingerprint;
+          this.imageData = newImageUrl;
           const store = apiStore();
           if (store.isPINS) {
             store.fetchLastImageStats();

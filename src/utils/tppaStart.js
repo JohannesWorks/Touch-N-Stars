@@ -85,10 +85,14 @@ function optionsForStart(options) {
  *
  * @param {object} settings - tppaStore.settings
  * @param {object} api - apiStore(): mountInfo, profileInfo
- * @returns {Promise<object>} the settings to build the start message from
+ * @param {object} [options]
+ * @param {() => boolean} [options.isCancelled] asked before every command to the mount
+ * @returns {Promise<object | null>} the settings to build the start message from, null when
+ *   cancelled
  * @throws when the slew fails; nothing has been sent to TPPA then
  */
-export async function slewToTppaStart(settings, api) {
+export async function slewToTppaStart(settings, api, { isCancelled = () => false } = {}) {
+  if (isCancelled()) return null;
   if (!tppaSlewsToStart(settings, api)) return settings;
 
   const site = api.profileInfo?.AstrometrySettings ?? {};
@@ -98,9 +102,11 @@ export async function slewToTppaStart(settings, api) {
     ...(await loadTppaOffsets()),
     date: new Date(),
   });
+  if (isCancelled()) return null;
   // The slew endpoint takes J2000 while the target is of date: a few tenths of a degree near
   // the pole, irrelevant for where the alignment starts.
   const response = await apiService.slewAndCenter(target.raDeg, target.decDeg, false);
+  if (isCancelled()) return null;
   if (!response?.Success) throw new Error(response?.Error || 'Slew to the start position failed');
 
   // TPPA switches tracking on only when it slews to the start itself.
@@ -109,6 +115,7 @@ export async function slewToTppaStart(settings, api) {
   } catch (error) {
     console.warn('Could not switch tracking on before TPPA:', error);
   }
+  if (isCancelled()) return null;
   return { ...settings, StartFromCurrentPosition: true };
 }
 

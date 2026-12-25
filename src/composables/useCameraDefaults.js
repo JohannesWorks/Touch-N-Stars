@@ -125,7 +125,9 @@ export function useCameraDefaults() {
       () => binningValue.value,
       async () => {
         const response = await setCameraBinning(mode);
-        if (reportBackendRefusal(response, 'components.backendErrors.binning')) return false;
+        reportBackendRefusal(response, 'components.backendErrors.binning');
+        // Also a request the app cancelled itself on resume: nobody knows whether it got there
+        if (response?.Success === false) return false;
         chosenBinning.value = mode;
         clearTimeout(binningTimer);
         binningTimer = setTimeout(() => (chosenBinning.value = ''), BINNING_SETTLE_MS);

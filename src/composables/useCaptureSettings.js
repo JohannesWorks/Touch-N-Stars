@@ -1,9 +1,9 @@
 // What the camera page takes its pictures with: exposure time, gain, binning and filter, and the
 // stops the ruler offers for the first two.
 import { computed, onScopeDispose, reactive, ref, watch } from 'vue';
+import { storeToRefs } from 'pinia';
 import apiService from '@/services/apiService';
 import { useCameraDefaults } from '@/composables/useCameraDefaults';
-import { useProfileSetting } from '@/composables/useProfileSetting';
 import { useCameraStore } from '@/store/cameraStore';
 import { useSequenceStore } from '@/store/sequenceStore';
 import { useSettingsStore } from '@/store/settingsStore';
@@ -17,8 +17,7 @@ const SAVE_DELAY_MS = 500;
 const FILTER_TIMEOUT_MS = 60_000;
 
 // Runs `write` once the value has settled, and at the latest when the page is left.
-function useDelayedSave(write) {
-  const pending = ref(false);
+function useDelayedSave(write, pending = ref(false)) {
   let timer = null;
   const flush = () => {
     clearTimeout(timer);
@@ -61,22 +60,18 @@ export function useCaptureSettings() {
 
   // --- Gain: like the settings dialog, test pictures and the camera's default share one ---
   const { gain: defaultGain, gainValue: defaultGainValue, ...camera } = useCameraDefaults();
+  const { snapshotGainHeld } = storeToRefs(cameraStore);
   const gainSave = useDelayedSave(() => {
-    const next = snapshotGain.value.value;
-    snapshotGain.save(next);
+    const next = cameraStore.snapshotGain;
+    cameraStore.saveSnapshotGain(next);
     defaultGain.save(next);
-  });
-  // -1 takes the camera's default
-  const snapshotGain = useProfileSetting('SnapShotControlSettings-Gain', {
-    fallback: -1,
-    hold: () => gainSave.pending.value,
-  });
+  }, snapshotGainHeld);
   const gain = computed(() =>
-    snapshotGain.value.value === -1 ? defaultGainValue.value : snapshotGain.value.value
+    cameraStore.snapshotGain === -1 ? defaultGainValue.value : cameraStore.snapshotGain
   );
   function setGain(value) {
     if (value === gain.value) return;
-    snapshotGain.value.value = value;
+    cameraStore.snapshotGain = value;
     gainSave.schedule();
   }
 
@@ -164,7 +159,7 @@ export function useCaptureSettings() {
     // Read again before each picture of a series
     readForCapture: () => ({
       exposureTime: settingsStore.camera.exposureTime,
-      gain: snapshotGain.value.value,
+      gain: cameraStore.snapshotGain,
       solve: settingsStore.camera.useSolve,
     }),
   });

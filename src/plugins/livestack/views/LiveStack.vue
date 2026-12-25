@@ -38,7 +38,7 @@
             <template #placeholder>
               <Spinner v-if="!ready || isLoading" size="lg" class="text-accent" />
               <div
-                v-else
+                v-else-if="!hasStacks"
                 class="flex max-w-sm flex-col items-center gap-2 px-6 text-center text-content-muted"
                 data-testid="livestack-empty"
               >
@@ -278,6 +278,13 @@ async function loadPicture(force = false) {
   loadingStack = null;
   isLoading.value = false;
   if (!url) {
+    // An older picture of the same stack may stay, that of another one would carry a wrong name
+    if (
+      livestackStore.currentImageTarget !== target ||
+      livestackStore.currentImageFilter !== filter
+    ) {
+      livestackStore.clearCurrentImageUrl();
+    }
     pictureFailed();
     return;
   }

@@ -94,7 +94,7 @@
           <TppaMeasuring
             v-if="phase === 'measuring'"
             :manual="manual"
-            :movingToStart="movingToStart"
+            :movingToStart="tppaStore.isStarting"
             :canMove="canMove"
             @mount="showMount = true"
           />
@@ -167,7 +167,7 @@
               </button>
             </template>
             <template v-else>
-              <ButtonPause v-if="!movingToStart" />
+              <ButtonPause v-if="!tppaStore.isStarting" />
               <button
                 :class="phase === 'adjusting' && isGood ? 'tns-btn-primary' : 'tns-btn-danger'"
                 @click="stopAlignment"
@@ -301,16 +301,12 @@ const toastStore = useToastStore();
 const settingsStore = useSettingsStore();
 // Set when stopping under the tolerance marked the night's polar alignment step as done
 const polarMarkedDone = ref(false);
-// The app slews to the start position before TPPA runs, see slewToTppaStart().
-const movingToStart = ref(false);
-let startCancelled = false;
 const isConnected = ref(false);
 const showSettings = ref(false);
 const showImageModal = ref(false);
 const showMount = ref(false);
 
-// The app's own slew to the start belongs to the measurement
-const phase = computed(() => (movingToStart.value ? 'measuring' : tppaStore.phase));
+const phase = computed(() => tppaStore.phase);
 const canManual = computed(() =>
   store.checkVersionNewerOrEqual(store.currentApiVersion, '2.2.10.0')
 );
@@ -430,7 +426,7 @@ async function resumeTracking() {
 
 // A message sent into a closed socket is lost without a word (seen right after a stop: the page
 // showed "running" and NINA never heard of the start). Dial first, and say whether it went out.
-async function sendToTppa(message) {
+async function sendToTppa(message, isCancelled = () => false) {
   if (!websocketService.isOpen()) {
     try {
       await websocketService.connect();
@@ -438,10 +434,12 @@ async function sendToTppa(message) {
       console.warn('TPPA socket could not be opened:', error);
     }
   }
+  if (isCancelled()) return false;
   return websocketService.sendMessage(JSON.stringify(message));
 }
 
 async function startAlignment() {
+  if (tppaStore.isStarting) return;
   // The mount is about to move on its own: in the simple mode say so first.
   if (simpleModeActive.value && !manual.value) {
     const confirmed = await toastStore.showConfirmation(
@@ -450,7 +448,7 @@ async function startAlignment() {
       t('components.tppa.start_alignment'),
       t('common.cancel')
     );
-    if (!confirmed) return;
+    if (!confirmed || tppaStore.isStarting) return;
   }
   polarMarkedDone.value = false;
   tppaStore.clearRun();
@@ -466,27 +464,36 @@ async function startAlignment() {
     return;
   }
 
+  const start = tppaStore.openStart();
+  try {
+    await prepareAndStart(start.isCancelled);
+  } finally {
+    start.finish();
+  }
+}
+
+// A stop may come during every wait in here, and nothing may be sent to the mount after it
+async function prepareAndStart(isCancelled) {
   await unparkMountForTppa(store);
 
-  let startSettings = tppaStore.settings;
-  startCancelled = false;
-  movingToStart.value = true;
+  let startSettings;
   try {
-    startSettings = await slewToTppaStart(tppaStore.settings, store);
+    startSettings = await slewToTppaStart(tppaStore.settings, store, { isCancelled });
   } catch (error) {
     console.error('Slew to the TPPA start position failed:', error);
-    if (!startCancelled) tppaStore.problem = { key: 'startSlewFailed' };
+    if (!isCancelled()) tppaStore.problem = { key: 'startSlewFailed' };
     return;
-  } finally {
-    movingToStart.value = false;
   }
-  if (startCancelled) return;
+  if (isCancelled()) return;
 
   const options = store.isPINS ? await loadTppaOptions() : null;
+  if (isCancelled()) return;
   const message = buildTppaStartMessage(startSettings, store, options);
   console.log('Sending TPPA start message:', message);
   startLogTime = newestLogTime(logStore.LogsInfo.logs);
-  if (!(await sendToTppa(message))) {
+  const sent = await sendToTppa(message, isCancelled);
+  if (isCancelled()) return;
+  if (!sent) {
     tppaStore.problem = { key: 'notSent' };
     return;
   }
@@ -523,10 +530,10 @@ watch(
 );
 
 async function stopAlignment() {
-  const running = !movingToStart.value;
+  const running = !tppaStore.isStarting;
   if (!running) {
     // TPPA has not been told anything yet: stop the app's own slew and do not start.
-    startCancelled = true;
+    tppaStore.cancelStart();
     apiService.slewStop().catch((error) => console.error('Stopping the slew failed:', error));
   }
   console.log("Sending 'stop-alignment' to the server");

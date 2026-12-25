@@ -6,16 +6,17 @@
     class="mx-auto flex w-full flex-col gap-4 p-2 sm:p-4"
     :class="twoPanes ? 'max-w-6xl' : 'max-w-4xl'"
   >
+    <!-- Also over an open area while it is in use: the window may have become narrower -->
     <SearchField
-      v-if="twoPanes || !current"
+      v-if="twoPanes || !current || searching"
       v-model="query"
       :label="t('components.settings.overview.search')"
       data-testid="settings-search"
     />
 
-    <!-- /pins without a PINS device -->
+    <!-- /pins or a link to one of its areas without a PINS device -->
     <div
-      v-if="block === 'pins' && !pins"
+      v-if="!pins && (block === 'pins' || findArea(opened)?.pinsTab)"
       class="rounded-card border border-status-danger/40 bg-status-danger/10 p-4 text-center"
     >
       <p class="font-bold text-status-danger">{{ t('plugins.pins.title') }}</p>
@@ -177,21 +178,24 @@ const resizeObserver = new ResizeObserver(measureList);
 onMounted(() => resizeObserver.observe(root.value));
 onBeforeUnmount(() => resizeObserver.disconnect());
 
-// Without a connection there is one thing to do here
-const linkedArea = () =>
-  findArea(props.tab)?.id ?? (store.isBackendReachable || props.block ? null : 'connection');
-const { opened, open, close } = useOverview(root, {
-  twoPanes: () => props.twoPanes,
-  covered: () => searching.value,
-  initial: linkedArea(),
-});
-
 // A restart of the services drops the detection for a moment
 const pins = ref(store.isPINS);
 watch(
   () => store.isPINS,
   (isPins) => (pins.value ||= isPins)
 );
+
+// The PINS areas talk to its daemon, so a link to one of them waits until there is one
+const isOffered = (id) => pins.value || !findArea(id)?.pinsTab;
+
+// Without a connection there is one thing to do here
+const linkedArea = () =>
+  findArea(props.tab)?.id ?? (store.isBackendReachable || props.block ? null : 'connection');
+const { opened, open, close } = useOverview(root, {
+  twoPanes: () => props.twoPanes,
+  covered: () => searching.value || !isOffered(opened.value),
+  initial: linkedArea(),
+});
 
 const areas = computed(() =>
   listedAreas({
@@ -204,7 +208,7 @@ const areas = computed(() =>
 
 // Side by side there is always one open
 const current = computed(() => {
-  if (opened.value) return findArea(opened.value);
+  if (opened.value && isOffered(opened.value)) return findArea(opened.value);
   if (!props.twoPanes) return undefined;
   return areas.value.find(({ block }) => block === props.block) ?? areas.value[0];
 });

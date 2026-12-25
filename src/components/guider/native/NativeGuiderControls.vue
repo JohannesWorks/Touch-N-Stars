@@ -4,6 +4,7 @@
     :more="actions.more"
     :pending="PENDING_ACTIONS[pending]"
     :disabled="busy || marking"
+    :inline="inline"
     @run="perform"
   />
   <div class="contents">
@@ -176,6 +177,9 @@ import { useGuiderStop } from '@/composables/useGuiderStop';
 import { guiderActions } from '@/utils/guiderActions';
 import { kindText } from '@/utils/nativeGuiderIncidents';
 import { readStored, writeStored } from '@/utils/safeStorage';
+
+// Where the page places the buttons itself
+defineProps({ inline: { type: Boolean, default: false } });
 
 const { t, te } = useI18n();
 const router = useRouter();

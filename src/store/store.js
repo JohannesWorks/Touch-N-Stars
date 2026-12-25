@@ -899,8 +899,11 @@ export const apiStore = defineStore('store', {
         currentImageTarget: null,
         currentImageFilter: null,
         currentImageUrl: null,
+        currentImageRevision: null,
         lastImageUpdate: null,
         status: 'stopped',
+        stacksRead: false,
+        followPaused: false,
       });
 
       // Clear night summary state from the previous instance

@@ -523,6 +523,48 @@ async function visitSettingsAreas(page, viewportName) {
   return failures;
 }
 
+// A window that gets narrower during a search, and a link to a PINS area without a PINS device.
+async function checkSettingsEdges(page, viewportName) {
+  const failures = [];
+  const expect = (passed, problem) => {
+    console.log(`${passed ? 'ok  ' : 'FAIL'} ${viewportName} settings: ${problem}`);
+    if (!passed) failures.push(`${viewportName} settings: ${problem}`);
+  };
+  const SEARCH = `document.querySelector('[data-testid="settings-search"]')`;
+  const INPUT = `(${SEARCH}?.matches('input') ? ${SEARCH} : ${SEARCH}?.querySelector('input'))`;
+  const type = (text) =>
+    page.evaluate(`(() => {
+      const input = ${INPUT};
+      input.value = '${text}';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    })()`);
+
+  await page.setViewport({ width: 1100, height: 700 });
+  await openRoute(page, '/settings');
+  await openSettingsArea(page, 'interface');
+  await type('zzzz');
+  await page.waitFor(`!!document.querySelector('[data-testid="settings-results"]')`, 'the search');
+  await page.setViewport({ width: 950, height: 700 });
+  await page.evaluate(SETTLE);
+  expect(await page.evaluate(`!!${INPUT}`), 'the search field stays while it is in use');
+  await type('');
+  await page.evaluate(SETTLE);
+  expect(
+    await page.evaluate(`!!document.querySelector('[data-testid="settings-back"]')`),
+    'an empty search leads back to the open area'
+  );
+
+  await page.setViewport(VIEWPORTS[viewportName]);
+  await openRoute(page, '/settings?tab=upgrade');
+  await page.evaluate(SETTLE);
+  expect(
+    await page.evaluate(`!document.querySelector('[data-testid="settings-back"]') &&
+      document.body.innerText.includes('PINS environment not detected')`),
+    'a link to a PINS area says that there is no PINS'
+  );
+  return failures;
+}
+
 // The debug console is the one Modal that opens without a connected device.
 async function checkModal(page, viewportName) {
   const failures = [];
@@ -622,12 +664,20 @@ async function checkNinaDialog(page, viewportName, backend) {
   expect(await page.evaluate(`!!${MINIMIZED_CHIP}`), 'stays minimized meanwhile');
   expect(ninaActions(backend).length === 0, 'sends nothing to NINA meanwhile');
 
-  // Control: without this, the checks above would also pass if nothing could be observed.
   await page.evaluate(`${MINIMIZED_CHIP}.click()`);
   await page.waitFor(`!!${DIALOG}`, 'the NINA dialog to restore');
   await page.evaluate(`${DIALOG}.querySelector('[aria-label="Close"]').click()`);
+  await page.waitFor(`!${DIALOG} && !!${MINIMIZED_CHIP}`, 'the close button to minimize');
+  expect(ninaActions(backend).length === 0, 'its close button only minimizes a run');
+
+  // Control: without this, the checks above would also pass if nothing could be observed.
+  await page.evaluate(`${MINIMIZED_CHIP}.click()`);
+  await page.waitFor(`!!${DIALOG}`, 'the NINA dialog to restore again');
+  await page.evaluate(
+    `[...${DIALOG}.querySelectorAll('button')].find((b) => b.innerText.trim() === 'Cancel centering').click()`
+  );
   await page.evaluate(SETTLE);
-  expect(ninaActions(backend).length > 0, 'its close button does reach NINA');
+  expect(ninaActions(backend).length > 0, 'its cancel button does reach NINA');
 
   ninaDialogs = [];
   ninaActions(backend).forEach((request) => backend.unhandled.delete(request));
@@ -1457,12 +1507,18 @@ async function checkSequence(page, viewportName, backend) {
   );
   await page.evaluate(`${dsoEdit}.click()`);
 
-  await checkPopover(
-    `[...document.querySelectorAll('[title="Add item"]')].at(-1)`,
-    `document.querySelector('input[inputmode="search"]')?.parentElement.parentElement`,
-    'add menu',
-    'sequence-add-menu'
-  );
+  const addStep = `[...document.querySelectorAll('button')]
+    .filter((button) => button.innerText.trim().startsWith('Add step')).at(-1)`;
+  await page.evaluate(`${addStep}.click()`);
+  await page.waitFor(`!!document.querySelector('[data-testid="type-picker"]')`, 'the step picker');
+  await page.evaluate(WAIT_FOR_QUIET_DOM);
+  await shot('sequence-add-menu');
+  const picker = await page.evaluate(READ_LAST_DIALOG);
+  expect(picker.onTop, 'step picker paints on top');
+  expect(picker.fitsScreen && picker.fitsDialog, 'step picker fits');
+  await page.pressEscape();
+  await page.evaluate(SETTLE);
+  expect(await page.evaluate(`!${DIALOG}`), 'step picker closes on Escape');
 
   await page.evaluate(`document.querySelector('[data-testid="sequence-more"]').click()`);
   await page.waitFor(
@@ -1612,6 +1668,7 @@ try {
     }
     failures.push(...(await visitRoutes(page, viewportName)));
     failures.push(...(await visitSettingsAreas(page, viewportName)));
+    failures.push(...(await checkSettingsEdges(page, viewportName)));
     failures.push(...(await checkInfoModal(page, viewportName)));
     failures.push(...(await checkModal(page, viewportName)));
     failures.push(...(await checkNinaDialog(page, viewportName, backend)));

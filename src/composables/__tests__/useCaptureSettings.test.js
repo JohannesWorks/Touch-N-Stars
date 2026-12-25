@@ -37,7 +37,7 @@ function setup(t, { answer = { Success: true }, cameraInfo = {} } = {}) {
     plugins: [i18n],
   });
   t.after(unmount);
-  return { capture, store, change };
+  return { capture, store, change, unmount };
 }
 
 test('a filter counts as changed only once the wheel reports it', async (t) => {
@@ -86,4 +86,18 @@ test('a wheel that never reports the filter does not block for good', async (t) 
 test('a camera with fixed gains says so', (t) => {
   assert.equal(setup(t).capture.gainIsList, false);
   assert.equal(setup(t, { cameraInfo: { Gains: [100, 200] } }).capture.gainIsList, true);
+});
+
+test('a series keeps reading the current gain after the page was built anew', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { capture: before, unmount } = setup(t);
+  t.mock.method(apiService, 'profileChangeValue', async () => ({ Success: true }));
+  const { readForCapture } = before;
+  unmount();
+  const { result: after, unmount: leave } = mountComposable(() => useCaptureSettings(), {
+    plugins: [i18n],
+  });
+  t.after(leave);
+  after.setGain(80);
+  assert.equal(readForCapture().gain, 80);
 });

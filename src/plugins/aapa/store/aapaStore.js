@@ -205,12 +205,15 @@ export const useAapaStore = defineStore('aapaStore', {
       if (this.assist !== 'startingTppa') return;
       let startSettings;
       try {
-        startSettings = await slewToTppaStart(useTppaStore().settings, api);
+        startSettings = await slewToTppaStart(useTppaStore().settings, api, {
+          isCancelled: () => this.assist !== 'startingTppa',
+        });
       } catch (error) {
         console.error('Slew to the TPPA start position failed:', error);
         if (this.assist === 'startingTppa') this.abortAssist('tppaStartSlewFailed');
         return;
       }
+      if (!startSettings) return;
       const options = api.isPINS ? await loadTppaOptions() : null;
       if (this.assist !== 'startingTppa') return;
       const message = buildTppaStartMessage(startSettings, api, options);

@@ -4,8 +4,9 @@ import { installBrowserGlobals } from '../../test-helpers/browserEnv.js';
 
 installBrowserGlobals();
 
-const { buildTppaStartMessage, tppaSlewsToStart, tppaStartCoordinates } =
+const { buildTppaStartMessage, slewToTppaStart, tppaSlewsToStart, tppaStartCoordinates } =
   await import('@/utils/tppaStart');
+const { default: apiService } = await import('@/services/apiService');
 const { equatorialToAltAz } = await import('@/utils/astronomy');
 
 const api = (overrides = {}) => ({
@@ -138,4 +139,42 @@ test("on NINA the tolerance is the app's, and left out until it was set", () => 
   assert.equal(tolerance(null), undefined);
   assert.equal(tolerance(0), 0);
   assert.equal(tolerance(1.5), 1.5);
+});
+
+test('a cancelled start sends nothing further to the mount', async (t) => {
+  const pins = api({
+    isPINS: true,
+    profileInfo: { AstrometrySettings: { Latitude: 48, Longitude: 11 } },
+  });
+  let cancelled = false;
+  const sent = [];
+  const cancelDuring = (step) => (name) => {
+    if (step === name) cancelled = true;
+  };
+  let reach = cancelDuring('options');
+  t.mock.method(apiService, 'getTppaOptions', async () => {
+    reach('options');
+    return { Options: {} };
+  });
+  t.mock.method(apiService, 'slewAndCenter', async () => {
+    sent.push('slew');
+    reach('slew');
+    return { Success: true };
+  });
+  t.mock.method(apiService, 'setTrackingMode', async () => sent.push('tracking'));
+  const isCancelled = () => cancelled;
+
+  assert.equal(await slewToTppaStart(settings(), pins, { isCancelled }), null);
+  assert.deepEqual(sent, [], 'cancelled while the options were on their way');
+
+  cancelled = false;
+  reach = cancelDuring('slew');
+  assert.equal(await slewToTppaStart(settings(), pins, { isCancelled }), null);
+  assert.deepEqual(sent, ['slew'], 'no tracking after a stop during the slew');
+
+  cancelled = false;
+  reach = () => {};
+  const started = await slewToTppaStart(settings(), pins, { isCancelled });
+  assert.equal(started.StartFromCurrentPosition, true);
+  assert.deepEqual(sent, ['slew', 'slew', 'tracking']);
 });

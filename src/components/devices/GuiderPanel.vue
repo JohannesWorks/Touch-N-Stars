@@ -5,15 +5,23 @@
       <span class="tns-stat-value">{{ axis.value }}</span>
     </div>
   </div>
-  <ControlGuider inline />
+  <NativeGuiderSheetControls v-if="isNativeGuider" />
+  <ControlGuider v-else inline />
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, defineAsyncComponent } from 'vue';
 import ControlGuider from '@/components/guider/ControlGuider.vue';
 import { apiStore } from '@/store/store';
+import { isNativeGuiderInUse } from '@/utils/nativeGuider';
+
+// Only loaded with the built-in guider, which asks before it calibrates or ends a coach session
+const NativeGuiderSheetControls = defineAsyncComponent(
+  () => import('./NativeGuiderSheetControls.vue')
+);
 
 const store = apiStore();
+const isNativeGuider = computed(() => isNativeGuiderInUse(store));
 const axes = computed(() => {
   const rms = store.guiderInfo.RMSError;
   // NINA keeps the last RMS after a stop, which would read as current

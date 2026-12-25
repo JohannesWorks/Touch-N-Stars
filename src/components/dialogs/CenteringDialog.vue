@@ -1,15 +1,16 @@
 <template>
   <CenteringRun v-bind="run">
-    <template v-if="run.phase === 'running'">
-      <SlewStopBar
-        v-if="slewStop.visible.value"
-        class="-m-1.5"
-        :stopsSequence="slewStop.stopsSequence.value"
-        :stopping="slewStop.stopping.value"
-        @stop="stop"
-      />
+    <!-- As long as the mount moves, whatever the run says: the first stop may not get through -->
+    <SlewStopBar
+      v-if="slewStop.visible.value"
+      class="-m-1.5"
+      :stopsSequence="slewStop.stopsSequence.value"
+      :stopping="slewStop.stopping.value"
+      @stop="stop"
+    />
+    <template v-else-if="run.phase === 'running'">
       <!-- The sequence holds the token of its own centering, the app cannot cancel that one -->
-      <p v-else-if="sequenceStore.sequenceRunning" class="text-sm text-content-muted">
+      <p v-if="sequenceStore.sequenceRunning" class="text-sm text-content-muted">
         {{ t('components.slewAndCenter.run.bySequence') }}
       </p>
       <button
@@ -22,7 +23,12 @@
         {{ t('components.slewAndCenter.run.cancel') }}
       </button>
     </template>
-    <button v-else type="button" class="tns-btn-secondary min-h-touch" @click="$emit('close')">
+    <button
+      v-if="run.phase !== 'running'"
+      type="button"
+      class="tns-btn-secondary min-h-touch"
+      @click="$emit('close')"
+    >
       {{ t('common.close') }}
     </button>
   </CenteringRun>

@@ -944,7 +944,9 @@ const start = () =>
             'Could not load current TPPA camera settings. Open TPPA settings and retry.'
           );
         current();
-        const startSettings = await slewToTppaStart({ ...tppa.settings, ManualMode: false }, rig);
+        const startSettings = await slewToTppaStart({ ...tppa.settings, ManualMode: false }, rig, {
+          isCancelled: () => generation !== startGeneration,
+        });
         current();
         return buildTppaStartMessage(startSettings, rig, options);
       },

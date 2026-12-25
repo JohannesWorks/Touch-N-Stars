@@ -11,135 +11,138 @@
       </Suspense>
     </div>
 
-    <!-- Only the notes themselves take touches, the image between them stays usable -->
+    <!-- Notes and controls share the height, so neither covers the other. Only they take touches,
+         the image between them stays usable. -->
     <div
-      class="framing-notes pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 grid w-[min(100%,40rem)] short:w-full gap-2 px-2 *:pointer-events-auto"
+      class="framing-overlays pointer-events-none absolute inset-0 flex flex-col items-center gap-2 py-2"
     >
-      <FramingDeprecationNotice />
-      <div
-        v-if="hasMissingEquipmentSettings"
-        class="bg-surface-1/95 border border-status-warn/50 text-content text-sm rounded-lg shadow-lg p-3 backdrop-blur-sm flex items-start gap-2"
-      >
-        <ExclamationTriangleIcon class="w-5 h-5 shrink-0 text-status-warn mt-0.5" />
-        <span>{{ $t('components.framing.missingEquipmentSettings') }}</span>
-      </div>
-    </div>
-
-    <button
-      v-if="!controlsVisible"
-      class="controls-toggle absolute bottom-2 left-1/2 -translate-x-1/2 bg-surface-1/80 border border-line rounded-full shadow-lg p-2 backdrop-blur-sm hover:bg-surface-2"
-      @click="controlsVisible = true"
-    >
-      <ChevronUpIcon class="w-5 h-5 text-content" />
-    </button>
-
-    <div
-      v-show="controlsVisible"
-      class="controls-overlay absolute bottom-2 left-1/2 -translate-x-1/2 flex flex-col w-[min(100%,22rem)] gap-1.5 bg-surface-1/85 border border-line rounded-lg shadow-lg p-2 backdrop-blur-sm max-h-[calc(100%-1rem)] overflow-y-auto"
-      :class="{ 'controls-peek': rulerScrubbing }"
-    >
-      <!-- Row 1: Icon-Leiste -->
-      <div class="flex items-center gap-1.5">
-        <button
-          class="p-1.5 rounded transition-colors"
-          :class="searchVisible ? 'text-accent' : 'text-content-muted hover:text-white'"
-          @click="searchVisible = !searchVisible"
+      <div class="grid shrink-0 w-[min(100%,40rem)] short:w-full gap-2 px-2 *:pointer-events-auto">
+        <FramingDeprecationNotice />
+        <div
+          v-if="hasMissingEquipmentSettings"
+          class="bg-surface-1/95 border border-status-warn/50 text-content text-sm rounded-lg shadow-lg p-3 backdrop-blur-sm flex items-start gap-2"
         >
-          <MagnifyingGlassIcon class="w-6 h-6" />
-        </button>
-        <button
-          class="p-1.5 rounded transition-colors"
-          :class="settingsOpen ? 'text-accent' : 'text-content-muted hover:text-white'"
-          @click="settingsOpen = !settingsOpen"
-        >
-          <Cog6ToothIcon class="w-6 h-6" />
-        </button>
-        <button
-          class="p-1.5 text-content-muted hover:text-white ml-auto"
-          @click="controlsVisible = false"
-        >
-          <ChevronDownIcon class="w-4 h-4" />
-        </button>
-      </div>
-
-      <!-- Suchzeile + Fav + Solve (einblendbar) -->
-      <div v-show="searchVisible" class="flex items-center gap-1.5">
-        <div class="relative flex-1">
-          <input
-            v-model="searchQuery"
-            type="text"
-            class="tns-input w-full text-sm"
-            :placeholder="$t('components.framing.search.placeholder')"
-            @input="fetchTargetSearch"
-          />
-          <ul
-            v-if="Array.isArray(searchResults) && searchResults.length > 0"
-            class="tns-select absolute left-0 right-0 top-full mt-1 max-h-64 overflow-y-auto z-10"
-          >
-            <li
-              v-for="(item, index) in searchResults"
-              :key="index"
-              class="p-2 text-sm hover:bg-surface-3 cursor-pointer"
-              @click="selectTarget(item)"
-            >
-              {{ item.Name }}
-              <span v-if="item['Common names']"> ({{ item['Common names'] }})</span>
-              <span v-if="item['M']"> (M {{ item['M'] }})</span>
-            </li>
-          </ul>
+          <ExclamationTriangleIcon class="w-5 h-5 shrink-0 text-status-warn mt-0.5" />
+          <span>{{ $t('components.framing.missingEquipmentSettings') }}</span>
         </div>
-        <FavTargets :showFramning="true" :showSeqTarget="false" :showBadgeLabel="true" />
-        <FitsPlateSolve
-          v-if="
-            appStore.isPINS ||
-            appStore.checkVersionNewerOrEqual(appStore.currentTnsPluginVersion, '1.2.7.0')
-          "
-          :showFraming="false"
-          :showSeqTarget="false"
-          :showBadgeLabel="true"
-        />
       </div>
 
-      <!-- Row 2: Slew -->
-      <ButtonSlewCenterRotate
-        class="w-full"
-        :raAngle="framingStore.RAangle"
-        :decAngle="framingStore.DECangle"
-        :disabled="!framingStore.hasPosition"
-      />
+      <button
+        v-if="!controlsVisible"
+        class="pointer-events-auto mt-auto shrink-0 bg-surface-1/80 border border-line rounded-full shadow-lg p-2 backdrop-blur-sm hover:bg-surface-2"
+        @click="controlsVisible = true"
+      >
+        <ChevronUpIcon class="w-5 h-5 text-content" />
+      </button>
 
-      <!-- Row 3: Sekundäre Aktionen -->
-      <div class="flex items-center gap-1.5">
-        <setSequenceTarget
-          v-if="!framingStore.isMosaicMode"
-          class="flex-1"
+      <div
+        v-show="controlsVisible"
+        class="controls-overlay pointer-events-auto mt-auto min-h-0 flex flex-col w-[min(100%,22rem)] gap-1.5 bg-surface-1/85 border border-line rounded-lg shadow-lg p-2 backdrop-blur-sm overflow-y-auto *:shrink-0"
+        :class="{ 'controls-peek': rulerScrubbing }"
+      >
+        <!-- Row 1: Icon-Leiste -->
+        <div class="flex items-center gap-1.5">
+          <button
+            class="p-1.5 rounded transition-colors"
+            :class="searchVisible ? 'text-accent' : 'text-content-muted hover:text-white'"
+            @click="searchVisible = !searchVisible"
+          >
+            <MagnifyingGlassIcon class="w-6 h-6" />
+          </button>
+          <button
+            class="p-1.5 rounded transition-colors"
+            :class="settingsOpen ? 'text-accent' : 'text-content-muted hover:text-white'"
+            @click="settingsOpen = !settingsOpen"
+          >
+            <Cog6ToothIcon class="w-6 h-6" />
+          </button>
+          <button
+            class="p-1.5 text-content-muted hover:text-white ml-auto"
+            @click="controlsVisible = false"
+          >
+            <ChevronDownIcon class="w-4 h-4" />
+          </button>
+        </div>
+
+        <!-- Suchzeile + Fav + Solve (einblendbar) -->
+        <div v-show="searchVisible" class="flex items-center gap-1.5">
+          <div class="relative flex-1">
+            <input
+              v-model="searchQuery"
+              type="text"
+              class="tns-input w-full text-sm"
+              :placeholder="$t('components.framing.search.placeholder')"
+              @input="fetchTargetSearch"
+            />
+            <ul
+              v-if="Array.isArray(searchResults) && searchResults.length > 0"
+              class="tns-select absolute left-0 right-0 top-full mt-1 max-h-64 overflow-y-auto z-10"
+            >
+              <li
+                v-for="(item, index) in searchResults"
+                :key="index"
+                class="p-2 text-sm hover:bg-surface-3 cursor-pointer"
+                @click="selectTarget(item)"
+              >
+                {{ item.Name }}
+                <span v-if="item['Common names']"> ({{ item['Common names'] }})</span>
+                <span v-if="item['M']"> (M {{ item['M'] }})</span>
+              </li>
+            </ul>
+          </div>
+          <FavTargets :showFramning="true" :showSeqTarget="false" :showBadgeLabel="true" />
+          <FitsPlateSolve
+            v-if="
+              appStore.isPINS ||
+              appStore.checkVersionNewerOrEqual(appStore.currentTnsPluginVersion, '1.2.7.0')
+            "
+            :showFraming="false"
+            :showSeqTarget="false"
+            :showBadgeLabel="true"
+          />
+        </div>
+
+        <!-- Row 2: Slew -->
+        <ButtonSlewCenterRotate
+          class="w-full"
+          :raAngle="framingStore.RAangle"
+          :decAngle="framingStore.DECangle"
           :disabled="!framingStore.hasPosition"
         />
-        <SaveFavTargets
-          :class="{ 'flex-1': framingStore.isMosaicMode }"
-          :show-label="framingStore.isMosaicMode"
-          :name="framingStore.selectedItem?.Name ?? t('components.framing.customTarget')"
-          :ra="framingStore.RAangle"
-          :dec="framingStore.DECangle"
-          :ra-string="framingStore.RAangleString"
-          :dec-string="framingStore.DECangleString"
-          :rotation="framingStore.rotationAngle"
-          :mosaic-cols="framingStore.isMosaicMode ? framingStore.mosaicCols : null"
-          :mosaic-rows="framingStore.isMosaicMode ? framingStore.mosaicRows : null"
-          :mosaic-overlap="framingStore.isMosaicMode ? framingStore.mosaicOverlap : null"
-          :mosaic-preserve-alignment="
-            framingStore.isMosaicMode ? framingStore.mosaicPreserveAlignment : null
-          "
-        />
-      </div>
 
-      <!-- Rotation ruler + Determine Rotation (immer sichtbar) -->
-      <RotationRuler @scrub="rulerScrubbing = $event" />
-      <getImageRotation />
+        <!-- Row 3: Sekundäre Aktionen -->
+        <div class="flex items-center gap-1.5">
+          <setSequenceTarget
+            v-if="!framingStore.isMosaicMode"
+            class="flex-1"
+            :disabled="!framingStore.hasPosition"
+          />
+          <SaveFavTargets
+            :class="{ 'flex-1': framingStore.isMosaicMode }"
+            :show-label="framingStore.isMosaicMode"
+            :name="framingStore.selectedItem?.Name ?? t('components.framing.customTarget')"
+            :ra="framingStore.RAangle"
+            :dec="framingStore.DECangle"
+            :ra-string="framingStore.RAangleString"
+            :dec-string="framingStore.DECangleString"
+            :rotation="framingStore.rotationAngle"
+            :mosaic-cols="framingStore.isMosaicMode ? framingStore.mosaicCols : null"
+            :mosaic-rows="framingStore.isMosaicMode ? framingStore.mosaicRows : null"
+            :mosaic-overlap="framingStore.isMosaicMode ? framingStore.mosaicOverlap : null"
+            :mosaic-preserve-alignment="
+              framingStore.isMosaicMode ? framingStore.mosaicPreserveAlignment : null
+            "
+          />
+        </div>
 
-      <!-- Ausklappbare Einstellungen -->
-      <div v-show="settingsOpen" class="pt-1.5 border-t border-line/60">
-        <MosaicControls />
+        <!-- Rotation ruler + Determine Rotation (immer sichtbar) -->
+        <RotationRuler @scrub="rulerScrubbing = $event" />
+        <getImageRotation />
+
+        <!-- Ausklappbare Einstellungen -->
+        <div v-show="settingsOpen" class="pt-1.5 border-t border-line/60">
+          <MosaicControls />
+        </div>
       </div>
     </div>
   </div>
@@ -275,9 +278,7 @@ watch(
 
 /* Controls-Panel über die Moveable-Handles legen — vue3-moveable rendert
    seine Drag-/Rotate-Griffe mit hohem z-index (bis ~3000). */
-.framing-notes,
-.controls-overlay,
-.controls-toggle {
+.framing-overlays {
   z-index: 9999;
 }
 

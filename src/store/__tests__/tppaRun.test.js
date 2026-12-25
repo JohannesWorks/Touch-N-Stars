@@ -126,3 +126,40 @@ test('stopped by hand below the tolerance is not called finished by itself', (t)
   assert.equal(store.phase, 'result');
   assert.equal(store.result.finishedBelow, undefined);
 });
+
+test('a run found by asking the backend has nothing of the one before', async (t) => {
+  const { store, saved } = setup(t);
+  t.mock.timers.enable({ apis: ['Date'], now: 1_000_000 });
+  store.beginRun();
+  store.handleMessage(errors(0.1, 0.1, 0.14));
+  store.endRun();
+  assert.equal(saved.length, 1);
+
+  apiService.getTppaInfo = async () => ({ Success: true, IsRunning: true });
+  await store.fetchInfo();
+  assert.equal(store.phase, 'result', 'the plugin is still ending the run');
+
+  t.mock.timers.tick(10_000);
+  await store.fetchInfo();
+  assert.equal(store.phase, 'measuring');
+  assert.equal(store.measurement, null);
+  store.endRun();
+  assert.equal(saved.length, 1, 'the old result is not saved again');
+});
+
+test('a stop or a newer start voids the start on its way', (t) => {
+  const { store } = setup(t);
+  const first = store.openStart();
+  assert.equal(store.phase, 'measuring');
+  store.cancelStart();
+  assert.equal(first.isCancelled(), true);
+  assert.equal(store.phase, 'idle');
+
+  const second = store.openStart();
+  first.finish();
+  assert.equal(store.isStarting, true, 'the old one does not end the new one');
+  assert.equal(first.isCancelled(), true);
+  assert.equal(second.isCancelled(), false);
+  second.finish();
+  assert.equal(store.isStarting, false);
+});

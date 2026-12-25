@@ -39,6 +39,10 @@ let lastMessageAt = 0;
 let startedAt = 0;
 let endedAt = 0;
 
+// The start on its way, from the tap until TPPA has been told. Kept here and not in the page, which
+// is built anew when the phone is turned.
+let pendingStart = null;
+
 const rigKey = () => {
   const connection = useSettingsStore().connection;
   return `${connection?.ip ?? ''}:${connection?.port ?? ''}`;
@@ -66,6 +70,8 @@ const defaultSettings = () => ({
 export const useTppaStore = defineStore('tppaStore', {
   state: () => ({
     isRunning: false,
+    // The app prepares a start: unparks, slews to the start position, reads the options
+    isStarting: false,
     isPause: false,
     // Where the run is, see utils/tppaRun.js
     run: null,
@@ -99,6 +105,8 @@ export const useTppaStore = defineStore('tppaStore', {
   getters: {
     /** @returns {'idle' | 'measuring' | 'adjusting' | 'result'} */
     phase(state) {
+      // The app's own slew to the start belongs to the measurement
+      if (state.isStarting) return 'measuring';
       if (state.isRunning) return state.measurement ? 'adjusting' : 'measuring';
       return state.result ? 'result' : 'idle';
     },
@@ -106,6 +114,30 @@ export const useTppaStore = defineStore('tppaStore', {
   },
 
   actions: {
+    /**
+     * Opens a start; the ones before it are void. Ask `isCancelled()` after every wait and before
+     * every command, and call `finish()` in the end.
+     */
+    openStart() {
+      const start = { rig: rigKey(), cancelled: false };
+      pendingStart = start;
+      this.isStarting = true;
+      return {
+        isCancelled: () => start.cancelled || pendingStart !== start || start.rig !== rigKey(),
+        finish: () => {
+          if (pendingStart !== start) return;
+          pendingStart = null;
+          this.isStarting = false;
+        },
+      };
+    },
+
+    cancelStart() {
+      if (pendingStart) pendingStart.cancelled = true;
+      pendingStart = null;
+      this.isStarting = false;
+    },
+
     /** The start message went out, here or at another client. */
     beginRun(tolerance = 0) {
       this.clearRun();
@@ -116,6 +148,15 @@ export const useTppaStore = defineStore('tppaStore', {
       this.isRunning = true;
       startedAt = lastMessageAt = Date.now();
       endedAt = 0;
+      this.watchSilence();
+    },
+
+    /** A run that began without the app: whatever is known belongs to the one before. */
+    joinRun() {
+      this.clearRun();
+      this.rig = rigKey();
+      this.isRunning = true;
+      lastMessageAt = Date.now();
       this.watchSilence();
     },
 
@@ -171,13 +212,8 @@ export const useTppaStore = defineStore('tppaStore', {
       if (Date.now() - endedAt < AFTERMATH_MS) return;
 
       lastMessageAt = Date.now();
-      if (!this.isRunning) {
-        // A run that began before the app listened
-        this.clearRun();
-        this.rig = rigKey();
-        this.isRunning = true;
-      }
-      this.watchSilence();
+      if (!this.isRunning) this.joinRun();
+      else this.watchSilence();
       if (response.TotalError !== undefined) this.takeMeasurement(response);
       else this.takeStatus(response);
     },
@@ -235,7 +271,8 @@ export const useTppaStore = defineStore('tppaStore', {
     },
 
     setRunning(isRunning) {
-      this.isRunning = isRunning;
+      if (isRunning && !this.isRunning) this.joinRun();
+      else this.isRunning = isRunning;
     },
     /**
      * Ask the backend whether an alignment runs.
@@ -245,8 +282,10 @@ export const useTppaStore = defineStore('tppaStore', {
       try {
         const response = await apiService.getTppaInfo();
         if (response?.Success) {
-          if (response.IsRunning) this.isRunning = true;
-          else if (this.isRunning && Date.now() - startedAt > STARTING_MS) this.endRun(true);
+          if (response.IsRunning) {
+            // Right after a stop the plugin may still be busy ending the run
+            if (!this.isRunning && Date.now() - endedAt >= AFTERMATH_MS) this.joinRun();
+          } else if (this.isRunning && Date.now() - startedAt > STARTING_MS) this.endRun(true);
           return true;
         }
         return response?.StatusCode === 404 ? false : null;
@@ -294,6 +333,7 @@ export const useTppaStore = defineStore('tppaStore', {
     async loadTppaSettings() {
       // Another rig: its alignment is another one
       if (this.rig && this.rig !== rigKey()) this.clearRun();
+      if (pendingStart && pendingStart.rig !== rigKey()) this.cancelStart();
       try {
         const legacy = this._readLegacySettings();
         const response = await apiService.getSetting(BACKEND_SETTINGS_KEY);
