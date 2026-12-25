@@ -4468,6 +4468,7 @@
         },
         "progress": {
           "settling": "稳定中: {distance} px, {time}/{settleTime} s",
+          "settled": "已稳定",
           "calibrating": "校准：{step}",
           "starting": "校准开始",
           "complete": "校准完成",

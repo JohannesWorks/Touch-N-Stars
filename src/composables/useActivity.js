@@ -1,7 +1,7 @@
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue';
 import i18n from '@/i18n';
 import { useProgressStore } from '@/store/progressStore';
-import { guiderStatusText, isGuiderSource } from '@/utils/guiderStatusText';
+import { guiderStatusText } from '@/utils/guiderStatusText';
 import {
   APPEAR_MS,
   createCalmValue,
@@ -10,10 +10,10 @@ import {
   stepKey,
 } from '@/utils/activity';
 
-// N.I.N.A. sends its own texts in its language, only those of the built-in guider are English
+// N.I.N.A. sends its own texts in its language, only those of the built-in guider are English. They
+// are told by their form: the source is "Guider", "Dither" or a sequence step in N.I.N.A.'s language.
 function runningActivities(progressStore) {
   return listActivities(progressStore.progresses).map((activity) => {
-    if (!isGuiderSource(activity.source)) return activity;
     const lines = activity.lines.map((line) => ({
       ...line,
       text: guiderStatusText(i18n.global.t, line.text),

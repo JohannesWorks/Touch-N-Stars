@@ -12,6 +12,7 @@ const LINES = [
   line(`Settling: ${NUMBER} px, ${NUMBER}/${NUMBER} s`, (t, [distance, time, settleTime]) =>
     t(`${BASE}.progress.settling`, { distance, time, settleTime })
   ),
+  line('Settled', (t) => t(`${BASE}.progress.settled`)),
   line('Calibrating', (t) => t(`${BASE}.states.Calibrating`)),
   line('Calibrating: (.+)', (t, [step]) =>
     t(`${BASE}.progress.calibrating`, { step: guiderStatusText(t, step) })
@@ -43,6 +44,3 @@ export function guiderStatusText(t, status) {
   }
   return text;
 }
-
-/** Whether a source of the progress hub is the built-in guider ("Native Guider"). */
-export const isGuiderSource = (source) => /\b(native|internal) guider\b/i.test(source ?? '');

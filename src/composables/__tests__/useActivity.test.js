@@ -107,6 +107,6 @@ test('the list leaves out a source that is over at once, updates do not postpone
 
 test('only the English lines of the built-in guider are translated', async (t) => {
   const { shown, send } = setup(t, useCurrentActivity);
-  await send('Native Guider', 'Calibrating: Dec play: North 598 ms');
+  await send('Guider', 'Calibrating: Dec play: North 598 ms');
   assert.equal(shown.value.text, 'Calibrating: Measuring Dec backlash, North 598 ms');
 });

@@ -4448,6 +4448,7 @@
         },
         "progress": {
           "settling": "Стабілізація: {distance} px, {time}/{settleTime} s",
+          "settled": "Стабілізовано",
           "calibrating": "Калібрування: {step}",
           "starting": "Калібрування починається",
           "complete": "Калібрування завершено",

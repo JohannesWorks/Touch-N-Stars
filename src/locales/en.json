@@ -4509,6 +4509,7 @@
         },
         "progress": {
           "settling": "Settling: {distance} px, {time}/{settleTime} s",
+          "settled": "Settled",
           "calibrating": "Calibrating: {step}",
           "starting": "Calibration is starting",
           "complete": "Calibration complete",

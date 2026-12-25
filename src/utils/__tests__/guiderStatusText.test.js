@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createI18n } from 'vue-i18n';
-import { guiderStatusText, isGuiderSource } from '../guiderStatusText.js';
+import { guiderStatusText } from '../guiderStatusText.js';
 
 const messages = JSON.parse(
   readFileSync(new URL('../../locales/de.json', import.meta.url), 'utf8')
@@ -12,6 +12,7 @@ const { t } = createI18n({ legacy: false, locale: 'de', messages: { de: messages
 test('the status lines of the guider come in the language of the app', () => {
   const expected = {
     Settling: 'Einpendeln',
+    Settled: 'Eingependelt',
     'Settling: 0.20 px, 9/10 s': 'Einpendeln: 0.20 px, 9/10 s',
     Calibrating: 'Kalibrierung',
     'Starting calibration': 'Kalibrierung beginnt',
@@ -32,10 +33,4 @@ test('an unknown line stays as it is', () => {
   assert.equal(guiderStatusText(t, 'Something new 5'), 'Something new 5');
   assert.equal(guiderStatusText(t, 'Settling somewhere else'), 'Settling somewhere else');
   assert.equal(guiderStatusText(t, undefined), '');
-});
-
-test('only the built-in guider is translated in the status bar', () => {
-  assert.equal(isGuiderSource('Native Guider'), true);
-  assert.equal(isGuiderSource('PHD2'), false);
-  assert.equal(isGuiderSource(undefined), false);
 });

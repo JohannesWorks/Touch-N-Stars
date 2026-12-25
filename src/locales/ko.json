@@ -4509,6 +4509,7 @@
         },
         "progress": {
           "settling": "안정화 중: {distance} px, {time}/{settleTime} s",
+          "settled": "안정화 완료",
           "calibrating": "보정: {step}",
           "starting": "보정을 시작합니다",
           "complete": "보정 완료",

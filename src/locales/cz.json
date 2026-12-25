@@ -4468,6 +4468,7 @@
         },
         "progress": {
           "settling": "Ustálení: {distance} px, {time}/{settleTime} s",
+          "settled": "Ustáleno",
           "calibrating": "Kalibrace: {step}",
           "starting": "Kalibrace začíná",
           "complete": "Kalibrace dokončena",

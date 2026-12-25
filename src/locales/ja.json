@@ -4477,6 +4477,7 @@
         },
         "progress": {
           "settling": "安定化中: {distance} px, {time}/{settleTime} s",
+          "settled": "安定しました",
           "calibrating": "校正: {step}",
           "starting": "校正を開始します",
           "complete": "校正が完了しました",

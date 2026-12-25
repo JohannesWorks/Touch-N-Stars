@@ -4509,6 +4509,7 @@
         },
         "progress": {
           "settling": "Estabilitzant: {distance} px, {time}/{settleTime} s",
+          "settled": "Estabilitzat",
           "calibrating": "Calibratge: {step}",
           "starting": "Comença el calibratge",
           "complete": "Calibratge completat",
