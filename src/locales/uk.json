@@ -5777,19 +5777,15 @@
     },
     "rotator": {
       "title": "Ротатор",
-      "label": "Ротатор",
       "move": "Перемістити",
-      "control": "Керування",
       "please_connect_rotator": "Будь ласка, підключіть ротатор",
       "connected": "Підключено",
       "disconnected": "Відключено",
       "currentPosition": "Поточна позиція",
       "moving": "Переміщення",
       "stationary": "Нерухомий",
-      "stepSize": "Розмір кроку",
       "settings": {
         "title": "Налаштування",
-        "basic": "Основні налаштування",
         "QUARTER": "90°",
         "HALF": "180°",
         "FULL": "360°",
@@ -5808,11 +5804,6 @@
     },
     "flat": {
       "please_connect_flatDevice": "Будь ласка, підключіть пристрій для флетів",
-      "device_name": "Назва:",
-      "cover_state": "Стан кришки:",
-      "light_state": "Стан світла:",
-      "brightness": "Яскравість:",
-      "toggle_light": "Світло:",
       "cover": {
         "close": "закрити кришку",
         "open": "відкрити кришку"

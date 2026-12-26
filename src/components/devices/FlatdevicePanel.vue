@@ -1,11 +1,9 @@
 <template>
-  <InfoFlatdevice compact class="tns-card p-3!" />
-  <div class="tns-card">
-    <controlFlatdevice />
-  </div>
+  <FlatCover />
+  <FlatLight />
 </template>
 
 <script setup>
-import controlFlatdevice from '@/components/flatdevice/controlFlatdevice.vue';
-import InfoFlatdevice from '@/components/flatdevice/InfoFlatdevice.vue';
+import FlatCover from '@/components/flatdevice/FlatCover.vue';
+import FlatLight from '@/components/flatdevice/FlatLight.vue';
 </script>

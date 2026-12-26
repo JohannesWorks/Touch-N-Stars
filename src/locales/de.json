@@ -5838,19 +5838,15 @@
     },
     "rotator": {
       "title": "Rotator",
-      "label": "Rotator",
       "move": "Bewegen",
-      "control": "Steuerung",
       "please_connect_rotator": "Bitte Rotator verbinden",
       "connected": "Verbunden",
       "disconnected": "Getrennt",
       "currentPosition": "Aktuelle Position",
       "moving": "Bewegt sich ",
       "stationary": "Stationär",
-      "stepSize": "Schrittgröße",
       "settings": {
         "title": "Rotator-Einstellungen",
-        "basic": "Grundeinstellungen",
         "QUARTER": "Viertel (90°)",
         "HALF": "Halb (180°)",
         "FULL": "Voll (360°)",
@@ -5869,11 +5865,6 @@
     },
     "flat": {
       "please_connect_flatDevice": "Bitte Flatpanel verbinden",
-      "device_name": "Name:",
-      "cover_state": "Deckelstatus:",
-      "light_state": "Lichtstatus:",
-      "brightness": "Helligkeit:",
-      "toggle_light": "Licht:",
       "cover": {
         "close": "Deckel schließen",
         "open": "Deckel öffnen"

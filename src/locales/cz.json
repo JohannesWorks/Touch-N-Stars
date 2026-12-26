@@ -5797,19 +5797,15 @@
     },
     "rotator": {
       "title": "Rotátor",
-      "label": "Rotátor",
       "move": "Pohyb",
-      "control": "Ovládání",
       "please_connect_rotator": "Připojte rotátor",
       "connected": "Připojeno",
       "disconnected": "Odpojeno",
       "currentPosition": "Současná pozice:",
       "moving": "V pohybu",
       "stationary": "Stacionární",
-      "stepSize": "Velikost Kroku",
       "settings": {
         "title": "Nastavení Rotátoru",
-        "basic": "Základní nastavení",
         "QUARTER": "Čtvrtina (90°)",
         "HALF": "Polovina (180°)",
         "FULL": "Plný (360°)",
@@ -5828,11 +5824,6 @@
     },
     "flat": {
       "please_connect_flatDevice": "Připojte flat zařízení",
-      "device_name": "Jméno:",
-      "cover_state": "Stav Krytu:",
-      "light_state": "Stav Světla:",
-      "brightness": "Jas:",
-      "toggle_light": "Světlo:",
       "cover": {
         "close": "zavřít kryt",
         "open": "otevřít kryt"

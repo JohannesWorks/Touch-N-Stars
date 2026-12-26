@@ -5797,19 +5797,15 @@
     },
     "rotator": {
       "title": "旋转器",
-      "label": "旋转器",
       "move": "移动",
-      "control": "控制",
       "please_connect_rotator": "请连接旋转器",
       "connected": "已连接",
       "disconnected": "未连接",
       "currentPosition": "当前位置",
       "moving": "正在移动",
       "stationary": "静止",
-      "stepSize": "步进大小",
       "settings": {
         "title": "旋转器设置",
-        "basic": "基本设置",
         "QUARTER": "四分之一 (90°)",
         "HALF": "一半 (180°)",
         "FULL": "完整 (360°)",
@@ -5828,11 +5824,6 @@
     },
     "flat": {
       "please_connect_flatDevice": "请连接平场设备",
-      "device_name": "名称：",
-      "cover_state": "盖子状态：",
-      "light_state": "灯光状态：",
-      "brightness": "亮度：",
-      "toggle_light": "灯光：",
       "cover": {
         "close": "关闭盖子",
         "open": "打开盖子"

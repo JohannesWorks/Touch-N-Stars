@@ -198,6 +198,9 @@ of a single axis belongs into `AXIS_SETTINGS` there. With `names` the sheet stay
 The dome API answers a movement before N.I.N.A. has decided on it, so `useDomeControl()` waits until the dome shows it
 and says so when nothing moves. `stop` ends every movement and the following; it never asks and never waits.
 
+N.I.N.A. reports no movement of a flat panel cover, so `useFlatCover()` waits until it is where it should be. Outside the
+allowed range the rotator turns to another position than asked; `src/utils/rotatorState.js` repeats that rule to say so.
+
 The app settings (`SettingsComp`) are an overview of areas too, built from the same parts (`useOverview()`, `OverviewNav`,
 `SettingRow`, `SearchField`). `src/utils/settingsAreas.js` lists the areas; the label of a new setting belongs into `search`
 there, or the search does not find it. The PINS administration is a block of it: `/pins` opens the same page at that block, and

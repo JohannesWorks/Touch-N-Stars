@@ -265,6 +265,34 @@ export const PAGE_ACTIONS = [
     changes: withDome({ ShutterStatus: 'ShutterError' }),
     action: 'Close shutter',
   },
+  {
+    name: 'rotator',
+    route: '/rotator',
+    scenario: 'target',
+    action: 'Move',
+  },
+  {
+    name: 'rotator-moving',
+    route: '/rotator',
+    scenario: 'target',
+    changes: { rotator: { IsMoving: true } },
+    action: 'Stop',
+  },
+  {
+    name: 'flat-panel',
+    route: '/flat',
+    scenario: 'target',
+    changes: {
+      flatPanel: {
+        SupportsOpenClose: true,
+        SupportsOnOff: true,
+        CoverState: 'Closed',
+        LightOn: true,
+        Brightness: 80,
+      },
+    },
+    action: 'Open cover',
+  },
 ];
 
 /**
@@ -445,14 +473,21 @@ async function checkNoExposures({ screenshotDir, ...options }) {
 }
 
 // The value of a switch follows the device, but not below the typing finger.
-async function checkSwitchValue(options) {
+async function checkSwitchValue({ screenshotDir, ...options }) {
   const failures = [];
   const expect = (ok, text) => {
     console.log(`${ok ? 'ok  ' : 'FAIL'} switch value: ${text}`);
     if (!ok) failures.push(`switch value: ${text}`);
   };
   const dewHeater = (Value) => ({
-    switches: [{ Name: 'Dew heater', Description: '', Minimum: 0, Maximum: 100, Value }],
+    switches: [
+      { Name: 'Dew heater', Description: '', Minimum: 0, Maximum: 100, Value },
+      { Name: '12 V output 1', Description: 'Camera', Minimum: 0, Maximum: 1, Value: 1 },
+    ],
+    gauges: [
+      { Name: 'Input voltage', Description: 'Input voltage', Value: 12.300000190734863 },
+      { Name: 'Current', Description: 'All outputs', Value: 1.5 },
+    ],
   });
   const page = await openRigPage(options, {
     scenario: 'target',
@@ -468,6 +503,11 @@ async function checkSwitchValue(options) {
       `the value ${value} from the device`
     );
   await page.waitFor(shows(30), 'the value of the device');
+  for (const size of ['390x844', '844x390']) {
+    await page.setViewport(ACTION_VIEWPORTS[size]);
+    await page.evaluate(WAIT(200));
+    await page.screenshot(path.join(screenshotDir, size, 'switch.png'));
+  }
   Object.assign(options.rig.current(), dewHeater(55));
   await polled(55);
   await page.evaluate(WAIT(200));

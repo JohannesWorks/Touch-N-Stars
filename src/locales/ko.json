@@ -5843,19 +5843,15 @@
     },
     "rotator": {
       "title": "로테이터",
-      "label": "로테이터",
       "move": "이동",
-      "control": "제어",
       "please_connect_rotator": "로테이터를 연결하세요",
       "connected": "연결됨",
       "disconnected": "연결 끊김",
       "currentPosition": "현재 위치",
       "moving": "이동 중",
       "stationary": "정지",
-      "stepSize": "스텝 크기",
       "settings": {
         "title": "설정",
-        "basic": "기본 설정",
         "QUARTER": "90°",
         "HALF": "180°",
         "FULL": "360°",
@@ -5874,11 +5870,6 @@
     },
     "flat": {
       "please_connect_flatDevice": "플랫 장치를 연결하세요",
-      "device_name": "이름:",
-      "cover_state": "커버 상태:",
-      "light_state": "조명 상태:",
-      "brightness": "밝기:",
-      "toggle_light": "조명:",
       "cover": {
         "close": "커버 닫기",
         "open": "커버 열기"

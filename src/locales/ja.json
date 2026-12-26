@@ -5806,19 +5806,15 @@
     },
     "rotator": {
       "title": "ローテーター",
-      "label": "ローテーター",
       "move": "移動",
-      "control": "制御",
       "please_connect_rotator": "ローテーターを接続してください",
       "connected": "接続済み",
       "disconnected": "未接続",
       "currentPosition": "現在位置",
       "moving": "移動中",
       "stationary": "停止中",
-      "stepSize": "ステップサイズ",
       "settings": {
         "title": "設定",
-        "basic": "基本設定",
         "QUARTER": "90°",
         "HALF": "180°",
         "FULL": "360°",
@@ -5837,11 +5833,6 @@
     },
     "flat": {
       "please_connect_flatDevice": "フラットデバイスを接続してください",
-      "device_name": "名称:",
-      "cover_state": "カバーの状態:",
-      "light_state": "ライトの状態:",
-      "brightness": "輝度:",
-      "toggle_light": "ライトの切替:",
       "cover": {
         "close": "カバーを閉じる",
         "open": "カバーを開ける"

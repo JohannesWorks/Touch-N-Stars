@@ -1,11 +1,12 @@
 <template>
-  <infoRotator compact class="tns-card p-3!" />
-  <div class="tns-card">
-    <controlRotator />
-  </div>
+  <RotatorStatus :move="move" />
+  <RotatorMove :move="move" />
 </template>
 
 <script setup>
-import controlRotator from '@/components/rotator/controlRotator.vue';
-import infoRotator from '@/components/rotator/infoRotator.vue';
+import RotatorMove from '@/components/rotator/RotatorMove.vue';
+import RotatorStatus from '@/components/rotator/RotatorStatus.vue';
+import { useRotatorMove } from '@/composables/useRotatorMove';
+
+const move = useRotatorMove();
 </script>

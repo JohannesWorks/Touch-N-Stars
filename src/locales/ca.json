@@ -5843,19 +5843,15 @@
     },
     "rotator": {
       "title": "Rotador",
-      "label": "Rotador",
       "move": "Mou",
-      "control": "Control",
       "please_connect_rotator": "Connecta el rotador",
       "connected": "Connectat",
       "disconnected": "Desconnectat",
       "currentPosition": "Posició actual",
       "moving": "En moviment",
       "stationary": "Estacionari",
-      "stepSize": "Mida del pas",
       "settings": {
         "title": "Configuració",
-        "basic": "Configuració bàsica",
         "QUARTER": "90°",
         "HALF": "180°",
         "FULL": "360°",
@@ -5874,11 +5870,6 @@
     },
     "flat": {
       "please_connect_flatDevice": "Connecta el dispositiu de flats",
-      "device_name": "Nom:",
-      "cover_state": "Estat de la tapa:",
-      "light_state": "Estat de la llum:",
-      "brightness": "Brillantor:",
-      "toggle_light": "Llum:",
       "cover": {
         "close": "Tanca la tapa",
         "open": "Obre la tapa"

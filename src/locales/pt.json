@@ -5797,19 +5797,15 @@
     },
     "rotator": {
       "title": "Rotador",
-      "label": "Rotacionador",
       "move": "Mover",
-      "control": "Controlar",
       "please_connect_rotator": "Por favor, conecte o rotador",
       "connected": "Conectado",
       "disconnected": "Desconectado",
       "currentPosition": "Posição atual:",
       "moving": "Movendo",
       "stationary": "Estacionário",
-      "stepSize": "Tamanho do passo",
       "settings": {
         "title": "Configurações do Rotador",
-        "basic": "Configurações básicas",
         "QUARTER": "Quarto (90°)",
         "HALF": "Metade (180°)",
         "FULL": "Completo (360°)",
@@ -5828,11 +5824,6 @@
     },
     "flat": {
       "please_connect_flatDevice": "Conecte o dispositivo flat",
-      "device_name": "Nome:",
-      "cover_state": "Estado da tampa:",
-      "light_state": "Estado da luz:",
-      "brightness": "Brilho:",
-      "toggle_light": "Luz:",
       "cover": {
         "close": "fechar tampa",
         "open": "abrir tampa"

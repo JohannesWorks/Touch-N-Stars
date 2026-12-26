@@ -5797,19 +5797,15 @@
     },
     "rotator": {
       "title": "Rotator",
-      "label": "Rotator",
       "move": "Draai",
-      "control": "Controle",
       "please_connect_rotator": "Verbind met rotator",
       "connected": "Verbonden",
       "disconnected": "Verbroken",
       "currentPosition": "Huidige Positie",
       "moving": "Bewegen",
       "stationary": "Stationair",
-      "stepSize": "Stap grootte",
       "settings": {
         "title": "Rotator Instellingen",
-        "basic": "Basis instellingen",
         "QUARTER": "Kwart (90°)",
         "HALF": "Half (180°)",
         "FULL": "Volledig (360°)",
@@ -5828,11 +5824,6 @@
     },
     "flat": {
       "please_connect_flatDevice": "Verbind met flat apparaat",
-      "device_name": "Naam:",
-      "cover_state": "Cover Status:",
-      "light_state": "Licht Status",
-      "brightness": "Herlderheid:",
-      "toggle_light": "Licht:",
       "cover": {
         "close": "sluit cover",
         "open": "open deksel"

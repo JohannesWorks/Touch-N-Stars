@@ -5843,20 +5843,16 @@
     },
     "rotator": {
       "title": "Rotator",
-      "label": "Rotator",
       "move": "Move",
-      "control": "Control",
       "please_connect_rotator": "Please connect rotator",
       "connected": "Connected",
       "disconnected": "Disconnected",
       "currentPosition": "Current Position",
       "moving": "Moving",
       "stationary": "Stationary",
-      "stepSize": "Step Size",
       "solvedPositionAngle": "Solved sky angle",
       "settings": {
         "title": "Settings",
-        "basic": "Basic Settings",
         "QUARTER": "90°",
         "HALF": "180°",
         "FULL": "360°",
@@ -5866,22 +5862,33 @@
         "OvershootDirection": "Overshoot Direction",
         "OvershootAngle": "Overshoot Angle",
         "Backlash": "Backlash",
-        "ResetPosition": "Reset zero position"
+        "ResetPosition": "Reset zero position",
+        "confirmReset": "Use the current position of the rotator as its zero position? This cannot be undone."
       },
       "indi": {
         "settings": "Rotator Settings"
-      }
+      },
+      "target": "Turn to (°)",
+      "stop": "Stop",
+      "reverse": "Reverse direction",
+      "adjusted": "Outside the allowed range, N.I.N.A. turns to {angle} instead. The picture has the same frame there.",
+      "range": "Allowed range: {from} to {to}"
     },
     "flat": {
       "please_connect_flatDevice": "Please connect the flat device",
-      "device_name": "Name:",
-      "cover_state": "Cover State:",
-      "light_state": "Light State:",
-      "brightness": "Brightness:",
-      "toggle_light": "Light:",
       "cover": {
-        "close": "close cover",
-        "open": "open cover"
+        "close": "Close cover",
+        "open": "Open cover",
+        "opening": "Cover opening …",
+        "closing": "Cover closing …",
+        "state": {
+          "open": "Cover open",
+          "closed": "Cover closed",
+          "between": "Cover neither open nor closed",
+          "error": "Cover reports an error",
+          "unknown": "Cover position unknown"
+        },
+        "unanswered": "The cover did not get there within a minute. Look in N.I.N.A. for the reason."
       },
       "title": "Flatpanel",
       "settings": {
@@ -5900,12 +5907,15 @@
           "brightness": "Brightness",
           "time": "Time (s)",
           "confirmTitle": "Remove Setting",
-          "confirmMessage": "Are you sure you want to remove this trained flat exposure setting?"
+          "confirmMessage": "Are you sure you want to remove this trained flat exposure setting?",
+          "add": "Add exposure",
+          "empty": "No exposures yet. N.I.N.A. adds them when it takes flats with this panel."
         }
       },
       "indi": {
         "settings": "Flat Device Settings"
-      }
+      },
+      "light": "Light"
     },
     "flatassistant": {
       "title": "Flat assistant",
@@ -6012,7 +6022,9 @@
       },
       "sv241pro": {
         "preConnectDelay": "Pre Connect Delay (ms)"
-      }
+      },
+      "empty": "The device reports no ports.",
+      "value": "Value"
     },
     "celestiaAtlas": {
       "editor": {
@@ -6487,7 +6499,9 @@
       "switchSet": "Switch could not be set",
       "guidingStop": "Guiding could not be stopped",
       "guidingPictures": "The guide camera could not be started",
-      "guidingStar": "No guide star could be chosen"
+      "guidingStar": "No guide star could be chosen",
+      "rotatorStop": "Rotator could not be stopped",
+      "deviceSetting": "The setting could not be saved"
     },
     "about": {
       "devChannelUnlocked": "Dev update channel unlocked.",
