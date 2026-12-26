@@ -1,6 +1,6 @@
 // The connection to the plugin's v3 contract: finds out whether the rig speaks it and keeps the
 // live state up to date as docs/rebuild/CONTRACT.md, "Connecting", says. Runs only while the
-// developer switch settingsStore.rigConnectionMode is not on 'legacy'.
+// mode is not 'legacy', see connectionMode.js.
 //
 // It has no lifecycle of its own: rigConnections.js drives it together with the other connections.
 import { getPluginSocketUrl, getUrls, rawHttp } from '@/services/api/core';

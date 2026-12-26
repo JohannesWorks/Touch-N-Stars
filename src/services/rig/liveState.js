@@ -5,6 +5,7 @@ import { apiStore } from '@/store/store';
 import { useSettingsStore } from '@/store/settingsStore';
 import { slotForPath } from '@/utils/deviceSlots';
 import { LIST_TOPICS, messagePopups } from './listTopics';
+import { connectionMode } from './connectionMode';
 import { imageHistory } from './imageHistory';
 import { settleSources } from './rigConnections';
 import { TopicComparison } from './topicComparison';
@@ -100,11 +101,8 @@ export const TOPICS = {
 
 const infoKeyOf = (topic) => slotForPath(topic).infoKey;
 
-/** 'legacy' (default), 'compare' or 'v3'; anything else counts as 'legacy'. */
-export function rigConnectionMode() {
-  const mode = useSettingsStore().rigConnectionMode;
-  return ['compare', 'v3'].includes(mode) ? mode : 'legacy';
-}
+/** 'legacy', 'compare' or 'v3', see connectionMode.js. */
+export const rigConnectionMode = () => connectionMode(useSettingsStore().rigConnectionMode);
 
 class LiveState {
   // Topic -> last data. Holds only what is known right now: no failed topic, nothing old.

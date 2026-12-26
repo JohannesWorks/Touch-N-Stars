@@ -6,6 +6,7 @@ import { getActivePinia } from 'pinia';
 import { PINS_PORT, DEFAULT_PINS_DAEMON_API_TOKEN } from '../pinsConfig';
 import { getHttpAbortSignal } from '@/utils/httpLifecycle';
 import { noteEquipmentRequest } from './disconnectIntents';
+import { connectionMode } from '@/services/rig/connectionMode';
 import { limitLongRequest } from '@/services/rig/longRequests';
 import { noteMountMove } from '@/services/rig/mountMoves';
 import { rigInfo } from '@/services/rig/rigInfo';
@@ -45,7 +46,7 @@ const initializeStore = () => {
 export const isNinaApiForwarded = () => {
   if (rigInfo.capabilities?.ninaApi !== true) return false;
   initializeStore();
-  return settingsStore.rigConnectionMode === 'v3';
+  return connectionMode(settingsStore.rigConnectionMode) === 'v3';
 };
 
 const getBaseUrl = () => {

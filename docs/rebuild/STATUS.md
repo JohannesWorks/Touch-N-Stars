@@ -5,7 +5,7 @@ Last updated: 2026-12-26
 **Current phase: 2 and the first part of 3.** Phase 0 has met its exit criteria on NINA and on the test Pi. Phase 1 is finished on
 the branch; merging and releasing it waits for the agreement with the maintainer of PINS ([NICO.md](NICO.md)). The
 topics of all devices and the connection layer of the app are built and tested with simulators on both hosts; the app still uses
-the old way unless the developer switch is set. The existing sockets and hubs have
+the old way unless the developer switch is set; from app version 7 on the new way is the default. The existing sockets and hubs have
 one owner and are adapters. Dialogs, messages, progress and the running work are built on both sides. Open in phase 3:
 several real nights in comparison mode. Phase 4 is built on both sides. Of phase 5 the areas 1 to 12 are built and
 checked with simulators in the plugin and in the app, and in `v3` mode the app works without the ninaAPI. The mount goes into a beta only
@@ -137,6 +137,7 @@ old one overwrites the target temperature ([FEHLERLISTE.md](FEHLERLISTE.md) no. 
 | 2026-12-26 | While v3 delivers, the app asks the ninaAPI for nothing, so it works without one. Only for a device whose topic fails it is still asked, in case there is one. During a short outage the last values stay (maintaining agent) |
 | 2026-12-26 | `/info` names the host and its version. The app decides with it whether to talk to the PINS daemon, never about a feature NINA could have too (maintaining agent)                                                             |
 | 2026-12-26 | The content of a sequence comes from `/api/sequence/current` in `v3` mode, also where the app used `sequence/json` and `sequence/state` (maintaining agent)                                                                   |
+| 2026-12-26 | From app version 7 on, pre-releases included, `v3` is the default mode; before that it is `legacy`. The developer switch wins over it, and a rig without v3 is reached over the old paths (`connectionMode.js`)               |
 | 2026-12-25 | One plugin for NINA and PINS instead of the plugin and its PINS fork                                                                                                                                                          |
 | 2026-12-25 | The prototype is based on the newest PINS branch of the plugin (`nitr57/unstable`)                                                                                                                                            |
 | 2026-12-25 | The merged plugin requires NINA or PINS 3.3.0.1073 or later                                                                                                                                                                   |

@@ -7,17 +7,19 @@ PINS geprüft wurde: Tabelle „Changes and tests“ in [STATUS.md](STATUS.md).
 
 - Die Bereiche 1 bis 12 und Phase 4 sind in Plugin und App fertig und mit Simulatoren auf NINA und auf dem Test-Pi geprüft.
 - Mit dem neuen Weg braucht die App die ninaAPI nicht mehr. Fällt er aus, springt sie wieder ein, sofern sie da ist.
-- **Der alte Weg ist weiter Standard.** Den neuen schaltet nur der Entwicklerschalter `rigConnectionMode` ein (`compare` oder `v3`).
+- **Bis App-Version 6.x ist der alte Weg Standard, ab Version 7 der neue**, auch in den Betas von 7 (`src/services/rig/connectionMode.js`). Vorher
+  schaltet ihn nur der Entwicklerschalter `rigConnectionMode` ein (`compare` oder `v3`). Der Schalter hat immer Vorrang.
   Er hat **noch keine Bedienung in der App**.
-- Alles ist committet, nichts ist gepusht:
+- Das Plugin liegt seit 2026-12-26 als Version 2.0.0.0 im Fork von Johannes (`origin`), die App ist nur lokal committet:
 
 | Repository | Ordner          | Branch                         | Letzter Code-Commit |
 | ---------- | --------------- | ------------------------------ | ------------------- |
 | App        | `Touch-N-Stars` | `feature/one-contract-rebuild` | `1fcd2cfd9`         |
-| Plugin     | `tns-plugin-v3` | `feat/v3-camera-prototype`     | `6cd8029`           |
+| Plugin     | `tns-plugin-v3` | `feat/plugin-2.0`              | `d69464d`           |
 
-- Die Testsysteme sind zurückgestellt: Plugin 1.6.4.0 und die Profile vom 25.12., keine Simulatoren mehr. **Zum Testen des neuen
-  Wegs muss das neue Plugin erst wieder aufgespielt werden.**
+- **Seit 2026-12-26, 16:56 läuft auf NINA (Entwicklungsrechner) und dem Test-Pi das neue Plugin** (`6cd8029`, 1.6.4.1). Die mitgelieferte App
+  ist der Arbeitsstand des App-Branches, nur für den Test als Version `7.0.0-test1` gebaut; damit gilt der neue Weg ohne Schalter.
+  Sicherungen von Plugin und Profilen: `~/nina-plugin-backup/vor-test-2026-12-26-1650` und auf dem Pi `~/tns-plugin-backup-20261226-1650`.
 
 ## 1. Entscheidungen von Johannes
 
@@ -40,6 +42,8 @@ Die vollständige Liste steht in [NICO.md](NICO.md). Am wichtigsten:
 - [ ] MLAstro RPA: das einzige Plugin, das im neuen Weg noch die ninaAPI braucht.
 
 ## 3. Prüfungen, die nur Menschen machen können
+
+**Vor der ersten Beta von Version 7**, weil der neue Weg damit bei allen Testern gilt:
 
 - [ ] **Mehrere echte Nächte im Vergleichsmodus**, auf NINA und auf PINS. Abweichungen stehen danach im Log der App.
 - [ ] **Montierung an echter Hardware, vor jeder Beta:** Stopp während eines Schwenks, Sperre beim Parken, Verbindungsabbruch
