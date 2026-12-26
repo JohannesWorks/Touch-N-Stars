@@ -746,7 +746,7 @@ then. `dome.close` is `running` meanwhile and only `dome/stop` ends the wait. If
 somebody starts with NINA's own buttons is waited for in the same way; one of a sequence or another plugin, or one started after the closing, is not noticed and can stop it.
 
 **An opening that waits opens nothing any more if the roof was closed meanwhile**: it fails with `dome.notReached`, or with `dome.shutterClosing` while the shutter closes. As long as it waits it can
-always be canceled. `dome/close` ends an opening at any time, also one that closes the shutter first, as ASCOM domes do after an error, and is sent when the shutter stands still.
+always be canceled. The shutdown at the end of the night ends an opening too, whether it waits or moves the shutter, and `dome/open` is `dome.busy` while the shutdown runs. `dome/close` ends an opening at any time, also one that closes the shutter first, as ASCOM domes do after an error, and is sent when the shutter stands still.
 
 A slew or a sync that is canceled, or replaced by a newer motion, also stops a running opening on such domes: `dome.open` then fails with `dome.notReached`, and the shutter stays
 where it is until the next command.
@@ -1121,7 +1121,8 @@ Moving by hand is `/ws/mount`. The guide rate stays `/api/equipment/mount/guider
 ### Stop
 
 - There is **one** stop: `POST /api/v3/mount/stop` does the same as `stop` on [`/ws/mount`](#manual-slewing-wsmount), whose section "The stop button" applies. It ends slews, centering, park,
-  home, unpark and presses, whoever started them, and never waits behind anything.
+  home, unpark and presses, whoever started them, and never waits behind anything. On PINS also the slew to a guiding calibration position, that of the Guiding
+  Coach and a cone error measurement; of the daytime check for cone error only the move that is under way.
 - `DELETE /api/v3/jobs/<id>`, the timeout of a job and the shutdown at the end of the night send the same stop. Only waiting less would leave most mounts moving.
 - The job ends as `canceled` when the mount stands. The mount is watched until NINA has returned from the command: a movement the driver begins only after the
   abort is aborted at once. After a stop, a centering sends neither a sync nor a slew any more.
