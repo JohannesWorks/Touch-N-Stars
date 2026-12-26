@@ -4666,7 +4666,8 @@
         "cropCardTitle": "Àrea d'imatge i nombre d'estels",
         "cropCardHf": "Hocus Focus fa servir aquest retall en cada mesura d'estels, inclòs el seu autoenfocament, mentre 'Utilitza el retall d'AF' estigui activat. El límit d'estels més brillants també s'aplica al seu autoenfocament.",
         "starDetectionTitle": "Detecció d'estels (Hocus Focus)",
-        "starDetectionHf": "Com Hocus Focus troba i mesura els estels de cada imatge."
+        "starDetectionHf": "Com Hocus Focus troba i mesura els estels de cada imatge.",
+        "filterOffsetsOff": "Mentre estigui desactivat, N.I.N.A. no fa servir els desplaçaments d'enfoc dels filtres."
       },
       "indi": {
         "settings": "Configuració de l'enfocador"
@@ -5827,7 +5828,15 @@
         "Calibrate": "Calibra",
         "commandFailed": "Comanda no compatible amb aquest dispositiu",
         "SlotNum": "Nombre de ranures",
-        "slotNumDefault": "Per defecte"
+        "slotNumDefault": "Per defecte",
+        "useDefault": "Usa el valor per defecte",
+        "offsetValue": "Desplaçament {value}",
+        "exposureOwn": "AF {seconds} s",
+        "exposureDefault": "AF {seconds} s (per defecte)",
+        "swap": "Intercanvia les posicions",
+        "swapQuestion": "{filter} passa a la posició {position} i {other} a la posició {otherPosition}. Els filtres han d'estar així a la roda. Després, torna a carregar la seqüència oberta.",
+        "swapBinning": "Els seus binnings són diferents i es queden a la posició; canvia'ls a N.I.N.A.",
+        "swapLocked": "La posició no es pot canviar mentre s'executa una seqüència o gira la roda."
       },
       "indi": {
         "settings": "Configuració de la roda de filtres"
@@ -5861,18 +5870,34 @@
         "OvershootDirection": "Direcció del sobreimpuls",
         "OvershootAngle": "Angle de sobreimpuls",
         "Backlash": "Joc",
-        "ResetPosition": "Restableix la posició zero"
+        "ResetPosition": "Restableix la posició zero",
+        "confirmReset": "Vols fer servir la posició actual del rotador com a posició zero? Aquesta acció no es pot desfer."
       },
       "indi": {
         "settings": "Configuració del rotador"
       },
-      "solvedPositionAngle": "Angle del cel resolt"
+      "solvedPositionAngle": "Angle del cel resolt",
+      "target": "Gira a (°)",
+      "reverse": "Inverteix el sentit",
+      "adjusted": "Fora del rang permès, N.I.N.A. gira a {angle}. L'enquadrament de la imatge hi és el mateix.",
+      "range": "Rang permès: de {from} a {to}",
+      "stop": "Atura"
     },
     "flat": {
       "please_connect_flatDevice": "Connecta el dispositiu de flats",
       "cover": {
         "close": "Tanca la tapa",
-        "open": "Obre la tapa"
+        "open": "Obre la tapa",
+        "opening": "La tapa s'obre …",
+        "closing": "La tapa es tanca …",
+        "state": {
+          "open": "Tapa oberta",
+          "closed": "Tapa tancada",
+          "between": "Tapa ni oberta ni tancada",
+          "error": "La tapa indica un error",
+          "unknown": "Posició de la tapa desconeguda"
+        },
+        "unanswered": "La tapa no ha arribat a la posició en un minut. El motiu és a N.I.N.A."
       },
       "title": "Panell de flats",
       "settings": {
@@ -5891,12 +5916,15 @@
           "brightness": "Brillantor",
           "time": "Temps (s)",
           "confirmTitle": "Elimina la configuració",
-          "confirmMessage": "Estàs segur que vols eliminar aquesta configuració d'exposició de flats entrenada?"
+          "confirmMessage": "Estàs segur que vols eliminar aquesta configuració d'exposició de flats entrenada?",
+          "add": "Afegeix una exposició",
+          "empty": "Encara no hi ha exposicions. N.I.N.A. les afegeix quan fa flats amb aquest panell."
         }
       },
       "indi": {
         "settings": "Configuració del dispositiu de flats"
-      }
+      },
+      "light": "Llum"
     },
     "flatassistant": {
       "title": "Assistent de flats",
@@ -6003,7 +6031,9 @@
       },
       "sv241pro": {
         "preConnectDelay": "Retard de preconnexió (ms)"
-      }
+      },
+      "empty": "El dispositiu no indica cap port.",
+      "value": "Valor"
     },
     "celestiaAtlas": {
       "editor": {
@@ -6478,7 +6508,12 @@
       "switchSet": "No s'ha pogut ajustar l'interruptor",
       "guidingStop": "No s'ha pogut aturar el guiatge",
       "guidingPictures": "No s'ha pogut iniciar la càmera de guiatge",
-      "guidingStar": "No s'ha pogut triar cap estrella de guiatge"
+      "guidingStar": "No s'ha pogut triar cap estrella de guiatge",
+      "rotatorStop": "No s'ha pogut aturar el rotador",
+      "deviceSetting": "No s'ha pogut desar la configuració",
+      "filterList": "No s'ha pogut canviar la llista de filtres",
+      "plateSolveFilter": "Torna a triar el filtre de plate solving, no s'ha pogut traslladar",
+      "trainedFlats": "Revisa els filtres dels flats entrenats, no s'han pogut traslladar tots"
     },
     "about": {
       "devChannelUnlocked": "Canal d'actualització dev desbloquejat.",

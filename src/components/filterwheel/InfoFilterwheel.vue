@@ -24,7 +24,7 @@
       :Name="$t('components.filterwheel.position')"
       :Value="
         store.filterInfo.SelectedFilter && store.filterInfo.SelectedFilter.Position !== undefined
-          ? store.filterInfo.SelectedFilter.Position
+          ? store.filterInfo.SelectedFilter.Position + 1
           : ''
       "
     />

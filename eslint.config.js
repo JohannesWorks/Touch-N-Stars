@@ -97,6 +97,8 @@ export default defineConfig([
       // Many values of many filters: one queue, so copying them to all filters does not send dozens
       // of writes at once.
       'src/composables/useFlatSetup.js',
+      // Swapping two filters is many writes that count only together, or are taken back.
+      'src/composables/useFilterList.js',
 
       // Values bound to a store instead of the profile snapshot.
       'src/components/camera/settingsCamera.vue',

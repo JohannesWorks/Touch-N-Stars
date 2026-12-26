@@ -21,6 +21,7 @@
 import { onMounted, ref, watch } from 'vue';
 import apiService from '@/services/apiService';
 import { useFilterStore } from '@/store/filterStore';
+import { reportBackendRefusal } from '@/utils/backendErrors';
 
 const filterStore = useFilterStore();
 const alias = ref('');
@@ -38,9 +39,10 @@ watch(
 
 async function setAlias() {
   try {
-    await apiService.filterAction(
+    const response = await apiService.filterAction(
       `set-setting?settingName=FilterWheelAlias&newValue=${encodeURIComponent(alias.value)}`
     );
+    reportBackendRefusal(response, 'components.backendErrors.deviceSetting');
   } catch (error) {
     console.log('[pinsSetFilterWheelAlias] Error:', error);
   }

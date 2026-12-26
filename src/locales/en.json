@@ -4675,7 +4675,8 @@
         "cropCardTitle": "Image area and star count",
         "cropCardHf": "Hocus Focus uses this crop for every star measurement, its autofocus included, as long as Use AutoFocus Crop is on. The brightest stars limit also applies to its autofocus.",
         "starDetectionTitle": "Star detection (Hocus Focus)",
-        "starDetectionHf": "How Hocus Focus finds and measures the stars in each image."
+        "starDetectionHf": "How Hocus Focus finds and measures the stars in each image.",
+        "filterOffsetsOff": "While this is off, N.I.N.A. does not use the focus offsets of the filters."
       },
       "indi": {
         "settings": "Focuser Settings"
@@ -5827,7 +5828,15 @@
         "Calibrate": "Calibrate",
         "commandFailed": "Command not supported by this device",
         "SlotNum": "Number of Slots",
-        "slotNumDefault": "Default"
+        "slotNumDefault": "Default",
+        "useDefault": "Use the default",
+        "offsetValue": "Offset {value}",
+        "exposureOwn": "AF {seconds} s",
+        "exposureDefault": "AF {seconds} s (default)",
+        "swap": "Swap places",
+        "swapQuestion": "{filter} moves to position {position}, {other} to position {otherPosition}. The filters have to sit in the wheel this way. Load an open sequence again afterwards.",
+        "swapBinning": "Their binnings differ and stay with the position; change them in N.I.N.A.",
+        "swapLocked": "The position cannot be changed while a sequence runs or the wheel turns."
       },
       "indi": {
         "settings": "Filter Wheel Settings"
@@ -6501,7 +6510,10 @@
       "guidingPictures": "The guide camera could not be started",
       "guidingStar": "No guide star could be chosen",
       "rotatorStop": "Rotator could not be stopped",
-      "deviceSetting": "The setting could not be saved"
+      "deviceSetting": "The setting could not be saved",
+      "filterList": "The filter list could not be changed",
+      "plateSolveFilter": "Choose the plate solving filter again, it could not be moved along",
+      "trainedFlats": "Check the filters of the trained flats, they could not all be moved along"
     },
     "about": {
       "devChannelUnlocked": "Dev update channel unlocked.",

@@ -4,10 +4,7 @@
     <settings-sensor />
     <settingsMount v-if="store.isPINS" />
     <!-- The filter wheel page is hidden in the simple mode, so its filter list lives here too -->
-    <div v-if="hasFilterWheel" class="tns-card flex flex-col gap-2 sm:gap-3">
-      <h3 class="tns-section-title">{{ $t('components.filterwheel.settings.title') }}</h3>
-      <FilterSettings />
-    </div>
+    <FilterSettings v-if="hasFilterWheel" />
   </div>
 </template>
 

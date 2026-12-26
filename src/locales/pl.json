@@ -4585,7 +4585,8 @@
         "cropCardTitle": "Obszar obrazu i liczba gwiazd",
         "cropCardHf": "Hocus Focus używa tego przycięcia przy każdym pomiarze gwiazd, również we własnym autofokusie, dopóki 'Użyj obcięcia autofokusu' jest włączone. Limit najjaśniejszych gwiazd dotyczy też jego autofokusu.",
         "starDetectionTitle": "Wykrywanie gwiazd (Hocus Focus)",
-        "starDetectionHf": "Jak Hocus Focus znajduje i mierzy gwiazdy na każdym obrazie."
+        "starDetectionHf": "Jak Hocus Focus znajduje i mierzy gwiazdy na każdym obrazie.",
+        "filterOffsetsOff": "Gdy ta opcja jest wyłączona, N.I.N.A. nie używa przesunięć ostrości filtrów."
       },
       "indi": {
         "settings": "Ustawienia focusera"
@@ -5781,7 +5782,15 @@
         "commandFailed": "Polecenie nie jest obsługiwane przez to urządzenie",
         "deviceSpecific": "Ustawienia urządzenia",
         "SlotNum": "Liczba slotów",
-        "slotNumDefault": "Domyślny"
+        "slotNumDefault": "Domyślny",
+        "useDefault": "Użyj wartości domyślnej",
+        "offsetValue": "Offset {value}",
+        "exposureOwn": "AF {seconds} s",
+        "exposureDefault": "AF {seconds} s (domyślnie)",
+        "swap": "Zamień miejscami",
+        "swapQuestion": "{filter} przechodzi na pozycję {position}, a {other} na pozycję {otherPosition}. Filtry muszą być tak ułożone w kole. Potem wczytaj ponownie otwartą sekwencję.",
+        "swapBinning": "Ich binning się różni i pozostaje przy pozycji; zmień go w N.I.N.A.",
+        "swapLocked": "Pozycji nie można zmienić, gdy działa sekwencja lub obraca się koło filtrów."
       },
       "indi": {
         "settings": "Ustawienia koła filtrującego"
@@ -5815,18 +5824,34 @@
         "OvershootDirection": "Kierunek przekroczenia",
         "OvershootAngle": "Kąt przekroczenia",
         "Backlash": "Luz zwrotny",
-        "ResetPosition": "Zresetuj pozycję zerową"
+        "ResetPosition": "Zresetuj pozycję zerową",
+        "confirmReset": "Użyć bieżącej pozycji rotatora jako pozycji zerowej? Tej operacji nie można cofnąć."
       },
       "indi": {
         "settings": "Ustawienia rotatora"
       },
-      "solvedPositionAngle": "Rozwiązany kąt na niebie"
+      "solvedPositionAngle": "Rozwiązany kąt na niebie",
+      "target": "Obróć do (°)",
+      "reverse": "Odwróć kierunek",
+      "adjusted": "Poza dozwolonym zakresem N.I.N.A. obraca zamiast tego do {angle}. Kadr obrazu jest tam taki sam.",
+      "range": "Dozwolony zakres: od {from} do {to}",
+      "stop": "Zatrzymaj"
     },
     "flat": {
       "please_connect_flatDevice": "Proszę podłączyć urządzenie flat",
       "cover": {
-        "close": "zamknij pokrywę",
-        "open": "otwórz pokrywę"
+        "close": "Zamknij pokrywę",
+        "open": "Otwórz pokrywę",
+        "opening": "Pokrywa się otwiera …",
+        "closing": "Pokrywa się zamyka …",
+        "state": {
+          "open": "Pokrywa otwarta",
+          "closed": "Pokrywa zamknięta",
+          "between": "Pokrywa ani otwarta, ani zamknięta",
+          "error": "Pokrywa zgłasza błąd",
+          "unknown": "Położenie pokrywy nieznane"
+        },
+        "unanswered": "Pokrywa nie dotarła na miejsce w ciągu minuty. Powód znajdziesz w N.I.N.A."
       },
       "title": "Panel flat",
       "settings": {
@@ -5845,12 +5870,15 @@
           "brightness": "Jasność",
           "time": "Czas (s)",
           "confirmTitle": "Usuń ustawienie",
-          "confirmMessage": "Czy na pewno chcesz usunąć to wyuczone ustawienie ekspozycji flat?"
+          "confirmMessage": "Czy na pewno chcesz usunąć to wyuczone ustawienie ekspozycji flat?",
+          "add": "Dodaj ekspozycję",
+          "empty": "Brak ekspozycji. N.I.N.A. dodaje je podczas wykonywania flatów z tym panelem."
         }
       },
       "indi": {
         "settings": "Ustawienia urządzenia flat"
-      }
+      },
+      "light": "Światło"
     },
     "flatassistant": {
       "title": "Asystent flat",
@@ -5957,7 +5985,9 @@
       },
       "sv241pro": {
         "preConnectDelay": "Opóźnienie wstępnego połączenia (ms)"
-      }
+      },
+      "empty": "Urządzenie nie zgłasza żadnych portów.",
+      "value": "Wartość"
     },
     "celestiaAtlas": {
       "editor": {
@@ -6478,7 +6508,12 @@
       "switchSet": "Nie udało się ustawić przełącznika",
       "guidingStop": "Nie udało się zatrzymać prowadzenia",
       "guidingPictures": "Nie udało się uruchomić kamery prowadzącej",
-      "guidingStar": "Nie udało się wybrać gwiazdy prowadzącej"
+      "guidingStar": "Nie udało się wybrać gwiazdy prowadzącej",
+      "rotatorStop": "Nie udało się zatrzymać rotatora",
+      "deviceSetting": "Nie udało się zapisać ustawienia",
+      "filterList": "Nie udało się zmienić listy filtrów",
+      "plateSolveFilter": "Wybierz ponownie filtr do plate solvingu, nie udało się go przenieść",
+      "trainedFlats": "Sprawdź filtry wyuczonych flatów, nie wszystkie udało się przenieść"
     },
     "about": {
       "devChannelUnlocked": "Odblokowano kanał aktualizacji dev.",

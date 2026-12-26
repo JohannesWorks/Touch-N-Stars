@@ -201,6 +201,9 @@ and says so when nothing moves. `stop` ends every movement and the following; it
 N.I.N.A. reports no movement of a flat panel cover, so `useFlatCover()` waits until it is where it should be. Outside the
 allowed range the rotator turns to another position than asked; `src/utils/rotatorState.js` repeats that rule to say so.
 
+The Advanced API reports a filter by its position (`Id`) but changes to it by its place in the profile list, so both must
+stay equal: never write `Position`. `useFilterList().swap()` swaps what the two slots hold instead.
+
 The app settings (`SettingsComp`) are an overview of areas too, built from the same parts (`useOverview()`, `OverviewNav`,
 `SettingRow`, `SearchField`). `src/utils/settingsAreas.js` lists the areas; the label of a new setting belongs into `search`
 there, or the search does not find it. The PINS administration is a block of it: `/pins` opens the same page at that block, and

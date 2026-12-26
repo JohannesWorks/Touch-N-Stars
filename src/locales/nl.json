@@ -4585,7 +4585,8 @@
         "cropCardTitle": "Beelduitsnede en aantal sterren",
         "cropCardHf": "Hocus Focus gebruikt deze uitsnede voor elke stermeting, ook in zijn eigen autofocus, zolang 'Autofocus-uitsnede gebruiken' aan staat. De limiet voor de helderste sterren geldt ook voor zijn autofocus.",
         "starDetectionTitle": "Sterdetectie (Hocus Focus)",
-        "starDetectionHf": "Hoe Hocus Focus de sterren in elk beeld vindt en meet."
+        "starDetectionHf": "Hoe Hocus Focus de sterren in elk beeld vindt en meet.",
+        "filterOffsetsOff": "Zolang dit uit staat, gebruikt N.I.N.A. de focusafwijkingen van de filters niet."
       },
       "indi": {
         "settings": "Focuser-instellingen"
@@ -5781,7 +5782,15 @@
         "commandFailed": "Commando wordt niet ondersteund door dit apparaat",
         "deviceSpecific": "Apparaatinstellingen",
         "SlotNum": "Aantal slots",
-        "slotNumDefault": "Standaard"
+        "slotNumDefault": "Standaard",
+        "useDefault": "Standaard gebruiken",
+        "offsetValue": "Offset {value}",
+        "exposureOwn": "AF {seconds} s",
+        "exposureDefault": "AF {seconds} s (standaard)",
+        "swap": "Plaatsen wisselen",
+        "swapQuestion": "{filter} gaat naar positie {position}, {other} naar positie {otherPosition}. De filters moeten ook zo in het filterwiel zitten. Laad een geopende sequentie daarna opnieuw.",
+        "swapBinning": "Hun binning verschilt en blijft bij de positie; wijzig die in N.I.N.A.",
+        "swapLocked": "De positie kan niet worden gewijzigd terwijl een sequentie loopt of het filterwiel draait."
       },
       "indi": {
         "settings": "Filterwielinstellingen"
@@ -5815,18 +5824,34 @@
         "OvershootDirection": "Overschrijdingsrichting",
         "OvershootAngle": "Overschrijdingshoek",
         "Backlash": "Hysterese",
-        "ResetPosition": "Nulpositie opnieuw instellen"
+        "ResetPosition": "Nulpositie opnieuw instellen",
+        "confirmReset": "De huidige positie van de rotator als nulpositie gebruiken? Dit kan niet ongedaan worden gemaakt."
       },
       "indi": {
         "settings": "Rotator-instellingen"
       },
-      "solvedPositionAngle": "Opgeloste hemelhoek"
+      "solvedPositionAngle": "Opgeloste hemelhoek",
+      "target": "Draaien naar (°)",
+      "reverse": "Draairichting omkeren",
+      "adjusted": "Buiten het toegestane bereik draait N.I.N.A. in plaats daarvan naar {angle}. De beelduitsnede is daar dezelfde.",
+      "range": "Toegestaan bereik: {from} tot {to}",
+      "stop": "Stop"
     },
     "flat": {
       "please_connect_flatDevice": "Verbind met flat apparaat",
       "cover": {
-        "close": "sluit cover",
-        "open": "open deksel"
+        "close": "Deksel sluiten",
+        "open": "Deksel openen",
+        "opening": "Deksel gaat open …",
+        "closing": "Deksel gaat dicht …",
+        "state": {
+          "open": "Deksel open",
+          "closed": "Deksel gesloten",
+          "between": "Deksel niet open en niet gesloten",
+          "error": "Deksel meldt een fout",
+          "unknown": "Positie van het deksel onbekend"
+        },
+        "unanswered": "Het deksel was na een minuut niet op zijn plaats. De reden staat in N.I.N.A."
       },
       "title": "Flatpanel",
       "settings": {
@@ -5845,12 +5870,15 @@
           "brightness": "Helderheid",
           "time": "Tijd (s)",
           "confirmTitle": "Instelling verwijderen",
-          "confirmMessage": "Weet u zeker dat u deze instelling voor getrainde flat-belichting wilt verwijderen?"
+          "confirmMessage": "Weet u zeker dat u deze instelling voor getrainde flat-belichting wilt verwijderen?",
+          "add": "Belichting toevoegen",
+          "empty": "Nog geen belichtingen. N.I.N.A. voegt ze toe bij het maken van flats met dit paneel."
         }
       },
       "indi": {
         "settings": "Flatdevice-instellingen"
-      }
+      },
+      "light": "Licht"
     },
     "flatassistant": {
       "title": "Flat assistent",
@@ -5957,7 +5985,9 @@
       },
       "sv241pro": {
         "preConnectDelay": "Vertraging vóór verbinding (ms)"
-      }
+      },
+      "empty": "Het apparaat meldt geen poorten.",
+      "value": "Waarde"
     },
     "celestiaAtlas": {
       "editor": {
@@ -6478,7 +6508,12 @@
       "switchSet": "Schakelaar kon niet worden ingesteld",
       "guidingStop": "Guiding kon niet worden gestopt",
       "guidingPictures": "De guidecamera kon niet worden gestart",
-      "guidingStar": "Er kon geen guidester worden gekozen"
+      "guidingStar": "Er kon geen guidester worden gekozen",
+      "rotatorStop": "Rotator kon niet worden gestopt",
+      "deviceSetting": "De instelling kon niet worden opgeslagen",
+      "filterList": "De filterlijst kon niet worden gewijzigd",
+      "plateSolveFilter": "Kies het filter voor plate solving opnieuw, het kon niet worden meeverplaatst",
+      "trainedFlats": "Controleer de filters van de getrainde flats, niet alle konden worden meeverplaatst"
     },
     "about": {
       "devChannelUnlocked": "Dev Update Kanaal ontgrendeld.",

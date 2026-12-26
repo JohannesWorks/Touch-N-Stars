@@ -88,6 +88,9 @@ export const SETTINGS_AREAS = [
       `${S}.mount.max_slew_rate`,
       'components.mount.settings.telescope_settle_time',
       'components.filterwheel.settings.title',
+      'components.filterwheel.settings.FilterWheelFilters.FocusOffset',
+      'components.focuser.settings.UseFilterWheelOffsets',
+      'components.focuser.settings.AutoFocusFilter',
     ],
   },
   {

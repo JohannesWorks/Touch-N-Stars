@@ -4626,7 +4626,8 @@
         "cropCardTitle": "Bildausschnitt und Sternanzahl",
         "cropCardHf": "Hocus Focus nutzt diesen Ausschnitt für jede Sternmessung, auch im eigenen Autofokus, solange 'AutoFocus-Zuschnitt verwenden' an ist. Die Grenze für die hellsten Sterne gilt auch für seinen Autofokus.",
         "starDetectionTitle": "Sternerkennung (Hocus Focus)",
-        "starDetectionHf": "Wie Hocus Focus die Sterne in jedem Bild findet und vermisst."
+        "starDetectionHf": "Wie Hocus Focus die Sterne in jedem Bild findet und vermisst.",
+        "filterOffsetsOff": "Solange das aus ist, verwendet N.I.N.A. die Fokus-Offsets der Filter nicht."
       },
       "indi": {
         "settings": "Fokussierer-Einstellungen"
@@ -5822,7 +5823,15 @@
         "commandFailed": "Befehl wird von diesem Gerät nicht unterstützt",
         "deviceSpecific": "Geräteeinstellungen",
         "SlotNum": "Anzahl Slots",
-        "slotNumDefault": "Standard"
+        "slotNumDefault": "Standard",
+        "useDefault": "Standard verwenden",
+        "offsetValue": "Offset {value}",
+        "exposureOwn": "AF {seconds} s",
+        "exposureDefault": "AF {seconds} s (Standard)",
+        "swap": "Plätze tauschen",
+        "swapQuestion": "{filter} kommt auf Position {position}, {other} auf Position {otherPosition}. Die Filter müssen auch so im Filterrad sitzen. Lade eine geöffnete Sequenz danach neu.",
+        "swapBinning": "Das Binning der beiden ist verschieden und bleibt bei der Position; ändere es in N.I.N.A.",
+        "swapLocked": "Die Position lässt sich nicht ändern, während eine Sequenz läuft oder das Filterrad dreht."
       },
       "indi": {
         "settings": "Filterrad-Einstellungen"
@@ -5843,7 +5852,7 @@
       "connected": "Verbunden",
       "disconnected": "Getrennt",
       "currentPosition": "Aktuelle Position",
-      "moving": "Bewegt sich ",
+      "moving": "Bewegt sich",
       "stationary": "Stationär",
       "settings": {
         "title": "Rotator-Einstellungen",
@@ -5853,21 +5862,37 @@
         "RangeType": "Bereichstyp",
         "RangeStartMechanicalPosition": "Mechanische Startposition (°)",
         "Overshoot": "Overshoot",
-        "OvershootDirection": "Overshoot Richung",
-        "OvershootAngle": "Overshoot Winkel",
+        "OvershootDirection": "Overshoot-Richtung",
+        "OvershootAngle": "Overshoot-Winkel",
         "Backlash": "Spiel",
-        "ResetPosition": "Nullposition zurücksetzen"
+        "ResetPosition": "Nullposition zurücksetzen",
+        "confirmReset": "Die aktuelle Position des Rotators als Nullposition verwenden? Das lässt sich nicht rückgängig machen."
       },
       "indi": {
         "settings": "Rotator-Einstellungen"
       },
-      "solvedPositionAngle": "Gelöster Himmelswinkel"
+      "solvedPositionAngle": "Gelöster Himmelswinkel",
+      "target": "Drehen auf (°)",
+      "reverse": "Drehrichtung umkehren",
+      "adjusted": "Außerhalb des erlaubten Bereichs dreht N.I.N.A. stattdessen auf {angle}. Der Bildausschnitt ist dort derselbe.",
+      "range": "Erlaubter Bereich: {from} bis {to}",
+      "stop": "Stop"
     },
     "flat": {
       "please_connect_flatDevice": "Bitte Flatpanel verbinden",
       "cover": {
         "close": "Deckel schließen",
-        "open": "Deckel öffnen"
+        "open": "Deckel öffnen",
+        "opening": "Deckel öffnet …",
+        "closing": "Deckel schließt …",
+        "state": {
+          "open": "Deckel offen",
+          "closed": "Deckel geschlossen",
+          "between": "Deckel weder offen noch geschlossen",
+          "error": "Deckel meldet einen Fehler",
+          "unknown": "Deckelposition unbekannt"
+        },
+        "unanswered": "Der Deckel ist nach einer Minute nicht angekommen. Den Grund findest du in N.I.N.A."
       },
       "title": "Flatpanel",
       "settings": {
@@ -5886,12 +5911,15 @@
           "brightness": "Helligkeit",
           "time": "Zeit (s)",
           "confirmTitle": "Einstellung entfernen",
-          "confirmMessage": "Diese trainierte Flat-Belichtung wirklich entfernen?"
+          "confirmMessage": "Diese trainierte Flat-Belichtung wirklich entfernen?",
+          "add": "Belichtung hinzufügen",
+          "empty": "Noch keine Belichtungen. N.I.N.A. legt sie an, wenn es mit diesem Panel Flats aufnimmt."
         }
       },
       "indi": {
         "settings": "Flat-Gerät-Einstellungen"
-      }
+      },
+      "light": "Licht"
     },
     "flatassistant": {
       "title": "Flat-Assistent",
@@ -5998,7 +6026,9 @@
       },
       "sv241pro": {
         "preConnectDelay": "Pre-Connect-Verzögerung (ms)"
-      }
+      },
+      "empty": "Das Gerät meldet keine Anschlüsse.",
+      "value": "Wert"
     },
     "celestiaAtlas": {
       "editor": {
@@ -6478,7 +6508,12 @@
       "switchSet": "Schalter konnte nicht gesetzt werden",
       "guidingStop": "Guiding konnte nicht gestoppt werden",
       "guidingPictures": "Die Guiding-Kamera konnte nicht gestartet werden",
-      "guidingStar": "Es konnte kein Leitstern gewählt werden"
+      "guidingStar": "Es konnte kein Leitstern gewählt werden",
+      "rotatorStop": "Der Rotator konnte nicht gestoppt werden",
+      "deviceSetting": "Die Einstellung konnte nicht gespeichert werden",
+      "filterList": "Die Filterliste konnte nicht geändert werden",
+      "plateSolveFilter": "Wähle den Plate-Solving-Filter neu, er konnte nicht mitgenommen werden",
+      "trainedFlats": "Prüfe die Filter der trainierten Flats, nicht alle konnten mitgenommen werden"
     },
     "about": {
       "devChannelUnlocked": "Dev-Update-Kanal freigeschaltet.",

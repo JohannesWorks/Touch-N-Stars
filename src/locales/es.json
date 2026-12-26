@@ -4585,7 +4585,8 @@
         "cropCardTitle": "Área de imagen y número de estrellas",
         "cropCardHf": "Hocus Focus usa este recorte para cada medición de estrellas, incluido su autoenfoque, mientras 'Usar Recorte de Enfoque Automático' esté activado. El límite de estrellas más brillantes también se aplica a su autoenfoque.",
         "starDetectionTitle": "Detección de estrellas (Hocus Focus)",
-        "starDetectionHf": "Cómo Hocus Focus encuentra y mide las estrellas en cada imagen."
+        "starDetectionHf": "Cómo Hocus Focus encuentra y mide las estrellas en cada imagen.",
+        "filterOffsetsOff": "Mientras esté desactivado, N.I.N.A. no usa los offsets de enfoque de los filtros."
       },
       "indi": {
         "settings": "Configuración del enfocador"
@@ -5781,7 +5782,15 @@
         "commandFailed": "Comando no soportado por este dispositivo",
         "deviceSpecific": "Configuración del dispositivo",
         "SlotNum": "Número de ranuras",
-        "slotNumDefault": "Predeterminado"
+        "slotNumDefault": "Predeterminado",
+        "useDefault": "Usar el valor predeterminado",
+        "offsetValue": "Offset {value}",
+        "exposureOwn": "AF {seconds} s",
+        "exposureDefault": "AF {seconds} s (predeterminado)",
+        "swap": "Intercambiar posiciones",
+        "swapQuestion": "{filter} pasa a la posición {position} y {other} a la posición {otherPosition}. Los filtros deben estar así en la rueda. Después, vuelve a cargar la secuencia abierta.",
+        "swapBinning": "Sus binnings son distintos y se quedan en la posición; cámbialos en N.I.N.A.",
+        "swapLocked": "La posición no se puede cambiar mientras se ejecuta una secuencia o gira la rueda."
       },
       "indi": {
         "settings": "Configuración de la rueda portafiltros"
@@ -5815,18 +5824,34 @@
         "OvershootDirection": "Dirección de sobreimpulso",
         "OvershootAngle": "Ángulo de sobreimpulso",
         "Backlash": "Backlash",
-        "ResetPosition": "Restablecer la posición cero"
+        "ResetPosition": "Restablecer la posición cero",
+        "confirmReset": "¿Usar la posición actual del rotador como posición cero? Esta acción no se puede deshacer."
       },
       "indi": {
         "settings": "Configuración del rotador"
       },
-      "solvedPositionAngle": "Ángulo del cielo resuelto"
+      "solvedPositionAngle": "Ángulo del cielo resuelto",
+      "target": "Girar a (°)",
+      "reverse": "Invertir el sentido",
+      "adjusted": "Fuera del rango permitido, N.I.N.A. gira a {angle} en su lugar. El encuadre de la imagen es el mismo.",
+      "range": "Rango permitido: de {from} a {to}",
+      "stop": "Detener"
     },
     "flat": {
       "please_connect_flatDevice": "Por favor conectar panel de flat",
       "cover": {
-        "close": "cerrar tapa",
-        "open": "abrir tapa"
+        "close": "Cerrar tapa",
+        "open": "Abrir tapa",
+        "opening": "Abriendo tapa …",
+        "closing": "Cerrando tapa …",
+        "state": {
+          "open": "Tapa abierta",
+          "closed": "Tapa cerrada",
+          "between": "Tapa ni abierta ni cerrada",
+          "error": "La tapa indica un error",
+          "unknown": "Posición de la tapa desconocida"
+        },
+        "unanswered": "La tapa no llegó a su posición en un minuto. El motivo está en N.I.N.A."
       },
       "title": "Panel de Flat",
       "settings": {
@@ -5845,12 +5870,15 @@
           "brightness": "Brillo",
           "time": "Tiempo (s)",
           "confirmTitle": "Eliminar configuración",
-          "confirmMessage": "¿Está seguro de que desea eliminar esta configuración de exposición de flats entrenada?"
+          "confirmMessage": "¿Está seguro de que desea eliminar esta configuración de exposición de flats entrenada?",
+          "add": "Añadir exposición",
+          "empty": "Aún no hay exposiciones. N.I.N.A. las añade al tomar flats con este panel."
         }
       },
       "indi": {
         "settings": "Configuración del dispositivo de flats"
-      }
+      },
+      "light": "Luz"
     },
     "flatassistant": {
       "title": "Asistente de flats",
@@ -5957,7 +5985,9 @@
       },
       "sv241pro": {
         "preConnectDelay": "Retardo previo a la conexión (ms)"
-      }
+      },
+      "empty": "El dispositivo no indica ningún puerto.",
+      "value": "Valor"
     },
     "celestiaAtlas": {
       "editor": {
@@ -6478,7 +6508,12 @@
       "switchSet": "No se pudo ajustar el interruptor",
       "guidingStop": "No se pudo detener el guiado",
       "guidingPictures": "No se pudo iniciar la cámara guía",
-      "guidingStar": "No se pudo elegir ninguna estrella guía"
+      "guidingStar": "No se pudo elegir ninguna estrella guía",
+      "rotatorStop": "No se pudo detener el rotador",
+      "deviceSetting": "No se pudo guardar el ajuste",
+      "filterList": "No se pudo cambiar la lista de filtros",
+      "plateSolveFilter": "Elige de nuevo el filtro de plate solving, no se pudo trasladar",
+      "trainedFlats": "Revisa los filtros de los flats entrenados, no se pudieron trasladar todos"
     },
     "about": {
       "devChannelUnlocked": "Canal de actualización dev desbloqueado.",

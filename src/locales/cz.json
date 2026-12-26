@@ -4585,7 +4585,8 @@
         "cropCardTitle": "Oblast snímku a počet hvězd",
         "cropCardHf": "Hocus Focus používá tento ořez při každém měření hvězd, včetně vlastního automatického zaostřování, dokud je zapnuto 'Použít oříznutí automatického zaostření'. Limit nejjasnějších hvězd platí i pro jeho automatické zaostřování.",
         "starDetectionTitle": "Detekce hvězd (Hocus Focus)",
-        "starDetectionHf": "Jak Hocus Focus hledá a měří hvězdy v každém snímku."
+        "starDetectionHf": "Jak Hocus Focus hledá a měří hvězdy v každém snímku.",
+        "filterOffsetsOff": "Dokud je to vypnuté, N.I.N.A. nepoužívá posuny zaostření filtrů."
       },
       "indi": {
         "settings": "Nastavení zaostřovače"
@@ -5781,7 +5782,15 @@
         "commandFailed": "Příkaz není tímto zařízením podporován",
         "deviceSpecific": "Nastavení zařízení",
         "SlotNum": "Počet slotů",
-        "slotNumDefault": "Výchozí"
+        "slotNumDefault": "Výchozí",
+        "useDefault": "Použít výchozí",
+        "offsetValue": "Offset {value}",
+        "exposureOwn": "AF {seconds} s",
+        "exposureDefault": "AF {seconds} s (výchozí)",
+        "swap": "Prohodit místa",
+        "swapQuestion": "{filter} se přesune na pozici {position}, {other} na pozici {otherPosition}. Filtry musí být takto umístěny i v kole. Otevřenou sekvenci pak načtěte znovu.",
+        "swapBinning": "Jejich binning se liší a zůstává u pozice; změňte jej v N.I.N.A.",
+        "swapLocked": "Pozici nelze změnit, když běží sekvence nebo se kolo otáčí."
       },
       "indi": {
         "settings": "Nastavení filtračního kola"
@@ -5815,18 +5824,34 @@
         "OvershootDirection": "Směr přestřelení",
         "OvershootAngle": "Úhel překmitu",
         "Backlash": "Vůle",
-        "ResetPosition": "Resetujte nulovou polohu"
+        "ResetPosition": "Resetujte nulovou polohu",
+        "confirmReset": "Použít aktuální polohu rotátoru jako nulovou polohu? Tuto akci nelze vrátit zpět."
       },
       "indi": {
         "settings": "Nastavení rotátoru"
       },
-      "solvedPositionAngle": "Vyřešený úhel na obloze"
+      "solvedPositionAngle": "Vyřešený úhel na obloze",
+      "target": "Otočit na (°)",
+      "reverse": "Obrátit směr",
+      "adjusted": "Mimo povolený rozsah otočí N.I.N.A. místo toho na {angle}. Výřez snímku je tam stejný.",
+      "range": "Povolený rozsah: {from} až {to}",
+      "stop": "Zastavit"
     },
     "flat": {
       "please_connect_flatDevice": "Připojte flat zařízení",
       "cover": {
-        "close": "zavřít kryt",
-        "open": "otevřít kryt"
+        "close": "Zavřít kryt",
+        "open": "Otevřít kryt",
+        "opening": "Kryt se otevírá …",
+        "closing": "Kryt se zavírá …",
+        "state": {
+          "open": "Kryt otevřený",
+          "closed": "Kryt zavřený",
+          "between": "Kryt není otevřený ani zavřený",
+          "error": "Kryt hlásí chybu",
+          "unknown": "Poloha krytu není známa"
+        },
+        "unanswered": "Kryt se do minuty nedostal na místo. Důvod najdete v N.I.N.A."
       },
       "title": "Flat box",
       "settings": {
@@ -5845,12 +5870,15 @@
           "brightness": "Jas",
           "time": "čas (s)",
           "confirmTitle": "Odebrat nastavení",
-          "confirmMessage": "Opravdu chcete toto naučené nastavení ploché expozice odstranit?"
+          "confirmMessage": "Opravdu chcete toto naučené nastavení ploché expozice odstranit?",
+          "add": "Přidat expozici",
+          "empty": "Zatím žádné expozice. N.I.N.A. je přidá při pořizování flatů s tímto panelem."
         }
       },
       "indi": {
         "settings": "Nastavení plochého zařízení"
-      }
+      },
+      "light": "Světlo"
     },
     "flatassistant": {
       "title": "Asistent flatu",
@@ -5957,7 +5985,9 @@
       },
       "sv241pro": {
         "preConnectDelay": "Prodleva před připojením (ms)"
-      }
+      },
+      "empty": "Zařízení nehlásí žádné porty.",
+      "value": "Hodnota"
     },
     "celestiaAtlas": {
       "editor": {
@@ -6478,7 +6508,12 @@
       "switchSet": "Spínač nelze nastavit",
       "guidingStop": "Navádění nelze zastavit",
       "guidingPictures": "Naváděcí kameru nelze spustit",
-      "guidingStar": "Nelze vybrat naváděcí hvězdu"
+      "guidingStar": "Nelze vybrat naváděcí hvězdu",
+      "rotatorStop": "Rotátor nelze zastavit",
+      "deviceSetting": "Nastavení se nepodařilo uložit",
+      "filterList": "Seznam filtrů se nepodařilo změnit",
+      "plateSolveFilter": "Vyberte znovu filtr pro plate solving, nepodařilo se jej přesunout",
+      "trainedFlats": "Zkontrolujte filtry naučených flatů, všechny se nepodařilo přesunout"
     },
     "about": {
       "devChannelUnlocked": "Vývojářský aktualizační kanál odemčen.",

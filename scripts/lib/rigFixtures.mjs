@@ -26,7 +26,14 @@ const DEVICES = {
 export const EIGHT_DEVICES = Object.keys(DEVICES).slice(0, 8);
 export const ALL_DEVICES = Object.keys(DEVICES);
 
-const FILTERS = ['L', 'Ha', 'OIII'].map((Name, Id) => ({ Name, Id }));
+const FILTERS = ['L', 'Ha', 'OIII'].map((Name, Id) => ({
+  Name,
+  Id,
+  Position: Id,
+  FocusOffset: [0, 12, -35][Id],
+  AutoFocusExposureTime: Id === 1 ? 12 : -1,
+  AutoFocusFilter: Id === 0,
+}));
 
 // A flat panel on the numbered name of a port that also has a by-id link, which the serial port
 // overview flags, and a mount left to the driver's auto search. /dev/ttyACM0 is free.
@@ -91,6 +98,10 @@ function profileFor({ guiderInfo, profileId, devices, coolingPreset, guideCamera
   });
   if (!guideCamera) profile.GuideCameraSettings = { ...EMPTY_PROFILE_SECTION };
   profile.FilterWheelSettings.FilterWheelFilters = FILTERS;
+  Object.assign(profile.FocuserSettings, {
+    AutoFocusExposureTime: 4,
+    UseFilterWheelOffsets: true,
+  });
   if (optics) {
     profile.CameraSettings.PixelSize = 3.76;
     profile.TelescopeSettings.FocalLength = 600;

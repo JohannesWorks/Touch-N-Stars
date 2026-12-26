@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Equipment: The page now starts with one line per device of the profile, each with its own connect button. A tap opens the device with its selection and connection settings; on larger screens it stands beside the list.
 - Rotator: Position, turning and settings are on one page, with buttons for small steps and a labelled stop. The page says when N.I.N.A. turns elsewhere because of the allowed range.
 - Flat panel: The cover shows opening and closing and says when it does not get there. The brightness has a slider, and the trained exposures take one line each.
+- Filter wheel: Filters and wheel are on one page, with one line per filter. Two filters can swap places, and an autofocus time of its own can go back to the default.
 - Switches: Long names are no longer cut off, and ports with fine steps can be set in those steps.
 - SkyAtlas: The altitude of the target stays in view while its card scrolls.
 - Status bar: A parked mount is only shown as an alarm while targets are being imaged.
@@ -70,6 +71,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Filter wheel: Names can contain dots, brackets and letters of any language.
 - Flat panel: The brightness shown is now the one of the panel, no longer always 100 after switching the light on.
 - Switches: The field of a value now follows when the value changes elsewhere.
 - Guiding (PINS): The page opens on the tab used last.

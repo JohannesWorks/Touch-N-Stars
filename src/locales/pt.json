@@ -4585,7 +4585,8 @@
         "cropCardTitle": "Área da imagem e número de estrelas",
         "cropCardHf": "O Hocus Focus usa este corte em cada medição de estrelas, incluindo o seu autofoco, enquanto 'Usar Recorte de Autofoco' estiver ativo. O limite das estrelas mais brilhantes também se aplica ao seu autofoco.",
         "starDetectionTitle": "Detecção de estrelas (Hocus Focus)",
-        "starDetectionHf": "Como o Hocus Focus encontra e mede as estrelas em cada imagem."
+        "starDetectionHf": "Como o Hocus Focus encontra e mede as estrelas em cada imagem.",
+        "filterOffsetsOff": "Enquanto estiver desligado, o N.I.N.A. não usa os deslocamentos de foco dos filtros."
       },
       "indi": {
         "settings": "Configurações do focalizador"
@@ -5781,7 +5782,15 @@
         "commandFailed": "Comando não suportado por este dispositivo",
         "deviceSpecific": "Configurações do dispositivo",
         "SlotNum": "Número de slots",
-        "slotNumDefault": "Padrão"
+        "slotNumDefault": "Padrão",
+        "useDefault": "Usar o valor predefinido",
+        "offsetValue": "Offset {value}",
+        "exposureOwn": "AF {seconds} s",
+        "exposureDefault": "AF {seconds} s (predefinido)",
+        "swap": "Trocar posições",
+        "swapQuestion": "{filter} passa para a posição {position} e {other} para a posição {otherPosition}. Os filtros têm de estar assim na roda. Depois, volte a carregar a sequência aberta.",
+        "swapBinning": "Os binnings são diferentes e ficam na posição; altere-os no N.I.N.A.",
+        "swapLocked": "A posição não pode ser alterada enquanto uma sequência decorre ou a roda gira."
       },
       "indi": {
         "settings": "Configurações da roda de filtros"
@@ -5815,18 +5824,34 @@
         "OvershootDirection": "Direção de ultrapassagem",
         "OvershootAngle": "Ângulo de ultrapassagem",
         "Backlash": "Folga",
-        "ResetPosition": "Redefinir posição zero"
+        "ResetPosition": "Redefinir posição zero",
+        "confirmReset": "Usar a posição atual do rotador como posição zero? Esta ação não pode ser anulada."
       },
       "indi": {
         "settings": "Configurações do rotador"
       },
-      "solvedPositionAngle": "Ângulo do céu resolvido"
+      "solvedPositionAngle": "Ângulo do céu resolvido",
+      "target": "Rodar para (°)",
+      "reverse": "Inverter o sentido",
+      "adjusted": "Fora do intervalo permitido, o N.I.N.A. roda para {angle}. O enquadramento da imagem é o mesmo.",
+      "range": "Intervalo permitido: de {from} a {to}",
+      "stop": "Parar"
     },
     "flat": {
       "please_connect_flatDevice": "Conecte o dispositivo flat",
       "cover": {
-        "close": "fechar tampa",
-        "open": "abrir tampa"
+        "close": "Fechar tampa",
+        "open": "Abrir tampa",
+        "opening": "Tampa a abrir …",
+        "closing": "Tampa a fechar …",
+        "state": {
+          "open": "Tampa aberta",
+          "closed": "Tampa fechada",
+          "between": "Tampa nem aberta nem fechada",
+          "error": "A tampa indica um erro",
+          "unknown": "Posição da tampa desconhecida"
+        },
+        "unanswered": "A tampa não chegou à posição num minuto. O motivo está no N.I.N.A."
       },
       "title": "Painel flat",
       "settings": {
@@ -5845,12 +5870,15 @@
           "brightness": "Brilho",
           "time": "Tempo(s)",
           "confirmTitle": "Remover configuração",
-          "confirmMessage": "Tem certeza de que deseja remover esta configuração de exposição plana treinada?"
+          "confirmMessage": "Tem certeza de que deseja remover esta configuração de exposição plana treinada?",
+          "add": "Adicionar exposição",
+          "empty": "Ainda não há exposições. O N.I.N.A. adiciona-as ao captar flats com este painel."
         }
       },
       "indi": {
         "settings": "Configurações de dispositivos planos"
-      }
+      },
+      "light": "Luz"
     },
     "flatassistant": {
       "title": "Assistente flat",
@@ -5957,7 +5985,9 @@
       },
       "sv241pro": {
         "preConnectDelay": "Atraso de pré-conexão (ms)"
-      }
+      },
+      "empty": "O dispositivo não indica nenhuma porta.",
+      "value": "Valor"
     },
     "celestiaAtlas": {
       "editor": {
@@ -6478,7 +6508,12 @@
       "switchSet": "Não foi possível definir o interruptor",
       "guidingStop": "Não foi possível parar a guiagem",
       "guidingPictures": "Não foi possível iniciar a câmara guia",
-      "guidingStar": "Não foi possível escolher uma estrela guia"
+      "guidingStar": "Não foi possível escolher uma estrela guia",
+      "rotatorStop": "Não foi possível parar o rotador",
+      "deviceSetting": "Não foi possível guardar a definição",
+      "filterList": "Não foi possível alterar a lista de filtros",
+      "plateSolveFilter": "Escolha de novo o filtro de plate solving, não foi possível movê-lo",
+      "trainedFlats": "Verifique os filtros dos flats treinados, não foi possível mover todos"
     },
     "about": {
       "devChannelUnlocked": "Canal de atualização dev desbloqueado.",

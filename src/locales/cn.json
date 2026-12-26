@@ -4585,7 +4585,8 @@
         "cropCardTitle": "图像区域与星点数量",
         "cropCardHf": "只要“使用自动对焦裁剪”开启，Hocus Focus 的每次星点测量（包括其自动对焦）都使用此裁剪。最亮星数量限制同样适用于其自动对焦。",
         "starDetectionTitle": "星星检测（Hocus Focus）",
-        "starDetectionHf": "Hocus Focus 如何在每张图像中查找并测量星点。"
+        "starDetectionHf": "Hocus Focus 如何在每张图像中查找并测量星点。",
+        "filterOffsetsOff": "关闭时，N.I.N.A. 不使用滤镜的对焦偏移。"
       },
       "indi": {
         "settings": "对焦设置"
@@ -5781,7 +5782,15 @@
         "commandFailed": "该设备不支持命令",
         "deviceSpecific": "设备设置",
         "SlotNum": "插槽数量",
-        "slotNumDefault": "默认"
+        "slotNumDefault": "默认",
+        "useDefault": "使用默认值",
+        "offsetValue": "偏移 {value}",
+        "exposureOwn": "AF {seconds} 秒",
+        "exposureDefault": "AF {seconds} 秒（默认）",
+        "swap": "交换位置",
+        "swapQuestion": "{filter} 移至位置 {position}，{other} 移至位置 {otherPosition}。滤镜轮中的滤镜也必须这样放置。之后请重新加载已打开的序列。",
+        "swapBinning": "两者的像素合并不同，且会保留在原位置；请在 N.I.N.A. 中更改。",
+        "swapLocked": "序列运行或滤镜轮转动时无法更改位置。"
       },
       "indi": {
         "settings": "滤镜轮设置"
@@ -5815,18 +5824,34 @@
         "OvershootDirection": "超调方向",
         "OvershootAngle": "过冲角",
         "Backlash": "反向间隙",
-        "ResetPosition": "重置零位"
+        "ResetPosition": "重置零位",
+        "confirmReset": "将旋转器的当前位置用作零位？此操作无法撤销。"
       },
       "indi": {
         "settings": "旋转器设置"
       },
-      "solvedPositionAngle": "解析出的天空角"
+      "solvedPositionAngle": "解析出的天空角",
+      "target": "旋转到 (°)",
+      "reverse": "反转方向",
+      "adjusted": "超出允许范围时，N.I.N.A. 会改为旋转到 {angle}。该处的画面取景相同。",
+      "range": "允许范围：{from} 至 {to}",
+      "stop": "停止"
     },
     "flat": {
       "please_connect_flatDevice": "请连接平场设备",
       "cover": {
         "close": "关闭盖子",
-        "open": "打开盖子"
+        "open": "打开盖子",
+        "opening": "盖子正在打开…",
+        "closing": "盖子正在关闭…",
+        "state": {
+          "open": "盖子已打开",
+          "closed": "盖子已关闭",
+          "between": "盖子未完全打开或关闭",
+          "error": "盖子报告错误",
+          "unknown": "盖子位置未知"
+        },
+        "unanswered": "盖子在一分钟内未到位。具体原因请在 N.I.N.A. 中查看。"
       },
       "title": "平场面板",
       "settings": {
@@ -5845,12 +5870,15 @@
           "brightness": "亮度",
           "time": "时间（秒）",
           "confirmTitle": "删除设置",
-          "confirmMessage": "您确定要删除这个已训练的平场曝光设置吗？"
+          "confirmMessage": "您确定要删除这个已训练的平场曝光设置吗？",
+          "add": "添加曝光",
+          "empty": "还没有曝光设置。使用此面板拍摄平场时，N.I.N.A. 会自动添加。"
         }
       },
       "indi": {
         "settings": "平场设备设置"
-      }
+      },
+      "light": "灯光"
     },
     "flatassistant": {
       "title": "平场助手",
@@ -5957,7 +5985,9 @@
       },
       "sv241pro": {
         "preConnectDelay": "连接前延迟 (ms)"
-      }
+      },
+      "empty": "设备未报告任何端口。",
+      "value": "数值"
     },
     "celestiaAtlas": {
       "editor": {
@@ -6478,7 +6508,12 @@
       "switchSet": "无法设置开关",
       "guidingStop": "无法停止导星",
       "guidingPictures": "无法启动导星相机",
-      "guidingStar": "无法选定导星星点"
+      "guidingStar": "无法选定导星星点",
+      "rotatorStop": "无法停止旋转器",
+      "deviceSetting": "无法保存设置",
+      "filterList": "无法更改滤镜列表",
+      "plateSolveFilter": "请重新选择解析滤镜，未能随之移动",
+      "trainedFlats": "请检查已训练平场的滤镜，未能全部随之移动"
     },
     "about": {
       "devChannelUnlocked": "开发版更新通道已解锁。",

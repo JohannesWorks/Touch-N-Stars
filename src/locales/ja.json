@@ -4634,7 +4634,8 @@
         "cropCardTitle": "画像範囲と星の数",
         "cropCardHf": "「オートフォーカスのクロップを使用」がオンの間、Hocus Focus は自身のオートフォーカスを含むすべての星の測定にこのクロップを使います。高輝度星の数の制限もそのオートフォーカスに適用されます。",
         "starDetectionTitle": "星検出（Hocus Focus）",
-        "starDetectionHf": "Hocus Focus が各画像で星を見つけて測定する方法です。"
+        "starDetectionHf": "Hocus Focus が各画像で星を見つけて測定する方法です。",
+        "filterOffsetsOff": "オフの間、N.I.N.A. はフィルターのピントオフセットを使用しません。"
       },
       "indi": {
         "settings": "フォーカサー設定"
@@ -5790,7 +5791,15 @@
         "Calibrate": "キャリブレーション",
         "commandFailed": "このデバイスでサポートされていないコマンドです",
         "SlotNum": "スロット数",
-        "slotNumDefault": "デフォルト"
+        "slotNumDefault": "デフォルト",
+        "useDefault": "既定値を使用",
+        "offsetValue": "オフセット {value}",
+        "exposureOwn": "AF {seconds} 秒",
+        "exposureDefault": "AF {seconds} 秒（既定）",
+        "swap": "位置を入れ替える",
+        "swapQuestion": "{filter} は位置 {position} へ、{other} は位置 {otherPosition} へ移動します。フィルターホイール内も同じ配置にしてください。その後、開いているシーケンスを読み込み直してください。",
+        "swapBinning": "2つのビニングは異なり、位置に残ります。N.I.N.A. で変更してください。",
+        "swapLocked": "シーケンスの実行中やホイールの回転中は位置を変更できません。"
       },
       "indi": {
         "settings": "フィルターホイール設定"
@@ -5824,18 +5833,34 @@
         "OvershootDirection": "オーバーシュート方向",
         "OvershootAngle": "オーバーシュート角度",
         "Backlash": "バックラッシュ",
-        "ResetPosition": "ゼロ位置をリセット"
+        "ResetPosition": "ゼロ位置をリセット",
+        "confirmReset": "ローテーターの現在位置をゼロ位置として使用しますか？この操作は元に戻せません。"
       },
       "indi": {
         "settings": "ローテーター設定"
       },
-      "solvedPositionAngle": "解析された天空角"
+      "solvedPositionAngle": "解析された天空角",
+      "target": "回転先 (°)",
+      "reverse": "回転方向を反転",
+      "adjusted": "許可範囲外の場合、N.I.N.A. は代わりに {angle} へ回転します。写野は同じです。",
+      "range": "許可範囲：{from} ～ {to}",
+      "stop": "停止"
     },
     "flat": {
       "please_connect_flatDevice": "フラットデバイスを接続してください",
       "cover": {
         "close": "カバーを閉じる",
-        "open": "カバーを開ける"
+        "open": "カバーを開ける",
+        "opening": "カバーを開いています…",
+        "closing": "カバーを閉じています…",
+        "state": {
+          "open": "カバーは開いています",
+          "closed": "カバーは閉じています",
+          "between": "カバーは開閉の途中です",
+          "error": "カバーがエラーを報告しています",
+          "unknown": "カバーの位置が不明です"
+        },
+        "unanswered": "カバーが1分以内に所定の位置に達しませんでした。理由は N.I.N.A. で確認してください。"
       },
       "title": "フラットパネル",
       "settings": {
@@ -5854,12 +5879,15 @@
           "brightness": "明るさ",
           "time": "時間 (秒)",
           "confirmTitle": "設定を削除",
-          "confirmMessage": "この学習済みフラット露出設定を削除してもよろしいですか？"
+          "confirmMessage": "この学習済みフラット露出設定を削除してもよろしいですか？",
+          "add": "露出を追加",
+          "empty": "露出はまだありません。このパネルでフラットを撮影すると N.I.N.A. が追加します。"
         }
       },
       "indi": {
         "settings": "フラットデバイス設定"
-      }
+      },
+      "light": "ライト"
     },
     "flatassistant": {
       "title": "フラットアシスタント",
@@ -5966,7 +5994,9 @@
       },
       "sv241pro": {
         "preConnectDelay": "接続前遅延 (ミリ秒)"
-      }
+      },
+      "empty": "デバイスはポートを報告していません。",
+      "value": "値"
     },
     "celestiaAtlas": {
       "editor": {
@@ -6478,7 +6508,12 @@
       "switchSet": "スイッチを設定できませんでした",
       "guidingStop": "ガイドを停止できませんでした",
       "guidingPictures": "ガイドカメラを開始できませんでした",
-      "guidingStar": "ガイド星を選択できませんでした"
+      "guidingStar": "ガイド星を選択できませんでした",
+      "rotatorStop": "ローテーターを停止できませんでした",
+      "deviceSetting": "設定を保存できませんでした",
+      "filterList": "フィルターリストを変更できませんでした",
+      "plateSolveFilter": "プレートソルブ用フィルターを選び直してください。一緒に移動できませんでした",
+      "trainedFlats": "学習済みフラットのフィルターを確認してください。一部を移動できませんでした"
     },
     "about": {
       "devChannelUnlocked": "開発版アップデート・チャンネルのロックを解除しました。",

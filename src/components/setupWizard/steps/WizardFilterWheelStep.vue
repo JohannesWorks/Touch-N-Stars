@@ -78,7 +78,7 @@
         />
         <RemoveFilter v-if="filters.length > 1" :filterId="index" zIndex="z-overlay-modal" />
       </div>
-      <button class="tns-btn-secondary" :disabled="addingFilter" @click="addFilter">
+      <button class="tns-btn-secondary" :disabled="addingFilter" @click="addFilter()">
         <PlusIcon class="w-5 h-5" />
         {{ t('components.setupWizard.filterWheel.addFilter') }}
       </button>
@@ -154,7 +154,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ChevronDownIcon, PlusIcon } from '@heroicons/vue/24/outline';
-import apiService from '@/services/apiService';
+import { useFilterList } from '@/composables/useFilterList';
 import { apiStore } from '@/store/store';
 import { useEquipmentStore } from '@/store/equipmentStore';
 import Modal from '@/components/helpers/Modal.vue';
@@ -209,19 +209,7 @@ onMounted(async () => {
   equipmentStore.triggerReload();
 });
 
-const addingFilter = ref(false);
-
-async function addFilter() {
-  addingFilter.value = true;
-  try {
-    await apiService.filterAction('add-filter');
-    await store.fetchProfilInfos();
-  } catch (error) {
-    console.error('[SetupWizard] Error adding a filter:', error);
-  } finally {
-    addingFilter.value = false;
-  }
-}
+const { busy: addingFilter, add: addFilter } = useFilterList();
 
 function toggleNotFound() {
   showNotFound.value = !showNotFound.value;

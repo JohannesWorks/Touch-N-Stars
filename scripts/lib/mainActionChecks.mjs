@@ -525,6 +525,72 @@ async function checkSwitchValue({ screenshotDir, ...options }) {
   return failures;
 }
 
+// The filter page: one line per filter, the values behind a tap, and the way back to the default.
+async function checkFilterSettings({ screenshotDir, ...options }) {
+  const failures = [];
+  const expect = (ok, text) => {
+    console.log(`${ok ? 'ok  ' : 'FAIL'} filter settings: ${text}`);
+    if (!ok) failures.push(`filter settings: ${text}`);
+  };
+  const page = await openRigPage(options, {
+    scenario: 'target',
+    route: '/filterwheel',
+    simpleMode: false,
+  });
+  const list = `document.querySelector('[data-testid="filter-list"]')`;
+  const rows = `[...${list}.querySelectorAll('button[aria-expanded]')]`;
+  await page.waitFor(`${list} && ${rows}.length === 3`, 'a line per filter');
+  const text = await page.evaluate(`${list}.innerText`);
+  expect(
+    text.includes('Offset +12 · AF 12 s') && text.includes('AF 4 s (default)'),
+    'a line shows the values'
+  );
+  await page.screenshot(path.join(screenshotDir, '390x844', 'filters.png'));
+
+  const useDefault = (index) =>
+    `!!document.querySelector('[data-testid="filter-default-${index}"]')`;
+  await page.evaluate(`${rows}[0].click()`);
+  await page.evaluate(WAIT(200));
+  expect(!(await page.evaluate(useDefault(0))), 'a filter on the default offers no way back');
+  await page.evaluate(`${rows}[1].click()`);
+  await page.evaluate(WAIT(200));
+  expect(await page.evaluate(useDefault(1)), 'a time of its own can go back to the default');
+  // The app builds the page anew when the screen turns, which closes the filter
+  const slot = `document.querySelector('[data-testid="filter-slot-1"]')`;
+  const openHa = async (size) => {
+    await page.setViewport(ACTION_VIEWPORTS[size]);
+    await page.evaluate(WAIT(500));
+    await page.waitFor(`${list} && ${rows}.length === 3`, 'the filters');
+    if (!(await page.evaluate(`!!${slot}`))) await page.evaluate(`${rows}[1].click()`);
+    await page.waitFor(`!!${slot}`, 'the open filter');
+    await page.evaluate(`${slot}.scrollIntoView({ block: 'center' })`);
+    await page.evaluate(WAIT(200));
+  };
+  for (const size of ['320x568', '390x844', '844x390', '1024x768']) {
+    await openHa(size);
+    await page.screenshot(path.join(screenshotDir, size, 'filter-open.png'));
+    const problems = findPageProblems({
+      ...(await page.evaluate(READ_PAGE)),
+      exceptions: page.exceptions,
+    });
+    expect(problems.length === 0, `${size} ${problems.join(', ') || 'without problems'}`);
+  }
+
+  await openHa('390x844');
+  await page.evaluate(`(() => {
+    ${slot}.value = '0';
+    ${slot}.dispatchEvent(new Event('change', { bubbles: true }));
+  })()`);
+  await page.waitFor(`${STORE('toastStore')}.isConfirmation`, 'the question before a swap');
+  const question = await page.evaluate(`${STORE('toastStore')}.message`);
+  expect(/^Ha moves to position 1, L to position 2/.test(question), 'asks before two filters swap');
+  expect(await page.evaluate(`${slot}.value === '1'`), 'the filter stays until the answer');
+  await page.evaluate(WAIT(300));
+  await page.screenshot(path.join(screenshotDir, '390x844', 'filter-swap.png'));
+  await page.close();
+  return failures;
+}
+
 // The settings page: overview and search, every area, two panes, simple mode, with and without PINS.
 async function checkSettings({ screenshotDir, ...options }) {
   const failures = [];
@@ -870,6 +936,7 @@ const FLOW_CHECKS = {
   'no-exposures': checkNoExposures,
   'double-tap': checkDoubleTap,
   'switch-value': checkSwitchValue,
+  'filter-settings': checkFilterSettings,
 };
 
 export const MAIN_ACTION_NAMES = [

@@ -22,6 +22,7 @@
 import { onMounted, ref, watch } from 'vue';
 import apiService from '@/services/apiService';
 import { useFilterStore } from '@/store/filterStore';
+import { reportBackendRefusal } from '@/utils/backendErrors';
 
 const filterStore = useFilterStore();
 const speed = ref(0);
@@ -39,7 +40,10 @@ watch(
 
 async function setSpeed() {
   try {
-    await apiService.filterAction(`set-setting?settingName=Speed&newValue=${speed.value}`);
+    const response = await apiService.filterAction(
+      `set-setting?settingName=Speed&newValue=${speed.value}`
+    );
+    reportBackendRefusal(response, 'components.backendErrors.deviceSetting');
   } catch (error) {
     console.log('[pinsSetSpeed] Error:', error);
   }
